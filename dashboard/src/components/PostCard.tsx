@@ -55,12 +55,19 @@ export function PostCard({ post, compact = false }: { post: Post; compact?: bool
         <Highlighted text={post.text} quote={quote} />
         {post.truncated && <span className="text-muted"> …</span>}
       </p>
+      {post.english && (
+        <div className="mt-3 rounded-lg bg-surface p-4">
+          <span className="text-[13px] font-bold text-muted">In English, translated from {post.written_in} by AI</span>
+          {post.english_title && <p className="mt-1 text-[14px] text-muted">{post.english_title}</p>}
+          <p className={`mt-1 whitespace-pre-line leading-relaxed ${compact ? 'text-[16px]' : 'text-[17px]'}`}>{post.english}</p>
+        </div>
+      )}
       {quote && (
         <div className="mt-3 flex items-center gap-1.5 text-[13px] text-muted">
           {post.quote_ok ? (
             <><BadgeCheck size={15} aria-hidden /> The words in bold are exactly as written</>
           ) : (
-            <><CircleAlert size={15} aria-hidden /> The AI’s quote doesn’t match the post exactly: “{quote}”</>
+            <><CircleAlert size={15} aria-hidden /> The AI copied a quote from this post with a mistake, so we don’t show it</>
           )}
         </div>
       )}

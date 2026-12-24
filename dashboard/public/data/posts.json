@@ -6282,7 +6282,9 @@
       "unmet_need": "Make settling payments simpler and more user-friendly",
       "time_mentioned": "",
       "new_theme_suggestion": "Confusing settlement flow"
-    }
+    },
+    "english": "Make the settle payment option a bit easier, man. You have to think so hard to work out where to settle from. You really have to use your own brain here. Make it a bit more user friendly, or soon I'll build my own app that is 10 times better than this.",
+    "written_in": "Hindi"
   },
   {
     "id": "as_splitwise_8515d28ddb",
@@ -14667,7 +14669,9 @@
       "unmet_need": "Flatmate refuses to pay share of household bills and food",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "Seeing this reminded me of my roommate... She was my senior, at first she used to talk to me nicely so I thought okay, she is just like an elder sister, I will make her my roommate. But after she came, she used to make me do her work... I was in 12th grade, I had my exams, yet she used to bring her friends over and keep partying. Her boyfriend used to come every day and I was not comfortable. I couldn't even wear shorts in my own room, leave that alone. In fact, whenever the room owner came, I was the one who paid the electricity bill, water bill and all, she only paid the room rent. I used to pay for the food too, she never gave even 1 rupee, and in the end I didn't even get food. For so many days I went to my classes without eating meals, she would eat everything up and leave without even asking me whether I had anything to eat or not, whereas I used to ask every time because I respected her. I had kept a helper, I used to pay her payment too... Ultimately my parents were raising her and she used to dominate me... She made me cry for many days too, but I never spoke badly to her till today, but I guess if I was the person I am now, I definitely would have kicked her out.",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_c18e53368f",
@@ -14871,7 +14875,9 @@
       "unmet_need": "",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "The AC point is correct though... I am the one with the AC, my flatmates give 700... the rest of us... 😬",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_02179b9c7b",
@@ -21413,7 +21419,7 @@
     "quote_ok": true,
     "model": "gemini-3.5-flash-lite",
     "tags": {
-      "relevance": "settling_or_sharing",
+      "relevance": "not_relevant",
       "other_topic": "na",
       "post_type": "joke_or_meme",
       "group_type": "friends_general",
@@ -21953,7 +21959,9 @@
       "unmet_need": "Ensure split payments reach all intended recipients correctly without reversals",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "Sir, unknowingly I sent 15000 rs as a split amount and it came back reversed as 7500 rs and another 7500 rs amount was not credited to my friend sir... Please give me a solution sir. 😢",
+    "written_in": "Telugu"
   },
   {
     "id": "yt_f0d41d951c",
@@ -22011,7 +22019,9 @@
       "unmet_need": "Normal payments accidentally entering split flows should be reversible or clear",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "Bro, I paid 1000 to a phone number, but it went into the split, and he says \"I don't know\". Please tell me a fix for this, bro 🥹🥹",
+    "written_in": "Hindi"
   },
   {
     "id": "mn_9e123ef25c",
@@ -52077,7 +52087,9 @@
       "unmet_need": "",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "I will always split the bill equally because me and my friends always share food whenever going out and also everyone buys vegetarian food because me and 1 other are veg even though we don't mind them eating. This is true friendship",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_9d1f9cc66a",
@@ -52095,7 +52107,7 @@
     "quote_ok": true,
     "model": "gemini-3.5-flash-lite",
     "tags": {
-      "relevance": "settling_or_sharing",
+      "relevance": "not_relevant",
       "other_topic": "na",
       "post_type": "story",
       "group_type": "friends_general",
@@ -52191,7 +52203,9 @@
       "unmet_need": "Itemized splitting based on actual consumption",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "Where we live, we do not keep this system of splitting. Even if someone says so, we won't pay. We will pay only for as much as we ate. Like, who told you to eat expensive things?",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_0f31bf685c",
@@ -52359,7 +52373,9 @@
       "unmet_need": "No fees or deductions when splitting small amounts",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "I split 10 rupees among 4 people, so 2.5 rupees were deducted from my account as well",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_2d1192673b",
@@ -63548,7 +63564,9 @@
       "unmet_need": "Money sharing apps should not cause fights between friends",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "Genuine Feedback. Damn the developers' mothers. You've made an absolute bullshit app. Two of my friends lost their lives over money matters. Fights are happening because of the app over money.",
+    "written_in": "Hindi"
   },
   {
     "id": "as_splitkaro_48e54f1a82",
@@ -76243,7 +76261,9 @@
       "unmet_need": "Flatmate paying rent share continuously",
       "time_mentioned": "3 mahine",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "Brother, my roommate has been paying even my share of the rent for the last 3 months.",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_0de43e46e1",
@@ -82923,7 +82943,9 @@
       "unmet_need": "Itemized food splitting",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "Friend, the bill should be split like this only, whoever ate what should pay for that.",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_a8a4b4ca95",
@@ -83242,7 +83264,9 @@
       "unmet_need": "Easy way to record cash payments or mixed payment methods in app",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "Bro, I have a doubt. After splitting an expense, some people may give cash and some may pay by PhonePe. For the ones who gave cash, how do we mark them as paid in PhonePe split expense?",
+    "written_in": "Telugu"
   },
   {
     "id": "yt_2d512b8f73",
@@ -107531,7 +107555,9 @@
       "unmet_need": "Separate itemized splitting for individual consumption items like alcohol",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "That is why wise people calculate the expense of alcohol separately. Divide the food, pay for the alcohol yourself.",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_67df8c02fd",
@@ -107587,7 +107613,9 @@
       "unmet_need": "Settle bills immediately before expenses pile up",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "Get it split beforehand.",
+    "written_in": "Hindi"
   },
   {
     "id": "as_splitwise_58d34943db",
@@ -121498,7 +121526,9 @@
       "unmet_need": "Easier way to avoid paying for items others consumed without feeling awkward",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "i can understand your pain coz this happens with me too coz friends go to family restaurant and bar and take drinks and soft drinks /cold drinks (whose price outside is normally 10-20 but here it is more than 180-200) which I do not drink still I have to split the bill 😠😠😠😠 leave cold drinks they also add their drinks money in that 😡😡😡😡 and I am not even able to speak up 😢😢😢",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_0d992241a8",
@@ -147290,7 +147320,9 @@
       "unmet_need": "Fair splitting of only what one consumes",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "I mean i do the same and i genuinely dont take from another people's plate😂 its very cheap if people do that meaning order your own if you want to eat, dont take from others or share your own too.. i once came late to the meetup and ordered chai only so i literally paid 40 ruppees only that's how it is 😂😂 tbh do bill splitting only when food splitting happens if you are eating your own food then learn to pay for your own too",
+    "written_in": "Hindi and English"
   },
   {
     "id": "yt_03a5041d94",
@@ -147525,7 +147557,9 @@
       "unmet_need": "Clear breakdown so non-drinkers don't pay for alcohol",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "I literally fought with my friends once for not paying for the alcohol they drank.. after that there was a breakup of veg and non veg too and the mess that happened in calculation I ended up paying for the alcohol I didn't even drink🙄🙄🙄",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_073ac20e5c",
@@ -149323,7 +149357,10 @@
       "unmet_need": "Help in getting food money back from a friend",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "Hi brother, I fed food to someone, brother and he is not even giving money so what can I do",
+    "english_title": "Friend is not returning the money he borrowed #shortsvideo #friends #police #youtubeshorts #shortsfeed #court",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_5b80251882",
@@ -149736,7 +149773,9 @@
       "unmet_need": "Fair splitting so non-drinkers don't pay for party",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "It happened with me too, I didn't even go to the New Year party but still I had to pay 😭😭😭",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_6a02be7b51",
@@ -150153,7 +150192,10 @@
       "unmet_need": "Friends refusing to pay small shared snack amounts",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "Same with mine, bro. The rascal ate a 10 rupee samosa and now he's refusing to pay 5 rupees 😅",
+    "english_title": "Friend is not returning borrowed money",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_782d9604a9",
@@ -151567,7 +151609,9 @@
       "unmet_need": "Want to speak up and contribute equally during bill splits",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "But because of my introvert nature, my friends end up paying the bill 😅. I want to say something but I am unable to speak. By that time they pay the money.",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_9eb716ee13",
@@ -152796,7 +152840,9 @@
       "unmet_need": "Notifications do not make friends pay back",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "Brother, which world are you in? Friends will pay money from notifications? They don't even pay when you curse them 😂😂😂",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_bb394a592e",
@@ -153988,7 +154034,9 @@
       "unmet_need": "",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "If friends were going to pay, they would have paid already 😂",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_da01b38445",
@@ -155409,7 +155457,9 @@
       "unmet_need": "Itemized billing so non-drinkers do not pay for alcohol",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "Why should I pay for your non-veg starters and alcohol? I will only pay for the paneer I ate!",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_fae7716675",
@@ -156814,7 +156864,9 @@
       "unmet_need": "Fair splitting based on individual consumption",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "I will say that bro, if nobody drank anything then I won't pay anything at all, otherwise if we eat food then you guys only pay the bill, but that day I said this \nThen they said, hey you are giving us a party, we didn't even ask, still we are paying money for you 😂😂😂😂😂",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_03fec7d90b",
@@ -158476,7 +158528,9 @@
       "unmet_need": "Get refund when payment fails but money is deducted",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "I made the payment but the friend didn't, but the payment shows as incomplete and I want to get my money back, what should I do then",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_328c965d4c",
@@ -161460,7 +161514,9 @@
       "unmet_need": "Only pay for what you consume during outings",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "Those people who are saying that I'm an introvert, I can relate. Brother, I am an introvert and I would say that I won't pay for the drinks because they are friends 😅 and if you are that much of an introvert, you don't even have many friends, and even if you do, I just don't go, and if they are going to drink, I don't go at all. Btw pay your own money, whoever ate what 😂",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_94d44c0441",
@@ -162714,7 +162770,9 @@
       "unmet_need": "",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "It is right brother, why contribute for what you didn't eat 😂😂😂",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_b2569b2c0f",
@@ -163193,7 +163251,9 @@
       "unmet_need": "Fair splitting when you consume less",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "Same, I didn't eat or drink anything in the office party and there were drinks and all, and I had to pay 1700 rs",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_bc4f889217",
@@ -165335,7 +165395,9 @@
       "unmet_need": "Fair splitting of electricity bills based on individual appliance usage",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "If he installed the AC himself, he will pay more for the electricity bill brother, this is a straightforward thing.",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_e8759f42b1",
@@ -168221,7 +168283,9 @@
       "unmet_need": "",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "I had said it, thankfully. Now the alcohol bill is always made separately 😂",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_30bbb8b1c6",
@@ -168752,7 +168816,9 @@
       "unmet_need": "Itemized bill splitting based on individual food consumption",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "The same thing happens in veg vs non-veg. Paneer sabzi for 250 and mutton for 500-600. Brother why should I pay when you're picking the bones. So I always ask for a separate bill for my food entirely. They're welcome to share a bite of my order but I am not paying for theirs 😂",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_41735714c4",
@@ -169028,7 +169094,9 @@
       "unmet_need": "",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "If she only drank water then she will pay for the water only right",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_49782c7edb",
@@ -173300,7 +173368,9 @@
       "unmet_need": "Excluding items like alcohol before splitting the total bill",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "Tell them in advance not to add the alcohol bill to the total bill, understood you fool...",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_d29e09a7a4",
@@ -173508,7 +173578,9 @@
       "unmet_need": "",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "I have told them.. and now they make all plans without me 😂😂😂😂😂😂😂😂😂😂 but I don't give a sh*t.. It's better not to have such friends rather than having them😅",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_d7946a73a1",
@@ -175784,7 +175856,9 @@
       "unmet_need": "Separate itemized breakdown for drinks vs food",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "Arre one should say like \"Show me the bill, how much was for the food? Drinks should be separate right\"?😂😂😂 Don't even ask just state it😂😂",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_a197ee2871",
@@ -176966,7 +177040,7 @@
     "quote_ok": true,
     "model": "gemini-3.5-flash-lite",
     "tags": {
-      "relevance": "settling_or_sharing",
+      "relevance": "not_relevant",
       "other_topic": "na",
       "post_type": "story",
       "group_type": "unknown",
@@ -177118,7 +177192,9 @@
       "unmet_need": "",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "Hahaha some friends show such tantrums when it comes to paying money 😂😂😂😂😂 Never go on a trip with them again 😂😂😂😂",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_3f7939a4cb",
@@ -177136,7 +177212,7 @@
     "quote_ok": true,
     "model": "gemini-3.5-flash-lite",
     "tags": {
-      "relevance": "settling_or_sharing",
+      "relevance": "not_relevant",
       "other_topic": "na",
       "post_type": "complaint",
       "group_type": "flatmates",
@@ -177286,7 +177362,9 @@
       "unmet_need": "Fair splitting of restaurant bills should be easier",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "This is the reality of every group, making dinner plans with friends is easy, but splitting the restaurant bill is the most difficult task!",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_b819aa76ff",
@@ -177360,7 +177438,7 @@
     "quote_ok": false,
     "model": "gemini-3.5-flash-lite",
     "tags": {
-      "relevance": "settling_or_sharing",
+      "relevance": "not_relevant",
       "other_topic": "na",
       "post_type": "tip",
       "group_type": "trip",
@@ -182022,7 +182100,7 @@
     "quote_ok": true,
     "model": "gemini-3.5-flash-lite",
     "tags": {
-      "relevance": "settling_or_sharing",
+      "relevance": "not_relevant",
       "other_topic": "na",
       "post_type": "joke_or_meme",
       "group_type": "unknown",
@@ -182116,7 +182194,9 @@
       "unmet_need": "",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "It's good for us girls, we divide it equally half 😂 won't even leave 5 rupees, that too has to be paid equally 🤣",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_aeda8a3249",
@@ -182134,7 +182214,7 @@
     "quote_ok": true,
     "model": "gemini-3.5-flash-lite",
     "tags": {
-      "relevance": "settling_or_sharing",
+      "relevance": "not_relevant",
       "other_topic": "na",
       "post_type": "joke_or_meme",
       "group_type": "unknown",
@@ -182190,7 +182270,7 @@
     "quote_ok": true,
     "model": "gemini-3.5-flash-lite",
     "tags": {
-      "relevance": "settling_or_sharing",
+      "relevance": "not_relevant",
       "other_topic": "na",
       "post_type": "complaint",
       "group_type": "unknown",
@@ -182424,7 +182504,7 @@
     "quote_ok": true,
     "model": "gemini-3.5-flash-lite",
     "tags": {
-      "relevance": "settling_or_sharing",
+      "relevance": "not_relevant",
       "other_topic": "na",
       "post_type": "joke_or_meme",
       "group_type": "unknown",
@@ -182536,7 +182616,7 @@
     "quote_ok": true,
     "model": "gemini-3.5-flash-lite",
     "tags": {
-      "relevance": "settling_or_sharing",
+      "relevance": "not_relevant",
       "other_topic": "na",
       "post_type": "story",
       "group_type": "unknown",
@@ -182650,7 +182730,7 @@
     "quote_ok": true,
     "model": "gemini-3.5-flash-lite",
     "tags": {
-      "relevance": "settling_or_sharing",
+      "relevance": "not_relevant",
       "other_topic": "na",
       "post_type": "joke_or_meme",
       "group_type": "unknown",
@@ -182846,7 +182926,9 @@
       "unmet_need": "",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "We just pay fifty-fifty, man",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_6e57f770a8",
@@ -182970,7 +183052,7 @@
     "quote_ok": true,
     "model": "gemini-3.5-flash-lite",
     "tags": {
-      "relevance": "settling_or_sharing",
+      "relevance": "not_relevant",
       "other_topic": "na",
       "post_type": "joke_or_meme",
       "group_type": "unknown",
@@ -183064,7 +183146,9 @@
       "unmet_need": "",
       "time_mentioned": "",
       "new_theme_suggestion": ""
-    }
+    },
+    "english": "We brothers fight saying I will pay, I will pay",
+    "written_in": "Hindi"
   },
   {
     "id": "yt_ec5a2bf227",
@@ -183450,7 +183534,7 @@
     "quote_ok": true,
     "model": "gemini-3.5-flash-lite",
     "tags": {
-      "relevance": "settling_or_sharing",
+      "relevance": "not_relevant",
       "other_topic": "na",
       "post_type": "joke_or_meme",
       "group_type": "trip",
@@ -184231,7 +184315,7 @@
     "quote_ok": true,
     "model": "gemini-3.5-flash-lite",
     "tags": {
-      "relevance": "settling_or_sharing",
+      "relevance": "not_relevant",
       "other_topic": "na",
       "post_type": "question",
       "group_type": "trip",

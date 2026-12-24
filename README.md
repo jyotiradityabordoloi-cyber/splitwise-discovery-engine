@@ -10,11 +10,11 @@ Splitwise records who owes what. The goal is for more shared expenses to be **fu
 
 ## What I found
 
-**The most common complaints are not the ones linked to late payment.** Only 21 of the 295 posts about paying back say the money is late or still unpaid.
+**The most common complaints are not the ones linked to late payment.** Only 21 of the 281 posts about paying back say the money is late or still unpaid.
 
 | Problem | Posts | Describe late money | Link to late payment |
 |---|---|---|---|
-| A friend avoids paying | 18 | 12 | Linked, but this is the outcome more than the reason |
+| A friend avoids paying | 14 | 12 | Linked, but this is the outcome more than the reason |
 | The app breaks or loses data | 7 | 4 | Linked |
 | Asking for the money feels awkward | 9 | 4 | A hint: all 4 are from Reddit threads picked by hand |
 | The amount looks wrong | 35 | 0 | Not proven |
@@ -32,7 +32,7 @@ A second, stricter check tests 11 possible causes, for and against. Each is labe
 flowchart LR
   A["Collect<br/>14,554 posts"] --> B["Clean<br/>13,189 left"]
   B --> C["AI tags<br/>3,479 posts"]
-  C --> D["Second AI confirms<br/>295 about paying back"]
+  C --> D["Second AI confirms<br/>281 about paying back"]
   D --> E["Check the link<br/>to late payment"]
   E --> F["Dashboard"]
 ```
@@ -51,7 +51,7 @@ flowchart LR
 - **No person has checked the AI's tags.** A second AI (Claude) re-tagged 100 posts without seeing the first AI's answers. They agreed on the topic 77% of the time (kappa 0.65), just under the 80% target.
 - **Some tags were weak.** Agreement on one status tag was only 44%, so the paying-back findings count only posts where both AIs agreed.
 - **Quotes were checked.** 97% of the AI's 830 quotes matched the original post word for word.
-- **The samples are small.** Of the 295 posts about paying back, 269 don't say how long it took and only 5 describe paying quickly. 72 of them are comments on three comedy videos. These are leads for interviews, not proof.
+- **The samples are small.** Of the 281 posts about paying back, 255 don't say how long it took and only 5 describe paying quickly. 57 of them are comments on two comedy videos. These are leads for interviews, not proof.
 - **Some decisions are proposals.** Claude proposed the hypothesis results and the theme decisions. The researcher has not confirmed them yet.
 
 See the [validation report](outputs/validation_report.md) and the [decision log](evidence/decisions.md).

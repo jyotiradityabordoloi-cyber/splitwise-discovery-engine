@@ -1,12 +1,12 @@
 ﻿blocker,evidence,late_posts,score_0_100,posts,bias_adjusted_share,avg_pain,influence,allowed,bucket,small_sample
 app_unreliable,linked,4,5,7,0.018,3.0,0.3,1.0,C,True
-unwilling_to_pay,linked,12,4,18,0.116,2.11,0.3,0.2,C,False
+unwilling_to_pay,linked,12,5,14,0.11,2.36,0.3,0.2,C,False
 awkward_to_ask,hint,4,19,9,0.115,1.78,0.6,0.5,C,True
 forgot_or_procrastinated,hint,2,1,2,0.021,2.0,0.3,0.2,C,True
 doubt_numbers,unproven,0,100,35,0.159,2.06,1.0,1.0,C,False
 who_pays_whom_confusion,unproven,0,22,9,0.041,1.78,1.0,1.0,C,True
 cannot_settle_one_bill,unproven,0,11,11,0.027,1.36,1.0,1.0,A,False
-split_disagreement,unproven,0,9,21,0.039,1.33,0.6,1.0,C,False
+split_disagreement,unproven,0,10,18,0.038,1.39,0.6,1.0,C,False
 bill_not_final,unproven,0,2,2,0.02,0.5,0.6,1.0,B,True
 payment_friction,unproven,0,1,9,0.033,1.67,0.3,0.2,C,True
 recording_effort_or_limits,unproven,0,1,1,0.002,1.0,1.0,1.0,A,True

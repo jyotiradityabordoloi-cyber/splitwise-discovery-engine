@@ -1,10 +1,10 @@
 {
   "version": "d1",
-  "settling": 295,
+  "settling": 281,
   "happy": 416,
   "agree": {
-    "step": 0.702,
-    "money": 0.898
+    "step": 0.705,
+    "money": 0.904
   },
   "steps": {
     "add": [
@@ -18,8 +18,7 @@
       "as_splitwise_053d7677af",
       "mn_f98fd8c6bf",
       "as_splitwise_53efc2dd53",
-      "as_splitwise_5b30b4b358",
-      "yt_1d03eb6c70"
+      "as_splitwise_5b30b4b358"
     ],
     "split": [
       "yt_ee7698a61c",
@@ -45,9 +44,7 @@
       "yt_ba13452c8c",
       "yt_e32aeed521",
       "yt_80ddfa6f17",
-      "yt_3f7939a4cb",
-      "yt_e5af236cda",
-      "yt_ef6f2e6b0c"
+      "yt_e5af236cda"
     ],
     "check_amount": [
       "as_splitwise_4037a3abc3",
@@ -154,11 +151,7 @@
       "yt_31a6b24d96",
       "mn_6911912284",
       "yt_0295f8bbf7",
-      "yt_aacdf65d17",
-      "yt_baf8d0de4e",
-      "yt_368327592e",
-      "yt_09acd095a8",
-      "yt_9ea742e1a7"
+      "yt_aacdf65d17"
     ],
     "mark_paid": [
       "yt_f0d41d951c",
@@ -195,7 +188,6 @@
       "mn_7a1a336400",
       "as_splitwise_56bd243aea",
       "yt_38c752f220",
-      "yt_9d1f9cc66a",
       "mn_ff7e23478d",
       "mn_1e1119c321",
       "as_splitwise_a5efa4458d",
@@ -227,8 +219,7 @@
       "yt_b02bcfc901",
       "yt_c4bf0ebbad",
       "yt_f9025d82c5",
-      "yt_77a76071c4",
-      "yt_aeda8a3249"
+      "yt_77a76071c4"
     ]
   },
   "money": {
@@ -267,7 +258,6 @@
       "as_splitwise_87f9ad485c",
       "as_splitwise_4037a3abc3",
       "yt_e212c35e64",
-      "yt_1443a7ac07",
       "yt_3106fb3018",
       "mn_4a4a69d6aa",
       "mn_01117b0b19",
@@ -307,7 +297,6 @@
       "as_splitwise_8feb1f2162",
       "yt_d211d70893",
       "yt_38c752f220",
-      "yt_9d1f9cc66a",
       "yt_76f1b4ee1c",
       "yt_9f44e72814",
       "mn_f37612d3a5",
@@ -488,21 +477,12 @@
       "yt_a0c6c778fa",
       "mn_a7986569ba",
       "yt_77a76071c4",
-      "yt_30070e09c7",
       "yt_aacdf65d17",
-      "yt_3f7939a4cb",
       "yt_e5af236cda",
-      "yt_1d03eb6c70",
-      "yt_e39b75aa38",
       "yt_248cf3ed31",
-      "yt_aeda8a3249",
-      "yt_943b957195",
-      "yt_09acd095a8",
       "yt_6e1c599d6f",
-      "yt_8f3397e61d",
       "yt_84732a5257",
-      "yt_22d47d12e5",
-      "yt_ef6f2e6b0c"
+      "yt_22d47d12e5"
     ]
   },
   "likes": {

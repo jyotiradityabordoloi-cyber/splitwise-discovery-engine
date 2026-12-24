@@ -175,3 +175,8 @@
 2026-12-25T00:17:46,detective_confirm,Claude (second reader),d1,711,,only answers both AIs gave are counted; not checked by a person
 2026-12-25T00:17:47,causes_confirm,Claude (second reader),c1,295,138,only what both AIs found is kept; not checked by a person
 2026-12-25T00:17:48,analysis,python,['v2-87f0ad26'],3479,295,"top opportunities: ['app_unreliable', 'unwilling_to_pay', 'awkward_to_ask']; quotes verified 801/830"
+2026-12-25T00:44:32,translate,Gemini,,295,55,English translations for reading only; labels and quotes use the original words
+2026-12-25T00:45:24,confirm_with_second_ai,"Claude (second reader, blind)",,0,0,removed=0; a reason counts only if both AIs gave it; not checked by a person
+2026-12-25T00:45:26,detective_confirm,Claude (second reader),d1,697,,only answers both AIs gave are counted; not checked by a person
+2026-12-25T00:45:28,causes_confirm,Claude (second reader),c1,281,136,only what both AIs found is kept; not checked by a person
+2026-12-25T00:45:30,analysis,python,['v2-87f0ad26'],3479,281,"top opportunities: ['app_unreliable', 'unwilling_to_pay', 'awkward_to_ask']; quotes verified 801/830"

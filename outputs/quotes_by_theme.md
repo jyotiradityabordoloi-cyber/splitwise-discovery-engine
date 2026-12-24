@@ -13,14 +13,14 @@ Every quote below was checked word for word against the original post.
 - "Settle up people are messed up, whenever transactions are added persons to be paid change, which differ from the accounts that originally added the expenses."  (splitwise_android, 2-star, 2023-10-05, id mn_4a4a69d6aa)
   - Need: Accurate math and consistent who-pays-whom calculations
 
-## split_disagreement (21 posts)
+## split_disagreement (18 posts)
 
 - "People should be paying for their own foods. Why split the bill?"  (youtube, 2023-09-10, id yt_cfd54b24f7)
   - Need: Separate bills per person to avoid unfair sharing
 - "i ended up paying for meri na pi hui daaru"  (youtube, 2024-03-20, id yt_06db6b11b6)
   - Need: Clear breakdown so non-drinkers don't pay for alcohol
 
-## unwilling_to_pay (18 posts)
+## unwilling_to_pay (14 posts)
 
 - "All my friends are like that, I feel like going out i cant call them. If i call them i have to pay the bill and they wont even send their share"  (reddit, , id mn_3ec6165e9f)
   - Need: Friends paying their share without dodging or refusing

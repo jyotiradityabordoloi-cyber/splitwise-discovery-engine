@@ -1,15 +1,15 @@
 {
   "version": "c1",
-  "posts": 295,
+  "posts": 281,
   "bar": {
     "posts": 10,
     "sources": 3
   },
   "agreement": {
-    "either": 243,
-    "kept": 138,
-    "same_level": 128,
-    "one_ai_only": 102,
+    "either": 229,
+    "kept": 136,
+    "same_level": 126,
+    "one_ai_only": 90,
     "opposite": 3
   },
   "causes": [
@@ -133,10 +133,6 @@
         {
           "id": "mn_840948c07f",
           "quote": "some of the transactions didn't go through and I had to maneuver a round about in order to accept payments"
-        },
-        {
-          "id": "yt_1d03eb6c70",
-          "quote": "ब्राऊझर रिफ्रेश झालं की परत सुरुवाती पासून करावं लागेल"
         }
       ],
       "against": [],
@@ -522,10 +518,6 @@
         {
           "id": "yt_a0c6c778fa",
           "quote": "ड्रिंक्स का तो आपका अलग से होना ना"
-        },
-        {
-          "id": "yt_3f7939a4cb",
-          "quote": "నేను coke తాగని splitwise లో అది తీసేయండి"
         },
         {
           "id": "yt_e5af236cda",

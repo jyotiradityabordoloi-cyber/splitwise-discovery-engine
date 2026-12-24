@@ -7,6 +7,7 @@ export type TagValue = string | string[];
 export interface Post {
   id: string; platform: string; source: string; url: string; date: string; rating: number | null;
   context: string; text: string; truncated: boolean; lang: string; recall_check: boolean; feed: string;
+  english?: string; english_title?: string; written_in?: string;
   quote_ok: boolean | null; model: string; tags: Record<string, TagValue>;
 }
 

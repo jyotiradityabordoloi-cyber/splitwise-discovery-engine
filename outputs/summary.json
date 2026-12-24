@@ -1,7 +1,7 @@
 {
   "fake": false,
   "tagged": 3479,
-  "relevant": 295,
+  "relevant": 281,
   "funnel": [
     [
       "google_pay",
@@ -80,63 +80,63 @@
       9825,
       753,
       1447,
-      108,
+      94,
       159,
-      1180
+      1194
     ]
   ],
   "blockers": [
     {
       "blocker": "doubt_numbers",
       "posts": 35,
-      "share": 0.119,
+      "share": 0.125,
       "bias_adjusted_share": 0.159,
       "avg_pain": 2.06,
-      "share_in_complaints": 0.299,
-      "share_in_non_complaints": 0.016,
+      "share_in_complaints": 0.305,
+      "share_in_non_complaints": 0.017,
       "top_group": "trip",
       "bucket": "C"
     },
     {
       "blocker": "split_disagreement",
-      "posts": 21,
-      "share": 0.071,
-      "bias_adjusted_share": 0.039,
-      "avg_pain": 1.33,
-      "share_in_complaints": 0.103,
-      "share_in_non_complaints": 0.053,
+      "posts": 18,
+      "share": 0.064,
+      "bias_adjusted_share": 0.038,
+      "avg_pain": 1.39,
+      "share_in_complaints": 0.095,
+      "share_in_non_complaints": 0.045,
       "top_group": "friends_general",
       "bucket": "C"
     },
     {
       "blocker": "unwilling_to_pay",
-      "posts": 18,
-      "share": 0.061,
-      "bias_adjusted_share": 0.116,
-      "avg_pain": 2.11,
-      "share_in_complaints": 0.084,
-      "share_in_non_complaints": 0.048,
+      "posts": 14,
+      "share": 0.05,
+      "bias_adjusted_share": 0.11,
+      "avg_pain": 2.36,
+      "share_in_complaints": 0.076,
+      "share_in_non_complaints": 0.034,
       "top_group": "friends_general",
       "bucket": "C"
     },
     {
       "blocker": "cannot_settle_one_bill",
       "posts": 11,
-      "share": 0.037,
+      "share": 0.039,
       "bias_adjusted_share": 0.027,
       "avg_pain": 1.36,
-      "share_in_complaints": 0.047,
-      "share_in_non_complaints": 0.032,
+      "share_in_complaints": 0.048,
+      "share_in_non_complaints": 0.034,
       "top_group": "flatmates",
       "bucket": "A"
     },
     {
       "blocker": "who_pays_whom_confusion",
       "posts": 9,
-      "share": 0.031,
+      "share": 0.032,
       "bias_adjusted_share": 0.041,
       "avg_pain": 1.78,
-      "share_in_complaints": 0.065,
+      "share_in_complaints": 0.067,
       "share_in_non_complaints": 0.011,
       "top_group": "event",
       "bucket": "C"
@@ -144,32 +144,32 @@
     {
       "blocker": "awkward_to_ask",
       "posts": 9,
-      "share": 0.031,
+      "share": 0.032,
       "bias_adjusted_share": 0.115,
       "avg_pain": 1.78,
-      "share_in_complaints": 0.009,
-      "share_in_non_complaints": 0.043,
+      "share_in_complaints": 0.01,
+      "share_in_non_complaints": 0.045,
       "top_group": "friends_general",
       "bucket": "C"
     },
     {
       "blocker": "payment_friction",
       "posts": 9,
-      "share": 0.031,
+      "share": 0.032,
       "bias_adjusted_share": 0.033,
       "avg_pain": 1.67,
-      "share_in_complaints": 0.056,
-      "share_in_non_complaints": 0.016,
+      "share_in_complaints": 0.057,
+      "share_in_non_complaints": 0.017,
       "top_group": "trip",
       "bucket": "C"
     },
     {
       "blocker": "app_unreliable",
       "posts": 7,
-      "share": 0.024,
+      "share": 0.025,
       "bias_adjusted_share": 0.018,
       "avg_pain": 3.0,
-      "share_in_complaints": 0.065,
+      "share_in_complaints": 0.067,
       "share_in_non_complaints": 0.0,
       "top_group": "friends_general",
       "bucket": "C"
@@ -191,30 +191,30 @@
       "share": 0.007,
       "bias_adjusted_share": 0.021,
       "avg_pain": 2.0,
-      "share_in_complaints": 0.009,
-      "share_in_non_complaints": 0.005,
+      "share_in_complaints": 0.01,
+      "share_in_non_complaints": 0.006,
       "top_group": "friends_general",
       "bucket": "C"
     },
     {
       "blocker": "paid_not_recorded",
       "posts": 1,
-      "share": 0.003,
+      "share": 0.004,
       "bias_adjusted_share": 0.002,
       "avg_pain": 1.0,
       "share_in_complaints": 0.0,
-      "share_in_non_complaints": 0.005,
+      "share_in_non_complaints": 0.006,
       "top_group": "",
       "bucket": "A"
     },
     {
       "blocker": "recording_effort_or_limits",
       "posts": 1,
-      "share": 0.003,
+      "share": 0.004,
       "bias_adjusted_share": 0.002,
       "avg_pain": 1.0,
       "share_in_complaints": 0.0,
-      "share_in_non_complaints": 0.005,
+      "share_in_non_complaints": 0.006,
       "top_group": "",
       "bucket": "A"
     },
@@ -301,9 +301,9 @@
     },
     {
       "blocker": "unwilling_to_pay",
-      "posts": 18,
-      "bias_adjusted_share": 0.116,
-      "avg_pain": 2.11,
+      "posts": 14,
+      "bias_adjusted_share": 0.11,
+      "avg_pain": 2.36,
       "influence": 0.3,
       "allowed": 0.2,
       "bucket": "C",
@@ -330,7 +330,7 @@
         "yt_0295f8bbf7"
       ],
       "evidence": "linked",
-      "score_0_100": 4
+      "score_0_100": 5
     },
     {
       "blocker": "awkward_to_ask",
@@ -427,9 +427,9 @@
     },
     {
       "blocker": "split_disagreement",
-      "posts": 21,
-      "bias_adjusted_share": 0.039,
-      "avg_pain": 1.33,
+      "posts": 18,
+      "bias_adjusted_share": 0.038,
+      "avg_pain": 1.39,
       "influence": 0.6,
       "allowed": 1.0,
       "bucket": "C",
@@ -439,7 +439,7 @@
       "late_sources": [],
       "late_ids": [],
       "evidence": "unproven",
-      "score_0_100": 9
+      "score_0_100": 10
     },
     {
       "blocker": "bill_not_final",
@@ -588,17 +588,17 @@
   ],
   "metric_bucket": {
     "C_stuck": 26,
-    "not_applicable": 256,
+    "not_applicable": 242,
     "settled_fast": 4,
     "D_not_meant_to_settle": 4,
     "B_not_due_yet": 4,
     "A_paid_not_recorded": 1
   },
   "group_type": {
-    "friends_general": 91,
-    "unknown": 131,
-    "flatmates": 26,
-    "trip": 28,
+    "friends_general": 89,
+    "unknown": 123,
+    "flatmates": 25,
+    "trip": 25,
     "event": 2,
     "multiple": 7,
     "couple": 8,
@@ -606,7 +606,7 @@
   },
   "settle_methods": {
     "not_settled": 19,
-    "unknown": 268,
+    "unknown": 254,
     "recorded_in_app": 5,
     "offset_by_other_expenses": 1,
     "cash": 1,
@@ -623,7 +623,7 @@
   },
   "recall_check": {
     "checked": 299,
-    "relevant": 2,
+    "relevant": 0,
     "dropped_total": 5837
   },
   "quote_check": {

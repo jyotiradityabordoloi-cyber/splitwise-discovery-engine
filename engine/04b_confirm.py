@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import TAGGED, log_evidence, read_json, read_jsonl, setup  # noqa: E402
+from common import CONFIG, TAGGED, log_evidence, read_json, read_jsonl, setup  # noqa: E402
 
 FALLBACK = {"group_type": "unknown", "settle_speed": "unclear", "metric_bucket": "not_applicable"}
 
@@ -50,6 +50,10 @@ def main():
         for f, v in FALLBACK.items():
             if t[f] != x[f]:
                 t[f] = v
+    aside = read_json(CONFIG / "set_aside.json")["posts"]  # taken out after reading; the labels stay in the file, so this can be undone
+    for r in rows:
+        if r["item_id"] in aside:
+            r["tags"]["relevance"], r["set_aside"] = "not_relevant", aside[r["item_id"]]
     if unread:
         raise SystemExit(f"{len(unread)} settling posts have no second reading yet. Nothing was saved.")
     (TAGGED / "tags_confirmed.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")

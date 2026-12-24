@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import (CLEAN, CONFIG, EVIDENCE, LATE, OUT, RAW, ROOT, compute_blockers, rank_checks, load_codebook, now, screened_maybe,  # noqa: E402
+from common import (TAGGED, CLEAN, CONFIG, EVIDENCE, LATE, OUT, RAW, ROOT, compute_blockers, rank_checks, load_codebook, now, screened_maybe,  # noqa: E402
                     primary_tags_path, prompt_version, read_csv, read_json, read_jsonl, setup, write_json)
 
 MAX_TEXT = 700
@@ -290,6 +290,10 @@ def main():
                       "feed": c.get("feed", ""), "quote_ok": r.get("quote_ok"), "model": r.get("model"), "tags": r["tags"]})
 
     write_json(out / "meta.json", meta)
+    english = read_json(TAGGED / "translations.json") if (TAGGED / "translations.json").exists() else {}
+    for p in posts:
+        if p["tags"]["relevance"] == "settling_or_sharing" and (tr := english.get(p["id"])):
+            p.update({k: v for k, v in (("english", tr["text"]), ("english_title", "" if tr["title"].replace("Video title: ", "")[:25] == p["context"].replace("Video title: ", "")[:25] else tr["title"]), ("written_in", tr["language"])) if tr["text"] and v})
     write_json(out / "posts.json", posts)
     if (OUT / "detective.json").exists() and not fake:
         write_json(out / "detective.json", read_json(OUT / "detective.json"))

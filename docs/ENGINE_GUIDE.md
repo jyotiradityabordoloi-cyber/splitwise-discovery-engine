@@ -28,6 +28,7 @@ collect  ->  clean  ->  AI tags each post  ->  find new themes  ->  count + scor
 | 7 | `engine/07_make_check_set.py` | Picks 100 posts for you to tag by hand | nothing |
 | 8 | `engine/08_validate.py` | Compares the AI with you (and with a second AI): agreement and kappa | your hand tags |
 | 9 | `engine/09_export_dashboard.py` | Packages everything into `dashboard/public/data/` for the website | nothing |
+| 12 | `engine/12_translate.py` | Adds English translations for posts in Indian languages. Run it before the export step | Gemini key |
 | 11 | `engine/11_causes.py` | Tests each possible cause for and against with two AIs. Run it before the export step | Gemini key |
 
 ## Run it (Windows PowerShell, from the `discovery-engine` folder)
