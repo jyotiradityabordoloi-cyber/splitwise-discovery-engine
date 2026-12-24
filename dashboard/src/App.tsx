@@ -5,6 +5,7 @@ import { FakeBanner } from './components/Bits';
 import Home from './views/Home';
 
 const Causes = lazy(() => import('./views/Causes'));
+const Opportunities = lazy(() => import('./views/Opportunities'));
 const People = lazy(() => import('./views/People'));
 const Questions = lazy(() => import('./views/Questions'));
 const Posts = lazy(() => import('./views/Posts'));
@@ -23,7 +24,7 @@ export default function App() {
   if (!ix) return <div className="wrap py-24 text-muted" aria-busy="true">Loading the research data</div>;
 
   const views: Record<string, ReactElement> = {
-    home: <Home />, causes: <Causes />, people: <People />, questions: <Questions />, posts: <Posts query={route.query} />, method: <Method />,
+    home: <Home />, opportunities: <Opportunities />, causes: <Causes />, people: <People />, questions: <Questions />, posts: <Posts query={route.query} />, method: <Method />,
   };
   return (
     <DataContext.Provider value={ix}>

@@ -56,6 +56,7 @@ export default function Causes() {
   const a = data.agreement;
   return (
     <div className="wrap pb-10 pt-10 sm:pt-16">
+      <a href="#/opportunities" className="link mb-6 inline-block text-[16px]">Back to the opportunities</a>
       <h1 className="display h1 max-w-[22ch]">What could be holding up payment?</h1>
       <p className="lead mt-5 max-w-[62ch] text-ink-2">
         Here are {data.causes.length} possible causes. Two AIs read all {fmt(data.posts)} posts about paying back and looked for evidence for and against each one.

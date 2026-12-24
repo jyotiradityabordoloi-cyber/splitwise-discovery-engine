@@ -211,3 +211,8 @@
 2026-12-25T01:27:34,causes_confirm,Claude (second reader),c1,281,136,only what both AIs found is kept; not checked by a person
 2026-12-25T01:27:36,analysis,python,['v2-87f0ad26'],3479,281,"top opportunities: ['unwilling_to_pay', 'awkward_to_ask', 'forgot_or_procrastinated']; quotes verified 801/830"
 2026-12-25T01:27:40,check_quotes,"script, exact match",,403,403,0 of 50 checked by a person
+2026-12-25T01:42:44,opportunities,python,o1,281,11,"each area measured on how common, link to overdue money, pain and room to act; no blended score"
+2026-12-25T01:43:51,opportunities,python,o1,281,11,"each area measured on how common, link to overdue money, pain and room to act; no blended score"
+2026-12-25T01:44:45,opportunities,python,o1,281,11,"each area measured on how common, link to overdue money, pain and room to act; no blended score"
+2026-12-25T01:45:43,opportunities,python,o1,281,11,"each area measured on how common, link to overdue money, pain and room to act; no blended score"
+2026-12-25T01:46:33,check_quotes,"script, exact match",,403,403,0 of 50 checked by a person

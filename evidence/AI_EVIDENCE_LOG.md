@@ -1,0 +1,20 @@
+# AI evidence log
+
+What each AI did, how it was checked, and what the check changed. The engine records every run by itself in [evidence_log.csv](evidence_log.csv), and every choice is in [decisions.md](decisions.md).
+
+| Step | Tool | What went in | What came out | How it was checked | What changed because of the check |
+|---|---|---|---|---|---|
+| Find posts the keywords missed | Gemini | 5,837 dropped posts | 726 sent back for a full read, 61 confirmed | 299 dropped posts, picked at random, re-read by an AI: none relevant | The keyword filter no longer works alone |
+| Label posts | Gemini, [prompt](../prompts/tagger_system.md), [label list](../config/codebook.json) | 3,479 posts | 476 marked as about paying back | 100 posts labelled blind by Claude: 77% agreement on topic, below the 80% target | A post counts only if both AIs agree |
+| Confirm the labels | Claude, blind | 476 posts | 295 confirmed | 14 off-topic comments then set aside by reading | 281 posts are used |
+| Look for missed themes | Gemini, [prompt](../prompts/theme_discovery.md), and Claude | The posts about paying back | 3 suggestions | Compared with the label list | 1 marked as worth adding, waiting for the researcher |
+| Test possible causes | Gemini and Claude, [prompt](../prompts/causes.json) | 281 posts | 136 readings both AIs gave | Every quote matched to its post | 90 readings only one AI gave were dropped. No cause passes the bar |
+| Check "late" | Gemini and Claude | 281 posts | 14 of the 21 unsettled posts are overdue or refused | Both AIs had to agree | App faults are no longer shown as a cause |
+| Re-read app reviews | Gemini and Claude | 1,965 posts | 450 about shared costs, 327 of them a problem or request | 100 turned-down posts re-read, none wrong | Kept as a separate group |
+| Check quotes | Script | 403 quotes on the site | 403 found word for word | Exact match | Quotes that fail are hidden |
+| Compare opportunities | Script, [definitions](../config/opportunities.json) | 281 posts | 11 areas, measured four ways | The order was tested under 5 priorities | No winner is named, because the order changes |
+
+## What is not done
+
+- **No person has checked the labels.** 100 posts (`data/human/hand_tag.html`) and 50 quotes ([list](quotes_to_check.csv)) are waiting. Two AIs can share the same mistake.
+- **Some choices are AI proposals.** The opportunity areas, the hypothesis results and the theme decisions need the researcher's approval.

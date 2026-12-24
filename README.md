@@ -34,6 +34,23 @@ There is no winner yet, because the ranking changes when the scoring assumptions
 
 ![Which problems are linked to overdue money](docs/images/problems.jpg)
 
+### Comparing the opportunities
+
+The engine groups the evidence into 11 opportunity areas and measures each one four ways against the 7-day goal. The top of the list:
+
+| Opportunity | Posts | Share, every source equal | About overdue money | Does the brief allow a fix? | Where it stands |
+|---|---|---|---|---|---|
+| Understand why a friend doesn't pay | 18 | 17% | 12 | Limited | Real, but hard to act on |
+| Make money easier to bring up | 10 | 12% | 4 | Limited | A lead to test |
+| See how the amount was worked out | 42 | 20% | 0 | Yes | Common, link not shown |
+| Agree on the split before paying | 51 | 11% | 0 | Yes | Many comments, but from only 8 places |
+
+**The gap:** nothing yet is both linked to overdue money and open to a fix. The next question is whether people who seem to avoid paying are really unsure about the amount. That link is a guess until interviews test it.
+
+![The opportunities compared](docs/images/opportunities.jpg)
+
+### Testing the causes
+
 A second, stricter check tests 11 possible causes, for and against. Each is labelled **observed** (a writer says it kept money from being settled) or **inferred** (our idea so far). None passes the bar of 10 separate people or threads from 3 sources.
 
 A [data audit](docs/DATA_AUDIT.md) checked whether the filters were hiding stories of overdue money. They mostly weren't: public posts rarely tell them. It did find that the "late" label also counted app faults, so it now says "not settled yet", and that 327 app reviews with a problem or request about shared costs had been filed as "about the app only". Both are corrected.
@@ -54,6 +71,7 @@ flowchart LR
 - **Bias control:** each source gets an equal say, and small sources are pooled so they still count.
 - **Proof before score:** problems are ranked by their link to overdue money first.
 - **Quotes checked:** every quote on the site matches its post word for word, and 50 are set aside for a person to check.
+- **No blended score:** opportunities are compared on four separate measures, and the order is tested under five priorities.
 - **Traceable:** the bars in the dashboard open the posts behind them.
 - **Free to run:** Python with no packages to install, and free AI tiers.
 
@@ -67,7 +85,7 @@ flowchart LR
 - **The samples are small.** Of the 281 posts about paying back, 255 don't say how long it took and only 5 describe paying quickly. 57 of them are comments on two comedy videos. These are leads for interviews, not proof.
 - **Some decisions are proposals.** Claude proposed the hypothesis results and the theme decisions. The researcher has not confirmed them yet.
 
-See the [validation report](outputs/validation_report.md) and the [decision log](evidence/decisions.md).
+See the [AI evidence log](evidence/AI_EVIDENCE_LOG.md), the [validation report](outputs/validation_report.md) and the [decision log](evidence/decisions.md).
 
 ## Run the dashboard
 

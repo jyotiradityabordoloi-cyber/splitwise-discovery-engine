@@ -280,6 +280,7 @@ def main():
                           "formula": "proof of overdue money first, then bias-adjusted share × (pain ÷ 3) × product influence × fit with the brief's rules, scaled so the top is 100"},
         "codebook": {"version": cb.get("version"), "fields": fields},
         "brief": brief, "themes": read_json(CONFIG / "theme_review.json")["themes"],
+        "compare": read_json(OUT / "opportunities.json") if (OUT / "opportunities.json").exists() else None,
         "recheck": read_json(OUT / "recheck.json") if (OUT / "recheck.json").exists() else None,
         "app_use": {k: {s: [r["item_id"] for r in rows if r.get("app_use", {}).get("kind") == k and r["app_use"]["step"] == s]
                         for s in ("add", "split", "check", "who", "pay", "record", "na")} for k in ("need", "benefit")},

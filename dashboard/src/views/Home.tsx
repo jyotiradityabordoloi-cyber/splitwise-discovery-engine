@@ -201,7 +201,7 @@ export default function Home() {
             “A friend avoids paying” describes what happened. It doesn’t tell us why, so we still need to ask. One post can give several reasons. Reasons with fewer than five posts are left out. “Linked” means at least three posts about overdue or refused money from two or more sources. It shows the two
             appear together, not that one causes the other.
           </p>
-          <a href="#/causes" className="btn btn--secondary mt-6">See the evidence by cause <ArrowRight size={18} aria-hidden /></a>
+          <a href="#/opportunities" className="btn btn--primary mt-6">Compare the opportunities <ArrowRight size={18} aria-hidden /></a>
         </div>
       </section>
 
@@ -296,7 +296,8 @@ export default function Home() {
       </section>
 
       <section className="wrap flex flex-wrap gap-3 pt-14">
-        <a href="#/questions" className="btn btn--primary">See the nine questions <ArrowRight size={18} aria-hidden /></a>
+        <a href="#/opportunities" className="btn btn--primary">Compare the opportunities <ArrowRight size={18} aria-hidden /></a>
+        <a href="#/questions" className="btn btn--secondary">See the nine questions <ArrowRight size={18} aria-hidden /></a>
         <a href="#/method" className="btn btn--secondary">How it works</a>
       </section>
     </>

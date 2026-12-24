@@ -2,12 +2,13 @@ import type { ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { fmt, useIndex, useSelect } from '../data';
 import { platformPlural } from '../components/PostCard';
+import { Quality, Trail } from '../components/Trail';
 
 const STEP_NAMES: Record<string, string> = {
   collect_appstore: 'Collect App Store reviews', import_appstore_pages: 'Import saved App Store pages', collect_youtube: 'Collect YouTube comments',
   clean_and_prefilter: 'Clean and pre-filter', screen_dropped_posts: 'Quick AI check of dropped posts', tag: 'AI tagging', ai_tagging: 'AI tagging', setup_check: 'Check the AI works', theme_discovery: 'Look for missed themes', analysis: 'Analysis',
   detective: 'Find the stuck step', detective_confirm: 'Second AI checks the stuck step',
-  recheck_late: 'Re-read posts for overdue money', recheck_app: 'Re-read reviews about the apps', recheck_build: 'Keep what both readings agree on', translate: 'Translate posts into English', check_quotes: 'Check every quote on the site',
+  recheck_late: 'Re-read posts for overdue money', recheck_app: 'Re-read reviews about the apps', recheck_build: 'Keep what both readings agree on', translate: 'Translate posts into English', check_quotes: 'Check every quote on the site', opportunities: 'Compare the opportunity areas',
   causes: 'Look for evidence for and against each cause', causes_confirm: 'Second AI checks each cause',
   confirm_with_second_ai: 'Second AI confirms settling posts', collect_playstore_by_hand: 'Copy Play Store reviews by hand', make_check_set: 'Pick posts for the accuracy check', validation: 'Accuracy check',
 };
@@ -124,7 +125,8 @@ export default function Method() {
     ['Check', `A second AI reads every post marked as about paying back. We keep the ${m.tagging.relevant} both agree on.`],
     ...(m.recheck ? [['Check again', `Both AIs re-read the posts with a stricter question. Of the ${m.late.ids.length} about unsettled money, ${m.late.overdue_ids.length} are overdue or refused, ${m.late.app_ids.length} are app or record problems and ${m.late.unclear_ids.length} are unclear. ${m.late.over_7_ids.length} passed 7 days.`]] : []),
     ['Compare', 'Count each problem, then ask whether its posts describe overdue or refused money.'],
-    ['Test the causes', 'Two AIs look for evidence for and against each possible cause. A person decides what to test next.'],
+    ['Test the causes', 'Two AIs look for evidence for and against each possible cause. Nothing counts as proven until many separate people say it.'],
+    ['Compare opportunities', `Group the evidence into ${m.compare?.areas.length ?? ''} areas and measure each one against the 7-day goal. A person decides what to test next.`],
   ];
   return (
     <div className="wrap pb-10 pt-10 sm:pt-16">
@@ -139,6 +141,9 @@ export default function Method() {
           </li>
         ))}
       </ol>
+
+      <Trail />
+      <Quality />
 
       <h2 className="display h2 mt-16">What could make this wrong</h2>
       <ul className="mt-6 grid gap-x-12 gap-y-6 md:grid-cols-2">
@@ -269,6 +274,7 @@ python engine/05_discover_themes.py      # themes the tag list missed
 python engine/06_analyze.py              # counts, scores, comparisons
 python engine/07_make_check_set.py       # 100 posts for the accuracy check
 python engine/08_validate.py             # first AI against a second AI
+python engine/14_opportunities.py       # compare the opportunity areas
 python engine/09_export_dashboard.py     # the files this site reads`}
         </pre>
         </More>

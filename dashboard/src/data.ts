@@ -45,6 +45,18 @@ export interface BriefAnswer {
   id: string; question: string; answer: string; unknown: string; facts: { label: string; ids: string[] }[];
   basis_posts: number; basis_sources: number; two_ais: boolean; strength: Strength;
 }
+export type Stands = 'strong' | 'real_hard' | 'lead' | 'common' | 'narrow' | 'small' | 'few' | 'ruled_out';
+export interface Area {
+  id: string; title: string; need: string; room: 'yes' | 'limited' | 'no'; room_why: string; path: string; proof: string; own_data: string; caution?: string;
+  ids: string[]; overdue_ids: string[]; against_ids: string[]; app_need_ids: string[]; app_like_ids: string[];
+  share: number; equal_share: number; sources: string[]; threads: number; top_place: number; pain: number; link: 'linked' | 'hint' | 'none'; stands: Stands; decision: string;
+}
+/** engine/14_opportunities.py: each area measured four ways, never blended into one score. */
+export interface Compare {
+  posts: number; overdue: number; bars: Record<string, number>; areas: Area[]; lenses: { name: string; top: string[] }[];
+  trace: { id: string; rejected: string; rejected_why: string; blockers: string[]; quote: string; model: string; need: string; level: Level; overdue: boolean; area_title: string; stands: Stands };
+  funnel: { first_ai: number; both: number; dropped_ids: string[] };
+}
 export interface Theme { name: string; found_by: string; decision: string; why: string; decided_by: string; ids: string[] }
 
 export interface ValidationResult {
@@ -66,6 +78,7 @@ export interface Meta {
   interviews: Record<string, string>[];
   quote_check: { shown: number; found: number; sample: number; human_done: number; human_right: number } | null;
   recheck: { read: number; both: number; late_before: number; late_after: number; overdue_in_unsettled: number; over_7: number } | null;
+  compare: Compare | null;
   app_use: Record<'need' | 'benefit', Record<string, string[]>>;
   late: { ids: string[]; over_7_ids: string[]; over_7_quotes: Record<string, string>; overdue_ids: string[]; app_ids: string[]; unclear_ids: string[]; overdue_outside_ids: string[]; fast_ids: string[]; written_by_ower: number; no_speed: number };
   hypotheses: Hypothesis[];
