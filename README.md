@@ -45,15 +45,29 @@ The engine groups the evidence into 11 opportunity areas and measures each one f
 | See how the amount was worked out | 42 | 20% | 0 | Yes | Common, link not shown |
 | Agree on the split before paying | 51 | 11% | 0 | Yes | Many comments, but from only 8 places |
 
-**The gap:** nothing yet is both linked to overdue money and open to a fix. The next question is whether people who seem to avoid paying are really unsure about the amount. That link is a guess until interviews test it.
+**The gap:** nothing yet is both linked to overdue money and open to a fix. **How solid it is:** the link between a friend not paying and overdue money holds whichever source we remove. The link for bringing up money disappears without Reddit. None of the 18 posts about a friend not paying were written by someone who owes money, so the other side is missing.
+
+The next question is whether people who seem to avoid paying are really unsure about the amount. That link is a guess until interviews test it.
 
 ![The opportunities compared](docs/images/opportunities.jpg)
 
 ### Testing the causes
 
-A second, stricter check tests 11 possible causes, for and against. Each is labelled **observed** (a writer says it kept money from being settled) or **inferred** (our idea so far). None passes the bar of 10 separate people or threads from 3 sources.
+A second, stricter check tests 11 possible causes, for and against. Each is labelled **observed** (a writer says it kept money from being settled) or **inferred** (our idea so far). None passes the bar of 10 separate reviews, threads or videos from 3 sources.
 
 A [data audit](docs/DATA_AUDIT.md) checked whether the filters were hiding stories of overdue money. They mostly weren't: public posts rarely tell them. It did find that the "late" label also counted app faults, so it now says "not settled yet", and that 327 app reviews with a problem or request about shared costs had been filed as "about the app only". Both are corrected.
+
+## What the brief asks, and where to see it
+
+| The brief asks for | Where to see it |
+|---|---|
+| How data is gathered and analysed | How it works page, [engine guide](docs/ENGINE_GUIDE.md) |
+| How themes are found | How it works page ("How themes are found"), [theme decisions](config/theme_review.json) |
+| How insights are made | How it works page ("Follow one post to an insight") |
+| Opportunities found, measured and compared | Opportunities page, [definitions](config/opportunities.json), [results](outputs/opportunities.json) |
+| Effect on the 7-day goal | Opportunities page: open an area to see how it could help, what would prove it and what is unknown |
+| Evidence against each idea | Possible causes page |
+| How quality was checked | How it works page, [AI evidence log](evidence/AI_EVIDENCE_LOG.md), [validation report](outputs/validation_report.md) |
 
 ## How it works
 
@@ -69,9 +83,9 @@ flowchart LR
 - **Sources:** App Store, Play Store, YouTube and Reddit, including competitor and payment apps.
 - **Nine questions:** each one gets a plain answer, a strength rating and a note on what is still unknown.
 - **Bias control:** each source gets an equal say, and small sources are pooled so they still count.
-- **Proof before score:** problems are ranked by their link to overdue money first.
+- **Overdue money first:** reasons are listed by how many posts tie them to overdue money.
 - **Quotes checked:** every quote on the site matches its post word for word, and 50 are set aside for a person to check.
-- **No blended score:** opportunities are compared on four separate measures, and the order is tested under five priorities.
+- **No blended score:** opportunities are compared on four separate measures, and the order is tested under six priorities and by redrawing the posts 2,000 times.
 - **Traceable:** the bars in the dashboard open the posts behind them.
 - **Free to run:** Python with no packages to install, and free AI tiers.
 

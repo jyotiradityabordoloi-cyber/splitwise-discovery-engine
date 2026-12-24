@@ -280,8 +280,6 @@
       "posts": 14,
       "bias_adjusted_share": 0.11,
       "avg_pain": 2.36,
-      "influence": 0.3,
-      "allowed": 0.2,
       "bucket": "C",
       "small_sample": false,
       "sources": 3,
@@ -316,16 +314,13 @@
         "mn_6911912284",
         "yt_0295f8bbf7"
       ],
-      "evidence": "linked",
-      "score_0_100": 5
+      "evidence": "linked"
     },
     {
       "blocker": "awkward_to_ask",
       "posts": 9,
       "bias_adjusted_share": 0.115,
       "avg_pain": 1.78,
-      "influence": 0.6,
-      "allowed": 0.5,
       "bucket": "C",
       "small_sample": true,
       "sources": 2,
@@ -345,16 +340,13 @@
         "mn_359e516a35",
         "mn_05b8bd0edc"
       ],
-      "evidence": "hint",
-      "score_0_100": 19
+      "evidence": "hint"
     },
     {
       "blocker": "forgot_or_procrastinated",
       "posts": 2,
       "bias_adjusted_share": 0.021,
       "avg_pain": 2.0,
-      "influence": 0.3,
-      "allowed": 0.2,
       "bucket": "C",
       "small_sample": true,
       "sources": 2,
@@ -371,16 +363,13 @@
         "mn_518f39f109",
         "as_splitwise_c664d9e936"
       ],
-      "evidence": "hint",
-      "score_0_100": 1
+      "evidence": "hint"
     },
     {
       "blocker": "doubt_numbers",
       "posts": 35,
       "bias_adjusted_share": 0.159,
       "avg_pain": 2.06,
-      "influence": 1.0,
-      "allowed": 1.0,
       "bucket": "C",
       "small_sample": false,
       "sources": 4,
@@ -388,16 +377,13 @@
       "late_sources": [],
       "late_ids": [],
       "overdue_ids": [],
-      "evidence": "unproven",
-      "score_0_100": 100
+      "evidence": "unproven"
     },
     {
       "blocker": "who_pays_whom_confusion",
       "posts": 9,
       "bias_adjusted_share": 0.041,
       "avg_pain": 1.78,
-      "influence": 1.0,
-      "allowed": 1.0,
       "bucket": "C",
       "small_sample": true,
       "sources": 4,
@@ -405,50 +391,27 @@
       "late_sources": [],
       "late_ids": [],
       "overdue_ids": [],
-      "evidence": "unproven",
-      "score_0_100": 22
+      "evidence": "unproven"
     },
     {
-      "blocker": "cannot_settle_one_bill",
-      "posts": 11,
-      "bias_adjusted_share": 0.027,
-      "avg_pain": 1.36,
-      "influence": 1.0,
-      "allowed": 1.0,
-      "bucket": "A",
-      "small_sample": false,
-      "sources": 1,
-      "late_posts": 0,
-      "late_sources": [],
-      "late_ids": [],
-      "overdue_ids": [],
-      "evidence": "unproven",
-      "score_0_100": 11
-    },
-    {
-      "blocker": "split_disagreement",
-      "posts": 18,
-      "bias_adjusted_share": 0.038,
-      "avg_pain": 1.39,
-      "influence": 0.6,
-      "allowed": 1.0,
+      "blocker": "payment_friction",
+      "posts": 9,
+      "bias_adjusted_share": 0.033,
+      "avg_pain": 1.67,
       "bucket": "C",
-      "small_sample": false,
-      "sources": 1,
+      "small_sample": true,
+      "sources": 4,
       "late_posts": 0,
       "late_sources": [],
       "late_ids": [],
       "overdue_ids": [],
-      "evidence": "unproven",
-      "score_0_100": 10
+      "evidence": "unproven"
     },
     {
       "blocker": "app_unreliable",
       "posts": 7,
       "bias_adjusted_share": 0.018,
       "avg_pain": 3.0,
-      "influence": 0.3,
-      "allowed": 1.0,
       "bucket": "C",
       "small_sample": true,
       "sources": 4,
@@ -461,16 +424,41 @@
         "as_splitwise_ee65f07528"
       ],
       "overdue_ids": [],
-      "evidence": "unproven",
-      "score_0_100": 5
+      "evidence": "unproven"
+    },
+    {
+      "blocker": "split_disagreement",
+      "posts": 18,
+      "bias_adjusted_share": 0.038,
+      "avg_pain": 1.39,
+      "bucket": "C",
+      "small_sample": false,
+      "sources": 1,
+      "late_posts": 0,
+      "late_sources": [],
+      "late_ids": [],
+      "overdue_ids": [],
+      "evidence": "unproven"
+    },
+    {
+      "blocker": "cannot_settle_one_bill",
+      "posts": 11,
+      "bias_adjusted_share": 0.027,
+      "avg_pain": 1.36,
+      "bucket": "A",
+      "small_sample": false,
+      "sources": 1,
+      "late_posts": 0,
+      "late_sources": [],
+      "late_ids": [],
+      "overdue_ids": [],
+      "evidence": "unproven"
     },
     {
       "blocker": "bill_not_final",
       "posts": 2,
       "bias_adjusted_share": 0.02,
       "avg_pain": 0.5,
-      "influence": 0.6,
-      "allowed": 1.0,
       "bucket": "B",
       "small_sample": true,
       "sources": 2,
@@ -478,33 +466,13 @@
       "late_sources": [],
       "late_ids": [],
       "overdue_ids": [],
-      "evidence": "unproven",
-      "score_0_100": 2
-    },
-    {
-      "blocker": "payment_friction",
-      "posts": 9,
-      "bias_adjusted_share": 0.033,
-      "avg_pain": 1.67,
-      "influence": 0.3,
-      "allowed": 0.2,
-      "bucket": "C",
-      "small_sample": true,
-      "sources": 4,
-      "late_posts": 0,
-      "late_sources": [],
-      "late_ids": [],
-      "overdue_ids": [],
-      "evidence": "unproven",
-      "score_0_100": 1
+      "evidence": "unproven"
     },
     {
       "blocker": "recording_effort_or_limits",
       "posts": 1,
       "bias_adjusted_share": 0.002,
       "avg_pain": 1.0,
-      "influence": 1.0,
-      "allowed": 1.0,
       "bucket": "A",
       "small_sample": true,
       "sources": 1,
@@ -512,16 +480,13 @@
       "late_sources": [],
       "late_ids": [],
       "overdue_ids": [],
-      "evidence": "unproven",
-      "score_0_100": 1
+      "evidence": "unproven"
     },
     {
       "blocker": "paid_not_recorded",
       "posts": 1,
       "bias_adjusted_share": 0.002,
       "avg_pain": 1.0,
-      "influence": 1.0,
-      "allowed": 1.0,
       "bucket": "A",
       "small_sample": true,
       "sources": 1,
@@ -529,16 +494,13 @@
       "late_sources": [],
       "late_ids": [],
       "overdue_ids": [],
-      "evidence": "unproven",
-      "score_0_100": 1
+      "evidence": "unproven"
     },
     {
       "blocker": "cash_flow",
       "posts": 0,
       "bias_adjusted_share": 0.0,
       "avg_pain": 0,
-      "influence": 0.3,
-      "allowed": 0.2,
       "bucket": "C",
       "small_sample": true,
       "sources": 0,
@@ -546,16 +508,13 @@
       "late_sources": [],
       "late_ids": [],
       "overdue_ids": [],
-      "evidence": "unproven",
-      "score_0_100": 0
+      "evidence": "unproven"
     },
     {
       "blocker": "amount_too_small",
       "posts": 0,
       "bias_adjusted_share": 0.0,
       "avg_pain": 0,
-      "influence": 0.3,
-      "allowed": 0.5,
       "bucket": "C",
       "small_sample": true,
       "sources": 0,
@@ -563,16 +522,13 @@
       "late_sources": [],
       "late_ids": [],
       "overdue_ids": [],
-      "evidence": "unproven",
-      "score_0_100": 0
+      "evidence": "unproven"
     },
     {
       "blocker": "group_went_quiet",
       "posts": 0,
       "bias_adjusted_share": 0.0,
       "avg_pain": 0,
-      "influence": 0.6,
-      "allowed": 0.5,
       "bucket": "B",
       "small_sample": true,
       "sources": 0,
@@ -580,16 +536,13 @@
       "late_sources": [],
       "late_ids": [],
       "overdue_ids": [],
-      "evidence": "unproven",
-      "score_0_100": 0
+      "evidence": "unproven"
     },
     {
       "blocker": "turn_taking_evens_out",
       "posts": 0,
       "bias_adjusted_share": 0.0,
       "avg_pain": 0,
-      "influence": 0.3,
-      "allowed": 0.5,
       "bucket": "D",
       "small_sample": true,
       "sources": 0,
@@ -597,16 +550,13 @@
       "late_sources": [],
       "late_ids": [],
       "overdue_ids": [],
-      "evidence": "unproven",
-      "score_0_100": 0
+      "evidence": "unproven"
     },
     {
       "blocker": "other",
       "posts": 0,
       "bias_adjusted_share": 0.0,
       "avg_pain": 0,
-      "influence": 0.5,
-      "allowed": 0.5,
       "bucket": "?",
       "small_sample": true,
       "sources": 0,
@@ -614,8 +564,7 @@
       "late_sources": [],
       "late_ids": [],
       "overdue_ids": [],
-      "evidence": "unproven",
-      "score_0_100": 0
+      "evidence": "unproven"
     }
   ],
   "metric_bucket": {

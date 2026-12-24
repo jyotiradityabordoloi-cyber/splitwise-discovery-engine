@@ -9,9 +9,11 @@ Four things are measured separately and never blended into one score, because a 
   link    - how many of those posts describe overdue or refused money (step 04c)
   pain    - average pain, 0 to 3, as the AI read it
   room    - what the brief allows us to change
-The order is then tested under different priorities. If the top changes, there is no winner yet.
+Each area also says how solid it is: how often the second AI agreed, how far the share moves when the posts are redrawn, and
+whether the link to overdue money survives losing any one source. The order is then tested under different priorities. If the top changes, there is no winner yet.
 """
 import collections
+import random
 import sys
 from pathlib import Path
 
@@ -26,6 +28,26 @@ def link_level(overdue, sources, bars):
     if len(overdue) >= bars["linked_posts"] and len(sources) >= bars["linked_sources"]:
         return "linked"
     return "hint" if len(overdue) >= bars["hint_posts"] else "none"
+
+
+def redraw(places, groups, areas, rounds=2000):
+    """How far would the numbers move with a different handful of posts? Redraws whole places (a video or thread moves as one,
+    because its comments are not separate voices), source by source. It can't fix a biased sample: it only shows how thin this one is."""
+    rnd, shares, firsts = random.Random(7), {a: [] for a in areas}, collections.Counter()
+    by_group = [[(len(p), [sum(i in ids for i in p) for ids in areas.values()]) for p in places(g)] for g in groups.values()]
+    for _ in range(rounds):
+        total = [0.0] * len(areas)
+        for g in by_group:
+            drawn = rnd.choices(g, k=len(g))
+            n = sum(size for size, _ in drawn)
+            for k in range(len(areas)):
+                total[k] += sum(h[k] for _, h in drawn) / n
+        now = {a: t / len(by_group) for a, t in zip(areas, total)}
+        for a, v in now.items():
+            shares[a].append(v)
+        firsts[max(now, key=now.get)] += 1
+    cut = lambda v, q: round(sorted(v)[int(q * (len(v) - 1))], 3)  # noqa: E731
+    return {a: [cut(v, 0.05), cut(v, 0.95)] for a, v in shares.items()}, {a: round(n / rounds, 3) for a, n in firsts.most_common()}
 
 
 def verdict(o, bars):
@@ -81,6 +103,25 @@ def main():
         o["stands"] = verdict(o, bars)
         out.append(o)
 
+    # How solid is each area?
+    def places(items):
+        found = collections.defaultdict(list)
+        for i in items:
+            found[thread(i)].append(i)
+        return list(found.values())
+
+    ranges, firsts = redraw(places, groups, {o["id"]: set(o["ids"]) for o in out})
+    for c, o in zip(cfg["opportunities"], out):
+        o["range"] = ranges[o["id"]]
+        # Disagreement: of the posts the first AI gave this reason, how many did the second AI, reading blind, also give it?
+        first = [i for i, r in rel.items() if set(c["blockers"]) & set(r.get("first_ai", {}).get("blockers", []))]
+        o["ai_agree"] = [sum(bool(set(c["blockers"]) & set(rel[i]["tags"]["blockers"])) for i in first), len(first)] if c["blockers"] else None
+        late_by = collections.Counter(corpus[i]["platform"] for i in o["overdue_ids"])
+        o["link_without"] = {p: link_level([i for i in o["overdue_ids"] if corpus[i]["platform"] != p], set(late_by) - {p}, bars) for p in late_by} if o["link"] != "none" else {}
+        o["say_delay"] = sorted({e["id"] for x in c["causes"] for e in causes[x]["observed"]} & set(o["ids"]))
+        o["groups"] = dict(collections.Counter(rel[i]["tags"]["group_type"] for i in o["ids"]).most_common())
+        o["by_ower"] = sum(rel[i]["tags"]["speaker_role"] == "owes" for i in o["ids"])
+
     enough = [o for o in out if len(o["ids"]) >= 5]
     allowed = [o for o in enough if o["room"] != "no"]
     top = lambda pool, key: [o["title"] for o in sorted(pool, key=key)[:3]]  # noqa: E731
@@ -88,6 +129,7 @@ def main():
         o["top_place"] = max(collections.Counter(thread(i) for i in o["ids"]).values(), default=0)
     lenses = [
         {"name": "Count every post", "top": top(enough, lambda o: -len(o["ids"]))},
+        {"name": "Count each video or thread once", "top": top(enough, lambda o: -o["threads"])},
         {"name": "Give every source an equal say", "top": top(enough, lambda o: -o["equal_share"])},
         {"name": "Most posts about overdue money", "top": [o["title"] for o in sorted(enough, key=lambda o: -len(o["overdue_ids"])) if len(o["overdue_ids"]) >= bars["hint_posts"]][:3]},
         {"name": "Most painful", "top": top(enough, lambda o: -o["pain"])},
@@ -103,7 +145,7 @@ def main():
              "overdue": t["id"] in overdue, "area_title": area["title"], "stands": area["stands"]}
     marked = {x["item_id"] for x in first if x["tags"]["relevance"] == "settling_or_sharing"}
     funnel = {"first_ai": len(marked), "both": len(rel), "dropped_ids": sorted(marked - set(rel))}
-    write_json(OUT / "opportunities.json", {"trace": trace, "funnel": funnel, "version": cfg["version"], "bars": bars, "posts": len(rel), "overdue": len(overdue), "areas": out, "lenses": lenses})
+    write_json(OUT / "opportunities.json", {"trace": trace, "funnel": funnel, "version": cfg["version"], "bars": bars, "posts": len(rel), "overdue": len(overdue), "areas": out, "lenses": lenses, "first_share": firsts})
     log_evidence("opportunities", "python", cfg["version"], len(rel), len(out), "each area measured on how common, link to overdue money, pain and room to act; no blended score")
     for o in out:
         print(o["id"], len(o["ids"]), f"{o['share']:.0%} equal {o['equal_share']:.0%}", "overdue", len(o["overdue_ids"]), o["link"], "pain", o["pain"], o["room"], "threads", o["threads"], "src", len(o["sources"]),

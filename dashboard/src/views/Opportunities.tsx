@@ -1,5 +1,6 @@
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { fmt, useIndex, useSelect, type Area, type Stands } from '../data';
+import { platformName } from '../components/PostCard';
 
 // The core of the project: every opportunity area against the 7-day goal, measured four ways. No single score, and no winner is named.
 
@@ -60,6 +61,28 @@ function Cell({ label, children, className = '' }: { label: string; children: Re
 
 const GRID = 'lg:grid-cols-[minmax(0,1.6fr)_minmax(0,0.85fr)_minmax(0,1fr)_64px_84px_205px_20px]';
 
+/** What an evaluator should doubt about this area, in plain words. Every line is counted by the engine. */
+function Solid({ a }: { a: Area }) {
+  const ix = useIndex();
+  const known = Object.entries(a.groups).filter(([g]) => !['unknown', 'multiple'].includes(g));
+  const silent = a.ids.length - known.reduce((n, [, k]) => n + k, 0);
+  const breaks = Object.entries(a.link_without).filter(([, l]) => l !== a.link).map(([p]) => platformName(p).split(',')[0]);
+  const rows: [string, string][] = [
+    ['Say it held up payment', a.say_delay.length ? `${a.say_delay.length} of ${a.ids.length}. The rest only show the problem.` : `None of the ${a.ids.length}. They only show the problem.`],
+    ...(a.ai_agree ? [['Did the second AI agree?', `${a.ai_agree[0]} of ${a.ai_agree[1]} times.${a.ai_agree[0] / Math.max(1, a.ai_agree[1]) < 0.5 ? ' That’s low, so treat this area with care.' : ''}`] as [string, string]] : []),
+    ['If we had drawn other posts', `Its share could be ${pct(a.range[0])} to ${pct(a.range[1])}.`],
+    ...(a.link !== 'none' ? [['If we remove one source', breaks.length ? `The link to overdue money disappears without the ${breaks.join(' or ')}s.` : 'The link to overdue money still holds, whichever one we remove.'] as [string, string]] : []),
+    ['Who it’s about', `${known.length ? `${known.map(([g, k]) => `${ix.label('group_type', g)} ${k}`).join(', ')}. ` : ''}${silent ? `${silent} don’t say.` : ''}`],
+    ['Written by someone who owes', a.by_ower ? `${a.by_ower} of ${a.ids.length}.` : `None of the ${a.ids.length}, so we don’t hear that side.`],
+  ];
+  return (
+    <div className="mt-5 border-t border-line pt-4">
+      <h3 className="text-[16px] font-bold">How solid is it?</h3>
+      <dl className="mt-2 grid gap-x-10 gap-y-3 text-[15px] md:grid-cols-2">{rows.map(([t, d]) => <div key={t}><dt className="text-muted">{t}</dt><dd>{d}</dd></div>)}</dl>
+    </div>
+  );
+}
+
 function AreaRow({ a, most }: { a: Area; most: number }) {
   const select = useSelect();
   const [text, look] = STANDS[a.stands];
@@ -93,7 +116,8 @@ function AreaRow({ a, most }: { a: Area; most: number }) {
           <div className="mt-5 border-t border-line pt-4">
             <h3 className="text-[16px] font-bold">The evidence</h3>
             <p className="mt-1 text-[15px] text-ink-2">
-              {pct(a.share)} of all posts about paying back, from {a.threads} separate people, threads or videos and {a.sources.length} {a.sources.length === 1 ? 'source' : 'sources'}.
+              {pct(a.share)} of all posts about paying back, from {a.threads} separate {a.threads === 1 ? 'place' : 'places'} and {a.sources.length} {a.sources.length === 1 ? 'source' : 'sources'}.
+              {' '}A video or thread counts as one place, and so does a review.
               {a.top_place > 5 && ` ${a.top_place} come from one place.`}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -104,6 +128,7 @@ function AreaRow({ a, most }: { a: Area; most: number }) {
               {a.app_like_ids.length > 0 && <button type="button" className="btn btn--secondary btn--small" onClick={open(a.app_like_ids, 'App reviews from people who say this part works. Two AIs agreed.')}>{a.app_like_ids.length} app {a.app_like_ids.length === 1 ? 'review says' : 'reviews say'} this part works</button>}
             </div>
           </div>
+          <Solid a={a} />
         </div>
       </details>
     </li>
@@ -165,6 +190,10 @@ export default function Opportunities() {
         <p className="mt-4 max-w-[75ch] text-[17px] text-ink-2">
           {often.filter((x) => x.n === often[0].n).map((x) => `“${x.a.title}”`).join(' and ')} reach the top three most often, in {often[0].n} of {o.lenses.length} views each.
           Counting posts alone would have picked “{o.lenses[0].top[0]}”, but {split.ids.length} posts there come from only {split.threads} places.
+        </p>
+        <p className="mt-4 max-w-[75ch] text-[17px] text-ink-2">
+          We also redrew the posts 2,000 times, giving every source an equal say. “{trust.title}” was the most common in {pct(o.first_share.trust ?? 0)} of the draws, and “{avoid.title}” in {pct(o.first_share.avoid ?? 0)}.
+          This shows how thin the data is. It can’t tell us how common these problems are among all Splitwise users.
         </p>
       </section>
 

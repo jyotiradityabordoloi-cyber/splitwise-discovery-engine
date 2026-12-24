@@ -36,7 +36,7 @@ function CauseCard({ c }: { c: Cause }) {
         <Count c={c} level="associated" label="show the problem only" />
         <Count c={c} level="against" label="speak against it" />
       </div>
-      {c.observed.length > 0 && <p className="mt-3 text-[15px] text-muted">The {c.observed.length === 1 ? 'first number comes' : `first ${c.observed.length} come`} from {c.threads} separate {c.threads === 1 ? 'person or thread' : 'people or threads'} and {c.sources.length} {c.sources.length === 1 ? 'source' : 'sources'}.</p>}
+      {c.observed.length > 0 && <p className="mt-3 text-[15px] text-muted">The {c.observed.length === 1 ? 'first number comes' : `first ${c.observed.length} come`} from {c.threads} separate {c.threads === 1 ? 'place' : 'places'} and {c.sources.length} {c.sources.length === 1 ? 'source' : 'sources'}.</p>}
       {best && from && <p className="mt-5 text-[17px]">“{best.quote}” <span className="text-[14px] text-muted">{platformName(from.platform)}</span></p>}
       {c.caution && <p className="mt-5 max-w-[75ch] rounded-lg bg-surface p-4 text-[16px]"><b>Read this with care.</b> {c.caution}</p>}
       <dl className="mt-5 grid gap-x-10 gap-y-4 border-t border-line pt-5 text-[16px] md:grid-cols-2">
@@ -62,7 +62,7 @@ export default function Causes() {
         Here are {data.causes.length} possible causes. Two AIs read all {fmt(data.posts)} posts about paying back and looked for evidence for and against each one.
       </p>
       <p className="card mt-8 max-w-[75ch] p-5 text-[17px]">
-        <b>{proven === 0 ? 'None of them is proven yet.' : `${proven} of them ${proven === 1 ? 'passes' : 'pass'} our bar.`}</b> A cause needs at least {data.bar.posts} separate people or threads
+        <b>{proven === 0 ? 'None of them is proven yet.' : `${proven} of them ${proven === 1 ? 'passes' : 'pass'} our bar.`}</b> A cause needs at least {data.bar.posts} separate reviews, threads or videos
         saying it kept money unsettled, from {data.bar.sources} or more sources.
       </p>
       <dl className="mt-8 grid gap-4 sm:grid-cols-3">

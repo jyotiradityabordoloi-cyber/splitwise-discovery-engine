@@ -1,4 +1,4 @@
-import { BadgeCheck, CircleAlert, ExternalLink } from 'lucide-react';
+import { BadgeCheck, CircleAlert, ExternalLink, UserRoundCheck, UserRoundX } from 'lucide-react';
 import { LevelTag } from './Facts';
 import { asList, fmtDate, SILENT, useIndex, type Post } from '../data';
 
@@ -69,6 +69,12 @@ export function PostCard({ post, compact = false }: { post: Post; compact?: bool
           ) : (
             <><CircleAlert size={15} aria-hidden /> The AI copied a quote from this post with a mistake, so we don’t show it</>
           )}
+        </div>
+      )}
+      {!compact && t.relevance === 'settling_or_sharing' && (
+        <div className="mt-1.5 flex items-center gap-1.5 text-[13px] text-muted">
+          {ix.meta.human_check?.ids.includes(post.id) ? <><UserRoundCheck size={15} aria-hidden /> Two AIs agree this is about paying back, and a person has read it</>
+            : <><UserRoundX size={15} aria-hidden /> Two AIs agree this is about paying back. No person has checked it yet</>}
         </div>
       )}
       {!compact && claims.length > 0 && (

@@ -4,7 +4,7 @@ Run:  python engine/06_analyze.py
 Output (outputs/):
   summary.md            - all the tables, in plain language
   blockers.csv          - each blocker: how common, bias-adjusted, pain, complaint vs non-complaint
-  opportunity_scores.csv- blockers ranked by frequency x pain x product influence x fit with constraints
+  reasons_vs_overdue.csv- reasons and how many posts tie them to overdue money
   quotes_by_theme.md    - verified quotes for each top blocker (every quote checked against the post)
   summary.json          - key numbers for a dashboard
 """
@@ -115,19 +115,16 @@ def main():
            f"platform can't dominate. Sources with fewer than {MIN_SOURCE_N} posts are pooled into one group. Groups counted: {sorted(big_sources) or 'none yet'} "
            "When only one group counts, it equals the plain share.", ""]
 
-    # 5. Opportunity scorecard -------------------------------------------------------
-    write_csv(out_dir / "opportunity_scores.csv", score_rows,
-              ["blocker", "evidence", "late_posts", "score_0_100", "posts", "bias_adjusted_share", "avg_pain", "influence", "allowed", "bucket",
-               "small_sample"])
-    md += ["## 5. Opportunity scorecard", "",
+    # 5. Reasons against overdue money ------------------------------------------------
+    write_csv(out_dir / "reasons_vs_overdue.csv", score_rows,
+              ["blocker", "evidence", "late_posts", "posts", "bias_adjusted_share", "avg_pain", "bucket", "small_sample"])
+    md += ["## 5. Reasons against overdue money", "",
            "Proof of overdue money comes first, because the goal is settling within 7 days. linked = 3+ overdue posts from 2+ sources, "
-           "hint = 1 or more overdue posts, unproven = none. The score only orders blockers within a level.", "",
-           "Score = bias-adjusted share x (pain / 3) x product influence x fit with constraints, scaled so the top = 100. "
-           "Influence and fit are our judgement from Part 2 (config/opportunity_map.json).", "",
-           md_table(["rank", "blocker", "overdue money", "overdue posts", "score", "posts", "bias-adj share", "pain", "influence", "fit", "bucket", "note"],
-                    [[i + 1, s["blocker"], s["evidence"], len(s["overdue_ids"]), s["score_0_100"], s["posts"], pct(s["bias_adjusted_share"], 1), s["avg_pain"],
-                      s["influence"], s["allowed"], s["bucket"], "small sample" if s["small_sample"] else ""]
-                     for i, s in enumerate(score_rows) if s["posts"]]), ""]
+           "hint = 2 or more overdue posts, unproven = fewer. There is no blended score. The opportunity comparison is in opportunities.json (step 14).", "",
+           md_table(["blocker", "overdue money", "overdue posts", "posts", "bias-adj share", "pain", "bucket", "note"],
+                    [[s["blocker"], s["evidence"], len(s["overdue_ids"]), s["posts"], pct(s["bias_adjusted_share"], 1), s["avg_pain"],
+                      s["bucket"], "small sample" if s["small_sample"] else ""]
+                     for s in score_rows if s["posts"]]), ""]
 
     md += ["### Does the ranking hold up?", "", md_table(["assumption", "first", "second", "third"],
            [[c["check"]] + (c["top"] + ["-"] * 3)[:3] for c in rank_checks(rel, list(fm["blockers"]["values"]), omap, MIN_SOURCE_N)]), ""]
@@ -241,7 +238,7 @@ def main():
     print("\n".join(md))
     if not fake:
         log_evidence("analysis", "python", sorted({r['prompt_version'] for r in rows}), len(rows), R,
-                     f"top opportunities: {[s['blocker'] for s in score_rows[:3]]}; quotes verified {q_true}/{q_true + q_false}")
+                     f"reasons most tied to overdue money: {[s['blocker'] for s in score_rows[:3]]}; quotes verified {q_true}/{q_true + q_false}")
 
 
 if __name__ == "__main__":

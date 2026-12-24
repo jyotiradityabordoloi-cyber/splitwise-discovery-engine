@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Check the posts yourself</title>
+<style>
+:root{--ink:#22262b;--ink2:#4a525a;--mut:#626b73;--line:#dfe3e6;--soft:#f2f5f6;--acc:#127a60}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Lato,"Segoe UI",system-ui,"Nirmala UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 130px}h1{font-size:26px;line-height:1.2;margin:0}h2{font-size:18px;margin:30px 0 10px}p{margin:10px 0}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.bar{height:6px;border-radius:9px;background:var(--soft);margin:14px 0 22px;overflow:hidden}.bar i{display:block;height:6px;background:var(--acc)}
+.post{background:var(--soft);border-radius:12px;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px}.mut{color:var(--mut);font-size:15px}
+details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:15px}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer}.opts{display:grid;gap:8px}
+.o{text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;min-height:46px}.o:hover{border-color:var(--mut)}.o small{color:var(--mut);margin-left:8px}
+.o[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.o[aria-pressed=true] small{color:#fff}
+textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:64px}
+footer{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line)}footer div{max-width:760px;margin:auto;padding:12px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.b{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 20px;min-height:44px}.p{background:var(--acc);border-color:var(--acc);color:#fff}.b:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style></head><body><main id="m"></main><footer><div><button class="b" id="back">Back</button><button class="b p" id="next">Next</button><button class="b" id="dl">Download my answers</button><span class="mut" id="msg" role="status"></span></div></footer>
+<script>
+const D=/*DATA*/null,KEY='unsettled-'+D.set,$=i=>document.getElementById(i);
+let A={};try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+// Someone who says it isn't about a shared cost has nothing more to answer.
+const asked=p=>(A[p.id]||{}).shared==='no'?D.ask.slice(0,1):D.ask,done=p=>!!A[p.id]&&asked(p).every(q=>A[p.id][q.name]),left=()=>D.posts.filter(p=>!done(p)).length;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let n=Object.keys(A).length?D.posts.findIndex(p=>!done(p)):-1;if(n<0&&Object.keys(A).length)n=D.posts.length;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(A));$('msg').textContent='Saved in this browser'}catch(e){$('msg').textContent='Can’t save here. Download before you close.'}}
+function draw(){
+  const m=$('m'),N=D.posts.length;m.replaceChildren();$('back').disabled=n<0;$('next').disabled=n>=N;$('next').textContent=n<0?'Start':'Next';$('dl').hidden=n<0;
+  if(n<0){m.append(el('h1','','Check the posts yourself'),el('p','',`Read ${N} posts and answer up to 3 short questions about each. There are no right answers. Go with what the post says, not what you think happened.`),el('p','','The AI’s answers aren’t shown here, so they can’t influence you. Please don’t look them up on the site until you finish.'),el('p','','Your answers are saved as you go. You can close this page and come back in the same browser.'));return}
+  if(n>=N){const k=left();m.append(el('h1','',k?`${k} ${k===1?'post':'posts'} left`:'All done, thank you'),el('p','',k?'You can go back and finish, or download what you have so far.':'Download your answers, then tell Claude they’re ready.'));
+    if(k){const b=el('button','b','Go to the first unfinished post');b.onclick=()=>go(D.posts.findIndex(p=>!done(p)));m.append(b)}return}
+  const p=D.posts[n],t=el('div','top');t.append(el('h1','',`Post ${n+1} of ${N}`),el('span','mut',`${N-left()} finished`));
+  const bar=el('div','bar'),i=el('i');i.style.width=100*(N-left())/N+'%';bar.append(i);m.append(t,bar,el('p','mut',[p.source,p.context].filter(Boolean).join('. ')),el('div','post',p.text));
+  if(p.english){const d=el('details');d.append(el('summary','','Show the English translation (by AI)'),el('p','',p.english));m.append(d)}
+  for(const q of asked(p)){m.append(el('h2','',q.title));const g=el('div','opts');g.setAttribute('role','group');g.setAttribute('aria-label',q.title);
+    for(const [v,l,h] of q.options){const b=el('button','o',l);if(h)b.append(el('small','',h));b.dataset.k=q.name+v;b.setAttribute('aria-pressed',(A[p.id]||{})[q.name]===v);
+      b.onclick=()=>{(A[p.id]=A[p.id]||{})[q.name]=v;save();const y=scrollY;draw();scrollTo(0,y);document.querySelector(`[data-k="${q.name+v}"]`).focus({preventScroll:true})};g.append(b)}m.append(g)}
+  const l=el('h2','','Anything to add? (optional)');l.id='nl';const x=el('textarea');x.setAttribute('aria-labelledby','nl');x.value=(A[p.id]||{}).note||'';x.oninput=()=>{(A[p.id]=A[p.id]||{}).note=x.value;save()};m.append(l,x);
+}
+function go(i){n=Math.max(-1,Math.min(D.posts.length,i));$('msg').textContent='';draw();scrollTo(0,0)}
+function csv(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',H=['item_id',...D.ask.map(a=>a.name),'note'];
+  return '\ufeff'+[H.join(','),...D.posts.map(p=>{const a=done(p)?A[p.id]:{},ok=asked(p).map(x=>x.name);return H.map(h=>q(h==='item_id'?p.id:h==='note'||ok.includes(h)?a[h]:'')).join(',')})].join('\r\n')}
+$('back').onclick=()=>go(n-1);$('next').onclick=()=>go(n+1);
+$('dl').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv'}));a.download='unsettled_answers.csv';a.click();$('msg').textContent='Downloaded unsettled_answers.csv'};
+draw();
+</script></body></html>

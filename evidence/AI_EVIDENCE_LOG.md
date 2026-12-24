@@ -12,7 +12,18 @@ What each AI did, how it was checked, and what the check changed. The engine rec
 | Check "late" | Gemini and Claude | 281 posts | 14 of the 21 unsettled posts are overdue or refused | Both AIs had to agree | App faults are no longer shown as a cause |
 | Re-read app reviews | Gemini and Claude | 1,965 posts | 450 about shared costs, 327 of them a problem or request | 100 turned-down posts re-read, none wrong | Kept as a separate group |
 | Check quotes | Script | 403 quotes on the site | 403 found word for word | Exact match | Quotes that fail are hidden |
-| Compare opportunities | Script, [definitions](../config/opportunities.json) | 281 posts | 11 areas, measured four ways | The order was tested under 5 priorities | No winner is named, because the order changes |
+| Compare opportunities | Script, [definitions](../config/opportunities.json) | 281 posts | 11 areas, measured four ways | The order was tested under 6 priorities, by redrawing the posts 2,000 times and by removing one source at a time | No winner is named. The old score was removed, because two of its parts were guesses |
+
+## Where the two AIs disagreed
+
+Of the posts the first AI gave a reason, this is how often the second AI, reading blind, gave the same one. Only the ones where both agree are counted.
+
+| Opportunity | Second AI agreed | What it means |
+|---|---|---|
+| See how the amount was worked out | 35 of 40 | Clear to both |
+| Make money easier to bring up | 9 of 11 | Clear, but few posts |
+| Understand why a friend doesn't pay | 15 of 25 | They often differ on what counts as avoiding |
+| Agree on the split before paying | 18 of 46 | Weak. Many are opinions about what is fair, not a real bill people disagreed on |
 
 ## What is not done
 

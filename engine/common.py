@@ -466,7 +466,7 @@ def quote_found(quote: str, text: str):
 # ---------------------------------------------------------------- opportunity scoring (one formula for report and dashboard)
 
 LATE = ("slow_over_week", "never_or_still_open")
-LINKED_POSTS, LINKED_SOURCES = 3, 2  # overdue posts and separate sources needed before a blocker counts as linked to overdue money
+LINKED_POSTS, LINKED_SOURCES, HINT_POSTS = 3, 2, 2  # overdue posts and separate sources needed before a blocker counts as linked to overdue money
 
 
 def pooled_sources(by_platform, min_n):
@@ -481,12 +481,12 @@ def pooled_sources(by_platform, min_n):
 def late_evidence(late_posts, late_sources):
     if late_posts >= LINKED_POSTS and late_sources >= LINKED_SOURCES:
         return "linked"
-    return "hint" if late_posts else "unproven"
+    return "hint" if late_posts >= HINT_POSTS else "unproven"
 
 
-def compute_blockers(rel, codes, omap, min_n=10, pool=True, judgement=True):
+def compute_blockers(rel, codes, omap, min_n=10, pool=True):
     """rel: relevant rows, each {"item_id", "tags", "c": {"platform"}}. Returns blocker rows (sorted by posts),
-    score rows (sorted by score), the platforms counted in the bias adjustment, and the post ids per blocker."""
+    score rows (sorted by proof of overdue money, then share x pain), the platforms counted in the bias adjustment, and the post ids per blocker."""
     import collections as _c
     R = len(rel)
     by_platform = _c.defaultdict(list)
@@ -507,8 +507,7 @@ def compute_blockers(rel, codes, omap, min_n=10, pool=True, judgement=True):
         gt = _c.Counter(r["tags"]["group_type"] for r in hits if r["tags"]["group_type"] != "unknown")
         in_c = sum(code in r["tags"]["blockers"] for r in complaints)
         in_o = sum(code in r["tags"]["blockers"] for r in others)
-        m = omap.get(code, {"bucket": "?", "influence": 0.5, "allowed": 0.5})
-        weight = m["influence"] * m["allowed"] if judgement else 1
+        m = omap.get(code, {"bucket": "?"})
         late = [r for r in hits if r["tags"]["settle_speed"] in LATE]
         overdue = [r for r in late if r.get("overdue")]  # step 4c: someone hasn't paid or won't. An app fault alone is not proof of late payment
         late_src = sorted({r["c"]["platform"] for r in overdue})
@@ -518,18 +517,15 @@ def compute_blockers(rel, codes, omap, min_n=10, pool=True, judgement=True):
                              "share_in_non_complaints": round(in_o / len(others), 3) if others else "",
                              "top_group": gt.most_common(1)[0][0] if gt else "", "bucket": m["bucket"]})
         score_rows.append({"blocker": code, "posts": n, "bias_adjusted_share": round(adj, 3),
-                           "avg_pain": round(avg_pain, 2), "influence": m["influence"], "allowed": m["allowed"],
-                           "bucket": m["bucket"], "raw": adj * (avg_pain / 3) * weight,
+                           "avg_pain": round(avg_pain, 2),
+                           "bucket": m["bucket"], "raw": adj * (avg_pain / 3),
                            "small_sample": n < 10, "sources": len({r["c"]["platform"] for r in hits}),
                            "late_posts": len(late), "late_sources": late_src,
                            "late_ids": [r["item_id"] for r in late],
                            "overdue_ids": [r["item_id"] for r in overdue],
                            "evidence": late_evidence(len(overdue), len(late_src))})
     blocker_rows.sort(key=lambda x: -x["posts"])
-    top = max((s["raw"] for s in score_rows), default=0) or 1
-    for s in score_rows:
-        s["score_0_100"] = round(100 * s["raw"] / top)
-    # The goal is settling within 7 days, so proof of overdue money comes first and the score only orders within each level.
+    # The goal is settling within 7 days, so proof of overdue money comes first. No judged weights: they looked precise but were guesses.
     level = {"linked": 0, "hint": 1, "unproven": 2}
     score_rows.sort(key=lambda x: (level[x["evidence"]], -x["raw"]))
     return blocker_rows, score_rows, sorted(big), ids
@@ -542,9 +538,8 @@ def rank_checks(rel, codes, omap, min_n=10):
         return [s["blocker"] for s in rows if s["raw"] > 0][:3]
     gated = [s["blocker"] for s in compute_blockers(rel, codes, omap, min_n)[1] if s["posts"]][:3]
     return [{"check": "Proof of overdue money first (used here)", "top": gated},
-            {"check": "Score only, small sources pooled", "top": top()},
-            {"check": "Score only, small sources ignored (the old way)", "top": top(pool=False)},
-            {"check": "Score only, without our own judgement weights", "top": top(judgement=False)}]
+            {"check": "Share x pain, small sources pooled", "top": top()},
+            {"check": "Share x pain, small sources ignored", "top": top(pool=False)}]
 
 
 # ---------------------------------------------------------------- small table helper

@@ -22,7 +22,7 @@ export interface Source {
 
 export interface ScoreRow {
   blocker: string; label: string; why: string; posts: number; bias_adjusted_share: number; avg_pain: number;
-  influence: number; allowed: number; bucket: string; small_sample: boolean; score_0_100: number; ids: string[];
+  bucket: string; small_sample: boolean; ids: string[];
   sources: number; late_posts: number; late_sources: string[]; late_ids: string[]; overdue_ids: string[]; evidence: 'linked' | 'hint' | 'unproven';
 }
 
@@ -50,10 +50,12 @@ export interface Area {
   id: string; title: string; need: string; room: 'yes' | 'limited' | 'no'; room_why: string; path: string; proof: string; own_data: string; caution?: string;
   ids: string[]; overdue_ids: string[]; against_ids: string[]; app_need_ids: string[]; app_like_ids: string[];
   share: number; equal_share: number; sources: string[]; threads: number; top_place: number; pain: number; link: 'linked' | 'hint' | 'none'; stands: Stands; decision: string;
+  /** How solid it is: share if the posts were redrawn, second AI agreeing with the first, and the link without each source. */
+  range: [number, number]; ai_agree: [number, number] | null; link_without: Record<string, 'linked' | 'hint' | 'none'>; say_delay: string[]; groups: Record<string, number>; by_ower: number;
 }
 /** engine/14_opportunities.py: each area measured four ways, never blended into one score. */
 export interface Compare {
-  posts: number; overdue: number; bars: Record<string, number>; areas: Area[]; lenses: { name: string; top: string[] }[];
+  posts: number; overdue: number; bars: Record<string, number>; areas: Area[]; lenses: { name: string; top: string[] }[]; first_share: Record<string, number>;
   trace: { id: string; rejected: string; rejected_why: string; blockers: string[]; quote: string; model: string; need: string; level: Level; overdue: boolean; area_title: string; stands: Stands };
   funnel: { first_ai: number; both: number; dropped_ids: string[] };
 }
@@ -79,6 +81,8 @@ export interface Meta {
   quote_check: { shown: number; found: number; sample: number; human_done: number; human_right: number } | null;
   recheck: { read: number; both: number; late_before: number; late_after: number; overdue_in_unsettled: number; over_7: number } | null;
   compare: Compare | null;
+  /** engine/15_check_unsettled.py: a person's own reading, made without seeing the AI's answers. */
+  human_check?: { ids: string[]; main_done: number; main: number; late_ai: number; late_seen: number; late_agreed: number } | null;
   app_use: Record<'need' | 'benefit', Record<string, string[]>>;
   late: { ids: string[]; over_7_ids: string[]; over_7_quotes: Record<string, string>; overdue_ids: string[]; app_ids: string[]; unclear_ids: string[]; overdue_outside_ids: string[]; fast_ids: string[]; written_by_ower: number; no_speed: number };
   hypotheses: Hypothesis[];

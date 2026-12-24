@@ -277,10 +277,11 @@ def main():
                    "low_confidence": sum(r["tags"]["confidence"] == "low" for r in rel)},
         "opportunities": {"scores": score_rows, "blockers": blocker_rows, "platforms_counted": platforms_counted,
                           "min_posts_per_platform": MIN_SOURCE_N, "checks": checks,
-                          "formula": "proof of overdue money first, then bias-adjusted share × (pain ÷ 3) × product influence × fit with the brief's rules, scaled so the top is 100"},
+                          "formula": "proof of overdue money first, then share x pain; no judged weights"},
         "codebook": {"version": cb.get("version"), "fields": fields},
         "brief": brief, "themes": read_json(CONFIG / "theme_review.json")["themes"],
         "compare": read_json(OUT / "opportunities.json") if (OUT / "opportunities.json").exists() else None,
+        "human_check": read_json(OUT / "human_check.json") if (OUT / "human_check.json").exists() else None,
         "recheck": read_json(OUT / "recheck.json") if (OUT / "recheck.json").exists() else None,
         "app_use": {k: {s: [r["item_id"] for r in rows if r.get("app_use", {}).get("kind") == k and r["app_use"]["step"] == s]
                         for s in ("add", "split", "check", "who", "pay", "record", "na")} for k in ("need", "benefit")},

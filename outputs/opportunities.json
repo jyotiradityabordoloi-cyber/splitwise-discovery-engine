@@ -291,6 +291,40 @@
       "link": "linked",
       "decision": "test",
       "stands": "real_hard",
+      "range": [
+        0.124,
+        0.219
+      ],
+      "ai_agree": [
+        15,
+        25
+      ],
+      "link_without": {
+        "splitwise": "linked",
+        "reddit": "linked",
+        "youtube": "linked"
+      },
+      "say_delay": [
+        "as_splitwise_c664d9e936",
+        "mn_05b8bd0edc",
+        "mn_359e516a35",
+        "mn_3ec6165e9f",
+        "mn_518f39f109",
+        "mn_6911912284",
+        "mn_9c82f10335",
+        "yt_0295f8bbf7",
+        "yt_2b64ba7ca2",
+        "yt_5ae44b8dda",
+        "yt_76119058f6",
+        "yt_bfc77be430"
+      ],
+      "groups": {
+        "friends_general": 7,
+        "unknown": 4,
+        "flatmates": 4,
+        "trip": 3
+      },
+      "by_ower": 0,
       "top_place": 3
     },
     {
@@ -337,6 +371,29 @@
       "link": "hint",
       "decision": "",
       "stands": "lead",
+      "range": [
+        0.064,
+        0.164
+      ],
+      "ai_agree": [
+        9,
+        11
+      ],
+      "link_without": {
+        "reddit": "none"
+      },
+      "say_delay": [
+        "mn_37eab2b98c",
+        "mn_4ca6fdbde1",
+        "mn_518f39f109"
+      ],
+      "groups": {
+        "friends_general": 7,
+        "colleagues": 1,
+        "unknown": 1,
+        "trip": 1
+      },
+      "by_ower": 1,
       "top_place": 3
     },
     {
@@ -534,6 +591,25 @@
       "link": "none",
       "decision": "",
       "stands": "common",
+      "range": [
+        0.151,
+        0.244
+      ],
+      "ai_agree": [
+        35,
+        40
+      ],
+      "link_without": {},
+      "say_delay": [],
+      "groups": {
+        "unknown": 34,
+        "trip": 3,
+        "friends_general": 2,
+        "multiple": 1,
+        "event": 1,
+        "flatmates": 1
+      },
+      "by_ower": 3,
       "top_place": 1
     },
     {
@@ -650,6 +726,25 @@
       "link": "none",
       "decision": "",
       "stands": "narrow",
+      "range": [
+        0.051,
+        0.129
+      ],
+      "ai_agree": [
+        18,
+        46
+      ],
+      "link_without": {},
+      "say_delay": [],
+      "groups": {
+        "friends_general": 38,
+        "flatmates": 8,
+        "unknown": 2,
+        "event": 1,
+        "colleagues": 1,
+        "couple": 1
+      },
+      "by_ower": 8,
       "top_place": 21
     },
     {
@@ -707,6 +802,25 @@
       "link": "none",
       "decision": "",
       "stands": "small",
+      "range": [
+        0.029,
+        0.08
+      ],
+      "ai_agree": [
+        13,
+        24
+      ],
+      "link_without": {},
+      "say_delay": [
+        "mn_8d1c6c7d6e"
+      ],
+      "groups": {
+        "unknown": 9,
+        "friends_general": 3,
+        "flatmates": 3,
+        "couple": 2
+      },
+      "by_ower": 2,
       "top_place": 1
     },
     {
@@ -846,6 +960,19 @@
       "link": "none",
       "decision": "",
       "stands": "small",
+      "range": [
+        0.014,
+        0.041
+      ],
+      "ai_agree": null,
+      "link_without": {},
+      "say_delay": [],
+      "groups": {
+        "unknown": 7,
+        "flatmates": 3,
+        "trip": 1
+      },
+      "by_ower": 0,
       "top_place": 1
     },
     {
@@ -914,6 +1041,23 @@
       "link": "none",
       "decision": "",
       "stands": "few",
+      "range": [
+        0.015,
+        0.073
+      ],
+      "ai_agree": [
+        9,
+        14
+      ],
+      "link_without": {},
+      "say_delay": [],
+      "groups": {
+        "unknown": 6,
+        "trip": 1,
+        "friends_general": 1,
+        "event": 1
+      },
+      "by_ower": 0,
       "top_place": 1
     },
     {
@@ -946,6 +1090,20 @@
       "link": "none",
       "decision": "",
       "stands": "few",
+      "range": [
+        0.001,
+        0.059
+      ],
+      "ai_agree": [
+        2,
+        4
+      ],
+      "link_without": {},
+      "say_delay": [],
+      "groups": {
+        "trip": 3
+      },
+      "by_ower": 0,
       "top_place": 1
     },
     {
@@ -985,6 +1143,29 @@
       "link": "none",
       "decision": "",
       "stands": "few",
+      "range": [
+        0.002,
+        0.045
+      ],
+      "ai_agree": [
+        7,
+        15
+      ],
+      "link_without": {},
+      "say_delay": [
+        "as_splitkaro_057120385c",
+        "as_splitkaro_693604bfcb",
+        "as_splitkaro_7d4c5c3ae0",
+        "as_splitkaro_c714ea8fd5",
+        "as_splitwise_ee65f07528",
+        "mn_fb49f02f1d"
+      ],
+      "groups": {
+        "unknown": 6,
+        "friends_general": 1,
+        "trip": 1
+      },
+      "by_ower": 0,
       "top_place": 1
     },
     {
@@ -1021,6 +1202,19 @@
       "link": "none",
       "decision": "",
       "stands": "few",
+      "range": [
+        0.005,
+        0.023
+      ],
+      "ai_agree": null,
+      "link_without": {},
+      "say_delay": [],
+      "groups": {
+        "flatmates": 2,
+        "unknown": 2,
+        "friends_general": 1
+      },
+      "by_ower": 0,
       "top_place": 1
     },
     {
@@ -1085,6 +1279,22 @@
       "link": "none",
       "decision": "",
       "stands": "ruled_out",
+      "range": [
+        0.013,
+        0.059
+      ],
+      "ai_agree": [
+        9,
+        11
+      ],
+      "link_without": {},
+      "say_delay": [],
+      "groups": {
+        "unknown": 7,
+        "friends_general": 1,
+        "trip": 1
+      },
+      "by_ower": 0,
       "top_place": 1
     }
   ],
@@ -1094,6 +1304,14 @@
       "top": [
         "Agree on the split before paying",
         "See how the amount was worked out",
+        "Understand why a friend doesn’t pay"
+      ]
+    },
+    {
+      "name": "Count each video or thread once",
+      "top": [
+        "See how the amount was worked out",
+        "Close a bill once it’s paid",
         "Understand why a friend doesn’t pay"
       ]
     },
@@ -1128,5 +1346,10 @@
         "Close a bill once it’s paid"
       ]
     }
-  ]
+  ],
+  "first_share": {
+    "trust": 0.723,
+    "avoid": 0.264,
+    "ask": 0.014
+  }
 }
