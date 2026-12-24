@@ -10,7 +10,7 @@ Four things are measured separately and never blended into one score, because a 
   pain    - average pain, 0 to 3, as the AI read it
   room    - what the brief allows us to change
 Each area also says how solid it is: how often the second AI agreed, how far the share moves when the posts are redrawn, and
-whether the link to overdue money survives losing any one source. The order is then tested under different priorities. If the top changes, there is no winner yet.
+whether the link to overdue money survives losing any one source. The order is then tested under different priorities. If the top changes, counting alone can't pick, so the main problem is a stated judgement in the config, with what would change it.
 """
 import collections
 import random
@@ -110,6 +110,7 @@ def main():
             found[thread(i)].append(i)
         return list(found.values())
 
+    complaints = {i for i, r in rel.items() if r["tags"]["post_type"] == "complaint"}
     ranges, firsts = redraw(places, groups, {o["id"]: set(o["ids"]) for o in out})
     for c, o in zip(cfg["opportunities"], out):
         o["range"] = ranges[o["id"]]
@@ -120,6 +121,8 @@ def main():
         o["link_without"] = {p: link_level([i for i in o["overdue_ids"] if corpus[i]["platform"] != p], set(late_by) - {p}, bars) for p in late_by} if o["link"] != "none" else {}
         o["say_delay"] = sorted({e["id"] for x in c["causes"] for e in causes[x]["observed"]} & set(o["ids"]))
         o["groups"] = dict(collections.Counter(rel[i]["tags"]["group_type"] for i in o["ids"]).most_common())
+        # The brief warns that public posts over-represent complaints: is this problem named outside them too?
+        o["in_complaints"], o["in_others"] = [[len(set(o["ids"]) & s), len(s)] for s in (complaints, set(rel) - complaints)]
         o["by_ower"] = sum(rel[i]["tags"]["speaker_role"] == "owes" for i in o["ids"])
 
     enough = [o for o in out if len(o["ids"]) >= 5]
@@ -145,7 +148,10 @@ def main():
              "overdue": t["id"] in overdue, "area_title": area["title"], "stands": area["stands"]}
     marked = {x["item_id"] for x in first if x["tags"]["relevance"] == "settling_or_sharing"}
     funnel = {"first_ai": len(marked), "both": len(rel), "dropped_ids": sorted(marked - set(rel))}
-    write_json(OUT / "opportunities.json", {"trace": trace, "funnel": funnel, "version": cfg["version"], "bars": bars, "posts": len(rel), "overdue": len(overdue), "areas": out, "lenses": lenses, "first_share": firsts})
+    # The problem that matters most: a judgement, shown with the overdue posts it covers. Covering them is partly by definition.
+    chosen = [o for o in out if o["id"] in cfg["problem"]["areas"]]
+    problem = {**cfg["problem"], "overdue_ids": sorted({i for o in chosen for i in o["overdue_ids"]}), "ids": sorted({i for o in chosen for i in o["ids"]})}
+    write_json(OUT / "opportunities.json", {"problem": problem, "trace": trace, "funnel": funnel, "version": cfg["version"], "bars": bars, "posts": len(rel), "overdue": len(overdue), "areas": out, "lenses": lenses, "first_share": firsts})
     log_evidence("opportunities", "python", cfg["version"], len(rel), len(out), "each area measured on how common, link to overdue money, pain and room to act; no blended score")
     for o in out:
         print(o["id"], len(o["ids"]), f"{o['share']:.0%} equal {o['equal_share']:.0%}", "overdue", len(o["overdue_ids"]), o["link"], "pain", o["pain"], o["room"], "threads", o["threads"], "src", len(o["sources"]),

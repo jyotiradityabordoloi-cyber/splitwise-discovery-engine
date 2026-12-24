@@ -52,10 +52,13 @@ export interface Area {
   share: number; equal_share: number; sources: string[]; threads: number; top_place: number; pain: number; link: 'linked' | 'hint' | 'none'; stands: Stands; decision: string;
   /** How solid it is: share if the posts were redrawn, second AI agreeing with the first, and the link without each source. */
   range: [number, number]; ai_agree: [number, number] | null; link_without: Record<string, 'linked' | 'hint' | 'none'>; say_delay: string[]; groups: Record<string, number>; by_ower: number;
+  /** [posts naming it, all posts of that kind]. The brief warns that complaints are over-represented. */
+  in_complaints: [number, number]; in_others: [number, number];
 }
 /** engine/14_opportunities.py: each area measured four ways, never blended into one score. */
 export interface Compare {
   posts: number; overdue: number; bars: Record<string, number>; areas: Area[]; lenses: { name: string; top: string[] }[]; first_share: Record<string, number>;
+  problem: { statement: string; unknown: string; guess: string; change_mind: string; areas: string[]; runner_up: string; decided_by: string; overdue_ids: string[]; ids: string[] };
   trace: { id: string; rejected: string; rejected_why: string; blockers: string[]; quote: string; model: string; need: string; level: Level; overdue: boolean; area_title: string; stands: Stands };
   funnel: { first_ai: number; both: number; dropped_ids: string[] };
 }

@@ -1,8 +1,8 @@
 import { ArrowRight, ChevronDown } from 'lucide-react';
-import { fmt, useIndex, useSelect, type Area, type Stands } from '../data';
+import { fmt, useIndex, useSelect, type Area, type Compare, type Stands } from '../data';
 import { platformName } from '../components/PostCard';
 
-// The core of the project: every opportunity area against the 7-day goal, measured four ways. No single score, and no winner is named.
+// The core of the project: every opportunity area against the 7-day goal, measured four ways. No single score. The main problem is a stated judgement, shown with its reasons and what would change it.
 
 export const STANDS: Record<Stands, [string, string]> = {
   strong: ['Strongest lead', 'bg-good text-white'], real_hard: ['Real, but hard to act on', 'bg-bad text-white'], lead: ['A lead to test', 'bg-star2 text-ink'],
@@ -83,6 +83,69 @@ function Solid({ a }: { a: Area }) {
   );
 }
 
+function MainProblem({ o }: { o: Compare }) {
+  const select = useSelect();
+  const p = o.problem;
+  const rival = o.areas.find((a) => a.id === p.runner_up)!;
+  const crowd = o.areas.find((a) => a.id === 'split')!;
+  return (
+    <section className="mt-14">
+      <h2 className="display h2">The problem that matters most</h2>
+      <div className="card mt-6 p-6 sm:p-10">
+        <p className="display h3 max-w-[36ch] sm:text-[28px]">{p.statement}</p>
+        <div className="mt-8 grid gap-x-12 gap-y-7 text-[17px] text-ink-2 md:grid-cols-2">
+          <div><h3 className="font-bold text-ink">Why this one</h3>
+            <p className="mt-1">Our goal is about money that isn’t paid back in time. <button type="button" className="link" onClick={() => select({ title: 'The problem that matters most', note: 'Overdue or refused money, where a friend doesn’t pay or it’s hard to ask.', ids: p.overdue_ids })}>{p.overdue_ids.length} of the {o.overdue} overdue posts</button> are about this. The link between a friend not paying and overdue money holds whichever source we remove.</p></div>
+          <div><h3 className="font-bold text-ink">Why not the others</h3>
+            <p className="mt-1">“{rival.title}” is more common and easier to fix, but {rival.overdue_ids.length ? `only ${rival.overdue_ids.length}` : 'none'} of its {rival.ids.length} posts mention overdue money, and {rival.in_complaints[0]} of them are complaints. “{crowd.title}” has the most posts, but from only {crowd.threads} places.</p></div>
+          <div><h3 className="font-bold text-ink">What we don’t know</h3><p className="mt-1">{p.unknown} Our guess: {p.guess.charAt(0).toLowerCase() + p.guess.slice(1)}</p></div>
+          <div><h3 className="font-bold text-ink">What would change our mind</h3><p className="mt-1">{p.change_mind}</p></div>
+        </div>
+        <p className="mt-7 border-t border-line pt-4 text-[15px] text-muted">
+          Overdue posts are partly about this by definition, so the count shows it matters for our goal, not why it happens.
+          {p.decided_by === 'researcher' ? ' AI drafted this from the evidence, and the researcher approved it.' : ' This was proposed by AI, and the researcher still needs to approve it.'}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+const MAIN = ['trust', 'avoid', 'ask', 'split'];
+
+/** The brief warns that public posts over-represent complaints, so each problem is compared in complaints and in everything else. */
+function Complaints({ areas }: { areas: Area[] }) {
+  const list = MAIN.map((id) => areas.find((a) => a.id === id)!);
+  const share = ([n, of]: [number, number]) => n / Math.max(1, of);
+  const top = Math.max(...list.flatMap((a) => [share(a.in_complaints), share(a.in_others)]));
+  const [trust] = list;
+  return (
+    <section className="mt-16">
+      <h2 className="display h2">Do only unhappy people say it?</h2>
+      <p className="mt-3 max-w-[70ch] text-[17px] text-ink-2">
+        Unhappy people post more. So we compared the {trust.in_complaints[1]} complaints with the {trust.in_others[1]} other posts about paying back.
+        “{trust.title}” comes up in {pct(share(trust.in_complaints))} of complaints but only {pct(share(trust.in_others))} of the rest, so it may look bigger online than it is.
+      </p>
+      <ul className="card mt-6 divide-y divide-line px-5 sm:px-7">
+        {list.map((a) => (
+          <li key={a.id} className="grid gap-x-8 gap-y-3 py-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:items-center">
+            <h3 className="text-[17px] font-bold leading-snug">{a.title}</h3>
+            <dl className="space-y-2 text-[15px]">
+              {([['Complaints', a.in_complaints, 'bg-star2'], ['Other posts', a.in_others, 'bg-accent']] as const).map(([name, v, fill]) => (
+                <div key={name} className="grid grid-cols-[92px_minmax(0,1fr)_92px] items-center gap-3">
+                  <dt>{name}</dt>
+                  <dd className="contents"><span className="h-3 rounded-full bg-surface" aria-hidden><span className={`block h-3 rounded-full ${fill}`} style={{ width: `${(100 * share([v[0], v[1]])) / top}%` }} /></span>
+                    <span className="text-right"><b>{pct(share([v[0], v[1]]))}</b>, {v[0]} {v[0] === 1 ? 'post' : 'posts'}</span></dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 max-w-[80ch] text-[15px] text-muted">An AI decided which posts are complaints. This compares posts with posts. It can’t show us people who settle quietly and never post.</p>
+    </section>
+  );
+}
+
 function AreaRow({ a, most }: { a: Area; most: number }) {
   const select = useSelect();
   const [text, look] = STANDS[a.stands];
@@ -155,7 +218,9 @@ export default function Opportunities() {
         and the most widespread one we can act on has no shown link to it.
       </p>
 
-      <section className="mt-14">
+      <MainProblem o={o} />
+
+      <section className="mt-16">
         <h2 className="display h2">The gap we found</h2>
         <p className="mt-3 max-w-[68ch] text-[17px] text-ink-2">The best opportunity would sit in the dashed box: tied to overdue money, and something the brief lets us change.</p>
         <Map areas={o.areas} />
@@ -176,9 +241,11 @@ export default function Opportunities() {
         </p>
       </section>
 
+      <Complaints areas={o.areas} />
+
       <section className="mt-16">
         <h2 className="display h2">Does the order hold up?</h2>
-        <p className="mt-3 max-w-[70ch] text-[17px] text-ink-2">No. It depends on what you value most, so we don’t name a winner.</p>
+        <p className="mt-3 max-w-[70ch] text-[17px] text-ink-2">No. It depends on what you value most, so counting alone can’t choose. We chose the main problem by its link to overdue money, because that is our goal.</p>
         <div className="card mt-6 overflow-x-auto p-2 sm:p-4">
           <table className="w-full min-w-[720px] text-left text-[15px]">
             <thead><tr className="border-b border-line-strong text-[14px] text-muted"><th className="px-3 py-2 font-medium">If you value</th><th className="px-3 py-2 font-medium">First</th><th className="px-3 py-2 font-medium">Second</th><th className="px-3 py-2 font-medium">Third</th></tr></thead>
@@ -212,7 +279,8 @@ export default function Opportunities() {
             <h3 className="display h3">Who decides</h3>
             <p className="mt-3 text-[17px] text-ink-2">
               {avoid.decision === 'test' && <>The researcher chose to test “{avoid.title}” first, in interviews. </>}
-              The areas, the limits and the reasoning on this page were proposed by an AI and still need the researcher’s approval.
+              {o.problem.decided_by === 'researcher' && 'They also approved the main problem above. '}
+              The areas, the limits and the rest of the reasoning on this page were proposed by an AI and still need the researcher’s approval.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               <a href="#/causes" className="btn btn--secondary btn--small">Evidence for each cause <ArrowRight size={16} aria-hidden /></a>

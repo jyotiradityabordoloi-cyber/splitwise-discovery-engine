@@ -8,6 +8,16 @@ An AI discovery engine for Splitwise. It collects public reviews and comments, f
 
 Splitwise records who owes what. The goal is for more shared expenses to be **fully settled within 7 days**. This project asks what gets in the way.
 
+## The problem that matters most
+
+> **When friends share a cost, the person who paid can be left waiting, and may find it hard to ask for the money.**
+
+- **Why this one:** 13 of the 14 overdue posts are about a friend not paying, or about finding it awkward to ask. This is partly by definition, so it shows the problem matters for the goal, not why it happens.
+- **Why not the loudest one:** "see how the amount was worked out" is more common, but none of its 42 posts mention overdue money, and 37 of them are complaints.
+- **What is still unknown:** why the other person waits. The guess is that some aren't sure the amount is right. Interviews need to test that.
+
+Claude drafted this statement from the evidence, and the researcher approved it on 25 December 2026.
+
 ## What I found
 
 **The most common complaints are not the ones linked to overdue money.** Only 21 of the 281 posts about paying back describe money that isn't settled yet, for different reasons:
@@ -30,7 +40,7 @@ Next, each problem is checked against overdue money:
 | You can't mark one bill as paid | 11 | 0 | Not proven |
 | The app breaks or loses data | 7 | 0 | Not proven: in 4, an app fault got in the way of settling |
 
-There is no winner yet, because the ranking changes when the scoring assumptions change. The biggest gap is that **only 1 of the 21 was written by someone who owes money**, and that person says they had already paid.
+Counting alone can't choose between them, because the order changes with what you value. The biggest gap is that **only 1 of the 21 was written by someone who owes money**, and that person says they had already paid.
 
 ![Which problems are linked to overdue money](docs/images/problems.jpg)
 
@@ -65,6 +75,7 @@ A [data audit](docs/DATA_AUDIT.md) checked whether the filters were hiding stori
 | How themes are found | How it works page ("How themes are found"), [theme decisions](config/theme_review.json) |
 | How insights are made | How it works page ("Follow one post to an insight") |
 | Opportunities found, measured and compared | Opportunities page, [definitions](config/opportunities.json), [results](outputs/opportunities.json) |
+| Complaint bias and quiet settlers | Opportunities page ("Do only unhappy people say it?"), How it works page |
 | Effect on the 7-day goal | Opportunities page: open an area to see how it could help, what would prove it and what is unknown |
 | Evidence against each idea | Possible causes page |
 | How quality was checked | How it works page, [AI evidence log](evidence/AI_EVIDENCE_LOG.md), [validation report](outputs/validation_report.md) |
@@ -82,7 +93,7 @@ flowchart LR
 
 - **Sources:** App Store, Play Store, YouTube and Reddit, including competitor and payment apps.
 - **Nine questions:** each one gets a plain answer, a strength rating and a note on what is still unknown.
-- **Bias control:** each source gets an equal say, and small sources are pooled so they still count.
+- **Bias control:** each source gets an equal say, small sources are pooled so they still count, and each problem is compared in complaints and in other posts.
 - **Overdue money first:** reasons are listed by how many posts tie them to overdue money.
 - **Quotes checked:** every quote on the site matches its post word for word, and 50 are set aside for a person to check.
 - **No blended score:** opportunities are compared on four separate measures, and the order is tested under six priorities and by redrawing the posts 2,000 times.

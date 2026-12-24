@@ -148,7 +148,7 @@ export default function Method() {
       <h2 className="display h2 mt-16">What could make this wrong</h2>
       <ul className="mt-6 grid gap-x-12 gap-y-6 md:grid-cols-2">
         {[
-          ['Unhappy people post more', 'We compare each problem in complaints with the same problem in other posts, and we don’t treat a loud complaint as a cause.'],
+          ['Unhappy people post more', 'We compare each problem in complaints with the same problem in other posts. The opportunities page shows the result. We don’t treat a loud complaint as a cause.'],
           ['People who pay quickly stay silent', `Only ${m.late.fast_ids.length} posts describe paying quickly. We show that gap instead of guessing, and the survey asks about it.`],
           ['One source can drown out the rest', 'Each source gets an equal say. Small sources are grouped together so they still count.'],
           ['The AI can be wrong', 'Every label links to its post. Two AIs agreeing shows they are consistent, not that they are right. A person still needs to check 100 posts.'],

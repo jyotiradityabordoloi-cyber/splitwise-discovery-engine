@@ -1,4 +1,60 @@
 {
+  "problem": {
+    "statement": "When friends share a cost, the person who paid can be left waiting, and may find it hard to ask for the money.",
+    "unknown": "We don’t know why the other person waits.",
+    "guess": "Some of them may not be sure the amount is right, so they leave it for later. No post shows this yet.",
+    "change_mind": "If people who owe money say they had simply forgotten, didn’t have the money or didn’t want to pay, our guess is wrong.",
+    "areas": [
+      "avoid",
+      "ask"
+    ],
+    "runner_up": "trust",
+    "decided_by": "researcher",
+    "drafted_by": "Claude",
+    "decided_on": "2026-12-25",
+    "overdue_ids": [
+      "as_splitwise_c664d9e936",
+      "mn_05b8bd0edc",
+      "mn_359e516a35",
+      "mn_37eab2b98c",
+      "mn_3ec6165e9f",
+      "mn_518f39f109",
+      "mn_6911912284",
+      "mn_9c82f10335",
+      "yt_0295f8bbf7",
+      "yt_2b64ba7ca2",
+      "yt_5ae44b8dda",
+      "yt_76119058f6",
+      "yt_c18e53368f"
+    ],
+    "ids": [
+      "as_splitwise_c664d9e936",
+      "mn_01a4b12e72",
+      "mn_05b8bd0edc",
+      "mn_146fcf22ed",
+      "mn_359e516a35",
+      "mn_37eab2b98c",
+      "mn_3ec6165e9f",
+      "mn_4ca6fdbde1",
+      "mn_518f39f109",
+      "mn_6911912284",
+      "mn_9c82f10335",
+      "mn_a7986569ba",
+      "mn_dbdb8f2a1e",
+      "yt_0295f8bbf7",
+      "yt_2b64ba7ca2",
+      "yt_3649826583",
+      "yt_506fa75f77",
+      "yt_5ae44b8dda",
+      "yt_75c5e99d40",
+      "yt_76119058f6",
+      "yt_ba0e04a4c2",
+      "yt_bfc77be430",
+      "yt_c18e53368f",
+      "yt_cfd54b24f7",
+      "yt_d902515d9b"
+    ]
+  },
   "trace": {
     "id": "mn_3c9e3d17bf",
     "area": "trust",
@@ -324,6 +380,14 @@
         "flatmates": 4,
         "trip": 3
       },
+      "in_complaints": [
+        9,
+        105
+      ],
+      "in_others": [
+        9,
+        176
+      ],
       "by_ower": 0,
       "top_place": 3
     },
@@ -393,6 +457,14 @@
         "unknown": 1,
         "trip": 1
       },
+      "in_complaints": [
+        1,
+        105
+      ],
+      "in_others": [
+        9,
+        176
+      ],
       "by_ower": 1,
       "top_place": 3
     },
@@ -609,6 +681,14 @@
         "event": 1,
         "flatmates": 1
       },
+      "in_complaints": [
+        37,
+        105
+      ],
+      "in_others": [
+        5,
+        176
+      ],
       "by_ower": 3,
       "top_place": 1
     },
@@ -744,6 +824,14 @@
         "colleagues": 1,
         "couple": 1
       },
+      "in_complaints": [
+        15,
+        105
+      ],
+      "in_others": [
+        36,
+        176
+      ],
       "by_ower": 8,
       "top_place": 21
     },
@@ -820,6 +908,14 @@
         "flatmates": 3,
         "couple": 2
       },
+      "in_complaints": [
+        6,
+        105
+      ],
+      "in_others": [
+        11,
+        176
+      ],
       "by_ower": 2,
       "top_place": 1
     },
@@ -972,6 +1068,14 @@
         "flatmates": 3,
         "trip": 1
       },
+      "in_complaints": [
+        4,
+        105
+      ],
+      "in_others": [
+        7,
+        176
+      ],
       "by_ower": 0,
       "top_place": 1
     },
@@ -1057,6 +1161,14 @@
         "friends_general": 1,
         "event": 1
       },
+      "in_complaints": [
+        7,
+        105
+      ],
+      "in_others": [
+        2,
+        176
+      ],
       "by_ower": 0,
       "top_place": 1
     },
@@ -1103,6 +1215,14 @@
       "groups": {
         "trip": 3
       },
+      "in_complaints": [
+        0,
+        105
+      ],
+      "in_others": [
+        3,
+        176
+      ],
       "by_ower": 0,
       "top_place": 1
     },
@@ -1165,6 +1285,14 @@
         "friends_general": 1,
         "trip": 1
       },
+      "in_complaints": [
+        8,
+        105
+      ],
+      "in_others": [
+        0,
+        176
+      ],
       "by_ower": 0,
       "top_place": 1
     },
@@ -1214,6 +1342,14 @@
         "unknown": 2,
         "friends_general": 1
       },
+      "in_complaints": [
+        4,
+        105
+      ],
+      "in_others": [
+        1,
+        176
+      ],
       "by_ower": 0,
       "top_place": 1
     },
@@ -1294,6 +1430,14 @@
         "friends_general": 1,
         "trip": 1
       },
+      "in_complaints": [
+        6,
+        105
+      ],
+      "in_others": [
+        3,
+        176
+      ],
       "by_ower": 0,
       "top_place": 1
     }

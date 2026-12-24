@@ -105,6 +105,27 @@ function Reason({ r, most }: { r: ScoreRow; most: number }) {
   );
 }
 
+/** The conclusion first: what we think the problem is, marked as proposed until the researcher approves it. */
+function MainProblem() {
+  const { meta } = useIndex();
+  const select = useSelect();
+  const p = meta.compare?.problem;
+  if (!p) return null;
+  return (
+    <section className="wrap pb-14 sm:pb-20">
+      <div className="card p-6 sm:p-10">
+        <h2 className="text-[17px] font-bold text-accent">The problem that matters most</h2>
+        <p className="display h3 mt-3 max-w-[34ch] sm:text-[30px]">{p.statement}</p>
+        <p className="mt-5 max-w-[68ch] text-[17px] text-ink-2">
+          <button type="button" className="link" onClick={() => select({ title: 'The problem that matters most', note: 'Overdue or refused money, where a friend doesn’t pay or it’s hard to ask.', ids: p.overdue_ids })}>{p.overdue_ids.length} of the {meta.compare!.overdue} overdue posts</button> are about this. {p.unknown}
+        </p>
+        <a href="#/opportunities" className="btn btn--primary mt-6">See why we chose it <ArrowRight size={18} aria-hidden /></a>
+        <p className="mt-5 text-[14px] text-muted">Drafted by AI from the evidence. {p.decided_by === 'researcher' ? 'The researcher read it and approved it.' : 'The researcher still needs to approve it.'}</p>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   const ix = useIndex();
   const select = useSelect();
@@ -167,6 +188,7 @@ export default function Home() {
         </dl>
       </section>
 
+      <MainProblem />
       <Unsettled />
 
       {steps.length > 0 && <section className="border-t border-line bg-surface py-14 sm:py-20">

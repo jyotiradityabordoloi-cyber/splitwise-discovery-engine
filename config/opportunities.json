@@ -2,6 +2,13 @@
   "version": "o1",
   "notes": "Opportunity areas, written as something people need, never as a feature. 'blockers', 'causes' and 'steps' say which two-AI-confirmed readings count as evidence. 'app' names the matching step in the separate group of app reviews. 'room' is what the brief allows: yes, limited or no. 'path' and 'proof' are our reasoning, not evidence. Proposed by Claude on 2026-12-25; the researcher decides.",
   "bars": {"linked_posts": 3, "linked_sources": 2, "hint_posts": 2, "common_posts": 30, "common_places": 10, "some_posts": 10},
+  "problem": {
+    "statement": "When friends share a cost, the person who paid can be left waiting, and may find it hard to ask for the money.",
+    "unknown": "We don’t know why the other person waits.",
+    "guess": "Some of them may not be sure the amount is right, so they leave it for later. No post shows this yet.",
+    "change_mind": "If people who owe money say they had simply forgotten, didn’t have the money or didn’t want to pay, our guess is wrong.",
+    "areas": ["avoid", "ask"], "runner_up": "trust", "decided_by": "researcher", "drafted_by": "Claude", "decided_on": "2026-12-25"
+  },
   "trace": {"id": "mn_3c9e3d17bf", "area": "trust", "cause": "doubt", "rejected": "as_google_pay_2b2b24f19e", "rejected_why": "It’s about someone borrowing money, not sharing a cost."},
   "opportunities": [
     {"id": "trust", "title": "See how the amount was worked out", "need": "People want to check what they owe without redoing the maths.",
