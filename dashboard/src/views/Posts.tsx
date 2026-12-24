@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { asList, fmt, SILENT, useIndex, type Post } from '../data';
 import { NotTagged } from '../components/Bits';
-import { Overall } from '../components/Overall';
 import { PostCard, platformPlural } from '../components/PostCard';
 
 const PAGE = 24;
@@ -94,8 +93,6 @@ export default function Posts({ query }: { query: URLSearchParams }) {
         </ul>
         <p className="mt-2">Google Pay, PhonePe and Paytm reviews almost never mention splitting a bill, so very few of them appear here.</p>
       </details>
-
-      <Overall />
 
       <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
         <form role="search" aria-label="Filter the posts" onSubmit={(e) => e.preventDefault()}

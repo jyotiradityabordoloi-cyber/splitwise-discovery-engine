@@ -184,9 +184,9 @@ export default function Opportunities() {
       <MainProblem o={o} />
       <Complaints areas={o.areas} />
 
-      <details className="mt-16 border-y border-line py-2">
-        <summary className="cursor-pointer py-3 text-[18px] font-bold">Does the order change if we count differently?</summary>
-        <p className="mt-2 max-w-[70ch] text-[17px] text-ink-2">Yes, so counting alone can’t choose. We chose the main problem by its link to overdue money, because that is our goal.</p>
+      <section className="mt-16">
+        <h2 className="display h2">Does the order change if we count differently?</h2>
+        <p className="mt-3 max-w-[70ch] text-[17px] text-ink-2">Yes, so counting alone can’t choose. We chose the main problem by its link to overdue money, because that is our goal.</p>
         <div className="card mt-6 overflow-x-auto p-2 sm:p-4">
           <table className="w-full min-w-[720px] text-left text-[15px]">
             <thead><tr className="border-b border-line-strong text-[14px] text-muted"><th className="px-3 py-2 font-medium">If you value</th><th className="px-3 py-2 font-medium">First</th><th className="px-3 py-2 font-medium">Second</th><th className="px-3 py-2 font-medium">Third</th></tr></thead>
@@ -203,7 +203,7 @@ export default function Opportunities() {
           We also redrew the posts 2,000 times, giving every source an equal say. “{trust.title}” was the most common in {pct(o.first_share.trust ?? 0)} of the draws, and “{avoid.title}” in {pct(o.first_share.avoid ?? 0)}.
           This shows how thin the data is. It can’t tell us how common these problems are among all Splitwise users.
         </p>
-      </details>
+      </section>
 
       <p className="mt-8 max-w-[80ch] text-[15px] text-muted">
         We can’t say how many percentage points any problem costs. That needs Splitwise’s own data. The researcher approved the main problem. The list of {o.areas.length} and the reasoning were proposed by AI and still need the researcher’s approval.

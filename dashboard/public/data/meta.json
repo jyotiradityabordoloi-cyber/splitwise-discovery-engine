@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T02:49:21",
+  "generated_at": "2026-12-25T02:54:02",
   "fake": false,
   "status": "tagged",
   "tagging": {
@@ -8466,6 +8466,12 @@
       "decision": "Made the site shorter and kept it to problems, not solutions",
       "why": "The researcher noticed that parts leaned towards a solution. No solution had been proposed, but labels such as \"Can we act?\" judged fixes, which belongs to a later stage. The opportunity areas now have problem names, and that measure is gone. Counts, labels and the approved main problem did not change",
       "evidence": "config/opportunities.json"
+    },
+    {
+      "date": "2026-12-25",
+      "decision": "Put the analysis back on the home page",
+      "why": "The shorter version had cut ratings, likes and complaints, the step-by-step view and the reasons, which the researcher wanted to keep. Only the wording about solutions stays out. No counts changed",
+      "evidence": "dashboard/src/views/Home.tsx"
     }
   ],
   "limitations": [
