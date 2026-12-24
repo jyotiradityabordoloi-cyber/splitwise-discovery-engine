@@ -1,0 +1,4548 @@
+{
+  "version": "d1",
+  "stuck": {
+    "as_splitkaro_057120385c": {
+      "step": "add",
+      "money": "not_said",
+      "quote": "Login otp not receiving."
+    },
+    "as_splitwise_5a0298051c": {
+      "step": "add",
+      "money": "not_paid",
+      "quote": "I can only add three expenses per day"
+    },
+    "as_splitwise_7d93787cd8": {
+      "step": "ask",
+      "money": "not_said",
+      "quote": "No option auto reminder"
+    },
+    "as_splitwise_09b2ba262a": {
+      "step": "who_to_pay",
+      "money": "not_said",
+      "quote": "payment Settle karme ka option thoda easy karo"
+    },
+    "as_splitwise_61d45597b2": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "Add direct payment feature."
+    },
+    "as_splitwise_b0506121c6": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "adds rate of interest on delay of payments"
+    },
+    "as_splitwise_87f9ad485c": {
+      "step": "ask",
+      "money": "not_said",
+      "quote": "Should have option for auto-remainder"
+    },
+    "as_splitwise_4037a3abc3": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "Wrong Calculation."
+    },
+    "as_splitwise_58e88a9741": {
+      "step": "ask",
+      "money": "not_paid",
+      "quote": "Need to show notification who hasn’t paid money"
+    },
+    "yt_ee7698a61c": {
+      "step": "split",
+      "money": "not_paid",
+      "quote": "If a flatmate is not using doodh then obviously she will not pay"
+    },
+    "yt_2b64ba7ca2": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "usne 1rs bhi nhi diya kabhi bhi"
+    },
+    "yt_c18e53368f": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "very few times paid bills"
+    },
+    "yt_e212c35e64": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "Ac wala point is correct though"
+    },
+    "yt_1443a7ac07": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "Per coffee bhi to pee h"
+    },
+    "yt_3106fb3018": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_9341a642a4": {
+      "step": "split",
+      "money": "not_paid",
+      "quote": "why will she split equally when she drank only water"
+    },
+    "yt_8819b06d88": {
+      "step": "pay",
+      "money": "paid_not_recorded",
+      "quote": "another 7500 ma friend ki amount credit avvaledu sir"
+    },
+    "yt_f0d41d951c": {
+      "step": "mark_paid",
+      "money": "paid_not_recorded",
+      "quote": "phone pe number pe 1000 ped kiya per wo split me chla gya"
+    },
+    "mn_b54ee3077b": {
+      "step": "mark_paid",
+      "money": "not_paid",
+      "quote": "currently only allows recording payment to settle"
+    },
+    "mn_4a4a69d6aa": {
+      "step": "who_to_pay",
+      "money": "not_said",
+      "quote": "persons to be paid change"
+    },
+    "mn_01117b0b19": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "showing owe balance of only 1 member"
+    },
+    "mn_3c9e3d17bf": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "there is no way to reconstruction of how this number was created"
+    },
+    "mn_8d1c6c7d6e": {
+      "step": "mark_paid",
+      "money": "not_paid",
+      "quote": "There's no way to tell the app that that one expense has been paid"
+    },
+    "mn_92aed3f99f": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "calculations aren't quite right"
+    },
+    "mn_840948c07f": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "some of the transactions didn't go through"
+    },
+    "mn_0385f907dc": {
+      "step": "who_to_pay",
+      "money": "not_said",
+      "quote": "problem to find some very basic information, like to whom I owe or who ows me."
+    },
+    "mn_5408feda08": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "mn_ae89597ff1": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "Please tell me how to manage this scenario?"
+    },
+    "mn_92ad2ff74b": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "hard to send money for a single expense"
+    },
+    "mn_9f92dab71c": {
+      "step": "add",
+      "money": "not_said",
+      "quote": "It's not possible to add income of a group."
+    },
+    "mn_760f4018c8": {
+      "step": "mark_paid",
+      "money": "not_said",
+      "quote": "settle up cant be done for individual bills within the group"
+    },
+    "mn_01a4b12e72": {
+      "step": "mark_paid",
+      "money": "not_said",
+      "quote": "expense was deleted without any comments on why the expense was unpaid"
+    },
+    "mn_b5ab17a9e7": {
+      "step": "mark_paid",
+      "money": "not_said",
+      "quote": "Could you please add an indicator on the expense list to the expense item to convey that the expense has been settled."
+    },
+    "mn_483753432b": {
+      "step": "mark_paid",
+      "money": "not_said",
+      "quote": "when someone sattle a ledger than second person should have the authority to approve it"
+    },
+    "mn_ec148d90c4": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "currently we can't settle it via the app."
+    },
+    "mn_dea04d4575": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "since there isn't a breakdown where your total is coming from"
+    },
+    "mn_58dc0a59d3": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "he should immediately get a popup to pay me the money."
+    },
+    "mn_98b4759371": {
+      "step": "who_to_pay",
+      "money": "not_said",
+      "quote": "if I owe someone it only gives the option for me to settle up"
+    },
+    "mn_ed6fab4b64": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "mn_f12d254063": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "mn_c7ce671c78": {
+      "step": "add",
+      "money": "not_said",
+      "quote": "Would love a way to enter expenses"
+    },
+    "mn_bfacff95f8": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "mn_7e798865b8": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "mn_7a1a336400": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "mn_3ec6165e9f": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "they wont even send their share"
+    },
+    "mn_518f39f109": {
+      "step": "ask",
+      "money": "not_paid",
+      "quote": "I feel awkward in reminding him"
+    },
+    "as_phonepe_54485790f6": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": ""
+    },
+    "as_splitkaro_8012100d0a": {
+      "step": "check_amount",
+      "money": "not_paid",
+      "quote": "allocates more money to pay back than needed"
+    },
+    "as_splitkaro_c714ea8fd5": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "never get to know what was the balance"
+    },
+    "as_splitkaro_693604bfcb": {
+      "step": "add",
+      "money": "not_said",
+      "quote": "asking to update 3 months expenses"
+    },
+    "as_splitwise_39efab7ab8": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "Calculate mistakes"
+    },
+    "as_splitwise_86bee7bd5b": {
+      "step": "who_to_pay",
+      "money": "not_said",
+      "quote": "making confusion in debts"
+    },
+    "as_splitwise_aaea6868d2": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "Error in calculation"
+    },
+    "as_splitwise_d8be939e7d": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "it does not do that and i have to call them"
+    },
+    "as_splitwise_56bd243aea": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "as_splitwise_cb09807401": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "adding payment gateway directly in the app"
+    },
+    "as_splitwise_63aab7eccd": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "miscalculates"
+    },
+    "as_splitwise_7d61c8c1fc": {
+      "step": "who_to_pay",
+      "money": "not_said",
+      "quote": "simplify debt"
+    },
+    "as_splitwise_8e802ca67f": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "Amount mismatch"
+    },
+    "as_splitwise_e204e6c227": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "doesn't incorprates paying app link"
+    },
+    "as_splitwise_8feb1f2162": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "It shows wrong amount of expenses owed to users"
+    },
+    "yt_bfc77be430": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "after he didn't twice"
+    },
+    "yt_3649826583": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "He paid no rent"
+    },
+    "yt_d211d70893": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "instead of splitting to going dutch"
+    },
+    "yt_38c752f220": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_9d1f9cc66a": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_76f1b4ee1c": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "agar koi bole bhi to nahi denge jitna khaya hai utna denge"
+    },
+    "yt_9f44e72814": {
+      "step": "add",
+      "money": "not_said",
+      "quote": "Mne 10 rupye 4 logo me split kiye to mere bhi 2.5 rupees kat gye"
+    },
+    "mn_f37612d3a5": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "showing the wrong amount that is owed."
+    },
+    "mn_d5dfb20453": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "me and the other guy ended up footing one third of the bill for the other person."
+    },
+    "mn_dfb2367249": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "takes multiple steps and many days for the payee to receive the funds"
+    },
+    "mn_cced15cddb": {
+      "step": "mark_paid",
+      "money": "paid_not_recorded",
+      "quote": "When we settle individually to friends, the group shows the same remaining balance"
+    },
+    "mn_941c610280": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "There's no big button that says \"pay\""
+    },
+    "mn_8c3185813b": {
+      "step": "mark_paid",
+      "money": "paid_not_recorded",
+      "quote": "it shows up in the summary as you owing the other person money."
+    },
+    "mn_4f2697479d": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "without the need to manually transfer money through our bank app"
+    },
+    "mn_e866bfcb99": {
+      "step": "add",
+      "money": "not_said",
+      "quote": "The app requires all participants in an expense to have an account"
+    },
+    "mn_167f7ba953": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "incorrectly showing the entire outstanding amount"
+    },
+    "mn_fb45d94094": {
+      "step": "mark_paid",
+      "money": "paid_not_recorded",
+      "quote": "Recording payments messes up all the calculations for some reason!"
+    },
+    "mn_2116dc13d1": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "very difficult to keep track of expenses"
+    },
+    "mn_70e7c4a5d4": {
+      "step": "mark_paid",
+      "money": "paid_recorded",
+      "quote": "The app doesn't let you pay on someone's behalf"
+    },
+    "mn_1d63813cdf": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "mn_7ff4650065": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "mn_d0bbfcc4d3": {
+      "step": "mark_paid",
+      "money": "not_said",
+      "quote": "mark individual expenses as paid"
+    },
+    "mn_6758f695c4": {
+      "step": "mark_paid",
+      "money": "paid_not_recorded",
+      "quote": "once it was paid it could be crossed off"
+    },
+    "mn_cc7a986cb3": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "mn_aed7fc9cdd": {
+      "step": "add",
+      "money": "not_said",
+      "quote": "can't add people easily"
+    },
+    "mn_b84ceb6632": {
+      "step": "who_to_pay",
+      "money": "not_said",
+      "quote": "settle the amounts within the app to cancel each other out"
+    },
+    "mn_a7edab2519": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "a page that would have a pay button"
+    },
+    "mn_9347776c90": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "difficult in that case to filter our shared expenditure"
+    },
+    "mn_01c45f72d7": {
+      "step": "add",
+      "money": "not_said",
+      "quote": "add credits"
+    },
+    "mn_15261fc935": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "group split function needs to be a bit smarter"
+    },
+    "mn_579b02e275": {
+      "step": "mark_paid",
+      "money": "not_said",
+      "quote": "payer updates that he's paid"
+    },
+    "mn_b02ab3827c": {
+      "step": "ask",
+      "money": "not_said",
+      "quote": "sending reminders"
+    },
+    "mn_7965477d7f": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "Google Pay integration for payment of debts"
+    },
+    "mn_74afdf1123": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "no option to settle via Google Pay / Phone Pe"
+    },
+    "mn_ff7e23478d": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "mn_239698134b": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "mn_94406cbb48": {
+      "step": "add",
+      "money": "not_said",
+      "quote": "It doesn't like double line items"
+    },
+    "mn_1e1119c321": {
+      "step": "none",
+      "money": "paid_recorded",
+      "quote": ""
+    },
+    "mn_84fa9daa3e": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "stops counting in one of my roommates and does not calculate him"
+    },
+    "mn_9c82f10335": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "havent paid me back in a while"
+    },
+    "mn_dbdb8f2a1e": {
+      "step": "ask",
+      "money": "not_said",
+      "quote": "uncomfortable to ask others to give their share"
+    },
+    "mn_4ca6fdbde1": {
+      "step": "ask",
+      "money": "not_paid",
+      "quote": "feel too awkward to ask them"
+    },
+    "mn_37eab2b98c": {
+      "step": "ask",
+      "money": "not_paid",
+      "quote": "Asking them the money right away doesn't feel right"
+    },
+    "as_phonepe_451a324d69": {
+      "step": "add",
+      "money": "not_said",
+      "quote": "add an option to log 'Advance' money collected"
+    },
+    "as_splitkaro_9dab554fdd": {
+      "step": "who_to_pay",
+      "money": "not_said",
+      "quote": "not be able to find how much money they will pay to you"
+    },
+    "as_splitkaro_7d4c5c3ae0": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "App not working crashing"
+    },
+    "as_splitkaro_a15654d7b0": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "Jhagde ho rahe hai app ki vajah"
+    },
+    "as_splitwise_66cac7f2d4": {
+      "step": "add",
+      "money": "not_said",
+      "quote": "expense record limits on the free tier"
+    },
+    "as_splitwise_a5efa4458d": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "as_splitwise_acd4cb4d71": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "as_splitwise_8f662aff33": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "Integrate payment module"
+    },
+    "as_splitwise_3a54d2ec13": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "Difference between total owes amount , expenses added"
+    },
+    "as_splitwise_d0b7c9cbf2": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "Wrong amount shown as your share"
+    },
+    "as_splitwise_6efb38ade9": {
+      "step": "add",
+      "money": "not_said",
+      "quote": "If all amounts are not entered here"
+    },
+    "as_splitwise_ed7e4849b7": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "Should have some payment mode to clear payments"
+    },
+    "as_splitwise_fab535d46d": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "Wrong calculation. Very difficult as it shows wrong details"
+    },
+    "as_splitwise_053d7677af": {
+      "step": "add",
+      "money": "not_said",
+      "quote": "add a feature of submitting advance"
+    },
+    "as_splitwise_ee65f07528": {
+      "step": "mark_paid",
+      "money": "paid_not_recorded",
+      "quote": "got settled automatically"
+    },
+    "as_splitwise_ce057e1acf": {
+      "step": "who_to_pay",
+      "money": "not_said",
+      "quote": "The app doesn’t show clearly the payee’s account"
+    },
+    "as_splitwise_e61b81d0ff": {
+      "step": "mark_paid",
+      "money": "paid_not_recorded",
+      "quote": "settled up is not showing up properly"
+    },
+    "yt_5258ceed9d": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "Why do you expect your flatmate to pay for the things you use?"
+    },
+    "yt_3e80380f11": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_3574c666b9": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "How do you split rent: equal or by room size?"
+    },
+    "yt_9f8e6cdc97": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_9bfd7f7170": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "cuz of this splitting habit"
+    },
+    "yt_0cc02621f7": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "this is justified way of splitting"
+    },
+    "yt_13297578e6": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "Yaar bill split ese hi hona chahiye"
+    },
+    "yt_1bf8be541b": {
+      "step": "mark_paid",
+      "money": "paid_not_recorded",
+      "quote": "hand cash echina valladi velladi paid ani phonepe split expense lo am cheyyali"
+    },
+    "mn_0584fee358": {
+      "step": "mark_paid",
+      "money": "not_said",
+      "quote": "mark specific items as settled"
+    },
+    "mn_659b2900f1": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "main page say \"balance\" but this is wrong"
+    },
+    "mn_fb49f02f1d": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "cannot get my payments in the timely manner"
+    },
+    "mn_955ce108f7": {
+      "step": "mark_paid",
+      "money": "not_said",
+      "quote": "mark them as paid"
+    },
+    "mn_f00594b622": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "numbers just weren't working out"
+    },
+    "mn_4c1f3607e4": {
+      "step": "mark_paid",
+      "money": "not_said",
+      "quote": "record payment for specific expenses"
+    },
+    "mn_60d163ff23": {
+      "step": "mark_paid",
+      "money": "not_said",
+      "quote": "lacks the option when someone Pays other friend partial amount"
+    },
+    "mn_f7c92f5b3e": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "person in the group is not part of an expense and that person is still calculated"
+    },
+    "mn_182e99baba": {
+      "step": "mark_paid",
+      "money": "not_said",
+      "quote": "Anyone can settleup even without the verification of other friend."
+    },
+    "mn_20c85dceda": {
+      "step": "mark_paid",
+      "money": "not_said",
+      "quote": "Paid and unpaid labeling."
+    },
+    "mn_5ca101f74c": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "can never review how the app split the expenses exactly"
+    },
+    "mn_72fda435a8": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "mn_8f642865d2": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "mn_7c1941a59e": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "mn_32db5b6dea": {
+      "step": "mark_paid",
+      "money": "not_said",
+      "quote": "settle up individual transactions"
+    },
+    "mn_2506b5e63a": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "mn_f98fd8c6bf": {
+      "step": "add",
+      "money": "not_said",
+      "quote": "input each grocery item individually"
+    },
+    "mn_095140ae42": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "by adjustment should allow to input someone paying less"
+    },
+    "mn_9c0af37039": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "save your standard split ratio"
+    },
+    "mn_36d443c6db": {
+      "step": "who_to_pay",
+      "money": "not_said",
+      "quote": "net it all out so that typically a person only settles with 1 or 2 others"
+    },
+    "mn_137b78a8d8": {
+      "step": "who_to_pay",
+      "money": "not_said",
+      "quote": "see who owes what"
+    },
+    "mn_0492e92174": {
+      "step": "mark_paid",
+      "money": "not_said",
+      "quote": "When someone marks a payment as paid"
+    },
+    "mn_3aa768f829": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "mn_d334eea2fa": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "show some random amount which is being owed/owe"
+    },
+    "mn_359e516a35": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "haven’t paid yet"
+    },
+    "mn_146fcf22ed": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "mn_05b8bd0edc": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "one dude paid his share back to me, rest didn’t"
+    }
+  },
+  "likes": {
+    "as_splitwise_5137a1726a": {
+      "likes": [
+        "easy",
+        "tracks"
+      ],
+      "quote": "Easy and effective to use and track"
+    },
+    "as_splitwise_7ba2a1d8cb": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Great App"
+    },
+    "as_splitwise_9e5859d5d0": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "Best for group outings. Highly suggestible for group trips"
+    },
+    "as_splitwise_fdcb60ef13": {
+      "likes": [
+        "tracks",
+        "trips",
+        "home"
+      ],
+      "quote": "Had been using for trips and even family expenses"
+    },
+    "as_splitwise_a0e30786c7": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "Include how much each members on a group spent"
+    },
+    "as_splitwise_19f8b5796d": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "Best aap for splitting expenses"
+    },
+    "as_splitwise_b95f1c22d3": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Its a Phenomenal app"
+    },
+    "as_splitwise_f99deacfa9": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "It is very transparent and hassle free"
+    },
+    "as_splitwise_ebb418bd12": {
+      "likes": [
+        "easy",
+        "tracks"
+      ],
+      "quote": "Best app to split made my life easier"
+    },
+    "as_splitwise_e3c6e347fb": {
+      "likes": [
+        "easy",
+        "tracks",
+        "trips"
+      ],
+      "quote": "How easy it is now to record expenses when we travel with friends"
+    },
+    "as_splitwise_fc322a49e7": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "Best app to manage group expansion"
+    },
+    "as_splitwise_ede5cd0291": {
+      "likes": [
+        "easy",
+        "tracks"
+      ],
+      "quote": "Makes expense tracking easy. Nice and easy way to track and split expenses"
+    },
+    "as_splitwise_655275037c": {
+      "likes": [
+        "easy",
+        "tracks"
+      ],
+      "quote": "Very simple to use and very helpful during group expenses"
+    },
+    "as_splitwise_a14b6dca47": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "Great help due to this app to manage trip"
+    },
+    "as_splitwise_ec45baf409": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "Wonderful app for tracking expenses"
+    },
+    "as_splitwise_40000b92d2": {
+      "likes": [
+        "easy",
+        "tracks",
+        "trips"
+      ],
+      "quote": "Easy to use. It made our trip sorted tracking bills"
+    },
+    "as_splitwise_a4dc4a5e3a": {
+      "likes": [
+        "trips",
+        "less_awkward"
+      ],
+      "quote": "app helped us to split all the expenditure equally and that didn’t create any mess"
+    },
+    "as_splitwise_a6dc3b534e": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "It’s a great app for management of the group bills"
+    },
+    "as_splitwise_94e4963b3a": {
+      "likes": [
+        "easy",
+        "does_maths",
+        "trips"
+      ],
+      "quote": "everything was calculated automatically — very easy and accurate"
+    },
+    "as_splitwise_29b39c92ab": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "Very easy to use and free of cost"
+    },
+    "as_splitwise_7c43aa2a1a": {
+      "likes": [
+        "none"
+      ],
+      "quote": "One of the most helpful app out there"
+    },
+    "as_splitwise_c8aaa3570d": {
+      "likes": [
+        "none"
+      ],
+      "quote": "App is great to use"
+    },
+    "as_splitwise_b6dda2a687": {
+      "likes": [
+        "tracks",
+        "trips"
+      ],
+      "quote": "Must have app for planning group trips, amazing for simplifying payments management"
+    },
+    "as_splitwise_740021bc8c": {
+      "likes": [
+        "none"
+      ],
+      "quote": "This is a good app"
+    },
+    "as_splitwise_65bde44d11": {
+      "likes": [
+        "none"
+      ],
+      "quote": "i found your app"
+    },
+    "as_splitwise_4fba2f9553": {
+      "likes": [
+        "tracks",
+        "trips"
+      ],
+      "quote": "Must have app for trips. Good app for tracking expenses"
+    },
+    "as_splitwise_93856b81fa": {
+      "likes": [
+        "tracks",
+        "settles"
+      ],
+      "quote": "Nice app for group expenses, tracking & settlement"
+    },
+    "as_splitwise_03aac75217": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "recommend for managing expenses between people"
+    },
+    "as_splitwise_d31eef2208": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "Easy Simple and Very useful"
+    },
+    "as_splitwise_f29bfdd92f": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Such a handy app!"
+    },
+    "as_splitwise_1c3006f0ad": {
+      "likes": [
+        "easy",
+        "does_maths"
+      ],
+      "quote": "solves the division of money into multiple people so so so easy"
+    },
+    "as_splitwise_3d1feb70cb": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Nice app very helpful"
+    },
+    "as_splitwise_f1c7df1681": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "Very good app while travelling with friends"
+    },
+    "as_splitwise_6b872b9016": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Very thoughtfully done"
+    },
+    "as_splitwise_2dae6c0d0a": {
+      "likes": [
+        "trips",
+        "home"
+      ],
+      "quote": "Amazing app for Mess/Group travel"
+    },
+    "as_splitwise_394ebc79be": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Amazing app"
+    },
+    "as_splitwise_2320ac09f3": {
+      "likes": [
+        "none"
+      ],
+      "quote": "very nice"
+    },
+    "as_splitwise_60711b4395": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "makes life so easy on many levels"
+    },
+    "as_splitwise_e936d92ae9": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "Trip Expenses"
+    },
+    "as_splitwise_fc0b074d4a": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "Nice app to manage expenses"
+    },
+    "as_splitwise_7ce79da38b": {
+      "likes": [
+        "tracks",
+        "easy"
+      ],
+      "quote": "easy to use"
+    },
+    "as_splitwise_280b6a422f": {
+      "likes": [
+        "none"
+      ],
+      "quote": "The best app to use for expenses with everyone you know"
+    },
+    "as_splitwise_b0506121c6": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_157631218e": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "people tend to trip once or twice in year"
+    },
+    "as_splitwise_b7100f121a": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "The perfect app to handle all splitting expenses."
+    },
+    "as_splitwise_73b771cbb7": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "Its super easy to use and very efficient too"
+    },
+    "as_splitwise_72f141a29c": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_c5b423ba30": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "Very nice app to manage expenses between friends."
+    },
+    "as_splitwise_a080b14873": {
+      "likes": [
+        "none"
+      ],
+      "quote": "I paid for an app I love this app"
+    },
+    "as_splitwise_43eb794526": {
+      "likes": [
+        "tracks",
+        "trips"
+      ],
+      "quote": "when we travel or spend in a group"
+    },
+    "as_splitwise_e9927f4cd8": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "It is functional as well as aesthetically done"
+    },
+    "as_splitwise_5f85da4481": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_44ccfac3c7": {
+      "likes": [
+        "easy",
+        "tracks"
+      ],
+      "quote": "Easy and simple to use"
+    },
+    "as_splitwise_8083f808fe": {
+      "likes": [
+        "none"
+      ],
+      "quote": "This is very good application"
+    },
+    "as_splitwise_87f9ad485c": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_fc26970632": {
+      "likes": [
+        "tracks",
+        "trips"
+      ],
+      "quote": "recording expenses on a trip with friends"
+    },
+    "as_splitwise_16fbd35082": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Very nice app"
+    },
+    "as_splitwise_83f566ef5a": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "easy to use App even for a novice"
+    },
+    "as_splitwise_da05a08a11": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "Life saver app for managing money with friends"
+    },
+    "as_splitwise_04963a5611": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Great software"
+    },
+    "as_splitwise_58e88a9741": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_4a9402ba2c": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "User can easily understand the app."
+    },
+    "as_splitwise_8235e92f74": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "This app is really useful"
+    },
+    "as_splitwise_7e928ed60a": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "Using the app makes it easy"
+    },
+    "as_splitwise_ad812dab51": {
+      "likes": [
+        "trips",
+        "tracks",
+        "less_awkward"
+      ],
+      "quote": "It will definitely increase your bonding with friends"
+    },
+    "as_splitwise_cc5e549b9c": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "now this app has made life easier"
+    },
+    "as_splitwise_4d8a16e217": {
+      "likes": [
+        "tracks",
+        "trips",
+        "easy"
+      ],
+      "quote": "An easy way of updating and maintaining all the costs"
+    },
+    "as_splitwise_4a1e85bab2": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "awesome app to track your money"
+    },
+    "as_splitwise_c7829eb73d": {
+      "likes": [
+        "none"
+      ],
+      "quote": "It’s good"
+    },
+    "as_splitwise_09c4a8ad34": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Very very useful !!"
+    },
+    "as_splitwise_21ef95459b": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "Better app to track your expenses..!!"
+    },
+    "as_splitwise_01cedbd6a9": {
+      "likes": [
+        "easy",
+        "tracks"
+      ],
+      "quote": "Easy to use and works great"
+    },
+    "as_splitwise_15f8e11409": {
+      "likes": [
+        "home"
+      ],
+      "quote": "good app for the bachelors who are staying in a flat or PG"
+    },
+    "as_splitwise_6c92e0c627": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "Of great help tracking finances between peers"
+    },
+    "mn_ca94d41236": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_bc61f1e758": {
+      "likes": [
+        "trips",
+        "tracks"
+      ],
+      "quote": "traveling with friends! we used a free trial of the pro version and it was a great way to keep track of everything."
+    },
+    "mn_630cc275e3": {
+      "likes": [
+        "tracks",
+        "trips",
+        "home"
+      ],
+      "quote": "Splitwise is great for tracking shared expenses"
+    },
+    "mn_958aff4c9c": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "The app is really helpful in managing group expenses and one-to-one expense records."
+    },
+    "mn_410e5f0850": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "When I open any person's account with whom I have split money"
+    },
+    "mn_4c52b3fe2f": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_e10e27fb8f": {
+      "likes": [
+        "easy",
+        "settles",
+        "less_awkward"
+      ],
+      "quote": "easy to split & settle with out Money quarrel"
+    },
+    "mn_ffcdc3a509": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_7a2e5d8e66": {
+      "likes": [
+        "home",
+        "easy"
+      ],
+      "quote": "The app is great for people living with roommates and have to split expenses. Easy to list expense"
+    },
+    "mn_e773ab6abb": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "Very helpful for trips."
+    },
+    "mn_ccb696e43a": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Very helpful tool"
+    },
+    "mn_a2256b1362": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "cant keep track of our shared stuff for nuts"
+    },
+    "mn_760f4018c8": {
+      "likes": [
+        "home",
+        "tracks",
+        "less_awkward"
+      ],
+      "quote": "keeping track of rent and bills with my roomates and also to remind me what people owe me"
+    },
+    "mn_cf49a81a5b": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Good app"
+    },
+    "mn_60e4fb7e6a": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "I was planning for a group trip"
+    },
+    "mn_6ab90beaa7": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Great app"
+    },
+    "mn_57489bb966": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Overall the app is perfect and good."
+    },
+    "mn_9ae59b6fc1": {
+      "likes": [
+        "none"
+      ],
+      "quote": "really worth it."
+    },
+    "mn_01a4b12e72": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "splitting and recording expenses."
+    },
+    "mn_b5ab17a9e7": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Love the app"
+    },
+    "mn_0fdb194569": {
+      "likes": [
+        "home"
+      ],
+      "quote": "many families just load a bunch of expenses per week"
+    },
+    "mn_483753432b": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Application is really good"
+    },
+    "mn_ec148d90c4": {
+      "likes": [
+        "does_maths"
+      ],
+      "quote": "The app is very useful for expense calculation."
+    },
+    "mn_92c5188d53": {
+      "likes": [
+        "home",
+        "trips",
+        "does_maths"
+      ],
+      "quote": "Works perfect for my household as well as for trips or nights out."
+    },
+    "mn_b88b300486": {
+      "likes": [
+        "none"
+      ],
+      "quote": "its an awesome app."
+    },
+    "mn_dea04d4575": {
+      "likes": [
+        "trips",
+        "home"
+      ],
+      "quote": "Great for occasional group expenses. It gets confusing when there are ALOT of group expenses split (for example, splitting costs with roommates on an apartment"
+    },
+    "mn_f8043d0a5c": {
+      "likes": [
+        "home",
+        "easy"
+      ],
+      "quote": "Very good to control and review the couple expenses, it's an easy way to be in control"
+    },
+    "mn_93978007a1": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "huge dependency with your app for budgeting."
+    },
+    "mn_58dc0a59d3": {
+      "likes": [
+        "none"
+      ],
+      "quote": "App is good"
+    },
+    "mn_867ef6ea70": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Almost perfect"
+    },
+    "mn_631142edac": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Great app"
+    },
+    "mn_62ae0661f3": {
+      "likes": [
+        "trips",
+        "home"
+      ],
+      "quote": "cost shares a lot of things like group travel, rent or mortgage expenses, split bills"
+    },
+    "mn_7d390a5fe6": {
+      "likes": [
+        "trips",
+        "easy",
+        "does_maths"
+      ],
+      "quote": "this app makes travel with friends SO MUCH EASIER! Simple to add expenses, and Splitwise automatically calculates everyone's totals"
+    },
+    "mn_476257d17f": {
+      "likes": [
+        "tracks",
+        "home"
+      ],
+      "quote": "Amazing app for splitting costs and tracking money for groups and flatmates"
+    },
+    "mn_98b4759371": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_eeb914e0bc": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "It is so simple to manage your expenses."
+    },
+    "mn_0234099e0e": {
+      "likes": [
+        "does_maths",
+        "easy"
+      ],
+      "quote": "how the money was divided and we didn't have any troubles at all. easy to navigate"
+    },
+    "mn_2f6426be97": {
+      "likes": [
+        "less_awkward"
+      ],
+      "quote": "has made splitting money painless."
+    },
+    "mn_a5259e904e": {
+      "likes": [
+        "trips",
+        "easy"
+      ],
+      "quote": "This is an awesome app for splitting trip costs with friends. The pro feature of receipt scanning and itemization makes my life so much easier."
+    },
+    "mn_2974916740": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "Great app, easy to use"
+    },
+    "mn_03edf8a1a3": {
+      "likes": [
+        "none"
+      ],
+      "quote": "best app for splitting expenses"
+    },
+    "mn_8bd4b1b5ad": {
+      "likes": [
+        "tracks",
+        "trips",
+        "less_awkward"
+      ],
+      "quote": "Keeping track of expenses in a group or on a trip has become absolutely hassle free."
+    },
+    "mn_0157a95e34": {
+      "likes": [
+        "trips",
+        "easy"
+      ],
+      "quote": "I dont need to worry about my expenses, spending in group & trip. It is very easy to use"
+    },
+    "mn_ed6fab4b64": {
+      "likes": [
+        "home",
+        "tracks"
+      ],
+      "quote": "My house mates and I use this on a regular basis to keep track of our relative spending. We always know who owes what"
+    },
+    "mn_f12d254063": {
+      "likes": [
+        "none"
+      ],
+      "quote": "It was fun"
+    },
+    "mn_7378651b44": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "keep track of expenses to splitting bills with friends."
+    },
+    "mn_080a8cac1f": {
+      "likes": [
+        "does_maths",
+        "tracks"
+      ],
+      "quote": "solves a lot of money division problems."
+    },
+    "mn_4ff6475d4a": {
+      "likes": [
+        "tracks",
+        "less_awkward"
+      ],
+      "quote": "Best expenses tracking application out there."
+    },
+    "mn_c7ce671c78": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "Great when traveling with friends"
+    },
+    "mn_abe48ce81c": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_45eb99887d": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "Very easy to operate"
+    },
+    "mn_c58a81829a": {
+      "likes": [
+        "home",
+        "tracks",
+        "does_maths"
+      ],
+      "quote": "Simplify group debts"
+    },
+    "mn_bcfb025b31": {
+      "likes": [
+        "home",
+        "settles"
+      ],
+      "quote": "make sure everyone gets their money"
+    },
+    "mn_f1e85df1ba": {
+      "likes": [
+        "home",
+        "easy",
+        "tracks"
+      ],
+      "quote": "It made our expense maintenance so much easy and accurate."
+    },
+    "mn_25fb39ff54": {
+      "likes": [
+        "does_maths",
+        "easy"
+      ],
+      "quote": "Splitwise has saved my life!!"
+    },
+    "mn_bfacff95f8": {
+      "likes": [
+        "settles"
+      ],
+      "quote": "adjusting it later on was really a messy thing."
+    },
+    "mn_7e798865b8": {
+      "likes": [
+        "trips",
+        "easy",
+        "settles"
+      ],
+      "quote": "At the end it's easy to work out who owes what and settle up."
+    },
+    "mn_7a1a336400": {
+      "likes": [
+        "trips",
+        "tracks"
+      ],
+      "quote": "keep track of the trip expenses"
+    },
+    "mn_8abc8998a6": {
+      "likes": [
+        "tracks",
+        "home"
+      ],
+      "quote": "track expenses with my friends as well as to track expenses of my house building contractor."
+    },
+    "mn_1037f59ee9": {
+      "likes": [
+        "trips",
+        "easy"
+      ],
+      "quote": "It's very easy to use"
+    },
+    "mn_ed628d34ef": {
+      "likes": [
+        "tracks",
+        "trips",
+        "home"
+      ],
+      "quote": "Best app out there for keeping track of the amount spent."
+    },
+    "mn_4c71730892": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "Makes life much easier"
+    },
+    "mn_ca23c03288": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_8764a6188b": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_2eea71b615": {
+      "likes": [
+        "trips",
+        "settles",
+        "less_awkward"
+      ],
+      "quote": "freed up from the tensions that can occur at the 'settling up' stage."
+    },
+    "mn_d268a031ce": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "make it light weight and simple"
+    },
+    "mn_969a6ce8c2": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "saves a lot of time"
+    },
+    "mn_ec0e07fd53": {
+      "likes": [
+        "tracks",
+        "less_awkward"
+      ],
+      "quote": "And no confusion among friends."
+    },
+    "as_splitwise_278a8f2625": {
+      "likes": [
+        "easy",
+        "tracks"
+      ],
+      "quote": "It’s easy to use, add friends and record transactions"
+    },
+    "as_splitwise_75cfcd571e": {
+      "likes": [
+        "home",
+        "none"
+      ],
+      "quote": "Must have app for bachelors"
+    },
+    "as_splitwise_1c3eb468aa": {
+      "likes": [
+        "tracks",
+        "trips",
+        "does_maths",
+        "easy"
+      ],
+      "quote": "The user interface is extremely easy and does job for your at runtime."
+    },
+    "as_splitwise_98293bfc11": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_830b34fdb0": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "help me to split expenses with my group"
+    },
+    "as_splitwise_0069dfe232": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "Very convenient and hassle free"
+    },
+    "as_splitwise_7243a85fbb": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Excellent app"
+    },
+    "as_splitwise_39efab7ab8": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_f1c7289910": {
+      "likes": [
+        "tracks",
+        "home"
+      ],
+      "quote": "Very good app to track and split bills within family members."
+    },
+    "as_splitwise_32a31cc86b": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Great tool."
+    },
+    "as_splitwise_bf2ac3f7e2": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Very good"
+    },
+    "as_splitwise_5a1b98e8cd": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Dark Mode is great."
+    },
+    "as_splitwise_fac1d58ac6": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "Help keeps tab of expenses and costs effectively"
+    },
+    "as_splitwise_aec680bf77": {
+      "likes": [
+        "trips",
+        "home"
+      ],
+      "quote": "Good for trip goers with friends or relatives"
+    },
+    "as_splitwise_bb2e7dde0d": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_88eebcf9e9": {
+      "likes": [
+        "easy",
+        "tracks"
+      ],
+      "quote": "Easy to use App."
+    },
+    "as_splitwise_f3aa7648a4": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_1447820768": {
+      "likes": [
+        "does_maths",
+        "trips"
+      ],
+      "quote": "Best tool to divide expenses for any trip"
+    },
+    "as_splitwise_a945aebdf4": {
+      "likes": [
+        "easy",
+        "none"
+      ],
+      "quote": "easy to use"
+    },
+    "as_splitwise_56bd243aea": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_960b8b96d6": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_6d4704c627": {
+      "likes": [
+        "does_maths",
+        "easy"
+      ],
+      "quote": "Like it legit makes life so much easier."
+    },
+    "as_splitwise_cb09807401": {
+      "likes": [
+        "settles"
+      ],
+      "quote": "settlement"
+    },
+    "as_splitwise_14c38d1c7a": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "It makes easy"
+    },
+    "as_splitwise_22672da3b5": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "Good for travel."
+    },
+    "as_splitwise_6f30ee24df": {
+      "likes": [
+        "trips",
+        "settles"
+      ],
+      "quote": "Essential for trips with friends."
+    },
+    "as_splitwise_f0a0401025": {
+      "likes": [
+        "does_maths",
+        "easy"
+      ],
+      "quote": "simplify lot of calculations"
+    },
+    "as_splitwise_3349a71287": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "Very useful tool to track expenses."
+    },
+    "as_splitwise_c3259991e3": {
+      "likes": [
+        "easy",
+        "home"
+      ],
+      "quote": "Makes shared finances so much easier to manage."
+    },
+    "as_splitwise_411e75931d": {
+      "likes": [
+        "trips",
+        "tracks"
+      ],
+      "quote": "Easy to check how much we spent on a trip"
+    },
+    "as_splitwise_90bab9babe": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_ddaf844f9d": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Best for friend circle"
+    },
+    "as_splitwise_c97fcf84f0": {
+      "likes": [
+        "home"
+      ],
+      "quote": "Great for friends and sharing"
+    },
+    "as_splitwise_5b9b044b3f": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_da0d6214c4": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "Handy app for people on regular travel trips"
+    },
+    "as_splitwise_e910283bfe": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_bb857af1fa": {
+      "likes": [
+        "does_maths"
+      ],
+      "quote": "helps me to split money fast"
+    },
+    "as_splitwise_e5a117d332": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "lot of thing makes easy & simplified"
+    },
+    "as_splitwise_8307daf7a5": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "when you go on trip it helps a lot"
+    },
+    "as_splitwise_ba57354190": {
+      "likes": [
+        "trips",
+        "tracks"
+      ],
+      "quote": "Best for travellers. Everything is accounted"
+    },
+    "as_splitwise_d9f5f2c916": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "Easiest money management app"
+    },
+    "as_splitwise_ef16a6aaac": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_7d61c8c1fc": {
+      "likes": [
+        "does_maths"
+      ],
+      "quote": "split wise can simplify debt"
+    },
+    "as_splitwise_2e63d6c085": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Smooth and useful product"
+    },
+    "as_splitwise_cf99f46023": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "use Splitwise primarily for short-term group travel"
+    },
+    "as_splitwise_a26e4056d0": {
+      "likes": [
+        "tracks",
+        "easy"
+      ],
+      "quote": "Easy to manage money."
+    },
+    "as_splitwise_4d65490012": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_cd6ca0094b": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "easy to use interface"
+    },
+    "as_splitwise_39dce1c395": {
+      "likes": [
+        "settles"
+      ],
+      "quote": "best app to remind friends"
+    },
+    "as_splitwise_383b55739f": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_61c21a15ee": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_23de61e75d": {
+      "likes": [
+        "trips",
+        "tracks",
+        "easy"
+      ],
+      "quote": "useful app for trip. Very easy to use app for tracking expenses"
+    },
+    "as_splitwise_cebbc89cfb": {
+      "likes": [
+        "easy",
+        "tracks",
+        "trips"
+      ],
+      "quote": "Easy to use. Good for keep tracking of expenses during a trip"
+    },
+    "as_splitwise_12b72437bf": {
+      "likes": [
+        "easy",
+        "trips",
+        "settles",
+        "does_maths"
+      ],
+      "quote": "easy, clutter free, must have for a group travel with instant settlement."
+    },
+    "as_splitwise_3b88326299": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_5899e1a94a": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "This money managing thing"
+    },
+    "as_splitwise_053aab12a9": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_8b5dadf090": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "We can easily make necessary changes"
+    },
+    "as_splitwise_961c70b0a5": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "convenient to split your grouo expenses"
+    },
+    "as_splitwise_dad532740e": {
+      "likes": [
+        "home"
+      ],
+      "quote": "Very Good for bachelors"
+    },
+    "as_splitwise_69796f3fca": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "keep track of all sharing expenses"
+    },
+    "as_splitwise_d26bdfcadc": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Best app for split"
+    },
+    "as_splitwise_1d87ee2d45": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Nice app for split"
+    },
+    "as_splitwise_b9251908c4": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "Easy to use"
+    },
+    "as_splitwise_847a155979": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_9bf5933bae": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_9faf75121e": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Excellent app"
+    },
+    "as_splitwise_83d1b1783e": {
+      "likes": [
+        "settles",
+        "trips"
+      ],
+      "quote": "Solves a lot of post trip problems!"
+    },
+    "as_splitwise_e2ce77e8ba": {
+      "likes": [
+        "does_maths"
+      ],
+      "quote": "Simplify feature is the best"
+    },
+    "as_splitwise_287e208f79": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "keep all my debts upto date"
+    },
+    "as_splitwise_b64f136b5d": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Splitwise makes it SplitEasy"
+    },
+    "as_splitwise_6dd3c07e60": {
+      "likes": [
+        "none"
+      ],
+      "quote": "very easily working for anyone life"
+    },
+    "as_splitwise_91565eebc2": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Useful application"
+    },
+    "as_splitwise_1d4eb097ea": {
+      "likes": [
+        "does_maths"
+      ],
+      "quote": "Best algorithm used for the bill/payment splitting"
+    },
+    "as_splitwise_200bd3aa48": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Very helpful and accurate"
+    },
+    "as_splitwise_7cff1ec746": {
+      "likes": [
+        "trips",
+        "tracks"
+      ],
+      "quote": "calculate expenses on Trips"
+    },
+    "as_splitwise_52ae5dd997": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "helps manage expenses among a group"
+    },
+    "mn_9af405255c": {
+      "likes": [
+        "none"
+      ],
+      "quote": "the app works fine"
+    },
+    "mn_9b72fa2fe8": {
+      "likes": [
+        "none"
+      ],
+      "quote": "very useful app"
+    },
+    "mn_21831bb64e": {
+      "likes": [
+        "home",
+        "less_awkward",
+        "easy",
+        "trips",
+        "tracks"
+      ],
+      "quote": "No more confusion about who paid what."
+    },
+    "mn_538093a790": {
+      "likes": [
+        "none"
+      ],
+      "quote": "This is a great app"
+    },
+    "mn_2c5ac70e2a": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Almost perfect"
+    },
+    "mn_d0bbfcc4d3": {
+      "likes": [
+        "home",
+        "tracks"
+      ],
+      "quote": "managing our expenses"
+    },
+    "mn_d0c6168833": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_6758f695c4": {
+      "likes": [
+        "home",
+        "tracks"
+      ],
+      "quote": "keeping track of expenses between my girlfriend and I"
+    },
+    "mn_cc7a986cb3": {
+      "likes": [
+        "trips",
+        "easy"
+      ],
+      "quote": "made a trip with 20 people super easy"
+    },
+    "mn_1f1b6718fe": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_aed7fc9cdd": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "simple to use"
+    },
+    "mn_bcac0f9170": {
+      "likes": [
+        "none"
+      ],
+      "quote": "The app is great"
+    },
+    "mn_222a8f51bf": {
+      "likes": [
+        "none"
+      ],
+      "quote": "feature rich"
+    },
+    "mn_de72db6abf": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "Used this app on multiple holidays"
+    },
+    "mn_e9ddbc0aaf": {
+      "likes": [
+        "none"
+      ],
+      "quote": "It's a really good app"
+    },
+    "mn_2dc33e38ff": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Great app"
+    },
+    "mn_d8494edbd8": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "trips with friends"
+    },
+    "mn_d1de0356da": {
+      "likes": [
+        "none"
+      ],
+      "quote": "app is extremely good"
+    },
+    "mn_0ddf1253e3": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "inputting expenses and automatic categorization is great"
+    },
+    "mn_cfca2e5d7d": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "vacation abroad, the app works well and save a lot of headaches."
+    },
+    "mn_2d37d88ff7": {
+      "likes": [
+        "tracks",
+        "easy"
+      ],
+      "quote": "makes it really clear to each member of the group whom owes whom."
+    },
+    "mn_b84ceb6632": {
+      "likes": [
+        "none"
+      ],
+      "quote": "I love this app."
+    },
+    "mn_a7edab2519": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Very useful app and works without issues"
+    },
+    "mn_9347776c90": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "able to see all the individual expenses"
+    },
+    "mn_09172c58e6": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Great app and does it what's supposed to do flawlessly."
+    },
+    "mn_97d354e167": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Great App!"
+    },
+    "mn_01c45f72d7": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Nice app"
+    },
+    "mn_719488b9c5": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Seems sufficient in most capacities."
+    },
+    "mn_15261fc935": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "really useful to track expenses between friends."
+    },
+    "mn_4a2b5ce678": {
+      "likes": [
+        "none"
+      ],
+      "quote": "I like the app"
+    },
+    "mn_f945322cac": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Very useful app."
+    },
+    "mn_579b02e275": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Otherwise great app."
+    },
+    "mn_1b6eee40f8": {
+      "likes": [
+        "easy",
+        "settles",
+        "trips"
+      ],
+      "quote": "The Splitwise app makes the payment records easier and payment options like: settling up, easier too."
+    },
+    "mn_d7b892cff3": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "really great app for splitting expenses on trips or nights out."
+    },
+    "mn_c1cd387615": {
+      "likes": [
+        "easy",
+        "home"
+      ],
+      "quote": "it makes your life so easy for groups."
+    },
+    "mn_266f6c5f2f": {
+      "likes": [
+        "home",
+        "trips"
+      ],
+      "quote": "All round great app, works great for all sorts of group splits, including trips and utilities."
+    },
+    "mn_ada3f8f161": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "One of the best and easiest to use apps ever."
+    },
+    "mn_07baae97ba": {
+      "likes": [
+        "easy",
+        "home"
+      ],
+      "quote": "So easy to split food bills, apartment expenses, party splits etc"
+    },
+    "mn_b02ab3827c": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Really a great way to manage expenses amongst others."
+    },
+    "mn_9fcdf8ea2c": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "The best app to track all your shared expenses!"
+    },
+    "mn_4566ea1bba": {
+      "likes": [
+        "home",
+        "tracks"
+      ],
+      "quote": "It's so helpful to keep track of debts and who pays what."
+    },
+    "mn_c22573ad45": {
+      "likes": [
+        "home",
+        "trips"
+      ],
+      "quote": "saved me so much time and headaches btwn my friends and family calculating the splits of dinners, mortgage, trips etc."
+    },
+    "mn_c14637ca6e": {
+      "likes": [
+        "easy",
+        "home"
+      ],
+      "quote": "Makes paying for things between my partner and I so much easier."
+    },
+    "mn_7965477d7f": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "This has made a complex mess very simple and organized."
+    },
+    "mn_74afdf1123": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Its a great app."
+    },
+    "mn_8acd5b9442": {
+      "likes": [
+        "does_maths"
+      ],
+      "quote": "best app which helps in calculating and splitting the expenses made in group."
+    },
+    "mn_57c60cb177": {
+      "likes": [
+        "home",
+        "trips"
+      ],
+      "quote": "this app is very useful when traveling out with friends or if you're sharing a room"
+    },
+    "mn_ff7e23478d": {
+      "likes": [
+        "easy",
+        "settles",
+        "trips"
+      ],
+      "quote": "I really like how it minimizes the number of checks/payments you have to make to settle up."
+    },
+    "mn_9044bc7fa6": {
+      "likes": [
+        "none"
+      ],
+      "quote": "The best app for splits"
+    },
+    "mn_239698134b": {
+      "likes": [
+        "easy",
+        "home",
+        "trips"
+      ],
+      "quote": "i use it very often to travel with friends and to share house expenses. the app is great and very easy to use!"
+    },
+    "mn_4304c7aa95": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Wonderful app."
+    },
+    "mn_0bf2977401": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Wonderful app."
+    },
+    "mn_eb95e664ee": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "It's the most well designed, intuitive and helpful application I have come across."
+    },
+    "mn_7f32532a4e": {
+      "likes": [
+        "none"
+      ],
+      "quote": "It would be great if there was the ability to add guests"
+    },
+    "mn_9df2375586": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Sweet and useful."
+    },
+    "mn_fa3faa3ab7": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Great app!"
+    },
+    "mn_42f4713cd6": {
+      "likes": [
+        "easy",
+        "trips"
+      ],
+      "quote": "This was the best app we had for our trip. It is so easy to split spends"
+    },
+    "mn_28ae4f8341": {
+      "likes": [
+        "does_maths",
+        "home"
+      ],
+      "quote": "Then it automatically calculates everything in the most efficient way."
+    },
+    "mn_94406cbb48": {
+      "likes": [
+        "easy",
+        "home",
+        "tracks"
+      ],
+      "quote": "this is the easiest way of keeping track of who got what when for how much."
+    },
+    "mn_1e1119c321": {
+      "likes": [
+        "easy",
+        "home",
+        "tracks"
+      ],
+      "quote": "it's very easy to keep tabs on who owes who what."
+    },
+    "mn_52f56b8708": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "This app just made things a lot easier for me."
+    },
+    "mn_e02d85af03": {
+      "likes": [
+        "tracks",
+        "does_maths",
+        "trips",
+        "easy"
+      ],
+      "quote": "very easy to use for all of us"
+    },
+    "mn_e74db29e7a": {
+      "likes": [
+        "does_maths",
+        "easy"
+      ],
+      "quote": "easily with only a click of a button"
+    },
+    "mn_226f51853f": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_20ce421df7": {
+      "likes": [
+        "home",
+        "trips",
+        "easy"
+      ],
+      "quote": "It makes life so much easier"
+    },
+    "mn_e2379d174a": {
+      "likes": [
+        "tracks",
+        "home"
+      ],
+      "quote": "tou share bills and other expenses with"
+    },
+    "mn_84fa9daa3e": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_63eb4fa0f8": {
+      "likes": [
+        "trips",
+        "home",
+        "tracks",
+        "does_maths",
+        "easy"
+      ],
+      "quote": "easy to understand for the average smartphone owner"
+    },
+    "as_splitwise_6aafe4a7cc": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "Loved the travel version"
+    },
+    "as_splitwise_92bb89ee1b": {
+      "likes": [
+        "easy",
+        "tracks"
+      ],
+      "quote": "very easy to use and understand"
+    },
+    "as_splitwise_a54879e634": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_96f6c0b533": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "Good to track group expenses"
+    },
+    "as_splitwise_feed446f9b": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_3ade900d16": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "Aap is so cool to use"
+    },
+    "as_splitwise_a216792bf6": {
+      "likes": [
+        "less_awkward"
+      ],
+      "quote": "this app helps prevent many of those"
+    },
+    "as_splitwise_e9be6fb925": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "easy to use interface"
+    },
+    "as_splitwise_66cac7f2d4": {
+      "likes": [
+        "home"
+      ],
+      "quote": "bachelors who live in a shared apartment"
+    },
+    "as_splitwise_870b3d71a7": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "Best app for travelling expenses between groups"
+    },
+    "as_splitwise_2c63b1a681": {
+      "likes": [
+        "tracks",
+        "does_maths"
+      ],
+      "quote": "keep track of expenses and to split bill"
+    },
+    "as_splitwise_a5efa4458d": {
+      "likes": [
+        "trips",
+        "easy",
+        "tracks"
+      ],
+      "quote": "easy to maintain expenses with clarity"
+    },
+    "as_splitwise_db4b2cc904": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_0578cbc770": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_5e8e52d777": {
+      "likes": [
+        "tracks",
+        "home"
+      ],
+      "quote": "staple at our shared living arrangements"
+    },
+    "as_splitwise_b2351b5b4a": {
+      "likes": [
+        "trips",
+        "home",
+        "tracks"
+      ],
+      "quote": "managing expenses in group trips, travels & flatmates"
+    },
+    "as_splitwise_acd4cb4d71": {
+      "likes": [
+        "trips",
+        "tracks",
+        "settles"
+      ],
+      "quote": "straightforward to settle the accounts between all of us"
+    },
+    "as_splitwise_165399ca70": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_160643ba7e": {
+      "likes": [
+        "does_maths"
+      ],
+      "quote": "Good tool to spilt spending"
+    },
+    "as_splitwise_33b0f9d5f0": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_19a52d0909": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "App is good and easy"
+    },
+    "as_splitwise_8f662aff33": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_d0b5cfd531": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "It’s very useful in travelling"
+    },
+    "as_splitwise_3b2dbc02d9": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_6af2e69de0": {
+      "likes": [
+        "tracks",
+        "easy"
+      ],
+      "quote": "Its soo easy to use"
+    },
+    "as_splitwise_ede6020a22": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_028feac2d9": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_26908f17b6": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_2be91341c3": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "Great app for managing trip expenses"
+    },
+    "as_splitwise_83d24ab2e4": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "Nice simplified experience"
+    },
+    "as_splitwise_600093c176": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "It is so easy to use!"
+    },
+    "as_splitwise_629e02dc49": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_e47eef58f4": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_e6f8b9932f": {
+      "likes": [
+        "easy",
+        "does_maths"
+      ],
+      "quote": "Extremely powerful yet simple to use and shows the breakup"
+    },
+    "as_splitwise_0dc7c8bac3": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "interface is user friendly"
+    },
+    "as_splitwise_2473666b83": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Very Nice app"
+    },
+    "as_splitwise_1f328c8314": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "little time it takes overall a good"
+    },
+    "as_splitwise_b15c2d229f": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "help us manage our expenses more effectively"
+    },
+    "as_splitwise_d5c5ee459e": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "Most useful app for trips with friends"
+    },
+    "as_splitwise_564eeb62aa": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Excellent app to use for your financial assistance"
+    },
+    "as_splitwise_d1774bce2e": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "Convenient, easy to use and no-nonsense app"
+    },
+    "as_splitwise_fb2c492e02": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "Maintain proper records of the expenses"
+    },
+    "as_splitwise_b14574415f": {
+      "likes": [
+        "easy",
+        "trips",
+        "tracks"
+      ],
+      "quote": "very easy to use for trips and to make a note of expenses"
+    },
+    "as_splitwise_851f359004": {
+      "likes": [
+        "easy",
+        "tracks"
+      ],
+      "quote": "It’s very user-friendly, and it helps me organize expenses clearly and transparently"
+    },
+    "as_splitwise_4f403ca826": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "track and monitor expenses between friends and family"
+    },
+    "as_splitwise_1ebe85b3d2": {
+      "likes": [
+        "trips",
+        "settles"
+      ],
+      "quote": "easy peasy for settling down our accounts amongst us"
+    },
+    "as_splitwise_422745741e": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_053d7677af": {
+      "likes": [
+        "none"
+      ],
+      "quote": "The app is really good"
+    },
+    "as_splitwise_058884c249": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "Best aap for trips"
+    },
+    "as_splitwise_f53fad5950": {
+      "likes": [
+        "easy",
+        "tracks"
+      ],
+      "quote": "It very easy to use and it helps to manage the finances effectively"
+    },
+    "as_splitwise_1aceed9253": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Very useful"
+    },
+    "as_splitwise_8893d73b20": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_cec089e2d8": {
+      "likes": [
+        "easy",
+        "settles",
+        "less_awkward"
+      ],
+      "quote": "Makes life easy and settle upon accounts very quickly without misunderstanding"
+    },
+    "as_splitwise_530a56c711": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_292bf1d891": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Excellent app"
+    },
+    "as_splitwise_623d867b6e": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_7d387b74f0": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Very help full"
+    },
+    "as_splitwise_7170b4197b": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "App is so good to manage bills between people."
+    },
+    "as_splitwise_c6a8763cfa": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "The best app to manage your share of the expense"
+    },
+    "as_splitwise_ce057e1acf": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "as_splitwise_f4655e45ad": {
+      "likes": [
+        "less_awkward"
+      ],
+      "quote": "not making money come in between friendship"
+    },
+    "mn_65f9d0ee18": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "Totally dependent on it!"
+    },
+    "mn_99edd19f0f": {
+      "likes": [
+        "trips",
+        "home"
+      ],
+      "quote": "use this app with family to split day by day expenses and with friends to split travel expenses"
+    },
+    "mn_94f9cfe1c7": {
+      "likes": [
+        "none"
+      ],
+      "quote": "nothing beats splitwise!"
+    },
+    "mn_578be60433": {
+      "likes": [
+        "none"
+      ],
+      "quote": "App is great"
+    },
+    "mn_80cb074a41": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Awesome and very well thought app"
+    },
+    "mn_add7dd4cc6": {
+      "likes": [
+        "none"
+      ],
+      "quote": "its a fantastic app"
+    },
+    "mn_441c8867e6": {
+      "likes": [
+        "none"
+      ],
+      "quote": "made our life simpler"
+    },
+    "mn_20c85dceda": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Great app"
+    },
+    "mn_024677aef0": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Nice i like supporting developers with apps"
+    },
+    "mn_da74954801": {
+      "likes": [
+        "settles"
+      ],
+      "quote": "I can see I owe people and they owe me"
+    },
+    "mn_a1ba7371d0": {
+      "likes": [
+        "tracks",
+        "trips"
+      ],
+      "quote": "go-to app for tracking any kind of ongoing shared expenses (travel and dining especially)"
+    },
+    "mn_5ca101f74c": {
+      "likes": [
+        "tracks",
+        "settles"
+      ],
+      "quote": "You can see what you need to pay or what you get"
+    },
+    "mn_a504314064": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Got the most use out of this than almost all my other apps."
+    },
+    "mn_4df88813f0": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "I have always used splitwise for managing finances with friends"
+    },
+    "mn_72fda435a8": {
+      "likes": [
+        "does_maths",
+        "tracks"
+      ],
+      "quote": "rest of the settling is done"
+    },
+    "mn_8f642865d2": {
+      "likes": [
+        "tracks",
+        "less_awkward"
+      ],
+      "quote": "there is no more need to remembering what i owe"
+    },
+    "mn_7c1941a59e": {
+      "likes": [
+        "easy",
+        "settles"
+      ],
+      "quote": "Settling the expenses was never so easy."
+    },
+    "mn_32db5b6dea": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_9010e9877b": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_cbb65862ff": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_2506b5e63a": {
+      "likes": [
+        "home"
+      ],
+      "quote": "house expenses"
+    },
+    "mn_663bdaa665": {
+      "likes": [
+        "none"
+      ],
+      "quote": "The app has a nice 'free'-mode functionality"
+    },
+    "mn_f98fd8c6bf": {
+      "likes": [
+        "home"
+      ],
+      "quote": "split grocery expenses as room mates"
+    },
+    "mn_095140ae42": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_355c1ff71e": {
+      "likes": [
+        "does_maths"
+      ],
+      "quote": "does better in splitting the amount the way it does."
+    },
+    "mn_acb7c97f3b": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_9c0af37039": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Great app!"
+    },
+    "mn_6d54a5c3b0": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Decent experience"
+    },
+    "mn_19bf8d7298": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_36d443c6db": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_d115dc1373": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "pretty good for many kinds of situations where we split money among friends."
+    },
+    "mn_137b78a8d8": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "see who owes what"
+    },
+    "mn_0492e92174": {
+      "likes": [
+        "none"
+      ],
+      "quote": "I really like Splitwise and find it very useful."
+    },
+    "mn_ffded291f8": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_36a0444335": {
+      "likes": [
+        "trips",
+        "easy"
+      ],
+      "quote": "easy share no need for collecting cash from each members"
+    },
+    "mn_d742272812": {
+      "likes": [
+        "home",
+        "trips",
+        "tracks"
+      ],
+      "quote": "Great for tracking roommate expenses!"
+    },
+    "mn_6cc3a64dbf": {
+      "likes": [
+        "trips"
+      ],
+      "quote": "very useful for holidays etc."
+    },
+    "mn_3aa768f829": {
+      "likes": [
+        "trips",
+        "settles"
+      ],
+      "quote": "mostly on trips where I'm splitting costs with a friend."
+    },
+    "mn_7480eeba56": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Highly recommended."
+    },
+    "mn_cb4d327771": {
+      "likes": [
+        "none"
+      ],
+      "quote": "App is wonderful"
+    },
+    "mn_d334eea2fa": {
+      "likes": [
+        "none"
+      ],
+      "quote": "This app is simply awesome"
+    },
+    "mn_20b1dcd86c": {
+      "likes": [
+        "none"
+      ],
+      "quote": "It's very useful and productive."
+    },
+    "mn_c8bed3e3e0": {
+      "likes": [
+        "tracks",
+        "does_maths"
+      ],
+      "quote": "Awesome app for tallying/splitting group expenses."
+    },
+    "mn_9f273c3718": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Great app"
+    },
+    "mn_78a227e7a4": {
+      "likes": [
+        "home"
+      ],
+      "quote": "splitting costs with my roommate"
+    },
+    "mn_21cee37577": {
+      "likes": [
+        "none"
+      ],
+      "quote": "An excellent app."
+    },
+    "mn_9bc16c64b9": {
+      "likes": [
+        "none"
+      ],
+      "quote": "App is really usefull for day to day expenses."
+    },
+    "mn_1f293d5ada": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Greatest apps ever."
+    },
+    "mn_7a2140f3c5": {
+      "likes": [
+        "none"
+      ],
+      "quote": "Each and every feature in this app are awesome"
+    },
+    "mn_7197b16a8e": {
+      "likes": [
+        "tracks"
+      ],
+      "quote": "Great app for tracking group expenses."
+    },
+    "mn_65a587ca63": {
+      "likes": [
+        "home",
+        "trips"
+      ],
+      "quote": "shares an apartment or going to a shared trip with friends."
+    },
+    "mn_c7a9273e58": {
+      "likes": [
+        "settles",
+        "less_awkward",
+        "home"
+      ],
+      "quote": "It claims you can pay people. & get paiiiid! Can confirm. It does. Easily."
+    },
+    "mn_2349ea6c50": {
+      "likes": [
+        "easy",
+        "trips"
+      ],
+      "quote": "Easy to use"
+    },
+    "mn_9812522868": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_63533c7c02": {
+      "likes": [
+        "trips",
+        "home"
+      ],
+      "quote": "house expenses, trip"
+    },
+    "mn_885e8a032a": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "Convenient and easy to use"
+    },
+    "mn_4a0ab4602e": {
+      "likes": [
+        "easy",
+        "does_maths"
+      ],
+      "quote": "very handy and convenient to use"
+    },
+    "mn_6f619e69aa": {
+      "likes": [
+        "less_awkward",
+        "settles"
+      ],
+      "quote": "clear dues immediately"
+    },
+    "mn_ab77bb86c6": {
+      "likes": [
+        "trips",
+        "home",
+        "tracks"
+      ],
+      "quote": "keep track of groceries and house supplies"
+    },
+    "mn_94fa83d143": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_131903fcda": {
+      "likes": [
+        "tracks",
+        "home",
+        "trips",
+        "less_awkward",
+        "settles"
+      ],
+      "quote": "No more awkward, \"who's turn is it to pay the bill\""
+    },
+    "mn_23292f5123": {
+      "likes": [
+        "tracks",
+        "settles",
+        "easy"
+      ],
+      "quote": "easily keep track and minimize the total transactions needed to settle up"
+    },
+    "mn_f232cc34bc": {
+      "likes": [
+        "none"
+      ],
+      "quote": ""
+    },
+    "mn_14fc421e4f": {
+      "likes": [
+        "tracks",
+        "home",
+        "easy",
+        "does_maths"
+      ],
+      "quote": "does the math for you"
+    },
+    "mn_99b881e86e": {
+      "likes": [
+        "home",
+        "easy",
+        "does_maths"
+      ],
+      "quote": "splitting the taxes and discounts"
+    },
+    "mn_67a4a20ec2": {
+      "likes": [
+        "home",
+        "easy"
+      ],
+      "quote": "Helps to manage monthly expenses"
+    },
+    "mn_2791cbdcb0": {
+      "likes": [
+        "easy"
+      ],
+      "quote": "Extremely simple and self intuitive"
+    },
+    "mn_6bf4fc1519": {
+      "likes": [
+        "less_awkward",
+        "settles",
+        "tracks"
+      ],
+      "quote": "It takes the stress out of who owes what and makes settling up simple"
+    }
+  },
+  "beliefs": {
+    "doubt": {
+      "support": [
+        {
+          "id": "mn_dea04d4575",
+          "quote": "so you have to blindly trust the math and send the money."
+        },
+        {
+          "id": "mn_3c9e3d17bf",
+          "quote": "there is no way to reconstruction of how this number was created, you just need to trust the number"
+        }
+      ],
+      "against": [
+        {
+          "id": "mn_5ca101f74c",
+          "quote": "However, so far it was always correct"
+        }
+      ],
+      "other_reasons": [
+        "People feel awkward or uncomfortable asking friends for money.",
+        "People simply forget to pay amidst busy daily routines.",
+        "The app lacks direct, in-app payment methods to settle instantly."
+      ],
+      "ask_people": "When you delayed paying a shared expense, was it because you doubted the app's calculation, or simply because you forgot or felt awkward?"
+    },
+    "one_bill": {
+      "support": [
+        {
+          "id": "mn_d0bbfcc4d3",
+          "quote": "one essential feature that's missing is the ability to mark individual expenses as paid."
+        },
+        {
+          "id": "mn_6758f695c4",
+          "quote": "if I could select an item specifically to pay, and once it was paid it could be crossed off."
+        },
+        {
+          "id": "mn_955ce108f7",
+          "quote": "I want to be able to pay individual expenses, mark them as paid, not mark the entire balance as paid."
+        }
+      ],
+      "against": [
+        {
+          "id": "mn_8d1c6c7d6e",
+          "quote": "They don't have an option to settle individual expenses within a group, so the total amount owed becomes useless"
+        }
+      ],
+      "other_reasons": [
+        "Friends avoid paying or forget to send their shares.",
+        "Calculations and currency conversions can be buggy.",
+        "In-app payment integrations are sometimes missing or broken."
+      ],
+      "ask_people": "Did you fail to settle up because you couldn't mark one specific bill as paid, or because you were waiting on someone to send the money?"
+    },
+    "forget": {
+      "support": [
+        {
+          "id": "mn_359e516a35",
+          "quote": "Friends forgot to pay me back"
+        }
+      ],
+      "against": [
+        {
+          "id": "mn_518f39f109",
+          "quote": "my friend has started not paying me his share and I don't like to remind him again and again"
+        },
+        {
+          "id": "mn_3ec6165e9f",
+          "quote": "Some pretend to take their purse out to pay Some just like look away when they bill arrives"
+        }
+      ],
+      "other_reasons": [
+        "People intentionally avoid paying their share to save money.",
+        "People feel too awkward or uncomfortable to bring up money.",
+        "The process of transferring money back and forth is inconvenient."
+      ],
+      "ask_people": "When you delayed paying your friend back, was it because you genuinely forgot, or were you intentionally putting it off?"
+    },
+    "unrecorded": {
+      "support": [],
+      "against": [
+        {
+          "id": "yt_8819b06d88",
+          "quote": "another 7500 ma friend ki amount credit avvaledu sir"
+        },
+        {
+          "id": "mn_dfb2367249",
+          "quote": "it takes multiple steps and many days for the payee to receive the funds"
+        }
+      ],
+      "other_reasons": [
+        "App calculation bugs or data loss.",
+        "People forgetting or avoiding payment.",
+        "Difficulty navigating payment features."
+      ],
+      "ask_people": "Did you actually transfer the money outside the app, or did the payment simply fail to process?"
+    },
+    "awkward": {
+      "support": [
+        {
+          "id": "mn_518f39f109",
+          "quote": "I feel awkward in reminding him to pay his share for the food."
+        },
+        {
+          "id": "mn_359e516a35",
+          "quote": "Or remind them again? (I feel a bit awkward about that)."
+        }
+      ],
+      "against": [
+        {
+          "id": "mn_4ca6fdbde1",
+          "quote": "I guess we should never feel shy to ask our money back"
+        }
+      ],
+      "other_reasons": [
+        "Friends genuinely forget to pay after getting busy or returning home.",
+        "People intentionally avoid paying by getting distracted or walking away.",
+        "Some individuals expect others to cover expenses for them."
+      ],
+      "ask_people": "Do you avoid asking for money back because it feels awkward, or is there another reason?"
+    },
+    "price": {
+      "support": [
+        {
+          "id": "as_splitwise_5a0298051c",
+          "quote": "I can only add three expenses per day"
+        },
+        {
+          "id": "mn_0584fee358",
+          "quote": "They added a daily limit to how many expenses you can add."
+        }
+      ],
+      "against": [
+        {
+          "id": "mn_05b8bd0edc",
+          "quote": "one of the girl asked me to pay the bill and they said they would pay their contribution back to me. But then only one dude paid his share back to me, rest didn't"
+        },
+        {
+          "id": "mn_359e516a35",
+          "quote": "Once they were booked and I sent the tickets to them, they didn’t offer to pay me the amount they owed."
+        }
+      ],
+      "other_reasons": [
+        "People feel awkward about asking friends for money.",
+        "Friends simply forget to pay their share after outings.",
+        "Disagreements over calculations and lack of transparency cause delays."
+      ],
+      "ask_people": "Did you delay paying your friend back because of daily transaction limits and pricing, or simply because you forgot or felt awkward about the amount?"
+    }
+  },
+  "stance": {
+    "as_splitkaro_057120385c": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_5a0298051c": {
+      "backs": [
+        {
+          "belief": "price",
+          "quote": "I can only add three expenses per day"
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_7d93787cd8": {
+      "backs": [
+        {
+          "belief": "forget",
+          "quote": "No option auto reminder atleast once in a month"
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_09b2ba262a": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_61d45597b2": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_b0506121c6": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_87f9ad485c": {
+      "backs": [
+        {
+          "belief": "forget",
+          "quote": "Should have option for auto-remainder for settup"
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_4037a3abc3": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "Wrong Calculation"
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_58e88a9741": {
+      "backs": [
+        {
+          "belief": "forget",
+          "quote": "Need to show notification who hasn’t paid money"
+        }
+      ],
+      "against": []
+    },
+    "yt_ee7698a61c": {
+      "backs": [],
+      "against": []
+    },
+    "yt_2b64ba7ca2": {
+      "backs": [],
+      "against": []
+    },
+    "yt_c18e53368f": {
+      "backs": [],
+      "against": []
+    },
+    "yt_e212c35e64": {
+      "backs": [],
+      "against": []
+    },
+    "yt_1443a7ac07": {
+      "backs": [],
+      "against": []
+    },
+    "yt_3106fb3018": {
+      "backs": [],
+      "against": []
+    },
+    "yt_9341a642a4": {
+      "backs": [],
+      "against": []
+    },
+    "yt_8819b06d88": {
+      "backs": [
+        {
+          "belief": "unrecorded",
+          "quote": "another 7500 ma friend ki amount credit avvaledu"
+        }
+      ],
+      "against": []
+    },
+    "yt_f0d41d951c": {
+      "backs": [
+        {
+          "belief": "unrecorded",
+          "quote": "per wo split me chla gya hai"
+        }
+      ],
+      "against": []
+    },
+    "mn_b54ee3077b": {
+      "backs": [],
+      "against": []
+    },
+    "mn_4a4a69d6aa": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "Decimal fractions are off"
+        }
+      ],
+      "against": []
+    },
+    "mn_01117b0b19": {
+      "backs": [],
+      "against": []
+    },
+    "mn_3c9e3d17bf": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "you just need to trust the number, what for me is a no-go"
+        }
+      ],
+      "against": []
+    },
+    "mn_8d1c6c7d6e": {
+      "backs": [
+        {
+          "belief": "one_bill",
+          "quote": "They don't have an option to settle individual expenses within a group"
+        }
+      ],
+      "against": []
+    },
+    "mn_92aed3f99f": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "Somehow the calculations aren't quite right."
+        }
+      ],
+      "against": []
+    },
+    "mn_840948c07f": {
+      "backs": [],
+      "against": []
+    },
+    "mn_0385f907dc": {
+      "backs": [],
+      "against": []
+    },
+    "mn_5408feda08": {
+      "backs": [],
+      "against": []
+    },
+    "mn_ae89597ff1": {
+      "backs": [
+        {
+          "belief": "price",
+          "quote": "Also the Pro version is forbiddingly pricey."
+        }
+      ],
+      "against": []
+    },
+    "mn_92ad2ff74b": {
+      "backs": [
+        {
+          "belief": "one_bill",
+          "quote": "it's hard to send money for a single expense."
+        }
+      ],
+      "against": []
+    },
+    "mn_9f92dab71c": {
+      "backs": [],
+      "against": []
+    },
+    "mn_760f4018c8": {
+      "backs": [
+        {
+          "belief": "awkward",
+          "quote": "so I do not have deal with that akward conversation with friends"
+        },
+        {
+          "belief": "one_bill",
+          "quote": "the settle up cant be done for individual bills"
+        }
+      ],
+      "against": []
+    },
+    "mn_01a4b12e72": {
+      "backs": [],
+      "against": []
+    },
+    "mn_b5ab17a9e7": {
+      "backs": [],
+      "against": []
+    },
+    "mn_483753432b": {
+      "backs": [],
+      "against": []
+    },
+    "mn_ec148d90c4": {
+      "backs": [],
+      "against": []
+    },
+    "mn_dea04d4575": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "So you have to blindly trust the math and send the money."
+        }
+      ],
+      "against": []
+    },
+    "mn_58dc0a59d3": {
+      "backs": [
+        {
+          "belief": "forget",
+          "quote": "Also there should be notification to repay the money every 2 hrs"
+        }
+      ],
+      "against": []
+    },
+    "mn_98b4759371": {
+      "backs": [],
+      "against": []
+    },
+    "mn_ed6fab4b64": {
+      "backs": [],
+      "against": []
+    },
+    "mn_f12d254063": {
+      "backs": [],
+      "against": []
+    },
+    "mn_c7ce671c78": {
+      "backs": [],
+      "against": []
+    },
+    "mn_bfacff95f8": {
+      "backs": [],
+      "against": []
+    },
+    "mn_7e798865b8": {
+      "backs": [],
+      "against": []
+    },
+    "mn_7a1a336400": {
+      "backs": [],
+      "against": []
+    },
+    "mn_3ec6165e9f": {
+      "backs": [
+        {
+          "belief": "awkward",
+          "quote": "Some just dont ask for bill because if they do the waiter brings it directly to them"
+        }
+      ],
+      "against": []
+    },
+    "mn_518f39f109": {
+      "backs": [
+        {
+          "belief": "forget",
+          "quote": "Friend forgets to pay his share of our outings"
+        },
+        {
+          "belief": "awkward",
+          "quote": "I feel awkward in reminding him to pay his share for the food."
+        }
+      ],
+      "against": []
+    },
+    "as_phonepe_54485790f6": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitkaro_8012100d0a": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "Every single time I have to pay off a split instead of making my life easier I have to manually take multiple screenshots to prove that I owe far less than this stupid app states"
+        }
+      ],
+      "against": []
+    },
+    "as_splitkaro_c714ea8fd5": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "you’ll never get to know what was the balance you owe or what others owe you"
+        }
+      ],
+      "against": []
+    },
+    "as_splitkaro_693604bfcb": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_39efab7ab8": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "Calculate mistakes. 203.3+203.3+125=531.6 but i get total 534.99"
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_86bee7bd5b": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "Debts confusion. It’s really making confusion in debts or other settlements"
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_aaea6868d2": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "Error in calculation. It show i have to pay 2700 but when I calculate it comes 2300 rs"
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_d8be939e7d": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_56bd243aea": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_cb09807401": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_63aab7eccd": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "This app miscalculates"
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_7d61c8c1fc": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_8e802ca67f": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "Amount mismatch very big gap approx 12000"
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_e204e6c227": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_8feb1f2162": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "It shows wrong amount of expenses owed to users"
+        }
+      ],
+      "against": []
+    },
+    "yt_bfc77be430": {
+      "backs": [
+        {
+          "belief": "awkward",
+          "quote": "We always choose to send our share and not run after others to ask for our own money."
+        }
+      ],
+      "against": []
+    },
+    "yt_3649826583": {
+      "backs": [],
+      "against": []
+    },
+    "yt_d211d70893": {
+      "backs": [],
+      "against": []
+    },
+    "yt_38c752f220": {
+      "backs": [],
+      "against": []
+    },
+    "yt_9d1f9cc66a": {
+      "backs": [],
+      "against": []
+    },
+    "yt_76f1b4ee1c": {
+      "backs": [],
+      "against": []
+    },
+    "yt_9f44e72814": {
+      "backs": [],
+      "against": []
+    },
+    "mn_f37612d3a5": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "showing the wrong amount that is owed."
+        }
+      ],
+      "against": []
+    },
+    "mn_d5dfb20453": {
+      "backs": [],
+      "against": []
+    },
+    "mn_dfb2367249": {
+      "backs": [
+        {
+          "belief": "price",
+          "quote": "there is a weekly limit for \"withdrawal\" of funds"
+        }
+      ],
+      "against": []
+    },
+    "mn_cced15cddb": {
+      "backs": [],
+      "against": []
+    },
+    "mn_941c610280": {
+      "backs": [],
+      "against": []
+    },
+    "mn_8c3185813b": {
+      "backs": [
+        {
+          "belief": "one_bill",
+          "quote": "It would be great if we could check off payments for individual items rather than settling whole amounts"
+        }
+      ],
+      "against": []
+    },
+    "mn_4f2697479d": {
+      "backs": [],
+      "against": []
+    },
+    "mn_e866bfcb99": {
+      "backs": [],
+      "against": []
+    },
+    "mn_167f7ba953": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "the app is incorrectly showing the entire outstanding amount"
+        }
+      ],
+      "against": []
+    },
+    "mn_fb45d94094": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "it shows I owe one of the group members when all of the payments were made by me"
+        }
+      ],
+      "against": []
+    },
+    "mn_2116dc13d1": {
+      "backs": [],
+      "against": []
+    },
+    "mn_70e7c4a5d4": {
+      "backs": [],
+      "against": []
+    },
+    "mn_1d63813cdf": {
+      "backs": [],
+      "against": []
+    },
+    "mn_7ff4650065": {
+      "backs": [],
+      "against": []
+    },
+    "mn_d0bbfcc4d3": {
+      "backs": [
+        {
+          "belief": "one_bill",
+          "quote": "mark individual expenses as paid"
+        }
+      ],
+      "against": []
+    },
+    "mn_6758f695c4": {
+      "backs": [
+        {
+          "belief": "one_bill",
+          "quote": "select an item specifically to pay, and once it was paid it could be crossed off"
+        }
+      ],
+      "against": []
+    },
+    "mn_cc7a986cb3": {
+      "backs": [],
+      "against": []
+    },
+    "mn_aed7fc9cdd": {
+      "backs": [],
+      "against": []
+    },
+    "mn_b84ceb6632": {
+      "backs": [],
+      "against": []
+    },
+    "mn_a7edab2519": {
+      "backs": [],
+      "against": []
+    },
+    "mn_9347776c90": {
+      "backs": [],
+      "against": []
+    },
+    "mn_01c45f72d7": {
+      "backs": [],
+      "against": []
+    },
+    "mn_15261fc935": {
+      "backs": [],
+      "against": []
+    },
+    "mn_579b02e275": {
+      "backs": [],
+      "against": []
+    },
+    "mn_b02ab3827c": {
+      "backs": [
+        {
+          "belief": "forget",
+          "quote": "sending reminders through created groups also, so that, we don't have to look for sending reminders one to one"
+        }
+      ],
+      "against": []
+    },
+    "mn_7965477d7f": {
+      "backs": [],
+      "against": []
+    },
+    "mn_74afdf1123": {
+      "backs": [],
+      "against": []
+    },
+    "mn_ff7e23478d": {
+      "backs": [],
+      "against": []
+    },
+    "mn_239698134b": {
+      "backs": [],
+      "against": []
+    },
+    "mn_94406cbb48": {
+      "backs": [],
+      "against": []
+    },
+    "mn_1e1119c321": {
+      "backs": [],
+      "against": []
+    },
+    "mn_84fa9daa3e": {
+      "backs": [],
+      "against": []
+    },
+    "mn_9c82f10335": {
+      "backs": [
+        {
+          "belief": "forget",
+          "quote": "I have tried sending nudges through Spltiwise app and email reminders but no luck."
+        }
+      ],
+      "against": []
+    },
+    "mn_dbdb8f2a1e": {
+      "backs": [
+        {
+          "belief": "awkward",
+          "quote": "i find it uncomfortable to ask others to give their share"
+        }
+      ],
+      "against": []
+    },
+    "mn_4ca6fdbde1": {
+      "backs": [
+        {
+          "belief": "awkward",
+          "quote": "I feel too awkward to ask them as well"
+        }
+      ],
+      "against": []
+    },
+    "mn_37eab2b98c": {
+      "backs": [
+        {
+          "belief": "awkward",
+          "quote": "Asking them the money right away doesn't feel right"
+        }
+      ],
+      "against": []
+    },
+    "as_phonepe_451a324d69": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitkaro_9dab554fdd": {
+      "backs": [
+        {
+          "belief": "one_bill",
+          "quote": "You cant delete or settle the amount."
+        }
+      ],
+      "against": []
+    },
+    "as_splitkaro_7d4c5c3ae0": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitkaro_a15654d7b0": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_66cac7f2d4": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_a5efa4458d": {
+      "backs": [
+        {
+          "belief": "awkward",
+          "quote": "you did not even ask for the money because everything is recorded"
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_acd4cb4d71": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_8f662aff33": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_3a54d2ec13": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "Difference between total owes amount , expenses added."
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_d0b7c9cbf2": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "Wrong amount shown as your share."
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_6efb38ade9": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_ed7e4849b7": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_fab535d46d": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "Wrong calculation. Very difficult as it shows wrong details and its calculation"
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_053d7677af": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_ee65f07528": {
+      "backs": [
+        {
+          "belief": "one_bill",
+          "quote": "Bills for entire month has gone wrong and has got settled automatically."
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_ce057e1acf": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_e61b81d0ff": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "Bad experience as the settled up is not showing up properly"
+        }
+      ],
+      "against": []
+    },
+    "yt_5258ceed9d": {
+      "backs": [],
+      "against": []
+    },
+    "yt_3e80380f11": {
+      "backs": [],
+      "against": []
+    },
+    "yt_3574c666b9": {
+      "backs": [],
+      "against": []
+    },
+    "yt_9f8e6cdc97": {
+      "backs": [],
+      "against": []
+    },
+    "yt_9bfd7f7170": {
+      "backs": [],
+      "against": []
+    },
+    "yt_0cc02621f7": {
+      "backs": [],
+      "against": []
+    },
+    "yt_13297578e6": {
+      "backs": [],
+      "against": []
+    },
+    "yt_1bf8be541b": {
+      "backs": [
+        {
+          "belief": "unrecorded",
+          "quote": "hand cash echina valladi velladi paid ani phonepe split expense lo am cheyyali"
+        }
+      ],
+      "against": []
+    },
+    "mn_0584fee358": {
+      "backs": [
+        {
+          "belief": "one_bill",
+          "quote": "mark specific items as settled for people who like to pay back certain things"
+        },
+        {
+          "belief": "price",
+          "quote": "They added a daily limit to how many expenses you can add"
+        }
+      ],
+      "against": []
+    },
+    "mn_659b2900f1": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "Settling up is not transparent at all, it creates custom balances between people and I'm just meant to trust this"
+        }
+      ],
+      "against": []
+    },
+    "mn_fb49f02f1d": {
+      "backs": [],
+      "against": []
+    },
+    "mn_955ce108f7": {
+      "backs": [
+        {
+          "belief": "one_bill",
+          "quote": "I want to be able to pay individual expenses, mark them as paid, not mark the entire balance"
+        }
+      ],
+      "against": []
+    },
+    "mn_f00594b622": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "the numbers just weren't working out as some were in £ and others in €"
+        }
+      ],
+      "against": []
+    },
+    "mn_4c1f3607e4": {
+      "backs": [
+        {
+          "belief": "one_bill",
+          "quote": "way to record payment for specific expenses that you don't wish to settle up as part of a whole debt"
+        }
+      ],
+      "against": []
+    },
+    "mn_60d163ff23": {
+      "backs": [
+        {
+          "belief": "one_bill",
+          "quote": "lacks the option when someone Pays other friend partial amount"
+        }
+      ],
+      "against": [
+        {
+          "belief": "awkward",
+          "quote": "useful in remembering little things which will reduce awkward transactions sometimes"
+        }
+      ]
+    },
+    "mn_f7c92f5b3e": {
+      "backs": [],
+      "against": []
+    },
+    "mn_182e99baba": {
+      "backs": [],
+      "against": []
+    },
+    "mn_20c85dceda": {
+      "backs": [
+        {
+          "belief": "one_bill",
+          "quote": "Paid and unpaid labeling. So we would know which items in the list of debts that has been paid"
+        }
+      ],
+      "against": []
+    },
+    "mn_5ca101f74c": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "You have to trust blindly that everything is correct or you need to calculate everything separately"
+        }
+      ],
+      "against": []
+    },
+    "mn_72fda435a8": {
+      "backs": [],
+      "against": []
+    },
+    "mn_8f642865d2": {
+      "backs": [],
+      "against": []
+    },
+    "mn_7c1941a59e": {
+      "backs": [],
+      "against": []
+    },
+    "mn_32db5b6dea": {
+      "backs": [
+        {
+          "belief": "one_bill",
+          "quote": "I wish there is a feature to settle up individual transactions."
+        }
+      ],
+      "against": []
+    },
+    "mn_2506b5e63a": {
+      "backs": [],
+      "against": []
+    },
+    "mn_f98fd8c6bf": {
+      "backs": [],
+      "against": []
+    },
+    "mn_095140ae42": {
+      "backs": [],
+      "against": []
+    },
+    "mn_9c0af37039": {
+      "backs": [],
+      "against": []
+    },
+    "mn_36d443c6db": {
+      "backs": [],
+      "against": []
+    },
+    "mn_137b78a8d8": {
+      "backs": [],
+      "against": []
+    },
+    "mn_0492e92174": {
+      "backs": [],
+      "against": []
+    },
+    "mn_3aa768f829": {
+      "backs": [],
+      "against": []
+    },
+    "mn_d334eea2fa": {
+      "backs": [],
+      "against": []
+    },
+    "mn_359e516a35": {
+      "backs": [
+        {
+          "belief": "awkward",
+          "quote": "(I feel a bit awkward about that)."
+        }
+      ],
+      "against": []
+    },
+    "mn_146fcf22ed": {
+      "backs": [
+        {
+          "belief": "forget",
+          "quote": "The small UPI payments are easy to forget by the time everyone gets home."
+        }
+      ],
+      "against": []
+    },
+    "mn_05b8bd0edc": {
+      "backs": [],
+      "against": []
+    }
+  }
+}

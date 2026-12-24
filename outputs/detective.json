@@ -1,0 +1,989 @@
+{
+  "version": "d1",
+  "settling": 156,
+  "happy": 416,
+  "agree": {
+    "step": 0.782,
+    "money": 0.878
+  },
+  "steps": {
+    "add": [
+      "mn_c7ce671c78",
+      "mn_e866bfcb99",
+      "mn_aed7fc9cdd",
+      "mn_01c45f72d7",
+      "as_phonepe_451a324d69",
+      "as_splitwise_66cac7f2d4",
+      "as_splitwise_6efb38ade9",
+      "as_splitwise_053d7677af",
+      "mn_f98fd8c6bf"
+    ],
+    "split": [
+      "yt_ee7698a61c",
+      "yt_e212c35e64",
+      "yt_9341a642a4",
+      "mn_ae89597ff1",
+      "yt_d211d70893",
+      "yt_76f1b4ee1c",
+      "yt_5258ceed9d",
+      "yt_3574c666b9",
+      "yt_9bfd7f7170",
+      "yt_0cc02621f7",
+      "yt_13297578e6",
+      "mn_f7c92f5b3e",
+      "mn_095140ae42",
+      "mn_9c0af37039"
+    ],
+    "check_amount": [
+      "as_splitwise_4037a3abc3",
+      "mn_01117b0b19",
+      "mn_3c9e3d17bf",
+      "mn_92aed3f99f",
+      "mn_dea04d4575",
+      "as_splitkaro_c714ea8fd5",
+      "as_splitwise_39efab7ab8",
+      "as_splitwise_aaea6868d2",
+      "as_splitwise_63aab7eccd",
+      "as_splitwise_8e802ca67f",
+      "as_splitwise_8feb1f2162",
+      "mn_f37612d3a5",
+      "mn_167f7ba953",
+      "mn_9347776c90",
+      "mn_84fa9daa3e",
+      "as_splitwise_3a54d2ec13",
+      "as_splitwise_d0b7c9cbf2",
+      "as_splitwise_fab535d46d",
+      "mn_659b2900f1",
+      "mn_f00594b622",
+      "mn_5ca101f74c",
+      "mn_d334eea2fa"
+    ],
+    "who_to_pay": [
+      "mn_4a4a69d6aa",
+      "mn_0385f907dc",
+      "mn_b84ceb6632",
+      "mn_36d443c6db",
+      "mn_137b78a8d8"
+    ],
+    "ask": [
+      "as_splitwise_7d93787cd8",
+      "as_splitwise_87f9ad485c",
+      "as_splitwise_58e88a9741",
+      "mn_518f39f109",
+      "mn_b02ab3827c",
+      "mn_dbdb8f2a1e",
+      "mn_4ca6fdbde1",
+      "mn_37eab2b98c"
+    ],
+    "pay": [
+      "as_splitwise_61d45597b2",
+      "as_splitwise_b0506121c6",
+      "yt_2b64ba7ca2",
+      "yt_c18e53368f",
+      "yt_8819b06d88",
+      "mn_840948c07f",
+      "mn_92ad2ff74b",
+      "mn_ec148d90c4",
+      "mn_3ec6165e9f",
+      "as_phonepe_54485790f6",
+      "as_splitwise_d8be939e7d",
+      "as_splitwise_cb09807401",
+      "as_splitwise_e204e6c227",
+      "yt_bfc77be430",
+      "yt_3649826583",
+      "mn_dfb2367249",
+      "mn_941c610280",
+      "mn_4f2697479d",
+      "mn_a7edab2519",
+      "mn_7965477d7f",
+      "mn_74afdf1123",
+      "as_splitkaro_7d4c5c3ae0",
+      "as_splitwise_8f662aff33",
+      "as_splitwise_ed7e4849b7",
+      "mn_fb49f02f1d"
+    ],
+    "mark_paid": [
+      "yt_f0d41d951c",
+      "mn_b54ee3077b",
+      "mn_8d1c6c7d6e",
+      "mn_760f4018c8",
+      "mn_b5ab17a9e7",
+      "mn_483753432b",
+      "mn_cced15cddb",
+      "mn_8c3185813b",
+      "mn_70e7c4a5d4",
+      "mn_d0bbfcc4d3",
+      "mn_6758f695c4",
+      "mn_579b02e275",
+      "as_splitwise_ee65f07528",
+      "yt_1bf8be541b",
+      "mn_955ce108f7",
+      "mn_4c1f3607e4",
+      "mn_60d163ff23",
+      "mn_182e99baba",
+      "mn_20c85dceda",
+      "mn_32db5b6dea",
+      "mn_0492e92174"
+    ],
+    "none": [
+      "yt_3106fb3018",
+      "mn_ed6fab4b64",
+      "mn_f12d254063",
+      "mn_bfacff95f8",
+      "mn_7e798865b8",
+      "mn_7a1a336400",
+      "as_splitwise_56bd243aea",
+      "yt_38c752f220",
+      "yt_9d1f9cc66a",
+      "mn_ff7e23478d",
+      "mn_1e1119c321",
+      "as_splitwise_a5efa4458d",
+      "as_splitwise_acd4cb4d71",
+      "yt_3e80380f11",
+      "yt_9f8e6cdc97",
+      "mn_72fda435a8",
+      "mn_8f642865d2",
+      "mn_3aa768f829"
+    ]
+  },
+  "money": {
+    "not_paid": [
+      "as_splitwise_5a0298051c",
+      "yt_2b64ba7ca2",
+      "yt_c18e53368f",
+      "mn_3ec6165e9f",
+      "mn_518f39f109",
+      "yt_3649826583",
+      "mn_9c82f10335",
+      "mn_4ca6fdbde1",
+      "mn_37eab2b98c",
+      "mn_359e516a35",
+      "mn_05b8bd0edc"
+    ],
+    "paid_recorded": [],
+    "paid_not_recorded": [
+      "yt_f0d41d951c",
+      "mn_cced15cddb",
+      "mn_8c3185813b",
+      "mn_6758f695c4",
+      "yt_1bf8be541b"
+    ],
+    "not_said": [
+      "as_splitkaro_057120385c",
+      "as_splitwise_7d93787cd8",
+      "as_splitwise_09b2ba262a",
+      "as_splitwise_61d45597b2",
+      "as_splitwise_87f9ad485c",
+      "as_splitwise_4037a3abc3",
+      "yt_e212c35e64",
+      "yt_1443a7ac07",
+      "yt_3106fb3018",
+      "mn_4a4a69d6aa",
+      "mn_01117b0b19",
+      "mn_3c9e3d17bf",
+      "mn_92aed3f99f",
+      "mn_840948c07f",
+      "mn_0385f907dc",
+      "mn_5408feda08",
+      "mn_ae89597ff1",
+      "mn_92ad2ff74b",
+      "mn_9f92dab71c",
+      "mn_760f4018c8",
+      "mn_b5ab17a9e7",
+      "mn_483753432b",
+      "mn_ec148d90c4",
+      "mn_dea04d4575",
+      "mn_98b4759371",
+      "mn_ed6fab4b64",
+      "mn_f12d254063",
+      "mn_c7ce671c78",
+      "mn_bfacff95f8",
+      "mn_7e798865b8",
+      "mn_7a1a336400",
+      "as_phonepe_54485790f6",
+      "as_splitkaro_c714ea8fd5",
+      "as_splitkaro_693604bfcb",
+      "as_splitwise_39efab7ab8",
+      "as_splitwise_86bee7bd5b",
+      "as_splitwise_aaea6868d2",
+      "as_splitwise_d8be939e7d",
+      "as_splitwise_56bd243aea",
+      "as_splitwise_cb09807401",
+      "as_splitwise_63aab7eccd",
+      "as_splitwise_7d61c8c1fc",
+      "as_splitwise_8e802ca67f",
+      "as_splitwise_e204e6c227",
+      "as_splitwise_8feb1f2162",
+      "yt_d211d70893",
+      "yt_38c752f220",
+      "yt_9d1f9cc66a",
+      "yt_76f1b4ee1c",
+      "yt_9f44e72814",
+      "mn_f37612d3a5",
+      "mn_d5dfb20453",
+      "mn_941c610280",
+      "mn_4f2697479d",
+      "mn_e866bfcb99",
+      "mn_167f7ba953",
+      "mn_2116dc13d1",
+      "mn_1d63813cdf",
+      "mn_7ff4650065",
+      "mn_d0bbfcc4d3",
+      "mn_cc7a986cb3",
+      "mn_aed7fc9cdd",
+      "mn_b84ceb6632",
+      "mn_9347776c90",
+      "mn_01c45f72d7",
+      "mn_15261fc935",
+      "mn_579b02e275",
+      "mn_b02ab3827c",
+      "mn_7965477d7f",
+      "mn_74afdf1123",
+      "mn_ff7e23478d",
+      "mn_239698134b",
+      "mn_94406cbb48",
+      "mn_84fa9daa3e",
+      "mn_dbdb8f2a1e",
+      "as_phonepe_451a324d69",
+      "as_splitkaro_9dab554fdd",
+      "as_splitkaro_7d4c5c3ae0",
+      "as_splitkaro_a15654d7b0",
+      "as_splitwise_66cac7f2d4",
+      "as_splitwise_a5efa4458d",
+      "as_splitwise_acd4cb4d71",
+      "as_splitwise_8f662aff33",
+      "as_splitwise_3a54d2ec13",
+      "as_splitwise_d0b7c9cbf2",
+      "as_splitwise_6efb38ade9",
+      "as_splitwise_ed7e4849b7",
+      "as_splitwise_fab535d46d",
+      "as_splitwise_053d7677af",
+      "as_splitwise_ce057e1acf",
+      "yt_5258ceed9d",
+      "yt_3e80380f11",
+      "yt_3574c666b9",
+      "yt_9f8e6cdc97",
+      "yt_9bfd7f7170",
+      "yt_0cc02621f7",
+      "yt_13297578e6",
+      "mn_0584fee358",
+      "mn_659b2900f1",
+      "mn_955ce108f7",
+      "mn_f00594b622",
+      "mn_4c1f3607e4",
+      "mn_60d163ff23",
+      "mn_f7c92f5b3e",
+      "mn_182e99baba",
+      "mn_20c85dceda",
+      "mn_5ca101f74c",
+      "mn_72fda435a8",
+      "mn_8f642865d2",
+      "mn_7c1941a59e",
+      "mn_32db5b6dea",
+      "mn_2506b5e63a",
+      "mn_f98fd8c6bf",
+      "mn_095140ae42",
+      "mn_9c0af37039",
+      "mn_36d443c6db",
+      "mn_137b78a8d8",
+      "mn_0492e92174",
+      "mn_3aa768f829",
+      "mn_d334eea2fa",
+      "mn_146fcf22ed"
+    ]
+  },
+  "likes": {
+    "easy": [
+      "as_splitwise_5137a1726a",
+      "as_splitwise_f99deacfa9",
+      "as_splitwise_e3c6e347fb",
+      "as_splitwise_ede5cd0291",
+      "as_splitwise_655275037c",
+      "as_splitwise_40000b92d2",
+      "as_splitwise_94e4963b3a",
+      "as_splitwise_29b39c92ab",
+      "as_splitwise_d31eef2208",
+      "as_splitwise_1c3006f0ad",
+      "as_splitwise_7ce79da38b",
+      "as_splitwise_73b771cbb7",
+      "as_splitwise_44ccfac3c7",
+      "as_splitwise_83f566ef5a",
+      "as_splitwise_4a9402ba2c",
+      "as_splitwise_7e928ed60a",
+      "as_splitwise_4d8a16e217",
+      "as_splitwise_01cedbd6a9",
+      "mn_e10e27fb8f",
+      "mn_7a2e5d8e66",
+      "mn_f8043d0a5c",
+      "mn_7d390a5fe6",
+      "mn_eeb914e0bc",
+      "mn_0234099e0e",
+      "mn_2974916740",
+      "mn_0157a95e34",
+      "mn_45eb99887d",
+      "mn_f1e85df1ba",
+      "mn_7e798865b8",
+      "mn_1037f59ee9",
+      "mn_d268a031ce",
+      "as_splitwise_278a8f2625",
+      "as_splitwise_1c3eb468aa",
+      "as_splitwise_0069dfe232",
+      "as_splitwise_88eebcf9e9",
+      "as_splitwise_a945aebdf4",
+      "as_splitwise_14c38d1c7a",
+      "as_splitwise_c3259991e3",
+      "as_splitwise_e5a117d332",
+      "as_splitwise_d9f5f2c916",
+      "as_splitwise_a26e4056d0",
+      "as_splitwise_cd6ca0094b",
+      "as_splitwise_23de61e75d",
+      "as_splitwise_cebbc89cfb",
+      "as_splitwise_12b72437bf",
+      "as_splitwise_b9251908c4",
+      "mn_21831bb64e",
+      "mn_cc7a986cb3",
+      "mn_aed7fc9cdd",
+      "mn_2d37d88ff7",
+      "mn_1b6eee40f8",
+      "mn_c1cd387615",
+      "mn_ada3f8f161",
+      "mn_07baae97ba",
+      "mn_c14637ca6e",
+      "mn_7965477d7f",
+      "mn_ff7e23478d",
+      "mn_239698134b",
+      "mn_eb95e664ee",
+      "mn_42f4713cd6",
+      "mn_1e1119c321",
+      "mn_e02d85af03",
+      "mn_e74db29e7a",
+      "mn_63eb4fa0f8",
+      "as_splitwise_92bb89ee1b",
+      "as_splitwise_e9be6fb925",
+      "as_splitwise_19a52d0909",
+      "as_splitwise_6af2e69de0",
+      "as_splitwise_83d24ab2e4",
+      "as_splitwise_600093c176",
+      "as_splitwise_e6f8b9932f",
+      "as_splitwise_0dc7c8bac3",
+      "as_splitwise_d1774bce2e",
+      "as_splitwise_b14574415f",
+      "as_splitwise_851f359004",
+      "as_splitwise_f53fad5950",
+      "mn_7c1941a59e",
+      "mn_36a0444335",
+      "mn_2349ea6c50",
+      "mn_885e8a032a",
+      "mn_4a0ab4602e",
+      "mn_23292f5123",
+      "mn_14fc421e4f",
+      "mn_2791cbdcb0"
+    ],
+    "tracks": [
+      "as_splitwise_5137a1726a",
+      "as_splitwise_e3c6e347fb",
+      "as_splitwise_fc322a49e7",
+      "as_splitwise_ede5cd0291",
+      "as_splitwise_ec45baf409",
+      "as_splitwise_40000b92d2",
+      "as_splitwise_a6dc3b534e",
+      "as_splitwise_b6dda2a687",
+      "as_splitwise_4fba2f9553",
+      "as_splitwise_93856b81fa",
+      "as_splitwise_03aac75217",
+      "as_splitwise_fc0b074d4a",
+      "as_splitwise_7ce79da38b",
+      "as_splitwise_c5b423ba30",
+      "as_splitwise_43eb794526",
+      "as_splitwise_44ccfac3c7",
+      "as_splitwise_fc26970632",
+      "as_splitwise_da05a08a11",
+      "as_splitwise_cc5e549b9c",
+      "as_splitwise_4d8a16e217",
+      "as_splitwise_4a1e85bab2",
+      "as_splitwise_21ef95459b",
+      "as_splitwise_6c92e0c627",
+      "mn_bc61f1e758",
+      "mn_630cc275e3",
+      "mn_958aff4c9c",
+      "mn_a2256b1362",
+      "mn_760f4018c8",
+      "mn_01a4b12e72",
+      "mn_476257d17f",
+      "mn_8bd4b1b5ad",
+      "mn_ed6fab4b64",
+      "mn_7378651b44",
+      "mn_c58a81829a",
+      "mn_f1e85df1ba",
+      "mn_7a1a336400",
+      "mn_8abc8998a6",
+      "mn_ed628d34ef",
+      "mn_ec0e07fd53",
+      "as_splitwise_278a8f2625",
+      "as_splitwise_1c3eb468aa",
+      "as_splitwise_f1c7289910",
+      "as_splitwise_fac1d58ac6",
+      "as_splitwise_88eebcf9e9",
+      "as_splitwise_3349a71287",
+      "as_splitwise_411e75931d",
+      "as_splitwise_ba57354190",
+      "as_splitwise_a26e4056d0",
+      "as_splitwise_23de61e75d",
+      "as_splitwise_cebbc89cfb",
+      "as_splitwise_69796f3fca",
+      "as_splitwise_287e208f79",
+      "as_splitwise_52ae5dd997",
+      "mn_21831bb64e",
+      "mn_d0bbfcc4d3",
+      "mn_6758f695c4",
+      "mn_2d37d88ff7",
+      "mn_15261fc935",
+      "mn_9fcdf8ea2c",
+      "mn_4566ea1bba",
+      "mn_94406cbb48",
+      "mn_1e1119c321",
+      "mn_e02d85af03",
+      "mn_e2379d174a",
+      "mn_63eb4fa0f8",
+      "as_splitwise_92bb89ee1b",
+      "as_splitwise_96f6c0b533",
+      "as_splitwise_2c63b1a681",
+      "as_splitwise_a5efa4458d",
+      "as_splitwise_5e8e52d777",
+      "as_splitwise_b2351b5b4a",
+      "as_splitwise_acd4cb4d71",
+      "as_splitwise_6af2e69de0",
+      "as_splitwise_fb2c492e02",
+      "as_splitwise_b14574415f",
+      "as_splitwise_851f359004",
+      "as_splitwise_4f403ca826",
+      "as_splitwise_f53fad5950",
+      "as_splitwise_7170b4197b",
+      "as_splitwise_c6a8763cfa",
+      "mn_a1ba7371d0",
+      "mn_4df88813f0",
+      "mn_72fda435a8",
+      "mn_8f642865d2",
+      "mn_d742272812",
+      "mn_c8bed3e3e0",
+      "mn_7197b16a8e",
+      "mn_ab77bb86c6",
+      "mn_131903fcda",
+      "mn_23292f5123",
+      "mn_14fc421e4f",
+      "mn_6bf4fc1519"
+    ],
+    "does_maths": [
+      "as_splitwise_94e4963b3a",
+      "as_splitwise_1c3006f0ad",
+      "mn_ec148d90c4",
+      "mn_92c5188d53",
+      "mn_7d390a5fe6",
+      "mn_0234099e0e",
+      "mn_080a8cac1f",
+      "mn_c58a81829a",
+      "mn_25fb39ff54",
+      "as_splitwise_1c3eb468aa",
+      "as_splitwise_1447820768",
+      "as_splitwise_6d4704c627",
+      "as_splitwise_f0a0401025",
+      "as_splitwise_bb857af1fa",
+      "as_splitwise_e2ce77e8ba",
+      "as_splitwise_1d4eb097ea",
+      "mn_8acd5b9442",
+      "mn_28ae4f8341",
+      "mn_e02d85af03",
+      "mn_e74db29e7a",
+      "mn_63eb4fa0f8",
+      "as_splitwise_2c63b1a681",
+      "as_splitwise_160643ba7e",
+      "mn_355c1ff71e",
+      "mn_c8bed3e3e0",
+      "mn_4a0ab4602e",
+      "mn_14fc421e4f",
+      "mn_99b881e86e"
+    ],
+    "trips": [
+      "as_splitwise_9e5859d5d0",
+      "as_splitwise_fdcb60ef13",
+      "as_splitwise_e3c6e347fb",
+      "as_splitwise_a14b6dca47",
+      "as_splitwise_40000b92d2",
+      "as_splitwise_a4dc4a5e3a",
+      "as_splitwise_94e4963b3a",
+      "as_splitwise_b6dda2a687",
+      "as_splitwise_4fba2f9553",
+      "as_splitwise_f1c7df1681",
+      "as_splitwise_2dae6c0d0a",
+      "as_splitwise_e936d92ae9",
+      "as_splitwise_43eb794526",
+      "as_splitwise_fc26970632",
+      "as_splitwise_ad812dab51",
+      "as_splitwise_4d8a16e217",
+      "mn_bc61f1e758",
+      "mn_e773ab6abb",
+      "mn_92c5188d53",
+      "mn_62ae0661f3",
+      "mn_7d390a5fe6",
+      "mn_a5259e904e",
+      "mn_8bd4b1b5ad",
+      "mn_0157a95e34",
+      "mn_c7ce671c78",
+      "mn_7e798865b8",
+      "mn_7a1a336400",
+      "mn_1037f59ee9",
+      "mn_ed628d34ef",
+      "mn_2eea71b615",
+      "as_splitwise_1c3eb468aa",
+      "as_splitwise_aec680bf77",
+      "as_splitwise_1447820768",
+      "as_splitwise_22672da3b5",
+      "as_splitwise_6f30ee24df",
+      "as_splitwise_411e75931d",
+      "as_splitwise_da0d6214c4",
+      "as_splitwise_8307daf7a5",
+      "as_splitwise_ba57354190",
+      "as_splitwise_23de61e75d",
+      "as_splitwise_cebbc89cfb",
+      "as_splitwise_12b72437bf",
+      "as_splitwise_83d1b1783e",
+      "as_splitwise_7cff1ec746",
+      "mn_21831bb64e",
+      "mn_cc7a986cb3",
+      "mn_de72db6abf",
+      "mn_d8494edbd8",
+      "mn_cfca2e5d7d",
+      "mn_1b6eee40f8",
+      "mn_d7b892cff3",
+      "mn_266f6c5f2f",
+      "mn_57c60cb177",
+      "mn_ff7e23478d",
+      "mn_239698134b",
+      "mn_42f4713cd6",
+      "mn_e02d85af03",
+      "mn_20ce421df7",
+      "mn_63eb4fa0f8",
+      "as_splitwise_6aafe4a7cc",
+      "as_splitwise_870b3d71a7",
+      "as_splitwise_a5efa4458d",
+      "as_splitwise_b2351b5b4a",
+      "as_splitwise_acd4cb4d71",
+      "as_splitwise_d0b5cfd531",
+      "as_splitwise_2be91341c3",
+      "as_splitwise_d5c5ee459e",
+      "as_splitwise_b14574415f",
+      "as_splitwise_1ebe85b3d2",
+      "as_splitwise_058884c249",
+      "mn_99edd19f0f",
+      "mn_a1ba7371d0",
+      "mn_36a0444335",
+      "mn_d742272812",
+      "mn_6cc3a64dbf",
+      "mn_3aa768f829",
+      "mn_65a587ca63",
+      "mn_2349ea6c50",
+      "mn_63533c7c02",
+      "mn_ab77bb86c6",
+      "mn_131903fcda"
+    ],
+    "home": [
+      "as_splitwise_fdcb60ef13",
+      "as_splitwise_15f8e11409",
+      "mn_7a2e5d8e66",
+      "mn_760f4018c8",
+      "mn_92c5188d53",
+      "mn_f8043d0a5c",
+      "mn_62ae0661f3",
+      "mn_476257d17f",
+      "mn_ed6fab4b64",
+      "mn_c58a81829a",
+      "mn_bcfb025b31",
+      "mn_f1e85df1ba",
+      "as_splitwise_f1c7289910",
+      "mn_21831bb64e",
+      "mn_d0bbfcc4d3",
+      "mn_6758f695c4",
+      "mn_266f6c5f2f",
+      "mn_07baae97ba",
+      "mn_c14637ca6e",
+      "mn_57c60cb177",
+      "mn_239698134b",
+      "mn_94406cbb48",
+      "mn_1e1119c321",
+      "mn_20ce421df7",
+      "as_splitwise_66cac7f2d4",
+      "as_splitwise_5e8e52d777",
+      "as_splitwise_b2351b5b4a",
+      "mn_99edd19f0f",
+      "mn_f98fd8c6bf",
+      "mn_d742272812",
+      "mn_78a227e7a4",
+      "mn_65a587ca63",
+      "mn_c7a9273e58",
+      "mn_63533c7c02",
+      "mn_ab77bb86c6",
+      "mn_131903fcda",
+      "mn_14fc421e4f",
+      "mn_99b881e86e"
+    ],
+    "less_awkward": [
+      "as_splitwise_ad812dab51",
+      "mn_e10e27fb8f",
+      "mn_760f4018c8",
+      "mn_4ff6475d4a",
+      "mn_2eea71b615",
+      "as_splitwise_a216792bf6",
+      "as_splitwise_cec089e2d8",
+      "as_splitwise_f4655e45ad",
+      "mn_131903fcda"
+    ],
+    "settles": [
+      "as_splitwise_93856b81fa",
+      "mn_e10e27fb8f",
+      "mn_bcfb025b31",
+      "mn_7e798865b8",
+      "as_splitwise_6f30ee24df",
+      "as_splitwise_39dce1c395",
+      "as_splitwise_12b72437bf",
+      "as_splitwise_83d1b1783e",
+      "mn_1b6eee40f8",
+      "mn_ff7e23478d",
+      "as_splitwise_acd4cb4d71",
+      "as_splitwise_1ebe85b3d2",
+      "as_splitwise_cec089e2d8",
+      "mn_7c1941a59e",
+      "mn_3aa768f829",
+      "mn_c7a9273e58",
+      "mn_131903fcda",
+      "mn_23292f5123",
+      "mn_6bf4fc1519"
+    ]
+  },
+  "beliefs": [
+    {
+      "id": "doubt",
+      "belief": "People put off paying because they don't trust the amount the app shows.",
+      "question": "They don’t trust the amount",
+      "but": "People complain that the amount is wrong or can’t be explained. We don’t know yet if it makes them wait.",
+      "ask": "Think of the last time you owed a friend money on Splitwise. What did you do before you paid?",
+      "late_ids": [],
+      "other_reasons": [
+        "People feel awkward or uncomfortable asking friends for money.",
+        "People simply forget to pay amidst busy daily routines.",
+        "The app lacks direct, in-app payment methods to settle instantly."
+      ],
+      "ask_people": "When you delayed paying a shared expense, was it because you doubted the app's calculation, or simply because you forgot or felt awkward?",
+      "proposed": {
+        "support": 23,
+        "against": 0
+      },
+      "support": [
+        {
+          "id": "as_splitwise_4037a3abc3",
+          "quote": "Wrong Calculation"
+        },
+        {
+          "id": "mn_4a4a69d6aa",
+          "quote": "Decimal fractions are off"
+        },
+        {
+          "id": "mn_3c9e3d17bf",
+          "quote": "you just need to trust the number, what for me is a no-go"
+        },
+        {
+          "id": "mn_92aed3f99f",
+          "quote": "Somehow the calculations aren't quite right."
+        },
+        {
+          "id": "mn_dea04d4575",
+          "quote": "So you have to blindly trust the math and send the money."
+        },
+        {
+          "id": "as_splitkaro_8012100d0a",
+          "quote": "Every single time I have to pay off a split instead of making my life easier I have to manually take multiple screenshots to prove that I owe far less than this stupid app states"
+        },
+        {
+          "id": "as_splitwise_39efab7ab8",
+          "quote": "Calculate mistakes. 203.3+203.3+125=531.6 but i get total 534.99"
+        },
+        {
+          "id": "as_splitwise_aaea6868d2",
+          "quote": "Error in calculation. It show i have to pay 2700 but when I calculate it comes 2300 rs"
+        },
+        {
+          "id": "as_splitwise_63aab7eccd",
+          "quote": "This app miscalculates"
+        },
+        {
+          "id": "as_splitwise_8e802ca67f",
+          "quote": "Amount mismatch very big gap approx 12000"
+        },
+        {
+          "id": "as_splitwise_8feb1f2162",
+          "quote": "It shows wrong amount of expenses owed to users"
+        },
+        {
+          "id": "mn_f37612d3a5",
+          "quote": "showing the wrong amount that is owed."
+        },
+        {
+          "id": "mn_167f7ba953",
+          "quote": "the app is incorrectly showing the entire outstanding amount"
+        },
+        {
+          "id": "mn_fb45d94094",
+          "quote": "it shows I owe one of the group members when all of the payments were made by me"
+        },
+        {
+          "id": "as_splitwise_3a54d2ec13",
+          "quote": "Difference between total owes amount , expenses added."
+        },
+        {
+          "id": "as_splitwise_d0b7c9cbf2",
+          "quote": "Wrong amount shown as your share."
+        },
+        {
+          "id": "as_splitwise_fab535d46d",
+          "quote": "Wrong calculation. Very difficult as it shows wrong details and its calculation"
+        },
+        {
+          "id": "as_splitwise_e61b81d0ff",
+          "quote": "Bad experience as the settled up is not showing up properly"
+        },
+        {
+          "id": "mn_659b2900f1",
+          "quote": "Settling up is not transparent at all, it creates custom balances between people and I'm just meant to trust this"
+        },
+        {
+          "id": "mn_f00594b622",
+          "quote": "the numbers just weren't working out as some were in £ and others in €"
+        },
+        {
+          "id": "mn_5ca101f74c",
+          "quote": "You have to trust blindly that everything is correct or you need to calculate everything separately"
+        }
+      ],
+      "against": []
+    },
+    {
+      "id": "one_bill",
+      "belief": "People struggle to settle because they can't mark a single bill as paid.",
+      "question": "They can’t mark one bill as paid",
+      "but": "People want to tick off one dinner or one taxi. Some delete the expense or do the sums themselves instead.",
+      "ask": "When you paid someone back, how did you both know which expenses that covered?",
+      "late_ids": [],
+      "other_reasons": [
+        "Friends avoid paying or forget to send their shares.",
+        "Calculations and currency conversions can be buggy.",
+        "In-app payment integrations are sometimes missing or broken."
+      ],
+      "ask_people": "Did you fail to settle up because you couldn't mark one specific bill as paid, or because you were waiting on someone to send the money?",
+      "proposed": {
+        "support": 14,
+        "against": 0
+      },
+      "support": [
+        {
+          "id": "mn_8d1c6c7d6e",
+          "quote": "They don't have an option to settle individual expenses within a group"
+        },
+        {
+          "id": "mn_92ad2ff74b",
+          "quote": "it's hard to send money for a single expense."
+        },
+        {
+          "id": "mn_760f4018c8",
+          "quote": "the settle up cant be done for individual bills"
+        },
+        {
+          "id": "mn_8c3185813b",
+          "quote": "It would be great if we could check off payments for individual items rather than settling whole amounts"
+        },
+        {
+          "id": "mn_d0bbfcc4d3",
+          "quote": "mark individual expenses as paid"
+        },
+        {
+          "id": "mn_6758f695c4",
+          "quote": "select an item specifically to pay, and once it was paid it could be crossed off"
+        },
+        {
+          "id": "mn_0584fee358",
+          "quote": "mark specific items as settled for people who like to pay back certain things"
+        },
+        {
+          "id": "mn_955ce108f7",
+          "quote": "I want to be able to pay individual expenses, mark them as paid, not mark the entire balance"
+        },
+        {
+          "id": "mn_4c1f3607e4",
+          "quote": "way to record payment for specific expenses that you don't wish to settle up as part of a whole debt"
+        },
+        {
+          "id": "mn_20c85dceda",
+          "quote": "Paid and unpaid labeling. So we would know which items in the list of debts that has been paid"
+        },
+        {
+          "id": "mn_32db5b6dea",
+          "quote": "I wish there is a feature to settle up individual transactions."
+        }
+      ],
+      "against": []
+    },
+    {
+      "id": "forget",
+      "belief": "People simply forget to pay, so more reminders would fix it.",
+      "question": "They just forget",
+      "but": "Five of these six only ask for a reminder feature. Only one says that people forget.",
+      "ask": "Tell me about a time you paid someone back late. What happened?",
+      "late_ids": [],
+      "other_reasons": [
+        "People intentionally avoid paying their share to save money.",
+        "People feel too awkward or uncomfortable to bring up money.",
+        "The process of transferring money back and forth is inconvenient."
+      ],
+      "ask_people": "When you delayed paying your friend back, was it because you genuinely forgot, or were you intentionally putting it off?",
+      "proposed": {
+        "support": 8,
+        "against": 0
+      },
+      "support": [
+        {
+          "id": "as_splitwise_7d93787cd8",
+          "quote": "No option auto reminder atleast once in a month"
+        },
+        {
+          "id": "as_splitwise_87f9ad485c",
+          "quote": "Should have option for auto-remainder for settup"
+        },
+        {
+          "id": "as_splitwise_58e88a9741",
+          "quote": "Need to show notification who hasn’t paid money"
+        },
+        {
+          "id": "mn_58dc0a59d3",
+          "quote": "Also there should be notification to repay the money every 2 hrs"
+        },
+        {
+          "id": "mn_b02ab3827c",
+          "quote": "sending reminders through created groups also, so that, we don't have to look for sending reminders one to one"
+        },
+        {
+          "id": "mn_146fcf22ed",
+          "quote": "The small UPI payments are easy to forget by the time everyone gets home."
+        }
+      ],
+      "against": []
+    },
+    {
+      "id": "unrecorded",
+      "belief": "People have already paid outside the app but nobody marked it as paid.",
+      "question": "They already paid, but nobody marked it",
+      "but": "People who paid in cash or by UPI may not notice the app still shows a debt, so they rarely post about it.",
+      "ask": "Open your Splitwise. Is there anything there that is already paid?",
+      "late_ids": [],
+      "other_reasons": [
+        "App calculation bugs or data loss.",
+        "People forgetting or avoiding payment.",
+        "Difficulty navigating payment features."
+      ],
+      "ask_people": "Did you actually transfer the money outside the app, or did the payment simply fail to process?",
+      "proposed": {
+        "support": 3,
+        "against": 0
+      },
+      "support": [
+        {
+          "id": "yt_1bf8be541b",
+          "quote": "hand cash echina valladi velladi paid ani phonepe split expense lo am cheyyali"
+        }
+      ],
+      "against": []
+    },
+    {
+      "id": "awkward",
+      "belief": "People don't ask for their money back because asking feels awkward.",
+      "question": "Asking for money feels awkward",
+      "but": "These writers are owed money and don’t like asking for it. This is the clearest link to late payment.",
+      "ask": "When a friend owes you money, what do you do?",
+      "late_ids": [
+        "mn_518f39f109",
+        "mn_4ca6fdbde1",
+        "mn_37eab2b98c",
+        "mn_359e516a35"
+      ],
+      "other_reasons": [
+        "Friends genuinely forget to pay after getting busy or returning home.",
+        "People intentionally avoid paying by getting distracted or walking away.",
+        "Some individuals expect others to cover expenses for them."
+      ],
+      "ask_people": "Do you avoid asking for money back because it feels awkward, or is there another reason?",
+      "proposed": {
+        "support": 9,
+        "against": 1
+      },
+      "support": [
+        {
+          "id": "mn_760f4018c8",
+          "quote": "so I do not have deal with that akward conversation with friends"
+        },
+        {
+          "id": "mn_518f39f109",
+          "quote": "I feel awkward in reminding him to pay his share for the food."
+        },
+        {
+          "id": "mn_dbdb8f2a1e",
+          "quote": "i find it uncomfortable to ask others to give their share"
+        },
+        {
+          "id": "mn_4ca6fdbde1",
+          "quote": "I feel too awkward to ask them as well"
+        },
+        {
+          "id": "mn_37eab2b98c",
+          "quote": "Asking them the money right away doesn't feel right"
+        },
+        {
+          "id": "mn_359e516a35",
+          "quote": "(I feel a bit awkward about that)."
+        }
+      ],
+      "against": []
+    },
+    {
+      "id": "price",
+      "belief": "The price and daily limits are the reason people don't pay each other back.",
+      "question": "The app’s price and limits",
+      "but": "One writer has friends who haven’t paid in a year, but doesn’t blame the limit for it. Nobody else links price to paying a friend back.",
+      "ask": "Has the daily limit ever changed how you share costs with friends?",
+      "late_ids": [
+        "as_splitwise_5a0298051c"
+      ],
+      "other_reasons": [
+        "People feel awkward about asking friends for money.",
+        "Friends simply forget to pay their share after outings.",
+        "Disagreements over calculations and lack of transparency cause delays."
+      ],
+      "ask_people": "Did you delay paying your friend back because of daily transaction limits and pricing, or simply because you forgot or felt awkward about the amount?",
+      "proposed": {
+        "support": 4,
+        "against": 0
+      },
+      "support": [
+        {
+          "id": "as_splitwise_5a0298051c",
+          "quote": "I can only add three expenses per day"
+        },
+        {
+          "id": "mn_ae89597ff1",
+          "quote": "Also the Pro version is forbiddingly pricey."
+        },
+        {
+          "id": "mn_0584fee358",
+          "quote": "They added a daily limit to how many expenses you can add"
+        }
+      ],
+      "against": []
+    }
+  ]
+}

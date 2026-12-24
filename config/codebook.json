@@ -1,0 +1,287 @@
+{
+  "version": "v2",
+  "notes": "The single list of tags used everywhere: AI tagging (Part 1), survey and interview coding (Part 3). Edit definitions here and change the version when you do.",
+  "fields": [
+    {
+      "name": "relevance",
+      "kind": "single",
+      "question": "Is this post about sharing expenses or settling money between people?",
+      "values": {
+        "settling_or_sharing": "Talks about a cost shared by people (trip, meal, flat, couple, group) and how it is split, owed, paid back, tracked or settled, in any app or none.",
+        "sharing_app_other": "About a split-expense app but NOT about money between people: price or paywall, bugs, design, general praise.",
+        "not_relevant": "Not about sharing expenses at all: personal loans, landlord rent and deposits, general payments, KYC, cashback, unrelated topics."
+      }
+    },
+    {
+      "name": "other_topic",
+      "kind": "single",
+      "question": "When relevance is sharing_app_other: what is the post mainly about? Use personal_loan when relevance is not_relevant because the post is about a private loan. Otherwise use na.",
+      "values": {
+        "paywall_pricing": "Price, subscription, Pro, free-plan limits, ads.",
+        "bugs_sync": "Bugs, crashes, sync or login problems.",
+        "ui_design": "Look, layout, ease of use of the app.",
+        "feature_request_other": "Asks for a feature not about settling.",
+        "praise_general": "General praise of the app.",
+        "other": "Something else.",
+        "personal_loan": "Lending or borrowing money between friends or family with no shared cost, for example udhaar for an emergency.",
+        "na": "Not applicable."
+      }
+    },
+    {
+      "name": "post_type",
+      "kind": "single",
+      "question": "What kind of post is this?",
+      "values": {
+        "complaint": "Mainly complains.",
+        "praise": "Mainly praises.",
+        "story": "Describes what happened without mainly praising or complaining.",
+        "question": "Asks for help or advice.",
+        "tip": "Gives advice on how to split or settle.",
+        "feature_request": "Mainly asks for a feature.",
+        "joke_or_meme": "Joke, sarcasm or meme."
+      }
+    },
+    {
+      "name": "group_type",
+      "kind": "single",
+      "question": "Which kind of group shares the expenses?",
+      "values": {
+        "trip": "Friends or others on a trip or holiday.",
+        "flatmates": "Flatmates, roommates, PG or hostel mates sharing a home.",
+        "couple": "A couple.",
+        "colleagues": "Office colleagues.",
+        "family": "Family members.",
+        "friends_general": "Friends, but the situation is not specified.",
+        "event": "A wedding, party, gift pool or one-off event.",
+        "multiple": "More than one group type.",
+        "unknown": "Not stated."
+      }
+    },
+    {
+      "name": "group_size",
+      "kind": "single",
+      "question": "How many people share the expense?",
+      "values": {
+        "2": "Two people.",
+        "3_4": "Three or four people.",
+        "5_8": "Five to eight people.",
+        "9_plus": "Nine or more people.",
+        "unknown": "Not stated."
+      }
+    },
+    {
+      "name": "amount",
+      "kind": "single",
+      "question": "How large is the amount involved?",
+      "values": {
+        "small_under_500": "Under Rs 500: chai, snacks, a share of a meal.",
+        "medium_500_5000": "Rs 500 to 5,000.",
+        "large_over_5000": "Over Rs 5,000: hotel, rent, flights.",
+        "unknown": "Not stated."
+      }
+    },
+    {
+      "name": "add_reasons",
+      "kind": "multi",
+      "question": "Why did people add or split this expense in the first place?",
+      "values": {
+        "one_paid_for_group": "One person paid for everyone and wants it back.",
+        "keep_it_fair": "To split fairly or exactly, for example by who consumed what.",
+        "memory_aid": "To remember who owes what over time.",
+        "avoid_money_talk": "So the app shows the numbers and nobody has to ask in person.",
+        "household_bills": "Recurring shared costs: rent, groceries, electricity, wifi, a cook or maid.",
+        "trip_or_event_costs": "Costs of a trip, party or event.",
+        "other": "Another reason.",
+        "not_mentioned": "No reason given."
+      }
+    },
+    {
+      "name": "journey_stages",
+      "kind": "multi",
+      "question": "Which stages of the expense journey does the post describe?",
+      "values": {
+        "adding": "Adding or logging expenses.",
+        "waiting": "The time between adding and settling, while balances stay open.",
+        "settling": "The act of paying or squaring up.",
+        "after_settling": "What happens after paying: recording it, confirming, disputes.",
+        "not_specific": "No stage described."
+      }
+    },
+    {
+      "name": "settle_speed",
+      "kind": "single",
+      "question": "How quickly did the money get settled?",
+      "values": {
+        "fast_within_week": "The post says or clearly shows it was settled within about 7 days. Praise for the app is not enough.",
+        "slow_over_week": "Took longer than about 7 days.",
+        "never_or_still_open": "Never settled, still open, or given up.",
+        "unclear": "Not stated."
+      }
+    },
+    {
+      "name": "settle_methods",
+      "kind": "multi",
+      "question": "How was the money settled?",
+      "values": {
+        "recorded_in_app": "Payment recorded or made inside the split app, or inside the split feature of a payment app.",
+        "upi_outside_app": "Paid through UPI, Google Pay, PhonePe or Paytm outside the split app.",
+        "cash": "Paid in cash.",
+        "bank_transfer": "Bank transfer.",
+        "offset_by_other_expenses": "Squared up by netting against other expenses, with no money moving.",
+        "not_settled": "Not settled.",
+        "unknown": "Not stated."
+      }
+    },
+    {
+      "name": "recorded_in_app",
+      "kind": "single",
+      "question": "Was the payment recorded in the app?",
+      "values": {
+        "yes": "Recorded in the app.",
+        "no": "Paid but not marked or recorded in the app.",
+        "unclear": "Not stated."
+      }
+    },
+    {
+      "name": "speaker_role",
+      "kind": "single",
+      "question": "What is the writer's role in the money situation?",
+      "values": {
+        "paid_first_is_owed": "The writer paid for others and is owed money.",
+        "owes": "The writer owes money.",
+        "organiser": "The writer manages or logs the group's expenses.",
+        "last_to_settle": "The writer describes themselves as a late payer.",
+        "observer": "The writer describes others or speaks generally.",
+        "unclear": "Not clear."
+      }
+    },
+    {
+      "name": "blockers",
+      "kind": "multi",
+      "question": "What delays or prevents settling? List every one the text supports, most important first. Use an empty list if none.",
+      "values": {
+        "bill_not_final": "People wait until all expenses are added, or the trip or month ends, before paying.",
+        "doubt_numbers": "The balance or total looks wrong, mismatched, or is not trusted.",
+        "who_pays_whom_confusion": "Unclear who should pay whom, for example because of 'simplify debts' or several payers.",
+        "split_disagreement": "Disagreement about what is fair: who consumed what, uneven shares.",
+        "paid_not_recorded": "Money was paid but nobody marked it in the app.",
+        "awkward_to_ask": "Asking for money feels awkward or petty, or could harm the relationship.",
+        "forgot_or_procrastinated": "The post says the person who owes forgets or keeps postponing. Asking for a reminder feature is not enough. Refusing or dodging is unwilling_to_pay.",
+        "unwilling_to_pay": "Someone refuses, dodges the bill or ignores being asked.",
+        "cash_flow": "The person who owes is waiting for salary or allowance, or is short of money.",
+        "amount_too_small": "The amount is not worth the effort of settling.",
+        "group_went_quiet": "After the trip or event, the group stops engaging.",
+        "turn_taking_evens_out": "People take turns paying, so they do not settle formally.",
+        "cannot_settle_one_bill": "The app only settles the whole balance: people cannot pay, tick off or see the paid status of a single bill, so it is unclear which bills are already covered.",
+        "recording_effort_or_limits": "Marking a payment or adding an expense takes too many steps, or a plan limit stops it, AND the post links this to unsettled or untracked money. A complaint about price or limits alone is not enough. Crashes, login failures and lost data are app_unreliable.",
+        "app_unreliable": "A crash, login failure, sync bug or lost data stops people from seeing or settling what is owed. Wrong totals with no crash or data loss are doubt_numbers.",
+        "payment_friction": "Paying itself is hard: no UPI ID, switching apps, failed payments.",
+        "other": "Another blocker. Describe it in new_theme_suggestion."
+      }
+    },
+    {
+      "name": "trust_signals",
+      "kind": "multi",
+      "question": "What does the writer check, trust or doubt about the numbers?",
+      "values": {
+        "checks_math": "Re-checks the calculations.",
+        "trusts_balance": "Trusts the app's balance.",
+        "doubts_balance": "Doubts the balance.",
+        "none": "No trust signal."
+      }
+    },
+    {
+      "name": "off_app_talk",
+      "kind": "multi",
+      "question": "How do people talk about the money outside the app?",
+      "values": {
+        "chat_message": "Messages in WhatsApp or a group chat about money.",
+        "in_person": "Talks face to face.",
+        "phone_call": "Calls about money.",
+        "avoids_talking": "Deliberately says nothing.",
+        "none_mentioned": "Not mentioned."
+      }
+    },
+    {
+      "name": "workarounds",
+      "kind": "multi",
+      "question": "What else do people use alongside or in place of the split app?",
+      "values": {
+        "own_tally": "Keeps a separate record: notes app, Excel, paper.",
+        "chat_tally": "Keeps the tally or proof of payment in a WhatsApp or group chat.",
+        "upi_request_outside": "Sends a UPI request or payment link outside the split app.",
+        "one_person_pays_all": "One person pays for everything and squares up at the end.",
+        "round_off_or_waive": "Rounds off or lets small amounts go.",
+        "other_app": "Uses another app or tool to split or track.",
+        "none": "None described."
+      }
+    },
+    {
+      "name": "requested_solutions",
+      "kind": "multi",
+      "question": "What does the writer ask for or wish existed?",
+      "values": {
+        "reminders_nudges": "Reminders or nudges to people who owe.",
+        "in_app_payment": "Paying directly inside the app, or UPI integration.",
+        "clearer_breakdown": "A clearer explanation of who owes what and why.",
+        "close_or_finalize": "A way to finish or close a trip or group.",
+        "easier_recording": "Easier recording of payments made outside the app.",
+        "free_features": "Making paid features free.",
+        "other": "Something else.",
+        "none": "Nothing requested."
+      }
+    },
+    {
+      "name": "metric_bucket",
+      "kind": "single",
+      "question": "For the expense situation described, which bucket fits best?",
+      "values": {
+        "A_paid_not_recorded": "Money was paid but the app still shows it as owed.",
+        "B_not_due_yet": "The group means to settle later, at the end of the trip or month.",
+        "C_stuck": "The post says or clearly shows that a real shared cost is still unpaid or was delayed: dispute, confusion, awkwardness, no money, forgot, refused. A wrong total, a confusing app or a feature request with no unpaid money is not_applicable.",
+        "D_not_meant_to_settle": "Couples, family or turn-taking groups where nobody expects to settle.",
+        "settled_fast": "The post says or clearly shows it was settled quickly without a problem. Praise for the app is not enough.",
+        "not_applicable": "No specific expense or settling situation described."
+      }
+    },
+    {
+      "name": "pain_level",
+      "kind": "single",
+      "question": "How much pain does the writer express?",
+      "values": {
+        "0": "None.",
+        "1": "Mild annoyance.",
+        "2": "Clear frustration or cost.",
+        "3": "Strong: money lost, relationship harmed, or quit the app."
+      }
+    },
+    {
+      "name": "confidence",
+      "kind": "single",
+      "question": "How confident are you in these tags?",
+      "values": {
+        "high": "The text is clear.",
+        "medium": "Some tags needed judgement.",
+        "low": "The text is vague or ambiguous."
+      }
+    }
+  ],
+  "text_fields": [
+    {
+      "name": "evidence_quote",
+      "rule": "Exact words copied from the post (at most 30 words) that best support the tags. Empty string if the post is not relevant."
+    },
+    {
+      "name": "unmet_need",
+      "rule": "What the writer wishes existed or worked differently, in plain English, at most 20 words. Empty string if none."
+    },
+    {
+      "name": "time_mentioned",
+      "rule": "Any time period mentioned for settling, such as '3 months'. Empty string if none."
+    },
+    {
+      "name": "new_theme_suggestion",
+      "rule": "If something important is not covered by the tags, name it in at most 8 words. Empty string otherwise."
+    }
+  ]
+}

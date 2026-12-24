@@ -1,0 +1,63 @@
+{
+  "appstore": {
+    "country": "in",
+    "pages": 10,
+    "apps": [
+      {"name": "splitwise", "id": 458023433, "always_tag": true},
+      {"name": "splitkaro", "id": 1573115695, "always_tag": true},
+      {"name": "google_pay", "id": 1193357041, "always_tag": false},
+      {"name": "phonepe", "id": 1170055821, "always_tag": false},
+      {"name": "paytm", "search": "Paytm", "always_tag": false}
+    ]
+  },
+  "youtube": {
+    "region": "IN",
+    "videos_per_query": 8,
+    "not_india_note": "Videos from channels registered outside India are set aside. These have no country listed and neither the title nor the comments show a link to India (checked by reading, 2026-12-22).",
+    "not_india_videos": ["_8MKlCtn2gg", "1kENRLJ1s20", "F1-_Ot66Qms", "tVFvnHa6eYU", "fAA3BQrs6d8", "gSnSwPPLT38", "t38dy2EmQno", "legbEsCW1H4"],
+    "comment_pages_per_video": 3,
+    "queries": [
+      "splitwise app review",
+      "splitwise india",
+      "how to split trip expenses with friends",
+      "goa trip with friends budget",
+      "trip expenses split india",
+      "flatmates expenses india",
+      "roommate rent split india",
+      "living with flatmates bangalore",
+      "hostel life money with friends",
+      "friends who never pay back money",
+      "dosto se paise kaise maange",
+      "udhaar wapas nahi karta dost",
+      "couple expense sharing india",
+      "office lunch split bill",
+      "google pay split expense",
+      "phonepe split expense"
+    ]
+  },
+  "recall_check_rate": 0.05,
+  "prefilter_keywords": [
+    "split",
+    "settle",
+    "\\bowe[sd]?\\b",
+    "\\bowing\\b",
+    "pay(ing)? (me |him |her |them |us |it )?back",
+    "paid (me |him |her |them |us |it )?back",
+    "payback",
+    "\\budh?aa?r",
+    "paise? (wapas|vapas|wapis)",
+    "hisa+b",
+    "kharch",
+    "\\bcontri\\b",
+    "room ?mates?",
+    "flat ?mates?",
+    "roomies?",
+    "\\btrips?\\b",
+    "\\bgroups?\\b",
+    "splitwise",
+    "splitkaro",
+    "\\brent\\b",
+    "share(d)? (the )?(bill|cost|expense)",
+    "\\bexpenses?\\b"
+  ]
+}

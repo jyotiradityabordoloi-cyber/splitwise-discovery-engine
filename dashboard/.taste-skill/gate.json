@@ -1,0 +1,36 @@
+{
+ "start": "2026-12-21T19:03:49.684Z",
+ "round": 0,
+ "idle": 0,
+ "errors": 0,
+ "status": "active",
+ "history": [
+  {
+   "at": "2026-12-21T19:38:33.909Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "block",
+   "reason": "a build is active in C:\\Users\\SQY -Jyotiraditya\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\adf9f17c-bf67-45c8-b424-f72710e66af3\\85eacafb-",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-21T19:38:44.104Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "index.html is a framework's source shell (its sections exist only once it is served or built); told once, stop allowed",
+   "stopHookActive": true
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "dir": "C:\\Users\\SQY -Jyotiraditya\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\adf9f17c-bf67-45c8-b424-f72710e66af3\\85eacafb-7eab-4c12-abef-5d9901d9d567\\scratch-2026-12-20-da77c3\\discovery-engine\\dashboard",
+  "kind": "software",
+  "start": "2026-12-21T19:03:49.684Z",
+  "by": "start.mjs"
+ },
+ "setupTold": true,
+ "session": "5e426d90-1196-4e5c-b4a0-e5ef2c014a2d",
+ "at": "2026-12-21T19:38:33.910Z"
+}

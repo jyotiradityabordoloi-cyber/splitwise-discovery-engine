@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hand-tag 100 posts</title>
+<style>
+:root{--bg:#eeeff4;--card:#f9fafb;--ink:#14161c;--mut:#5a6070;--line:#d5d8e1;--acc:#1f2fe0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,"Nirmala UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 110px}h1{font-size:20px;margin:0}h2{font-size:17px;margin:26px 0 2px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.bar{height:4px;background:var(--line);margin:12px 0 18px}.bar i{display:block;height:4px;background:var(--acc)}
+.post{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px}
+.src,.hint{color:var(--mut);font-size:14px;margin:0 0 8px}.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:8px}
+button{font:inherit;cursor:pointer}.o{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 12px}.o:hover{border-color:var(--acc)}
+.o small{display:block;color:var(--mut);font-size:13px;line-height:1.35}.o[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.o[aria-pressed=true] small{color:#e3e6ff}
+footer{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line)}footer div{max-width:860px;margin:auto;padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.b{border:1px solid var(--ink);background:none;border-radius:999px;padding:9px 18px}.p{background:var(--acc);border-color:var(--acc);color:#fff}#msg{color:var(--mut);font-size:14px}button:focus-visible{outline:3px solid #8d97ff;outline-offset:2px}
+@media(max-width:560px){footer div{padding:8px 10px;gap:6px}.b{padding:7px 11px;font-size:14px}.post{padding:14px;font-size:17px}#msg:empty{display:none}}
+</style></head><body><main id="m"></main><footer><div><button class="b" id="back">Back</button><button class="b p" id="next">Next</button><button class="b" id="gap">Unfinished</button><button class="b" id="dl">Download</button><span id="msg" role="status"></span></div></footer>
+<script>
+const D=/*DATA*/null;
+const KEY='handtag-'+D.set;let A={};try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const $=i=>document.getElementById(i),SET='settling_or_sharing';
+const done=r=>{const a=A[r.item_id];return !!a&&!!a.relevance&&(a.relevance!==SET||D.fields.every(f=>f.kind==='multi'?(a[f.name]||[]).length>0:a[f.name]))};
+let n=D.posts.findIndex(r=>!done(r));if(n<0)n=0;
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(A));$('msg').textContent='Saved'}catch(e){$('msg').textContent='Could not save here. Download your answers before closing.'}}
+function pick(r,f,v){const a=A[r.item_id]=A[r.item_id]||{};if(f.kind==='multi'){let s=a[f.name]||[];const solo=v==='none'||v==='unknown';if(s.includes(v))s=s.filter(x=>x!==v);else s=solo?[v]:s.filter(x=>x!=='none'&&x!=='unknown').concat(v);a[f.name]=s}else a[f.name]=v;save();const y=scrollY;draw();scrollTo(0,y)}
+function block(r,f){const w=document.createDocumentFragment();w.append(el('h2','',f.title),el('p','hint',f.kind==='multi'?'Choose all that fit.':'Choose one.'));const g=el('div','opts');for(const o of f.options){const b=el('button','o',o.label);b.append(el('small','',o.help));const v=(A[r.item_id]||{})[f.name];b.setAttribute('aria-pressed',f.kind==='multi'?(v||[]).includes(o.value):v===o.value);b.onclick=()=>pick(r,f,o.value);g.append(b)}w.append(g);return w}
+function draw(){const r=D.posts[n],m=$('m'),k=D.posts.filter(done).length;m.replaceChildren();const t=el('div','top');t.append(el('h1','','Post '+(n+1)+' of '+D.posts.length),el('span','hint',k+' finished'));const b=el('div','bar'),i=el('i');i.style.width=100*k/D.posts.length+'%';b.append(i);m.append(t,b,el('p','src',[r.source,r.rating&&r.rating+' stars',r.context].filter(Boolean).join(' · ')),el('div','post',r.text),block(r,D.relevance));if((A[r.item_id]||{}).relevance===SET)for(const f of D.fields)m.append(block(r,f));if(k===D.posts.length)m.append(el('h2','','All finished. Tell Claude "hand-tagging done".'));$('back').disabled=n===0;$('next').disabled=n===D.posts.length-1}
+function go(i){n=Math.max(0,Math.min(D.posts.length-1,i));$('msg').textContent='';draw();scrollTo(0,0)}
+$('back').onclick=()=>go(n-1);$('next').onclick=()=>go(n+1);$('gap').onclick=()=>{const i=D.posts.findIndex(r=>!done(r));if(i<0)$('msg').textContent='Every post is finished';else go(i)};
+function csv(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',H=D.columns;return '\ufeff'+[H.join(',')].concat(D.posts.map(r=>{const a=done(r)?A[r.item_id]:{},rel=a.relevance===SET;return H.map(h=>{if(!h.startsWith('h_'))return q(r[h]);const f=h.slice(2);if(f==='relevance')return q(a.relevance);if(!rel)return q('');const v=a[f];return q(Array.isArray(v)?v.filter(x=>x!=='none').join(';'):v)}).join(',')})).join('\r\n')}
+$('dl').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv'}));a.download='check_set.csv';a.click();$('msg').textContent='Downloaded check_set.csv'};
+draw();
+</script></body></html>

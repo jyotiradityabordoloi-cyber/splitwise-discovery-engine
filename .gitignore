@@ -1,0 +1,7 @@
+.env
+__pycache__/
+data/raw/
+dashboard/node_modules/
+dashboard/dist/
+dashboard/*.tsbuildinfo
+dashboard/.taste-skill/chrome-*/

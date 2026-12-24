@@ -1,0 +1,75 @@
+{
+  "fake": false,
+  "rater": "second_ai",
+  "rater_name": "Claude",
+  "posts": 100,
+  "targets": {
+    "agreement": 0.8,
+    "kappa": 0.6
+  },
+  "results": [
+    {
+      "left": "Claude",
+      "right": "gemini",
+      "field": "relevance",
+      "n": 100,
+      "agreement": 0.77,
+      "kappa": 0.65,
+      "pass": false
+    },
+    {
+      "left": "Claude",
+      "right": "gemini",
+      "field": "group_type",
+      "n": 27,
+      "agreement": 0.778,
+      "kappa": 0.68,
+      "pass": false
+    },
+    {
+      "left": "Claude",
+      "right": "gemini",
+      "field": "settle_speed",
+      "n": 27,
+      "agreement": 0.778,
+      "kappa": 0.379,
+      "pass": false
+    },
+    {
+      "left": "Claude",
+      "right": "gemini",
+      "field": "metric_bucket",
+      "n": 27,
+      "agreement": 0.444,
+      "kappa": 0.203,
+      "pass": false
+    },
+    {
+      "left": "Claude",
+      "right": "gemini",
+      "field": "blockers",
+      "n": 27,
+      "agreement": 0.735,
+      "kappa": null,
+      "pass": true,
+      "measure": "overlap"
+    },
+    {
+      "left": "Claude",
+      "right": "gemini",
+      "field": "settle_methods",
+      "n": 27,
+      "agreement": 0.593,
+      "kappa": null,
+      "pass": false,
+      "measure": "overlap"
+    }
+  ],
+  "disagreements": 69,
+  "quote_checks": {
+    "gemini": {
+      "found": 360,
+      "not_found": 10
+    }
+  }
+}

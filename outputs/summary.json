@@ -1,0 +1,500 @@
+{
+  "fake": false,
+  "tagged": 1739,
+  "relevant": 156,
+  "funnel": [
+    [
+      "google_pay",
+      454,
+      15,
+      15,
+      0,
+      5,
+      10
+    ],
+    [
+      "paytm",
+      406,
+      12,
+      12,
+      0,
+      2,
+      10
+    ],
+    [
+      "phonepe",
+      427,
+      24,
+      24,
+      2,
+      7,
+      15
+    ],
+    [
+      "reddit",
+      10,
+      10,
+      10,
+      9,
+      1,
+      0
+    ],
+    [
+      "splitkaro",
+      121,
+      118,
+      118,
+      7,
+      111,
+      0
+    ],
+    [
+      "splitwise",
+      490,
+      474,
+      474,
+      32,
+      441,
+      1
+    ],
+    [
+      "splitwise_android",
+      475,
+      421,
+      421,
+      82,
+      339,
+      0
+    ],
+    [
+      "youtube",
+      8704,
+      665,
+      665,
+      24,
+      40,
+      601
+    ]
+  ],
+  "blockers": [
+    {
+      "blocker": "doubt_numbers",
+      "posts": 24,
+      "share": 0.154,
+      "bias_adjusted_share": 0.151,
+      "avg_pain": 2.04,
+      "share_in_complaints": 0.319,
+      "share_in_non_complaints": 0.023,
+      "top_group": "trip",
+      "bucket": "C"
+    },
+    {
+      "blocker": "cannot_settle_one_bill",
+      "posts": 11,
+      "share": 0.071,
+      "bias_adjusted_share": 0.045,
+      "avg_pain": 1.36,
+      "share_in_complaints": 0.072,
+      "share_in_non_complaints": 0.069,
+      "top_group": "flatmates",
+      "bucket": "A"
+    },
+    {
+      "blocker": "unwilling_to_pay",
+      "posts": 9,
+      "share": 0.058,
+      "bias_adjusted_share": 0.06,
+      "avg_pain": 2.44,
+      "share_in_complaints": 0.072,
+      "share_in_non_complaints": 0.046,
+      "top_group": "friends_general",
+      "bucket": "C"
+    },
+    {
+      "blocker": "split_disagreement",
+      "posts": 7,
+      "share": 0.045,
+      "bias_adjusted_share": 0.097,
+      "avg_pain": 0.71,
+      "share_in_complaints": 0.043,
+      "share_in_non_complaints": 0.046,
+      "top_group": "friends_general",
+      "bucket": "C"
+    },
+    {
+      "blocker": "payment_friction",
+      "posts": 7,
+      "share": 0.045,
+      "bias_adjusted_share": 0.051,
+      "avg_pain": 1.86,
+      "share_in_complaints": 0.072,
+      "share_in_non_complaints": 0.023,
+      "top_group": "trip",
+      "bucket": "C"
+    },
+    {
+      "blocker": "awkward_to_ask",
+      "posts": 6,
+      "share": 0.038,
+      "bias_adjusted_share": 0.0,
+      "avg_pain": 1.83,
+      "share_in_complaints": 0.0,
+      "share_in_non_complaints": 0.069,
+      "top_group": "friends_general",
+      "bucket": "C"
+    },
+    {
+      "blocker": "app_unreliable",
+      "posts": 6,
+      "share": 0.038,
+      "bias_adjusted_share": 0.014,
+      "avg_pain": 3.0,
+      "share_in_complaints": 0.087,
+      "share_in_non_complaints": 0.0,
+      "top_group": "friends_general",
+      "bucket": "C"
+    },
+    {
+      "blocker": "who_pays_whom_confusion",
+      "posts": 5,
+      "share": 0.032,
+      "bias_adjusted_share": 0.023,
+      "avg_pain": 2.0,
+      "share_in_complaints": 0.072,
+      "share_in_non_complaints": 0.0,
+      "top_group": "event",
+      "bucket": "C"
+    },
+    {
+      "blocker": "paid_not_recorded",
+      "posts": 1,
+      "share": 0.006,
+      "bias_adjusted_share": 0.014,
+      "avg_pain": 1.0,
+      "share_in_complaints": 0.0,
+      "share_in_non_complaints": 0.011,
+      "top_group": "",
+      "bucket": "A"
+    },
+    {
+      "blocker": "forgot_or_procrastinated",
+      "posts": 1,
+      "share": 0.006,
+      "bias_adjusted_share": 0.0,
+      "avg_pain": 2.0,
+      "share_in_complaints": 0.0,
+      "share_in_non_complaints": 0.011,
+      "top_group": "friends_general",
+      "bucket": "C"
+    },
+    {
+      "blocker": "recording_effort_or_limits",
+      "posts": 1,
+      "share": 0.006,
+      "bias_adjusted_share": 0.004,
+      "avg_pain": 1.0,
+      "share_in_complaints": 0.0,
+      "share_in_non_complaints": 0.011,
+      "top_group": "",
+      "bucket": "A"
+    },
+    {
+      "blocker": "bill_not_final",
+      "posts": 0,
+      "share": 0.0,
+      "bias_adjusted_share": 0.0,
+      "avg_pain": 0,
+      "share_in_complaints": 0.0,
+      "share_in_non_complaints": 0.0,
+      "top_group": "",
+      "bucket": "B"
+    },
+    {
+      "blocker": "cash_flow",
+      "posts": 0,
+      "share": 0.0,
+      "bias_adjusted_share": 0.0,
+      "avg_pain": 0,
+      "share_in_complaints": 0.0,
+      "share_in_non_complaints": 0.0,
+      "top_group": "",
+      "bucket": "C"
+    },
+    {
+      "blocker": "amount_too_small",
+      "posts": 0,
+      "share": 0.0,
+      "bias_adjusted_share": 0.0,
+      "avg_pain": 0,
+      "share_in_complaints": 0.0,
+      "share_in_non_complaints": 0.0,
+      "top_group": "",
+      "bucket": "C"
+    },
+    {
+      "blocker": "group_went_quiet",
+      "posts": 0,
+      "share": 0.0,
+      "bias_adjusted_share": 0.0,
+      "avg_pain": 0,
+      "share_in_complaints": 0.0,
+      "share_in_non_complaints": 0.0,
+      "top_group": "",
+      "bucket": "B"
+    },
+    {
+      "blocker": "turn_taking_evens_out",
+      "posts": 0,
+      "share": 0.0,
+      "bias_adjusted_share": 0.0,
+      "avg_pain": 0,
+      "share_in_complaints": 0.0,
+      "share_in_non_complaints": 0.0,
+      "top_group": "",
+      "bucket": "D"
+    },
+    {
+      "blocker": "other",
+      "posts": 0,
+      "share": 0.0,
+      "bias_adjusted_share": 0.0,
+      "avg_pain": 0,
+      "share_in_complaints": 0.0,
+      "share_in_non_complaints": 0.0,
+      "top_group": "",
+      "bucket": "?"
+    }
+  ],
+  "opportunities": [
+    {
+      "blocker": "doubt_numbers",
+      "posts": 24,
+      "bias_adjusted_share": 0.151,
+      "avg_pain": 2.04,
+      "influence": 1.0,
+      "allowed": 1.0,
+      "bucket": "C",
+      "small_sample": false,
+      "score_0_100": 100
+    },
+    {
+      "blocker": "cannot_settle_one_bill",
+      "posts": 11,
+      "bias_adjusted_share": 0.045,
+      "avg_pain": 1.36,
+      "influence": 1.0,
+      "allowed": 1.0,
+      "bucket": "A",
+      "small_sample": false,
+      "score_0_100": 20
+    },
+    {
+      "blocker": "who_pays_whom_confusion",
+      "posts": 5,
+      "bias_adjusted_share": 0.023,
+      "avg_pain": 2.0,
+      "influence": 1.0,
+      "allowed": 1.0,
+      "bucket": "C",
+      "small_sample": true,
+      "score_0_100": 15
+    },
+    {
+      "blocker": "split_disagreement",
+      "posts": 7,
+      "bias_adjusted_share": 0.097,
+      "avg_pain": 0.71,
+      "influence": 0.6,
+      "allowed": 1.0,
+      "bucket": "C",
+      "small_sample": true,
+      "score_0_100": 14
+    },
+    {
+      "blocker": "paid_not_recorded",
+      "posts": 1,
+      "bias_adjusted_share": 0.014,
+      "avg_pain": 1.0,
+      "influence": 1.0,
+      "allowed": 1.0,
+      "bucket": "A",
+      "small_sample": true,
+      "score_0_100": 5
+    },
+    {
+      "blocker": "app_unreliable",
+      "posts": 6,
+      "bias_adjusted_share": 0.014,
+      "avg_pain": 3.0,
+      "influence": 0.3,
+      "allowed": 1.0,
+      "bucket": "C",
+      "small_sample": true,
+      "score_0_100": 4
+    },
+    {
+      "blocker": "unwilling_to_pay",
+      "posts": 9,
+      "bias_adjusted_share": 0.06,
+      "avg_pain": 2.44,
+      "influence": 0.3,
+      "allowed": 0.2,
+      "bucket": "C",
+      "small_sample": true,
+      "score_0_100": 3
+    },
+    {
+      "blocker": "payment_friction",
+      "posts": 7,
+      "bias_adjusted_share": 0.051,
+      "avg_pain": 1.86,
+      "influence": 0.3,
+      "allowed": 0.2,
+      "bucket": "C",
+      "small_sample": true,
+      "score_0_100": 2
+    },
+    {
+      "blocker": "recording_effort_or_limits",
+      "posts": 1,
+      "bias_adjusted_share": 0.004,
+      "avg_pain": 1.0,
+      "influence": 1.0,
+      "allowed": 1.0,
+      "bucket": "A",
+      "small_sample": true,
+      "score_0_100": 1
+    },
+    {
+      "blocker": "bill_not_final",
+      "posts": 0,
+      "bias_adjusted_share": 0.0,
+      "avg_pain": 0,
+      "influence": 0.6,
+      "allowed": 1.0,
+      "bucket": "B",
+      "small_sample": true,
+      "score_0_100": 0
+    },
+    {
+      "blocker": "awkward_to_ask",
+      "posts": 6,
+      "bias_adjusted_share": 0.0,
+      "avg_pain": 1.83,
+      "influence": 0.6,
+      "allowed": 0.5,
+      "bucket": "C",
+      "small_sample": true,
+      "score_0_100": 0
+    },
+    {
+      "blocker": "forgot_or_procrastinated",
+      "posts": 1,
+      "bias_adjusted_share": 0.0,
+      "avg_pain": 2.0,
+      "influence": 0.3,
+      "allowed": 0.2,
+      "bucket": "C",
+      "small_sample": true,
+      "score_0_100": 0
+    },
+    {
+      "blocker": "cash_flow",
+      "posts": 0,
+      "bias_adjusted_share": 0.0,
+      "avg_pain": 0,
+      "influence": 0.3,
+      "allowed": 0.2,
+      "bucket": "C",
+      "small_sample": true,
+      "score_0_100": 0
+    },
+    {
+      "blocker": "amount_too_small",
+      "posts": 0,
+      "bias_adjusted_share": 0.0,
+      "avg_pain": 0,
+      "influence": 0.3,
+      "allowed": 0.5,
+      "bucket": "C",
+      "small_sample": true,
+      "score_0_100": 0
+    },
+    {
+      "blocker": "group_went_quiet",
+      "posts": 0,
+      "bias_adjusted_share": 0.0,
+      "avg_pain": 0,
+      "influence": 0.6,
+      "allowed": 0.5,
+      "bucket": "B",
+      "small_sample": true,
+      "score_0_100": 0
+    },
+    {
+      "blocker": "turn_taking_evens_out",
+      "posts": 0,
+      "bias_adjusted_share": 0.0,
+      "avg_pain": 0,
+      "influence": 0.3,
+      "allowed": 0.5,
+      "bucket": "D",
+      "small_sample": true,
+      "score_0_100": 0
+    },
+    {
+      "blocker": "other",
+      "posts": 0,
+      "bias_adjusted_share": 0.0,
+      "avg_pain": 0,
+      "influence": 0.5,
+      "allowed": 0.5,
+      "bucket": "?",
+      "small_sample": true,
+      "score_0_100": 0
+    }
+  ],
+  "metric_bucket": {
+    "C_stuck": 19,
+    "not_applicable": 129,
+    "settled_fast": 3,
+    "D_not_meant_to_settle": 2,
+    "B_not_due_yet": 2,
+    "A_paid_not_recorded": 1
+  },
+  "group_type": {
+    "friends_general": 31,
+    "unknown": 77,
+    "flatmates": 18,
+    "trip": 16,
+    "event": 2,
+    "multiple": 5,
+    "couple": 6,
+    "colleagues": 1
+  },
+  "settle_methods": {
+    "not_settled": 14,
+    "unknown": 136,
+    "recorded_in_app": 4,
+    "offset_by_other_expenses": 1,
+    "cash": 1
+  },
+  "loud_topics": {
+    "ui_design": 81,
+    "feature_request_other": 101,
+    "praise_general": 261,
+    "bugs_sync": 71,
+    "na": 42,
+    "paywall_pricing": 338,
+    "other": 11
+  },
+  "recall_check": {
+    "checked": 267,
+    "relevant": 2,
+    "dropped_total": 5061
+  },
+  "quote_check": {
+    "found": 360,
+    "not_found": 10
+  }
+}

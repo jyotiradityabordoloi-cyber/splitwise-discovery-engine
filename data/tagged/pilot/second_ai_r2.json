@@ -1,0 +1,1254 @@
+[
+ {
+  "item_id": "as_phonepe_7b354e1353",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_28e57e2a5b",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_7fc84ba8e0",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_9341a642a4",
+  "relevance": "settling_or_sharing",
+  "group_type": "friends_general",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [
+   "split_disagreement"
+  ],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": "Opinion on fairness; blocker is a judgement"
+ },
+ {
+  "item_id": "mn_37eab2b98c",
+  "relevance": "settling_or_sharing",
+  "group_type": "colleagues",
+  "settle_speed": "never_or_still_open",
+  "metric_bucket": "C_stuck",
+  "blockers": [
+   "awkward_to_ask"
+  ],
+  "settle_methods": [
+   "not_settled"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_388ffa18c1",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": "Does not understand app logic; unspecific"
+ },
+ {
+  "item_id": "as_splitwise_028feac2d9",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_b0506121c6",
+  "relevance": "settling_or_sharing",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": "Wish about late payment"
+ },
+ {
+  "item_id": "as_splitwise_ba57354190",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_e3c6e347fb",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_280ca39e62",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_google_pay_fe472667d6",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_1fecbcedf4",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_6770e03cb8",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_3574c666b9",
+  "relevance": "settling_or_sharing",
+  "group_type": "flatmates",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitkaro_057120385c",
+  "relevance": "settling_or_sharing",
+  "group_type": "friends_general",
+  "settle_speed": "never_or_still_open",
+  "metric_bucket": "C_stuck",
+  "blockers": [
+   "app_unreliable"
+  ],
+  "settle_methods": [
+   "not_settled"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_e9be6fb925",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_19f8b5796d",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_b697e78c65",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_61d45597b2",
+  "relevance": "settling_or_sharing",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [
+   "payment_friction"
+  ],
+  "settle_methods": [
+   "upi_outside_app"
+  ],
+  "note": "Second app implied, UPI not named"
+ },
+ {
+  "item_id": "as_splitwise_fc322a49e7",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_9bfd7f7170",
+  "relevance": "settling_or_sharing",
+  "group_type": "friends_general",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [
+   "split_disagreement"
+  ],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_4a1e85bab2",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitkaro_17f2a6edf8",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_google_pay_9db90a995c",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_9255cb107c",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitkaro_59e3830195",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitkaro_693604bfcb",
+  "relevance": "settling_or_sharing",
+  "group_type": "unknown",
+  "settle_speed": "never_or_still_open",
+  "metric_bucket": "C_stuck",
+  "blockers": [
+   "app_unreliable"
+  ],
+  "settle_methods": [
+   "not_settled"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_39efab7ab8",
+  "relevance": "settling_or_sharing",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [
+   "doubt_numbers"
+  ],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "mn_146fcf22ed",
+  "relevance": "settling_or_sharing",
+  "group_type": "trip",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [
+   "forgot_or_procrastinated"
+  ],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": "Forgetting may mean recording, not paying back"
+ },
+ {
+  "item_id": "as_splitwise_8feb1f2162",
+  "relevance": "settling_or_sharing",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [
+   "doubt_numbers"
+  ],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_88eebcf9e9",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_e212c35e64",
+  "relevance": "settling_or_sharing",
+  "group_type": "flatmates",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_04963a5611",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_6c4e8eee7a",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_4c98c90c6d",
+  "relevance": "settling_or_sharing",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [
+   "doubt_numbers"
+  ],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": "Could be a plain app bug"
+ },
+ {
+  "item_id": "as_splitwise_18e2d1cd79",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_3b88326299",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitkaro_46d4f14f51",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_ee7698a61c",
+  "relevance": "settling_or_sharing",
+  "group_type": "flatmates",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [
+   "split_disagreement"
+  ],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_a5efa4458d",
+  "relevance": "settling_or_sharing",
+  "group_type": "trip",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": "Praise, but specific about not having to ask"
+ },
+ {
+  "item_id": "as_splitwise_4037a3abc3",
+  "relevance": "settling_or_sharing",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [
+   "doubt_numbers"
+  ],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_d417a82eb5",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_c18e53368f",
+  "relevance": "settling_or_sharing",
+  "group_type": "flatmates",
+  "settle_speed": "never_or_still_open",
+  "metric_bucket": "C_stuck",
+  "blockers": [
+   "unwilling_to_pay"
+  ],
+  "settle_methods": [
+   "not_settled"
+  ],
+  "note": "Rarely paid bills; refusal implied"
+ },
+ {
+  "item_id": "as_splitwise_e204e6c227",
+  "relevance": "settling_or_sharing",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [
+   "payment_friction"
+  ],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": "Feature wish; friction implied"
+ },
+ {
+  "item_id": "yt_9f8e6cdc97",
+  "relevance": "settling_or_sharing",
+  "group_type": "couple",
+  "settle_speed": "unclear",
+  "metric_bucket": "D_not_meant_to_settle",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_9d1f9cc66a",
+  "relevance": "settling_or_sharing",
+  "group_type": "friends_general",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [
+   "awkward_to_ask"
+  ],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": "Very short; relies on video title"
+ },
+ {
+  "item_id": "yt_a6cdc4084a",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_e9927f4cd8",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_e61b81d0ff",
+  "relevance": "settling_or_sharing",
+  "group_type": "unknown",
+  "settle_speed": "never_or_still_open",
+  "metric_bucket": "C_stuck",
+  "blockers": [
+   "doubt_numbers"
+  ],
+  "settle_methods": [
+   "not_settled"
+  ],
+  "note": "App shows settled though money is owed"
+ },
+ {
+  "item_id": "yt_44af164b78",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_165399ca70",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_e658dc626d",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": "PhonePe split confusion; could be general payment"
+ },
+ {
+  "item_id": "as_splitwise_1c3006f0ad",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_d5bf04bbd6",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitkaro_a15654d7b0",
+  "relevance": "settling_or_sharing",
+  "group_type": "friends_general",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": "Abusive rant; money fights, cause not stated"
+ },
+ {
+  "item_id": "as_splitkaro_b4ec7908c9",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "mn_359e516a35",
+  "relevance": "settling_or_sharing",
+  "group_type": "friends_general",
+  "settle_speed": "never_or_still_open",
+  "metric_bucket": "C_stuck",
+  "blockers": [
+   "forgot_or_procrastinated",
+   "awkward_to_ask",
+   "unwilling_to_pay"
+  ],
+  "settle_methods": [
+   "not_settled"
+  ],
+  "note": "Unwilling inferred from messages read but ignored"
+ },
+ {
+  "item_id": "yt_201d18ed29",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_5f939dcccd",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_7cff1ec746",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_aaea6868d2",
+  "relevance": "settling_or_sharing",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [
+   "doubt_numbers"
+  ],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_ee65f07528",
+  "relevance": "settling_or_sharing",
+  "group_type": "unknown",
+  "settle_speed": "never_or_still_open",
+  "metric_bucket": "C_stuck",
+  "blockers": [
+   "app_unreliable",
+   "doubt_numbers"
+  ],
+  "settle_methods": [
+   "not_settled"
+  ],
+  "note": "Wrong auto-settlement; lost track of dues"
+ },
+ {
+  "item_id": "yt_2b64ba7ca2",
+  "relevance": "settling_or_sharing",
+  "group_type": "flatmates",
+  "settle_speed": "never_or_still_open",
+  "metric_bucket": "C_stuck",
+  "blockers": [
+   "unwilling_to_pay"
+  ],
+  "settle_methods": [
+   "not_settled"
+  ],
+  "note": "Roommate never paid; refusal implied"
+ },
+ {
+  "item_id": "as_paytm_8697d0c881",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_8428fac583",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_phonepe_618eb90213",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_e45834b051",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitkaro_e6af080aa4",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_1447820768",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_0cc02621f7",
+  "relevance": "settling_or_sharing",
+  "group_type": "friends_general",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_b64f136b5d",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_phonepe_61b4590fd3",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_8cc6618561",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_2e65110e22",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_3a54d2ec13",
+  "relevance": "settling_or_sharing",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [
+   "doubt_numbers"
+  ],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_63a31de686",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_247dadca49",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_paytm_7ce562e3ca",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_a6d773a347",
+  "relevance": "settling_or_sharing",
+  "group_type": "friends_general",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": "Joke about splitting"
+ },
+ {
+  "item_id": "as_splitwise_58e88a9741",
+  "relevance": "settling_or_sharing",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_edaf33810a",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_7458c060ce",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_1ebe85b3d2",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": "Praise; mentions easier trip settling"
+ },
+ {
+  "item_id": "as_splitwise_c3259991e3",
+  "relevance": "settling_or_sharing",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": "Mostly praise, with UPI integration wish"
+ },
+ {
+  "item_id": "as_splitwise_cb09807401",
+  "relevance": "settling_or_sharing",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_dce0ad4f29",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_053d7677af",
+  "relevance": "settling_or_sharing",
+  "group_type": "trip",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_google_pay_60a1e31032",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_faf3c18010",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": "Feature list; mentions settled history and rent"
+ },
+ {
+  "item_id": "as_splitkaro_7d4c5c3ae0",
+  "relevance": "settling_or_sharing",
+  "group_type": "unknown",
+  "settle_speed": "never_or_still_open",
+  "metric_bucket": "C_stuck",
+  "blockers": [
+   "app_unreliable"
+  ],
+  "settle_methods": [
+   "not_settled"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "mn_05b8bd0edc",
+  "relevance": "settling_or_sharing",
+  "group_type": "friends_general",
+  "settle_speed": "never_or_still_open",
+  "metric_bucket": "C_stuck",
+  "blockers": [
+   "unwilling_to_pay",
+   "awkward_to_ask"
+  ],
+  "settle_methods": [
+   "not_settled"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_399e78f1e8",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_paytm_0ca3603ed1",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_2d1192673b",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_bfc77be430",
+  "relevance": "settling_or_sharing",
+  "group_type": "trip",
+  "settle_speed": "fast_within_week",
+  "metric_bucket": "settled_fast",
+  "blockers": [
+   "unwilling_to_pay"
+  ],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": "Own group settles instantly; blocker from past trip"
+ },
+ {
+  "item_id": "as_splitkaro_17cb66c56a",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_44c872d5a7",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "as_splitwise_0a9fc102a2",
+  "relevance": "sharing_app_other",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ },
+ {
+  "item_id": "yt_136ee5ae9a",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "note": ""
+ }
+]

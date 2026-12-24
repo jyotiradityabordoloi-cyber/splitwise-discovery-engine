@@ -1,0 +1,60 @@
+{
+ "beliefs": [
+  {
+   "id": "doubt",
+   "belief": "People put off paying because they don't trust the amount the app shows.",
+   "question": "They don’t trust the amount",
+   "but": "People complain that the amount is wrong or can’t be explained. We don’t know yet if it makes them wait.",
+   "ask": "Think of the last time you owed a friend money on Splitwise. What did you do before you paid?",
+   "late_ids": []
+  },
+  {
+   "id": "one_bill",
+   "belief": "People struggle to settle because they can't mark a single bill as paid.",
+   "question": "They can’t mark one bill as paid",
+   "but": "People want to tick off one dinner or one taxi. Some delete the expense or do the sums themselves instead.",
+   "ask": "When you paid someone back, how did you both know which expenses that covered?",
+   "late_ids": []
+  },
+  {
+   "id": "forget",
+   "belief": "People simply forget to pay, so more reminders would fix it.",
+   "question": "They just forget",
+   "but": "Five of these six only ask for a reminder feature. Only one says that people forget.",
+   "ask": "Tell me about a time you paid someone back late. What happened?",
+   "late_ids": []
+  },
+  {
+   "id": "unrecorded",
+   "belief": "People have already paid outside the app but nobody marked it as paid.",
+   "question": "They already paid, but nobody marked it",
+   "but": "People who paid in cash or by UPI may not notice the app still shows a debt, so they rarely post about it.",
+   "ask": "Open your Splitwise. Is there anything there that is already paid?",
+   "late_ids": []
+  },
+  {
+   "id": "awkward",
+   "belief": "People don't ask for their money back because asking feels awkward.",
+   "question": "Asking for money feels awkward",
+   "but": "These writers are owed money and don’t like asking for it. This is the clearest link to late payment.",
+   "ask": "When a friend owes you money, what do you do?",
+   "late_ids": [
+    "mn_518f39f109",
+    "mn_4ca6fdbde1",
+    "mn_37eab2b98c",
+    "mn_359e516a35"
+   ]
+  },
+  {
+   "id": "price",
+   "belief": "The price and daily limits are the reason people don't pay each other back.",
+   "question": "The app’s price and limits",
+   "but": "One writer has friends who haven’t paid in a year, but doesn’t blame the limit for it. Nobody else links price to paying a friend back.",
+   "ask": "Has the daily limit ever changed how you share costs with friends?",
+   "late_ids": [
+    "as_splitwise_5a0298051c"
+   ]
+  }
+ ],
+ "note": "late_ids: backing posts that describe money not paid back on time. but and ask: written by Claude after reading every backing post on 2026-12-23. Not checked by a person."
+}
