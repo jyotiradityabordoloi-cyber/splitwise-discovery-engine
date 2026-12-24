@@ -25,6 +25,7 @@ export function useRoute() {
 export const NAV = [
   { view: 'home', label: 'What we found' },
   { view: 'causes', label: 'Possible causes' },
+  { view: 'people', label: 'Who says it' },
   { view: 'questions', label: 'Nine questions' },
   { view: 'posts', label: 'Reviews' },
   { view: 'method', label: 'How it works' },

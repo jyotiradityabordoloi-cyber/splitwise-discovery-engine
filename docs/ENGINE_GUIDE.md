@@ -23,11 +23,14 @@ collect  ->  clean  ->  AI tags each post  ->  find new themes  ->  count + scor
 | 3 | `engine/03_clean.py` | Merges sources, removes phone numbers, UPI IDs, emails, links and @names, drops duplicates, keyword pre-filter | nothing |
 | 3b | `engine/03b_screen.py` | A quick AI check of every post the keyword filter dropped, so none is lost for lacking a keyword | Gemini key |
 | 4 | `engine/04_tag.py` | The AI tags every post with the list in `config/codebook.json` (structured JSON output) | Gemini key |
+| 4c | `engine/04c_recheck.py` | Re-reads posts with a stricter late-money question, and gives app reviews about shared costs their own group. Run `run`, then `pack` for the second AI, then `build`. Repeat `build` after 04b | Gemini key |
 | 5 | `engine/05_discover_themes.py` | The AI suggests themes the tag list misses; you decide what to add | Gemini key |
 | 6 | `engine/06_analyze.py` | Tables, comparisons, opportunity scores and verified quotes in `outputs/` | nothing |
 | 7 | `engine/07_make_check_set.py` | Picks 100 posts for you to tag by hand | nothing |
 | 8 | `engine/08_validate.py` | Compares the AI with you (and with a second AI): agreement and kappa | your hand tags |
 | 9 | `engine/09_export_dashboard.py` | Packages everything into `dashboard/public/data/` for the website | nothing |
+| 13 | `engine/13_check_quotes.py` | Checks every quote on the site against its post and picks 50 for a person to check in `evidence/quotes_to_check.csv`. Run it after the export step, then export once more | nothing |
+| - | `research/interviews.csv` | Your interviews. Copy `interviews_TEMPLATE.csv` and fill it in. Only rows with `yes` under `ok_to_publish` reach the site. This file is never uploaded | your time |
 | 12 | `engine/12_translate.py` | Adds English translations for posts in Indian languages. Run it before the export step | Gemini key |
 | 11 | `engine/11_causes.py` | Tests each possible cause for and against with two AIs. Run it before the export step | Gemini key |
 

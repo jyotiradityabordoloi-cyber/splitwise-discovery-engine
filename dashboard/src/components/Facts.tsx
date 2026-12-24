@@ -9,9 +9,9 @@ export function StrengthTag({ level }: { level: Strength }) {
 }
 
 export const LEVELS: Record<Level, { name: string; means: string; look: string }> = {
-  observed: { name: 'Observed', means: 'The writer says this kept money late or unpaid.', look: 'bg-good text-white' },
-  associated: { name: 'Associated', means: 'The problem is there, but the two AIs don\u2019t both see a stated link to late money.', look: 'bg-star2 text-ink' },
-  inferred: { name: 'Inferred', means: 'Our idea. People may mention the problem, but no post says it kept money late.', look: 'border border-dashed border-line-strong text-ink-2' },
+  observed: { name: 'Observed', means: 'The writer says this kept money from being settled.', look: 'bg-good text-white' },
+  associated: { name: 'Associated', means: 'The problem is there, but the post doesn\u2019t clearly say it kept money from being settled.', look: 'bg-star2 text-ink' },
+  inferred: { name: 'Inferred', means: 'Our idea. People may mention the problem, but no post says it kept money from being settled.', look: 'border border-dashed border-line-strong text-ink-2' },
   against: { name: 'Against', means: 'The post suggests this didn\u2019t hold up paying.', look: 'bg-bad text-white' },
 };
 export function LevelTag({ level }: { level: Level }) {

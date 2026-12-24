@@ -5,3 +5,6 @@ dashboard/node_modules/
 dashboard/dist/
 dashboard/*.tsbuildinfo
 dashboard/.taste-skill/chrome-*/
+# private until each person agrees
+research/interviews.csv
+research/interview_notes.md

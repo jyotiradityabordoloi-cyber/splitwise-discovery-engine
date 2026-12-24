@@ -62,7 +62,12 @@ export interface Meta {
   codebook: { version: string; fields: FieldDef[] };
   brief: BriefAnswer[];
   themes: Theme[];
-  late: { ids: string[]; fast_ids: string[]; written_by_ower: number; no_speed: number };
+  close_calls: { disagreed?: number; reread?: number; posts: { id: string; side: 'owes' | 'owed' | 'other'; why: string; quote: string }[] };
+  interviews: Record<string, string>[];
+  quote_check: { shown: number; found: number; sample: number; human_done: number; human_right: number } | null;
+  recheck: { read: number; both: number; late_before: number; late_after: number; overdue_in_unsettled: number; over_7: number } | null;
+  app_use: Record<'need' | 'benefit', Record<string, string[]>>;
+  late: { ids: string[]; over_7_ids: string[]; fast_ids: string[]; written_by_ower: number; no_speed: number };
   hypotheses: Hypothesis[];
   validation: null | { rater: 'human' | 'second_ai'; rater_name: string; posts: number; targets: { agreement: number; kappa: number }; results: ValidationResult[]; disagreements: number };
   evidence_log: Record<string, string>[];

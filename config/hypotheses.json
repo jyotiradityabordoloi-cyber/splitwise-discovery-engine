@@ -78,7 +78,7 @@
         }
       ],
       "status": "mixed",
-      "status_note": "Doubting the amount is common. In the only late posts that involve a confusing balance, an app failure caused it.",
+      "status_note": "Doubting the amount is common. No post that clearly describes late money blames a confusing amount.",
       "status_by": "Claude (proposed)"
     },
     {
@@ -96,7 +96,7 @@
         }
       ],
       "status": "mixed",
-      "status_note": "People say they can’t mark one bill as paid, but no late post blames this.",
+      "status_note": "People say they can’t mark one bill as paid, but no post clearly about overdue money blames this.",
       "status_by": "Claude (proposed)"
     },
     {
@@ -121,7 +121,7 @@
         }
       ],
       "status": "mixed",
-      "status_note": "The late posts that mention awkwardness all come from Reddit, where threads were picked by hand.",
+      "status_note": "The posts about unsettled money that mention awkwardness all come from Reddit, where threads were picked by hand.",
       "status_by": "Claude (proposed)"
     },
     {
@@ -139,7 +139,7 @@
         }
       ],
       "status": "supported",
-      "status_note": "Price is the loudest complaint, and no late post blames it for the delay.",
+      "status_note": "Price is the loudest complaint, and no post clearly about overdue money blames it for the delay.",
       "status_by": "Claude (proposed)"
     }
   ]

@@ -1,0 +1,287 @@
+{
+ "disagreed": 181,
+ "reread": 35,
+ "by": "Claude, reading blind, with 25 other posts mixed in",
+ "posts": [
+  {
+   "id": "yt_f26dc601a8",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Asks how to recover money already sent; app question, no shared cost.",
+   "quote": ""
+  },
+  {
+   "id": "as_google_pay_2b2b24f19e",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Complains about borrowers not returning money; plain lending, no shared cost.",
+   "quote": ""
+  },
+  {
+   "id": "yt_e31a189f14",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Gave 100 rupees and not repaid; looks like a loan, no shared cost.",
+   "quote": ""
+  },
+  {
+   "id": "yt_bf80758ffe",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Joke mocking the introvert in the video.",
+   "quote": ""
+  },
+  {
+   "id": "yt_4cfb0c8fbf",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Shy to ask for own money back; shared cost or loan unclear.",
+   "quote": ""
+  },
+  {
+   "id": "yt_6e57f770a8",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Joking reaction to the comedy video.",
+   "quote": ""
+  },
+  {
+   "id": "yt_da58a317e1",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Relatives asking for money and using their house share; not a shared cost.",
+   "quote": ""
+  },
+  {
+   "id": "yt_7988feebbf",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Only says 100 rupees given; appears to be a loan.",
+   "quote": ""
+  },
+  {
+   "id": "yt_1a846352b5",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Short reaction comparing friends to the video; no cost event described.",
+   "quote": ""
+  },
+  {
+   "id": "yt_18a2b5f7e7",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Joking reaction to the video; no cost event described.",
+   "quote": ""
+  },
+  {
+   "id": "yt_8965320e0a",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Friends made them give a treat; a party treat, not a split cost.",
+   "quote": ""
+  },
+  {
+   "id": "yt_e01b479126",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Says same happened, but video concerns lent money; no shared cost.",
+   "quote": ""
+  },
+  {
+   "id": "yt_b3b813df88",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Creator-style question asking viewers about money friends owe; no own experience.",
+   "quote": ""
+  },
+  {
+   "id": "yt_0b17932b41",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Asks about proof of giving money; loan question.",
+   "quote": ""
+  },
+  {
+   "id": "yt_22031d0129",
+   "shared": true,
+   "late": false,
+   "side": "other",
+   "why": "Says this trip-splitting situation really happened to them; no unpaid money stated.",
+   "quote": "Aisa sach me hua h humare sath"
+  },
+  {
+   "id": "yt_f3b0cee0de",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Joke about a friend not repaying; loan or shared cost unclear.",
+   "quote": ""
+  },
+  {
+   "id": "yt_9b3276c396",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Flatmate stole money and groceries; theft, not shared cost.",
+   "quote": ""
+  },
+  {
+   "id": "yt_c984303d3f",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Insulting reaction about friends; no shared cost described.",
+   "quote": ""
+  },
+  {
+   "id": "yt_f05dfeb882",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Reaction that recovery would cost more; no shared cost.",
+   "quote": ""
+  },
+  {
+   "id": "yt_8f39c2d69b",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Joke about how boys behave.",
+   "quote": ""
+  },
+  {
+   "id": "yt_49548018e8",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Joking reaction to the people in the video.",
+   "quote": ""
+  },
+  {
+   "id": "yt_9293966b35",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Joke calling for an enquiry.",
+   "quote": ""
+  },
+  {
+   "id": "yt_c3e0829832",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Relatives keep asking for money; giving money, not a shared cost.",
+   "quote": ""
+  },
+  {
+   "id": "as_splitwise_80c1d3a18a",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Jokey app complaint; no shared cost described.",
+   "quote": ""
+  },
+  {
+   "id": "yt_ef883b00da",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Gave 80 rupees, never returned; looks like a loan, no shared cost.",
+   "quote": ""
+  },
+  {
+   "id": "yt_cfaff2d14b",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Joking banter about enjoying friends' money.",
+   "quote": ""
+  },
+  {
+   "id": "yt_f6321944ad",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Reaction to the video's friend.",
+   "quote": ""
+  },
+  {
+   "id": "yt_6b53f50948",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Asks what to do without proof; loan question.",
+   "quote": ""
+  },
+  {
+   "id": "yt_feae723cb7",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Complaint about the video's content.",
+   "quote": ""
+  },
+  {
+   "id": "yt_6b02ad01f1",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Joke retelling the comedy scene.",
+   "quote": ""
+  },
+  {
+   "id": "yt_09072b9f32",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Joke about recovery costs.",
+   "quote": ""
+  },
+  {
+   "id": "as_splitwise_cfc52c4654",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Jokey app complaint that friends looted them; no shared cost described.",
+   "quote": ""
+  },
+  {
+   "id": "yt_fd3403cef9",
+   "shared": true,
+   "late": false,
+   "side": "other",
+   "why": "Own view that sharing a flat saves little and brings trouble; nothing unpaid.",
+   "quote": "Sharing kar k jitna paisa bachta nhi hai utna jhamela mein sharir kharab ho jata hai"
+  },
+  {
+   "id": "yt_b5a752057d",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Joke retelling the video.",
+   "quote": ""
+  },
+  {
+   "id": "yt_8ffb9dafbe",
+   "shared": false,
+   "late": false,
+   "side": "other",
+   "why": "Asks about an unknown person's split request; app how-to question.",
+   "quote": ""
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 import { ArrowRight, Frown, Meh, Smile } from 'lucide-react';
 import { fmt, useIndex, useSelect, type Post, type ScoreRow } from '../data';
 import { NotTagged } from '../components/Bits';
+import { Fact } from '../components/Facts';
 
 // The plain-language front page. Every number is counted from the posts, and opens them.
 
@@ -21,7 +22,7 @@ const REASONS: Record<string, string> = {
   payment_friction: 'Sending the money is a hassle', who_pays_whom_confusion: 'It\u2019s unclear who should pay whom',
 };
 const LINK: Record<ScoreRow['evidence'], [string, string]> = {
-  linked: ['Linked to late payment', 'bg-bad text-white'], hint: ['Only a hint', 'bg-surface text-ink'], unproven: ['Not proven', 'bg-surface text-ink-2'],
+  linked: ['Linked to unsettled money', 'bg-bad text-white'], hint: ['Only a hint', 'bg-surface text-ink'], unproven: ['Not proven', 'bg-surface text-ink-2'],
 };
 
 // The journey from adding an expense to closing it. 'limit' marks steps where the brief rules out the most requested fix.
@@ -36,6 +37,11 @@ const STEPS: { key: string; title: string; says: string; limit?: string }[] = [
 ];
 
 const STAR_FILL: Record<number, string> = { 5: 'bg-star5', 4: 'bg-star4', 3: 'bg-star3', 2: 'bg-star2', 1: 'bg-bad' };
+
+const APP_STEPS: [string, string][] = [
+  ['check', 'Seeing or trusting the amount'], ['add', 'Adding or editing an expense'], ['pay', 'Sending the money'], ['split', 'Choosing how to divide it'],
+  ['record', 'Marking it as paid'], ['who', 'Knowing who pays whom'], ['na', 'No single step'],
+];
 
 function Row({ title, n, of, fill, unit, onClick }: { title: string; n: number; of: number; fill: string; unit: string; onClick: () => void }) {
   return (
@@ -63,7 +69,7 @@ function Step({ i, step, list, late, most }: { i: number; step: (typeof STEPS)[n
           {step.limit && <span className="mt-1 block text-[14px] text-muted">{step.limit}.</span>}
         </span>
         <span>
-          <span className="block text-[15px] text-ink-2"><b className="text-ink">{list.length}</b> posts{late > 0 && `, ${late} about late money`}</span>
+          <span className="block text-[15px] text-ink-2"><b className="text-ink">{list.length}</b> posts{late > 0 && `, ${late} about unsettled money`}</span>
           <span className="mt-1.5 block h-3 rounded-full bg-surface" aria-hidden>
             <span className="block h-3 rounded-full bg-accent" style={{ width: `${(100 * list.length) / most}%` }} />
           </span>
@@ -79,11 +85,11 @@ function Reason({ r, most }: { r: ScoreRow; most: number }) {
   const title = REASONS[r.blocker] ?? r.label;
   return (
     <li>
-      <button type="button" className="card card--link grid w-full items-center gap-x-6 gap-y-3 p-4 sm:p-5 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_210px]"
-        onClick={() => select({ title, note: `${r.posts} posts mention this, ${r.late_posts} describe late money`, ids: [...r.late_ids, ...r.ids.filter((i) => !r.late_ids.includes(i))] })}>
+      <button type="button" className="card card--link grid w-full items-center gap-x-6 gap-y-3 p-4 sm:p-5 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_230px]"
+        onClick={() => select({ title, note: `${r.posts} posts mention this, ${r.late_posts} describe unsettled money`, ids: [...r.late_ids, ...r.ids.filter((i) => !r.late_ids.includes(i))] })}>
         <span className="text-[18px] font-bold leading-snug">{title}</span>
         <span>
-          <span className="block text-[15px] text-ink-2"><b className="text-ink">{r.late_posts}</b> of {r.posts} posts describe late money</span>
+          <span className="block text-[15px] text-ink-2"><b className="text-ink">{r.late_posts}</b> of {r.posts} posts describe unsettled money</span>
           <span className="mt-1.5 flex h-3 rounded-full" aria-hidden>
             <span className="h-3 rounded-l-full bg-bad" style={{ width: `${(100 * r.late_posts) / most}%` }} />
             <span className={`h-3 rounded-r-full bg-mid ${r.late_posts ? '' : 'rounded-l-full'}`} style={{ width: `${(100 * (r.posts - r.late_posts)) / most}%` }} />
@@ -128,10 +134,13 @@ export default function Home() {
   const lateIds = new Set(late.ids);
   const steps = d ? STEPS.map((step) => { const list = d.steps[step.key] ?? []; return { step, list, late: list.filter((i) => lateIds.has(i)).length }; }) : [];
   const withStep = steps.reduce((n, x) => n + x.list.length, 0);
+  const need = ix.meta.app_use?.need ?? {};
+  const appNeeds = APP_STEPS.map(([key, label]) => ({ label, ids: need[key] ?? [] })).filter((x) => x.ids.length);
+  const appTotal = appNeeds.reduce((n, x) => n + x.ids.length, 0);
   const facts = [
     { n: tagging.tagged, text: 'reviews and comments read by AI' },
     { n: tagging.relevant, text: 'are about paying each other back' },
-    { n: late.ids.length, text: 'describe money that is late or still unpaid', open: () => select({ title: 'Posts about late money', note: 'Both AIs agreed on each one', ids: late.ids }) },
+    { n: late.ids.length, text: 'describe money that is not settled yet', open: () => select({ title: 'Posts about unsettled money', note: 'Both AIs agreed on each one', ids: late.ids }) },
   ];
 
   return (
@@ -139,7 +148,7 @@ export default function Home() {
       <section className="wrap pb-14 pt-10 sm:pb-20 sm:pt-16">
         <h1 className="display h1 max-w-[20ch]">Why do friends pay each other back late?</h1>
         <p className="lead mt-5 max-w-[60ch] text-ink-2">
-          Most posts about late money describe a friend who hasn’t paid, or someone who finds it awkward to ask. Many people also say the amount looks wrong,
+          Most posts about unsettled money describe a friend who hasn’t paid, or someone who finds it awkward to ask. Many people also say the amount looks wrong,
           but we haven’t shown that this alone makes anyone pay late.
         </p>
         <dl className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-3">
@@ -164,19 +173,27 @@ export default function Home() {
           <p className="mt-4 max-w-[80ch] text-[15px] text-muted">
             The other {tagging.relevant - withStep} posts don’t point to one step, or the two AIs disagreed. A long bar means many posts, not that the step makes people pay late.
           </p>
+          {appNeeds.length > 0 && <div className="card mt-8 p-5 sm:p-8">
+            <h3 className="display h3">What app reviews add</h3>
+            <p className="mt-2 max-w-[68ch] text-[17px] text-ink-2">
+              {fmt(appTotal)} more reviews and comments name a problem or make a request about using an app for shared costs. They don’t describe people paying each other back, so they are not part of the {tagging.relevant}.
+            </p>
+            <div className="mt-5 grid gap-x-8 gap-y-1 md:grid-cols-2">{appNeeds.map((x) => <Fact key={x.label} label={x.label} ids={x.ids} of={Math.max(...appNeeds.map((y) => y.ids.length))} note="Reviews and comments about the apps. Two AIs agreed." />)}</div>
+            <p className="mt-4 px-2 text-[14px] text-muted">Complaints that are only about price, ads or daily limits are not included.</p>
+          </div>}
         </div>
       </section>}
 
       <section className="border-y border-line bg-surface py-14 sm:py-20">
         <div className="wrap">
-          <h2 className="display h2 max-w-[26ch]">Which problems come with late payment?</h2>
+          <h2 className="display h2 max-w-[26ch]">Which problems come with unsettled money?</h2>
           <p className="lead mt-3 max-w-[62ch] text-ink-2">
-            The goal is to settle expenses within 7 days, so this checks each problem against late money. Only {withReason} posts name one of these problems. The red part counts posts about late or unpaid money.
+            The goal is to settle expenses within 7 days, so this checks which problems come with money that isn’t settled yet. Only {withReason} posts name one of these problems. The red part counts posts about unsettled money.
           </p>
           <ol className="mt-8 space-y-2">{reasons.map((r) => <Reason key={r.blocker} r={r} most={mostPosts} />)}</ol>
           <p className="mt-4 max-w-[80ch] text-[15px] text-muted">
-            “A friend avoids paying” describes what happened. It doesn’t tell us why, so we still need to ask. One post can give several reasons. Reasons with fewer than five posts are left out. “Linked” means at least three late posts from two or more sources. It shows the two
-            appear together, not that one causes the other. In two of the late posts, an app failure left people unsure what they owed.
+            “A friend avoids paying” describes what happened. It doesn’t tell us why, so we still need to ask. One post can give several reasons. Reasons with fewer than five posts are left out. “Linked” means at least three posts about unsettled money from two or more sources. It shows the two
+            appear together, not that one causes the other.
           </p>
           <a href="#/causes" className="btn btn--secondary mt-6">See the evidence by cause <ArrowRight size={18} aria-hidden /></a>
         </div>
@@ -185,7 +202,7 @@ export default function Home() {
       <section className="wrap py-14 sm:py-20">
         <h2 className="display h2 max-w-[26ch]">What we need to ask people next</h2>
         <p className="lead mt-3 max-w-[62ch] text-ink-2">
-          {late.written_by_ower === 0 ? 'None' : `Only ${late.written_by_ower}`} of the {late.ids.length} late posts {late.written_by_ower > 1 ? 'were' : 'was'} written by the person who owes the money.{' '}We need their side before choosing what to build.
+          {late.written_by_ower === 0 ? 'None' : `Only ${late.written_by_ower}`} of the {late.ids.length} posts about unsettled money {late.written_by_ower > 1 ? 'were' : 'was'} written by the person who owes the money.{' '}We need their side before choosing what to build.
         </p>
         <div className="mt-8 grid gap-4 lg:grid-cols-2">
           {[
@@ -265,6 +282,13 @@ export default function Home() {
           <ul className="mt-4 max-w-[75ch] list-disc space-y-3 pl-5 text-[17px]">
             <li>The reviews are real, and you can read them here.</li>
             <li>AI sorted them. A second AI checked the posts about paying back, but no person has checked the labels yet.</li>
+            {ix.meta.recheck && <li>
+              “Not settled” is wider than “late”. In a stricter second reading, {ix.meta.recheck.overdue_in_unsettled} of the {late.ids.length} clearly describe overdue or refused money. Most of the others are app faults that stopped someone settling.
+            </li>}
+            <li>
+              <button type="button" className="font-bold underline underline-offset-4" onClick={() => select({ title: 'Money open for more than 7 days', note: 'The writer says how long. Both AIs agreed.', ids: late.over_7_ids })}>{late.over_7_ids.length} posts</button>{' '}
+              clearly say the money stayed open for more than 7 days. The rest give no time, or a shorter one.
+            </li>
             <li>{late.no_speed} of the {tagging.relevant} posts about paying back don’t say how long it took, and only {late.fast_ids.length} describe paying quickly. Treat these findings as leads, not proof.</li>
           </ul>
         </div>

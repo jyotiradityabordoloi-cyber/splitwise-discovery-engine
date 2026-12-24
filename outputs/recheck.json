@@ -1,0 +1,15 @@
+{
+  "read": 1965,
+  "first_ai": 973,
+  "both": 450,
+  "kinds": {
+    "need": 327,
+    "benefit": 123
+  },
+  "turned_down_checked": 100,
+  "turned_down_wrong": 0,
+  "late_before": 21,
+  "late_after": 16,
+  "overdue_in_unsettled": 14,
+  "over_7": 4
+}

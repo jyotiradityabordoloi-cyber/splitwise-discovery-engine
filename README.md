@@ -10,21 +10,23 @@ Splitwise records who owes what. The goal is for more shared expenses to be **fu
 
 ## What I found
 
-**The most common complaints are not the ones linked to late payment.** Only 21 of the 281 posts about paying back say the money is late or still unpaid.
+**The most common complaints are not the ones linked to unsettled money.** Only 21 of the 281 posts about paying back describe money that isn't settled yet. In a stricter reading, 14 of those are clearly overdue or refused. 4 posts say it passed 7 days.
 
-| Problem | Posts | Describe late money | Link to late payment |
+| Problem | Posts | Describe unsettled money | Link to unsettled money |
 |---|---|---|---|
 | A friend avoids paying | 14 | 12 | Linked, but this is the outcome more than the reason |
-| The app breaks or loses data | 7 | 4 | Linked |
+| The app breaks or loses data | 7 | 4 | Linked, but these are app faults, not overdue money |
 | Asking for the money feels awkward | 9 | 4 | A hint: all 4 are from Reddit threads picked by hand |
 | The amount looks wrong | 35 | 0 | Not proven |
 | You can't mark one bill as paid | 11 | 0 | Not proven |
 
-There is no winner yet, because the ranking changes when the scoring assumptions change. The biggest gap is that **only 1 of the 21 late posts was written by someone who owes money**, and that person says they had already paid.
+There is no winner yet, because the ranking changes when the scoring assumptions change. The biggest gap is that **only 1 of the 21 was written by someone who owes money**, and that person says they had already paid.
 
-![Which problems are linked to late payment](docs/images/problems.jpg)
+![Which problems are linked to unsettled money](docs/images/problems.jpg)
 
-A second, stricter check tests 11 possible causes, for and against. Each is labelled **observed** (a writer says it kept money late) or **inferred** (our idea so far). None passes the bar of 10 separate people or threads from 3 sources.
+A second, stricter check tests 11 possible causes, for and against. Each is labelled **observed** (a writer says it kept money from being settled) or **inferred** (our idea so far). None passes the bar of 10 separate people or threads from 3 sources.
+
+A [data audit](docs/DATA_AUDIT.md) checked whether the filters were hiding late-payment stories. They mostly weren't: public posts rarely tell them. It did find that the "late" label also counted app faults, so it now says "not settled yet", and that 327 app reviews with a problem or request about shared costs had been filed as "about the app only". Both are corrected.
 
 ## How it works
 
@@ -33,14 +35,15 @@ flowchart LR
   A["Collect<br/>14,554 posts"] --> B["Clean<br/>13,189 left"]
   B --> C["AI tags<br/>3,479 posts"]
   C --> D["Second AI confirms<br/>281 about paying back"]
-  D --> E["Check the link<br/>to late payment"]
+  D --> E["Check for money<br/>not settled yet: 21"]
   E --> F["Dashboard"]
 ```
 
 - **Sources:** App Store, Play Store, YouTube and Reddit, including competitor and payment apps.
 - **Nine questions:** each one gets a plain answer, a strength rating and a note on what is still unknown.
 - **Bias control:** each source gets an equal say, and small sources are pooled so they still count.
-- **Proof before score:** problems are ranked by their link to late payment first.
+- **Proof before score:** problems are ranked by their link to unsettled money first.
+- **Quotes checked:** every quote on the site matches its post word for word, and 50 are set aside for a person to check.
 - **Traceable:** the bars in the dashboard open the posts behind them.
 - **Free to run:** Python with no packages to install, and free AI tiers.
 

@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import (TAGGED, CLEAN, CONFIG, EVIDENCE, LATE, OUT, RAW, ROOT, compute_blockers, rank_checks, load_codebook, now, screened_maybe,  # noqa: E402
+from common import (close_calls, TAGGED, CLEAN, CONFIG, EVIDENCE, LATE, OUT, RAW, ROOT, compute_blockers, rank_checks, load_codebook, now, screened_maybe,  # noqa: E402
                     primary_tags_path, prompt_version, read_csv, read_json, read_jsonl, setup, write_json)
 
 MAX_TEXT = 700
@@ -271,14 +271,23 @@ def main():
                           "formula": "proof of late payment first, then bias-adjusted share × (pain ÷ 3) × product influence × fit with the brief's rules, scaled so the top is 100"},
         "codebook": {"version": cb.get("version"), "fields": fields},
         "brief": brief, "themes": read_json(CONFIG / "theme_review.json")["themes"],
-        "late": {"ids": [r["item_id"] for r in late], "written_by_ower": sum(r["tags"]["speaker_role"] == "owes" for r in late),
+        "recheck": read_json(OUT / "recheck.json") if (OUT / "recheck.json").exists() else None,
+        "app_use": {k: {s: [r["item_id"] for r in rows if r.get("app_use", {}).get("kind") == k and r["app_use"]["step"] == s]
+                        for s in ("add", "split", "check", "who", "pay", "record", "na")} for k in ("need", "benefit")},
+        "late": {"over_7_ids": [r["item_id"] for r in late if r.get("over_7_days")], "ids": [r["item_id"] for r in late], "written_by_ower": sum(r["tags"]["speaker_role"] == "owes" for r in late),
                  "fast_ids": [r["item_id"] for r in rel if r["tags"]["settle_speed"] == "fast_within_week"],
                  "no_speed": sum(r["tags"]["settle_speed"] == "unclear" for r in rel)},
+        "close_calls": {**({k: v for k, v in read_json(TAGGED / "close_calls_third.json").items() if k != "posts"} if (TAGGED / "close_calls_third.json").exists() else {}),
+                        "posts": list(close_calls().values())},
+        "interviews": [r for r in (read_csv(ROOT / "research" / "interviews.csv") if (ROOT / "research" / "interviews.csv").exists() else [])
+                       if r["ok_to_publish"].strip().lower() == "yes"],
+        "quote_check": read_json(OUT / "quote_check.json") if (OUT / "quote_check.json").exists() else None,
         "hypotheses": hyp_out, "validation": validation,
         "evidence_log": read_csv(EVIDENCE / "evidence_log.csv") if (EVIDENCE / "evidence_log.csv").exists() else [],
         "decisions": parse_decisions(EVIDENCE / "decisions.md"), "limitations": limitations,
     }
 
+    kept_calls = close_calls()
     posts = []
     for r in rows:
         c = r["c"]
@@ -292,7 +301,7 @@ def main():
     write_json(out / "meta.json", meta)
     english = read_json(TAGGED / "translations.json") if (TAGGED / "translations.json").exists() else {}
     for p in posts:
-        if p["tags"]["relevance"] == "settling_or_sharing" and (tr := english.get(p["id"])):
+        if (p["tags"]["relevance"] == "settling_or_sharing" or p["id"] in kept_calls) and (tr := english.get(p["id"])):
             p.update({k: v for k, v in (("english", tr["text"]), ("english_title", "" if tr["title"].replace("Video title: ", "")[:25] == p["context"].replace("Video title: ", "")[:25] else tr["title"]), ("written_in", tr["language"])) if tr["text"] and v})
     write_json(out / "posts.json", posts)
     if (OUT / "detective.json").exists() and not fake:

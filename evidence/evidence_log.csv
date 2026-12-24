@@ -180,3 +180,31 @@
 2026-12-25T00:45:26,detective_confirm,Claude (second reader),d1,697,,only answers both AIs gave are counted; not checked by a person
 2026-12-25T00:45:28,causes_confirm,Claude (second reader),c1,281,136,only what both AIs found is kept; not checked by a person
 2026-12-25T00:45:30,analysis,python,['v2-87f0ad26'],3479,281,"top opportunities: ['app_unreliable', 'unwilling_to_pay', 'awkward_to_ask']; quotes verified 801/830"
+2026-12-25T00:56:38,check_quotes,"script, exact match",,403,403,0 of 50 checked by a person
+2026-12-25T01:07:12,recheck_late,Gemini,r1,86,86,part 3 of 3
+2026-12-25T01:07:15,recheck_late,Gemini,r1,91,91,part 2 of 3
+2026-12-25T01:08:27,recheck_late,Gemini,r1,104,104,part 1 of 3
+2026-12-25T01:08:51,recheck_late,Gemini,r1,0,0,part 1 of 6
+2026-12-25T01:08:51,recheck_late,Gemini,r1,0,0,part 2 of 6
+2026-12-25T01:08:51,recheck_late,Gemini,r1,0,0,part 3 of 6
+2026-12-25T01:08:51,recheck_late,Gemini,r1,0,0,part 5 of 6
+2026-12-25T01:08:51,recheck_late,Gemini,r1,0,0,part 4 of 6
+2026-12-25T01:08:51,recheck_late,Gemini,r1,0,0,part 6 of 6
+2026-12-25T01:10:18,recheck_app,Gemini,r1,199,199,part 5 of 6
+2026-12-25T01:10:19,recheck_app,Gemini,r1,202,202,part 3 of 6
+2026-12-25T01:10:31,recheck_app,Gemini,r1,313,313,part 1 of 6
+2026-12-25T01:11:02,recheck_app,Gemini,r1,281,281,part 4 of 6
+2026-12-25T01:11:23,recheck_app,Gemini,r1,209,209,part 2 of 6
+2026-12-25T01:11:25,recheck_app,Gemini,r1,202,202,part 6 of 6
+2026-12-25T01:13:37,recheck_build,both AIs must agree,r1,2246,466,"{""read"": 1965, ""first_ai"": 973, ""both"": 450, ""kinds"": {""need"": 327, ""benefit"": 123}, ""turned_down_checked"": 100, ""turned_down_wrong"": 0, ""late_before"": 21, ""late_after"": 16, ""over_7"": 4}"
+2026-12-25T01:13:37,detective_confirm,Claude (second reader),d1,697,,only answers both AIs gave are counted; not checked by a person
+2026-12-25T01:13:38,causes_confirm,Claude (second reader),c1,281,136,only what both AIs found is kept; not checked by a person
+2026-12-25T01:13:39,analysis,python,['v2-87f0ad26'],3479,281,"top opportunities: ['unwilling_to_pay', 'awkward_to_ask', 'forgot_or_procrastinated']; quotes verified 801/830"
+2026-12-25T01:14:28,causes_confirm,Claude (second reader),c1,281,136,only what both AIs found is kept; not checked by a person
+2026-12-25T01:14:29,analysis,python,['v2-87f0ad26'],3479,281,"top opportunities: ['unwilling_to_pay', 'awkward_to_ask', 'forgot_or_procrastinated']; quotes verified 801/830"
+2026-12-25T01:14:32,check_quotes,"script, exact match",,403,403,0 of 50 checked by a person
+2026-12-25T01:18:04,recheck_build,both AIs must agree,r1,2246,466,"{""read"": 1965, ""first_ai"": 973, ""both"": 450, ""kinds"": {""need"": 327, ""benefit"": 123}, ""turned_down_checked"": 100, ""turned_down_wrong"": 0, ""late_before"": 21, ""late_after"": 16, ""overdue_in_unsettled"": 14, ""over_7"": 4}"
+2026-12-25T01:18:06,detective_confirm,Claude (second reader),d1,697,,only answers both AIs gave are counted; not checked by a person
+2026-12-25T01:18:08,causes_confirm,Claude (second reader),c1,281,136,only what both AIs found is kept; not checked by a person
+2026-12-25T01:18:10,analysis,python,['v2-87f0ad26'],3479,281,"top opportunities: ['app_unreliable', 'unwilling_to_pay', 'awkward_to_ask']; quotes verified 801/830"
+2026-12-25T01:18:16,check_quotes,"script, exact match",,403,403,0 of 50 checked by a person

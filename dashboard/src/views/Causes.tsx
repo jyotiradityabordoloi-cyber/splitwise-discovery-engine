@@ -32,7 +32,7 @@ function CauseCard({ c }: { c: Cause }) {
       <h2 className="display h3 mt-3">{c.title}</h2>
       <p className="mt-2 max-w-[75ch] text-[17px] text-ink-2">{c.claim}</p>
       <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
-        <Count c={c} level="observed" label="say it kept money late or unpaid" />
+        <Count c={c} level="observed" label="say it kept money unsettled" />
         <Count c={c} level="associated" label="show the problem only" />
         <Count c={c} level="against" label="speak against it" />
       </div>
@@ -61,7 +61,7 @@ export default function Causes() {
       </p>
       <p className="card mt-8 max-w-[75ch] p-5 text-[17px]">
         <b>{proven === 0 ? 'None of them is proven yet.' : `${proven} of them ${proven === 1 ? 'passes' : 'pass'} our bar.`}</b> A cause needs at least {data.bar.posts} separate people or threads
-        saying it kept money late, from {data.bar.sources} or more sources.
+        saying it kept money unsettled, from {data.bar.sources} or more sources.
       </p>
       <dl className="mt-8 grid gap-4 sm:grid-cols-3">
         {(['observed', 'associated', 'inferred'] as Level[]).map((l) => (
@@ -70,8 +70,8 @@ export default function Causes() {
       </dl>
       <ol className="mt-10 space-y-5">{data.causes.map((c) => <CauseCard key={c.id} c={c} />)}</ol>
       <p className="mt-6 max-w-[80ch] text-[15px] text-muted">
-        We keep a reading only when both AIs link the post to the same cause. That was {fmt(a.kept ?? 0)} of {fmt(a.either ?? 0)} readings. If one AI saw a stated link and the other
-        saw only the problem, we use the weaker label. “Late” means the writer says money is late, unpaid or still open; most don’t say if it passed 7 days. No person has checked these readings yet.
+        We keep a reading only when both AIs link the post to the same cause. That was {fmt(a.kept ?? 0)} of {fmt(a.either ?? 0)} readings. If the link to unsettled money
+        isn’t clear, we use the weaker label. “Late” here means money that isn’t settled yet, including when an app fault stops someone from paying. Most posts don’t say if it passed 7 days. No person has checked these readings yet.
       </p>
     </div>
   );

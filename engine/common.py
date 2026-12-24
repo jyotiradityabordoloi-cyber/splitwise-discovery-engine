@@ -448,6 +448,14 @@ def _norm(s: str) -> str:
     return s.strip(" .,!?\"'")
 
 
+def close_calls():
+    """Posts only the first AI counted as late money, read a third time. {post id: third reading} for those that hold up."""
+    path = TAGGED / "close_calls_third.json"
+    corpus = {r["item_id"]: r["text"] for r in read_csv(CLEAN / "corpus.csv")} if path.exists() else {}
+    return {x["id"]: x for x in (read_json(path)["posts"] if path.exists() else [])
+            if x["shared"] and x["late"] and quote_found(x["quote"], corpus.get(x["id"], "")) is True}
+
+
 def quote_found(quote: str, text: str):
     """True if the quote appears in the post word for word (ignoring case and spacing); None if there is no quote."""
     if not (quote or "").strip():
