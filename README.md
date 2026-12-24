@@ -1,116 +1,81 @@
-# Splitwise discovery engine (Part 1)
+# Why do shared expenses in India stay unpaid?
 
-A free, AI-powered engine that reads public posts about sharing and settling group expenses in India,
-tags each one with a fixed list of tags, counts and compares them, and checks its own accuracy.
+An AI-assisted product research project on Splitwise. It collects public reviews and comments, finds where paying a friend back gets stuck, and turns that into product ideas you can trace back to real posts.
 
-**Cost: zero.** It uses only free sources and free AI tiers, and plain Python (nothing to install).
+![Dashboard summary: are people happy with Splitwise?](docs/images/summary.jpg)
+
+## The problem
+
+Splitwise records who owes what. This project asks what happens next: **why do some shared expenses stay open for more than 7 days, and what could the product change?**
+
+## What I found
+
+| Finding | Evidence |
+|---|---|
+| Price is the loudest complaint, but no post blames it for late payment | 72% of 362 bad reviews mention price, ads or limits; of the 3 paying-back posts that mention them, 1 describes late money and doesn't blame the limit |
+| People doubt the amount they owe | 22 posts get stuck at checking the amount |
+| People can't mark a single bill as paid | 21 posts get stuck at recording a payment |
+| Awkwardness about asking has the clearest link to late payment | 4 of the 6 posts that show it describe late money |
+
+**What I'd explore first:** show how each balance was worked out, and let people mark one bill as paid. Both still need testing with real users.
+
+![Opportunity scorecard with adjustable weights](docs/images/scorecard.jpg)
 
 ## How it works
 
+```mermaid
+flowchart LR
+  A["Collect<br/>12,264 posts"] --> B["Clean<br/>11,087 left"]
+  B --> C["AI tags<br/>1,739 posts"]
+  C --> D["Second AI confirms<br/>156 about paying back"]
+  D --> E["Score the<br/>opportunities"]
+  E --> F["Dashboard"]
 ```
-collect  ->  clean  ->  AI tags each post  ->  find new themes  ->  count + score  ->  check accuracy  ->  dashboard
- 01, 02       03            04                     05                    06              07, 08            09
-```
 
-| Step | Script | What it does | Needs |
-|---|---|---|---|
-| 0 | `engine/00_check_setup.py` | Checks your keys work and lists the free models you can use | keys in `.env` |
-| 1 | `engine/01_collect_appstore.py` | India App Store reviews: Splitwise, SplitKaro, Google Pay, PhonePe, Paytm | nothing |
-| 2 | `engine/02_collect_youtube.py` | Comments on Indian trip, flatmate and money videos | YouTube key |
-| - | `data/raw/manual/*.csv` | Reddit threads, blogs and other posts you copy in by hand (template provided) | your time |
-| 3 | `engine/03_clean.py` | Merges sources, removes phone numbers, UPI IDs, emails, links and @names, drops duplicates, keyword pre-filter | nothing |
-| 4 | `engine/04_tag.py` | The AI tags every post with the list in `config/codebook.json` (structured JSON output) | Gemini key |
-| 5 | `engine/05_discover_themes.py` | The AI suggests themes the tag list misses; you decide what to add | Gemini key |
-| 6 | `engine/06_analyze.py` | Tables, comparisons, opportunity scores and verified quotes in `outputs/` | nothing |
-| 7 | `engine/07_make_check_set.py` | Picks 100 posts for you to tag by hand | nothing |
-| 8 | `engine/08_validate.py` | Compares the AI with you (and with a second AI): agreement and kappa | your hand tags |
-| 9 | `engine/09_export_dashboard.py` | Packages everything into `dashboard/public/data/` for the website | nothing |
+- **Sources:** App Store, Play Store, YouTube and Reddit, including competitor and payment apps.
+- **Bias control:** opportunity scores average across platforms, so one loud source can't dominate.
+- **Traceable:** numbers in the dashboard open the posts behind them.
+- **Free to run:** Python with no packages to install, and free AI tiers.
 
-## Run it (Windows PowerShell, from the `discovery-engine` folder)
+**Built with:** Python, Gemini, React, TypeScript, Vite and Tailwind CSS.
 
-1. Get a free Gemini key at aistudio.google.com ("Get API key"). Open `.env` and paste it after `GEMINI_API_KEY=`.
-   Never paste keys into a chat.
-2. `python engine/00_check_setup.py` and pick a model from the list it prints if needed.
-3. `python engine/01_collect_appstore.py`
-4. (optional) `python engine/02_collect_youtube.py` once you have a YouTube key.
-5. (optional) copy Reddit or blog posts into a CSV in `data/raw/manual/` using the template's columns.
-6. `python engine/03_clean.py`
-7. `python engine/04_tag.py --limit 40` for a small first run. Read `data/tagged/tags_gemini.jsonl` and check it looks sensible.
-8. `python engine/04_tag.py` for the rest. If the free daily limit stops it, run the same command tomorrow: it continues where it stopped.
-9. `python engine/05_discover_themes.py`, then review `outputs/theme_suggestions.md`.
-10. `python engine/06_analyze.py` and read `outputs/summary.md`.
-11. `python engine/07_make_check_set.py`, then open `data/human/hand_tag.html` and tag the 100 posts (its download replaces `data/human/check_set.csv`) **before** looking at the AI's tags.
-12. (optional) a second key from console.groq.com, then `python engine/04_tag.py --provider groq --ids data/human/check_set.csv`
-13. `python engine/08_validate.py` and read `outputs/validation_report.md`.
-14. `python engine/09_export_dashboard.py`, then build or deploy the dashboard (below).
+## How far to trust it
 
-## How it handles the brief's hard parts
+- **No person has checked the AI's tags.** A second AI (Claude) re-tagged 100 posts without seeing the first AI's answers. They agreed on the topic 77% of the time (kappa 0.65), just under the 80% target.
+- **Some tags were weak.** Agreement on one status tag was only 44%, so the paying-back findings count only posts where both AIs agreed.
+- **Quotes were checked.** 97% of the AI's 370 quotes matched the original post word for word.
+- **The samples are small.** 156 posts are about paying back, and most don't say whether anyone paid late. These are leads for interviews, not proof.
 
-- **Complaint bias.** App reviews are mostly complaints. The engine separates "about settling" from loud
-  other topics (paywall, bugs), compares complaints against non-complaint posts, and reports a
-  bias-adjusted share: the average of each source's share, so one loud source can't dominate.
-- **Quiet settlers.** People who settle fast rarely post. The engine tags settle speed and compares what fast
-  and slow settlers do differently, and flags this as a lead to test in interviews (Part 3), not a conclusion.
-- **Beyond summaries.** Every blocker gets a frequency, pain level, group breakdown and an opportunity score:
-  bias-adjusted share x pain x how much the product can influence it x how well it fits the constraints.
-  The last two are our judgement and live in `config/opportunity_map.json`, so mentors can see and challenge them.
-- **Quality checks.**
-  - Every quote is checked word for word against the original post.
-  - A 5% sample of posts the keyword filter dropped is still tagged, to measure what the filter misses.
-  - You hand-tag 100 posts. The target is 80% or more agreement and kappa of 0.6 or more.
-  - An optional second AI (Groq) tags the same posts for an independent cross-check.
-- **AI Evidence Log.** Every real run adds a row to `evidence/evidence_log.csv`: the step, the model, the prompt
-  version, and counts in and out. Human decisions (tag changes, thresholds) go in `evidence/decisions.md`.
-- **Privacy.** Personal details are removed before anything is sent to an AI. YouTube commenter names are never saved.
+See the [validation report](outputs/validation_report.md) and the [decision log](evidence/decisions.md).
 
-## The dashboard
+## Run the dashboard
 
-A static website in `dashboard/` (React, TypeScript, Vite, Tailwind). It reads two files that step 9 writes,
-`meta.json` and `posts.json`, and computes nothing new: no server, no database, nothing to wake up, so it opens at once.
-
-- **Six pages.** Overview, the 14 questions, the opportunity scorecard (with weights you can change), groups and sources,
-  every tagged post with filters, and the method page (pipeline counts, accuracy checks, the tag list, decisions, the evidence log).
-- **Every number opens its posts.** Select a bar, a bucket or a score to read the posts behind it, each with its source link,
-  its date and the AI's quote checked word for word.
-- **Three evidence layers.** A solid square marks a source post, an outlined square marks an AI reading,
-  and a dashed outline marks a hypothesis written before the data.
-- **Honest before tagging.** Until real tags exist, each page shows the collected data and says the AI has not run yet.
-  It never shows estimated numbers.
-- **No fake data shipped.** Step 9 refuses mock tags (`--allow-fake` is only for a local layout check and puts a FAKE banner on
-  every page), and `npm run build` refuses to build while fake data is in `public/data`.
-
-Run it on your computer (needs Node.js):
+You need Node.js. No API keys are required.
 
 ```
 cd dashboard
 npm install
-npm run dev        # opens on http://localhost:5173
+npm run dev
 ```
 
-### Put it online for free
+Then open http://localhost:5173.
 
-Build it first: `npm run build` in `dashboard/` makes the `dist` folder. That folder is the whole website.
-Every path is relative and pages use `#` links, so it works on any static host. Pick one:
+To run the research pipeline yourself, copy `.env.example` to `.env`, add your own keys and follow the [engine guide](docs/ENGINE_GUIDE.md). The raw collected posts are not in this repository because some contain personal details.
 
-- **Cloudflare Pages, no tools:** dash.cloudflare.com → Workers & Pages → Create → Pages → Upload assets,
-  then drag in the `dist` folder. You get a free `*.pages.dev` address.
-- **Cloudflare Pages, command line:** `npx wrangler login`, then
-  `npx wrangler pages deploy dist --project-name splitwise-settlement-research`.
-- **Netlify Drop:** drag the `dist` folder onto app.netlify.com/drop.
-- **GitHub Pages or Vercel:** publish the `dist` folder as a static site.
+## Where things are
 
-After new tags: run steps 6 to 9 again, `npm run build`, and upload `dist` again.
-`dist/_headers` tells Cloudflare and Netlify to cache the code for a year and the data for 5 minutes.
+| Folder | Contents |
+|---|---|
+| `dashboard/` | The website |
+| `engine/`, `prompts/`, `config/` | Pipeline scripts, AI instructions and tag list |
+| `data/`, `outputs/` | Cleaned and tagged posts, and results |
+| `evidence/` | Decision log and a record of the AI runs |
+| `research/` | Survey for the next stage |
 
-## Folders
+## Next step
 
-`config/` settings, the tag list, the 14 questions, the hypotheses and plain labels · `prompts/` AI instructions ·
-`engine/` scripts · `data/` raw, clean, tagged and human data · `outputs/` results · `evidence/` the AI Evidence Log ·
-`dashboard/` the website
+Interview people who share expenses, to test whether doubting the amount really delays payment.
 
-## Free-tier notes
+---
 
-- Gemini's free tier allows a limited number of requests per minute and per day. The exact limits for your
-  key are shown in AI Studio. The engine waits between calls (`LLM_MIN_SECONDS_BETWEEN_CALLS` in `.env`) and resumes after a stop.
-- On the free tier Google may use your prompts to improve its products. Only public posts, with personal details removed, are sent.
-- `--provider mock` makes FAKE tags to test the scripts without a key. Never use mock output as findings.
+Independent research project, not affiliated with Splitwise.
