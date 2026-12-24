@@ -219,3 +219,4 @@
 2026-12-25T02:00:38,opportunities,python,o1,281,11,"each area measured on how common, link to overdue money, pain and room to act; no blended score"
 2026-12-25T02:00:39,analysis,python,['v2-87f0ad26'],3479,281,"reasons most tied to overdue money: ['unwilling_to_pay', 'awkward_to_ask', 'forgot_or_procrastinated']; quotes verified 801/830"
 2026-12-25T02:01:42,check_quotes,"script, exact match",,403,403,0 of 50 checked by a person
+2026-12-25T02:27:50,human_check,"a person, without seeing the AI's answers",,28,21,differences listed for the researcher; no label changed

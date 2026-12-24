@@ -81,10 +81,12 @@ def compare(path, save):
             if h != a:
                 diffs.append({"item_id": i, "question": f, "person": h, "ai": a, "note": got[i].get("note", "")})
         res[f] = {"same": same, "answered": n, "unsure": unsure}
+    off_topic = [i for i in order if ai[i]["shared"] == "no" and i in got]  # posts mixed in to see whether the person just says yes
     late = [i for i in order if i in main_ids and ai[i]["state"] == "late"]
     out = {"ids": sorted(got), "answered": len(got), "posts": len(order), "main_done": len(main_ids & set(got)), "main": len(main_ids), "questions": res,
            "late_ai": len(late), "late_seen": sum(i in got for i in late),
-           "late_agreed": sum(got[i]["shared"] == "yes" and got[i]["state"] == "late" for i in late if i in got), "differences": diffs}
+           "late_agreed": sum(got[i]["shared"] == "yes" and got[i]["state"] == "late" for i in late if i in got), "off_topic_seen": len(off_topic),
+           "off_topic_caught": sum(got[i]["shared"] == "no" for i in off_topic), "differences": diffs}
     print(json.dumps(out, ensure_ascii=False, indent=1))
     if not save:
         print("Test only. Nothing was saved.")

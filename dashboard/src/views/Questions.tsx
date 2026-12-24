@@ -38,7 +38,7 @@ export default function Questions() {
       </ol>
       <p className="mt-6 max-w-[80ch] text-[15px] text-muted">
         Good means 30 or more posts from at least three sources, checked by two AIs. Some means 10 or more posts. Weak means fewer than 10, or posts that
-        don’t compare the groups. One post can count in several bars. No person has checked these labels yet.
+        don’t compare the groups. One post can count in several bars. A person has checked only a few of these labels.
       </p>
     </div>
   );

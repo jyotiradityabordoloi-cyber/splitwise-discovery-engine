@@ -1,0 +1,207 @@
+{
+  "ids": [
+    "as_splitkaro_057120385c",
+    "as_splitkaro_693604bfcb",
+    "as_splitkaro_7d4c5c3ae0",
+    "as_splitwise_56bd243aea",
+    "as_splitwise_5a0298051c",
+    "as_splitwise_c664d9e936",
+    "as_splitwise_ee65f07528",
+    "mn_01a4b12e72",
+    "mn_05b8bd0edc",
+    "mn_359e516a35",
+    "mn_37eab2b98c",
+    "mn_3ec6165e9f",
+    "mn_4ca6fdbde1",
+    "mn_518f39f109",
+    "mn_6911912284",
+    "mn_9c82f10335",
+    "mn_f12d254063",
+    "yt_0295f8bbf7",
+    "yt_2b64ba7ca2",
+    "yt_31a6b24d96",
+    "yt_3649826583",
+    "yt_4cb30e8a60",
+    "yt_5ae44b8dda",
+    "yt_76119058f6",
+    "yt_aacdf65d17",
+    "yt_c18e53368f",
+    "yt_c5d12a1b51",
+    "yt_e46d935850"
+  ],
+  "answered": 28,
+  "posts": 28,
+  "main_done": 21,
+  "main": 21,
+  "questions": {
+    "shared": {
+      "same": 23,
+      "answered": 28,
+      "unsure": 0
+    },
+    "state": {
+      "same": 20,
+      "answered": 23,
+      "unsure": 0
+    },
+    "over_7": {
+      "same": 5,
+      "answered": 18,
+      "unsure": 5
+    }
+  },
+  "late_ai": 14,
+  "late_seen": 14,
+  "late_agreed": 12,
+  "off_topic_seen": 3,
+  "off_topic_caught": 0,
+  "differences": [
+    {
+      "item_id": "yt_e46d935850",
+      "question": "shared",
+      "person": "yes",
+      "ai": "no",
+      "note": ""
+    },
+    {
+      "item_id": "yt_3649826583",
+      "question": "shared",
+      "person": "no",
+      "ai": "yes",
+      "note": ""
+    },
+    {
+      "item_id": "as_splitwise_56bd243aea",
+      "question": "shared",
+      "person": "no",
+      "ai": "yes",
+      "note": ""
+    },
+    {
+      "item_id": "yt_4cb30e8a60",
+      "question": "shared",
+      "person": "yes",
+      "ai": "no",
+      "note": ""
+    },
+    {
+      "item_id": "yt_c5d12a1b51",
+      "question": "shared",
+      "person": "yes",
+      "ai": "no",
+      "note": ""
+    },
+    {
+      "item_id": "yt_31a6b24d96",
+      "question": "state",
+      "person": "late",
+      "ai": "app",
+      "note": ""
+    },
+    {
+      "item_id": "as_splitwise_5a0298051c",
+      "question": "state",
+      "person": "open",
+      "ai": "late",
+      "note": ""
+    },
+    {
+      "item_id": "as_splitwise_c664d9e936",
+      "question": "state",
+      "person": "app",
+      "ai": "late",
+      "note": "need improvement in the app lie reminder "
+    },
+    {
+      "item_id": "mn_6911912284",
+      "question": "over_7",
+      "person": "no",
+      "ai": "yes",
+      "note": ""
+    },
+    {
+      "item_id": "yt_aacdf65d17",
+      "question": "over_7",
+      "person": "yes",
+      "ai": "no",
+      "note": ""
+    },
+    {
+      "item_id": "mn_37eab2b98c",
+      "question": "over_7",
+      "person": "yes",
+      "ai": "no",
+      "note": ""
+    },
+    {
+      "item_id": "mn_05b8bd0edc",
+      "question": "over_7",
+      "person": "yes",
+      "ai": "no",
+      "note": ""
+    },
+    {
+      "item_id": "yt_c18e53368f",
+      "question": "over_7",
+      "person": "yes",
+      "ai": "no",
+      "note": ""
+    },
+    {
+      "item_id": "mn_4ca6fdbde1",
+      "question": "over_7",
+      "person": "yes",
+      "ai": "no",
+      "note": ""
+    },
+    {
+      "item_id": "mn_518f39f109",
+      "question": "over_7",
+      "person": "yes",
+      "ai": "no",
+      "note": ""
+    },
+    {
+      "item_id": "mn_3ec6165e9f",
+      "question": "over_7",
+      "person": "yes",
+      "ai": "no",
+      "note": ""
+    },
+    {
+      "item_id": "yt_2b64ba7ca2",
+      "question": "over_7",
+      "person": "yes",
+      "ai": "no",
+      "note": ""
+    },
+    {
+      "item_id": "yt_76119058f6",
+      "question": "over_7",
+      "person": "yes",
+      "ai": "no",
+      "note": ""
+    },
+    {
+      "item_id": "as_splitwise_c664d9e936",
+      "question": "over_7",
+      "person": "yes",
+      "ai": "no",
+      "note": "need improvement in the app lie reminder "
+    },
+    {
+      "item_id": "as_splitwise_ee65f07528",
+      "question": "over_7",
+      "person": "yes",
+      "ai": "no",
+      "note": ""
+    },
+    {
+      "item_id": "mn_359e516a35",
+      "question": "over_7",
+      "person": "yes",
+      "ai": "no",
+      "note": ""
+    }
+  ]
+}

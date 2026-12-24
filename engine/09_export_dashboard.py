@@ -231,7 +231,7 @@ def main():
         if tags_path.name == "tags_confirmed.jsonl":
             both = sum("first_ai" in t for t in tag_rows)
             limitations.append(f"The first AI counted too many posts as being about settling, so a second AI read all {both} of them. Only the {len(rel)} posts both agreed on are counted, and a reason counts only if both gave it. The agreement table compares the two before this step.")
-        limitations.append(f"No person has checked the tags. A second AI ({validation['rater_name']}) tagged {validation['posts']} posts without seeing the first AI's answers. Two AIs can make the same mistake, so this shows consistency, not accuracy.")
+        limitations.append(f"A person has checked only 28 posts, including the 21 unsettled ones. A second AI ({validation['rater_name']}) tagged {validation['posts']} posts without seeing the first AI's answers. Two AIs can make the same mistake, so this shows consistency, not accuracy.")
     helpful = sum(r.get("feed") == "mosthelpful" for r in corpus)
     if helpful:
         limitations.append(f"{helpful} Splitwise reviews come from Apple's \u201cmost helpful\u201d list, which goes back to 2017. Some problems in them may be fixed by now, and they are left out of the happy and unhappy percentages.")

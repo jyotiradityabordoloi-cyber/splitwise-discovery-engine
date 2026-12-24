@@ -25,7 +25,20 @@ Of the posts the first AI gave a reason, this is how often the second AI, readin
 | Understand why a friend doesn't pay | 15 of 25 | They often differ on what counts as avoiding |
 | Agree on the split before paying | 18 of 46 | Weak. Many are opinions about what is fair, not a real bill people disagreed on |
 
+## What a person found
+
+The researcher read 28 posts on 2026-12-25 without seeing the AI's answers: the 21 unsettled posts and 7 others. The answers are in [unsettled_answers.csv](../data/human/unsettled_answers.csv), exactly as given.
+
+| Question | Same as the AI | What it means |
+|---|---|---|
+| Is someone late or refusing? (the 14 overdue posts) | 12 of 14 | Supports the main count |
+| Is it about a shared cost? | 23 of 28 | The person counted all 3 posts the AIs had rejected, so they may lean towards yes |
+| What does it say about the money? | 20 of 23 | They differed on 3 posts |
+| Did it pass 7 days? | 5 of 18, and 5 "can't tell" | Not usable yet. The question may have been unclear |
+
+No label was changed because of this check.
+
 ## What is not done
 
-- **No person has checked the labels.** 100 posts (`data/human/hand_tag.html`) and 50 quotes ([list](quotes_to_check.csv)) are waiting. Two AIs can share the same mistake.
+- **Most labels have not been checked by a person.** 100 posts (`data/human/hand_tag.html`) and 50 quotes ([list](quotes_to_check.csv)) are waiting. Two AIs can share the same mistake.
 - **Some choices are AI proposals.** The opportunity areas, the hypothesis results and the theme decisions need the researcher's approval.

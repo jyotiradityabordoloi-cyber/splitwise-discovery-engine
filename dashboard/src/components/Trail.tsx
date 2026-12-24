@@ -50,21 +50,27 @@ export function Trail() {
   );
 }
 
-const RESULT = { pass: ['Passed', 'bg-good text-white'], below: ['Below target', 'bg-star2 text-ink'], open: ['Not done yet', 'bg-bad text-white'] } as const;
+const RESULT = { pass: ['Passed', 'bg-good text-white'], below: ['Below target', 'bg-star2 text-ink'], mixed: ['Mixed result', 'bg-star2 text-ink'], open: ['Not done yet', 'bg-bad text-white'] } as const;
 
 export function Quality() {
   const { meta: m } = useIndex();
   const topic = m.validation?.results.find((r) => r.field === 'relevance');
   const { quotes, recall } = m.checks;
   const human = m.validation?.rater === 'human';
+  const h = m.human_check;
   const share = (a: number, b: number) => `${Math.round((100 * a) / Math.max(1, b))}%`;
   const rows: [string, string, string, keyof typeof RESULT][] = [
     ['Did the AI invent quotes?', `A script searched for every quote. ${share(quotes.found, quotes.found + quotes.not_found)} of ${fmt(quotes.found + quotes.not_found)} were word for word.`, 'We hide any quote that doesn’t match.', 'pass'],
     ['Did the filter lose good posts?', `An AI re-read ${fmt(recall.checked)} dropped posts, picked at random. ${recall.relevant || 'None'} belonged here.`, 'A sample can’t rule out a few misses.', 'pass'],
     ...(topic ? [['Do two AIs agree on the topic?', `On ${topic.n} posts read blind, they agreed on ${Math.round(100 * topic.agreement)}%. Our target is ${Math.round(100 * m.validation!.targets.agreement)}%.`, 'So a post about paying back counts only if both agree.', topic.pass ? 'pass' : 'below'] as [string, string, string, keyof typeof RESULT]] : []),
     ...(m.recheck ? [['Is “unsettled” the same as “late”?', `A stricter reading found only ${m.late.overdue_ids.length} of ${m.late.ids.length} were overdue or refused.`, 'We split them, and stopped treating app faults as a cause.', 'pass'] as [string, string, string, keyof typeof RESULT]] : []),
-    ...(m.human_check ? [['Does a person agree on the overdue posts?', `A person read ${m.human_check.main_done} of the ${m.human_check.main} unsettled posts without seeing the AI’s answers. They agreed on ${m.human_check.late_agreed} of the ${m.human_check.late_seen} overdue ones they read.`, 'One person’s view, on a small set.', m.human_check.main_done < m.human_check.main ? 'open' : m.human_check.late_agreed / Math.max(1, m.human_check.late_seen) >= 0.8 ? 'pass' : 'below'] as [string, string, string, keyof typeof RESULT]] : []),
-    ['Does a person agree with the AI?', human ? `A person labelled ${m.validation!.posts} posts.` : `0 of 100 posts and ${m.quote_check?.human_done ?? 0} of ${m.quote_check?.sample ?? 50} quotes checked by a person.`, 'Until then, we know the AIs are consistent, not that they are right.', human ? 'pass' : 'open'],
+    ...(h ? [
+      ['Does a person agree on who is late?', `The researcher read all ${h.main} unsettled posts without seeing the AI’s answers, and agreed on ${h.late_agreed} of the ${h.late_seen} overdue ones.`,
+        h.off_topic_caught < h.off_topic_seen ? `But we also mixed in ${h.off_topic_seen} posts the AIs had rejected, and they counted ${h.off_topic_seen - h.off_topic_caught} of those too. So this supports the AI, but doesn’t prove it right.` : 'One person’s view, on a small set.',
+        h.main_done < h.main ? 'open' : h.off_topic_caught < h.off_topic_seen ? 'mixed' : h.late_agreed / Math.max(1, h.late_seen) >= 0.8 ? 'pass' : 'below'],
+      ['Does a person agree on “more than 7 days”?', `They gave the same answer on ${h.questions.over_7.same} of ${h.questions.over_7.answered} posts, and couldn’t tell on ${h.questions.over_7.unsure} more.`, 'We may have worded the question badly, so it needs a second look.', h.questions.over_7.same / Math.max(1, h.questions.over_7.answered) >= 0.8 ? 'pass' : 'below'],
+    ] as [string, string, string, keyof typeof RESULT][] : []),
+    ['Does a person agree on the other labels?', human ? `A person labelled ${m.validation!.posts} posts.` : `0 of 100 posts and ${m.quote_check?.human_done ?? 0} of ${m.quote_check?.sample ?? 50} quotes checked by a person.`, 'Until then, we know the AIs are consistent on these, not that they are right.', human ? 'pass' : 'open'],
   ];
   return (
     <section className="mt-16">

@@ -93,7 +93,8 @@ flowchart LR
 
 ## How far to trust it
 
-- **No person has checked the AI's tags.** A second AI (Claude) re-tagged 100 posts without seeing the first AI's answers. They agreed on the topic 77% of the time (kappa 0.65), just under the 80% target.
+- **A person has checked only 28 posts.** The researcher read the 21 unsettled posts plus 7 others without seeing the AI's answers. They agreed on 12 of the 14 overdue posts, but also counted all 3 posts the AIs had rejected, and rarely agreed on which posts passed 7 days (5 of 18).
+- **The rest is checked only by AI.** A second AI (Claude) re-tagged 100 posts without seeing the first AI's answers. They agreed on the topic 77% of the time (kappa 0.65), just under the 80% target.
 - **Some tags were weak.** Agreement on one status tag was only 44%, so the paying-back findings count only posts where both AIs agreed.
 - **Quotes were checked.** 97% of the AI's 830 quotes matched the original post word for word.
 - **The samples are small.** Of the 281 posts about paying back, 255 don't say how long it took and only 5 describe paying quickly. 57 of them are comments on two comedy videos. These are leads for interviews, not proof.

@@ -287,7 +287,7 @@ export default function Home() {
           <h2 className="display h2">How sure are we?</h2>
           <ul className="mt-4 max-w-[75ch] list-disc space-y-3 pl-5 text-[17px]">
             <li>The reviews are real, and you can read them here.</li>
-            <li>AI sorted them. A second AI checked the posts about paying back, but no person has checked the labels yet.</li>
+            <li>AI sorted them. A second AI checked the posts about paying back, and the researcher read the 21 unsettled ones. Most labels haven’t been checked by a person.</li>
             <li>“Not settled” doesn’t always mean late. Only {late.overdue_ids.length} of the {late.ids.length} posts describe overdue or refused money, and an app fault is not proof that anyone paid late.</li>
             <li>Only {late.over_7_ids.length} posts clearly passed 7 days.</li>
             <li>{late.no_speed} of the {tagging.relevant} posts about paying back don’t say how long it took, and only {late.fast_ids.length} describe paying quickly. Treat these findings as leads, not proof.</li>

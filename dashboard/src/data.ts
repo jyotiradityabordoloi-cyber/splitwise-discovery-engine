@@ -82,7 +82,8 @@ export interface Meta {
   recheck: { read: number; both: number; late_before: number; late_after: number; overdue_in_unsettled: number; over_7: number } | null;
   compare: Compare | null;
   /** engine/15_check_unsettled.py: a person's own reading, made without seeing the AI's answers. */
-  human_check?: { ids: string[]; main_done: number; main: number; late_ai: number; late_seen: number; late_agreed: number } | null;
+  human_check?: { ids: string[]; main_done: number; main: number; late_ai: number; late_seen: number; late_agreed: number; answered: number; off_topic_seen: number; off_topic_caught: number;
+    questions: Record<'shared' | 'state' | 'over_7', { same: number; answered: number; unsure: number }> } | null;
   app_use: Record<'need' | 'benefit', Record<string, string[]>>;
   late: { ids: string[]; over_7_ids: string[]; over_7_quotes: Record<string, string>; overdue_ids: string[]; app_ids: string[]; unclear_ids: string[]; overdue_outside_ids: string[]; fast_ids: string[]; written_by_ower: number; no_speed: number };
   hypotheses: Hypothesis[];

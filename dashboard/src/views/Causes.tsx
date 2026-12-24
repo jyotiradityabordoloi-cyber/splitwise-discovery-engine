@@ -73,7 +73,7 @@ export default function Causes() {
       <ol className="mt-10 space-y-5">{data.causes.map((c) => <CauseCard key={c.id} c={c} />)}</ol>
       <p className="mt-6 max-w-[80ch] text-[15px] text-muted">
         We keep a reading only when both AIs link the post to the same cause. That was {fmt(a.kept ?? 0)} of {fmt(a.either ?? 0)} readings. If the link to unsettled money
-        isn’t clear, we use the weaker label. “Unsettled” includes app faults that stop someone from settling, so it doesn’t mean a friend paid late. Most posts don’t say if it passed 7 days. No person has checked these readings yet.
+        isn’t clear, we use the weaker label. “Unsettled” includes app faults that stop someone from settling, so it doesn’t mean a friend paid late. Most posts don’t say if it passed 7 days. No person has checked these causes yet.
       </p>
     </div>
   );
