@@ -2,7 +2,7 @@ import { useIndex, useSelect, type Post } from '../data';
 import { NotTagged } from '../components/Bits';
 import { platformName } from '../components/PostCard';
 
-// Who is behind the posts, which late posts the two AIs disagreed on, and what people said in person.
+// Who is behind the posts, which possible overdue posts the two AIs disagreed on, and what people said in person.
 
 const LOW = 15;
 const VOICES: [string, string[]][] = [
@@ -19,7 +19,7 @@ const SIDE = { owes: 'The person who owes', owed: 'The person who is owed', othe
 function Compare({ title, note, field, rows }: { title: string; note: string; field: string; rows: [string, string[]][] }) {
   const ix = useIndex();
   const select = useSelect();
-  const late = new Set(ix.meta.late.ids);
+  const late = new Set(ix.meta.late.overdue_ids);
   const data = rows.map(([label, values]) => {
     const posts = ix.relevant.filter((p: Post) => values.includes(String(p.tags[field])));
     return { label, ids: posts.map((p) => p.id), late: posts.filter((p) => late.has(p.id)).length };
@@ -35,7 +35,7 @@ function Compare({ title, note, field, rows }: { title: string; note: string; fi
             <button type="button" onClick={() => select({ title: r.label, note: title, ids: r.ids })} className="block min-h-11 w-full rounded-md p-2 text-left transition-colors hover:bg-surface">
               <span className="flex flex-wrap items-baseline justify-between gap-x-4">
                 <span className="text-[16px] font-bold">{r.label}</span>
-                <span className="text-[15px] text-ink-2">{r.late} of {r.ids.length} about unsettled money</span>
+                <span className="text-[15px] text-ink-2">{r.late} of {r.ids.length} overdue or refused</span>
               </span>
               {r.ids.length < LOW ? <span className="mt-1 block text-[14px] text-muted">Too few posts to compare</span> : (
                 <span className="mt-2 block h-2.5 rounded-full bg-surface" aria-hidden>
@@ -75,21 +75,21 @@ export default function People() {
           note={`From the same ${total} posts. ${count('group_type', ['unknown'])} don’t say, or the two AIs disagreed.`} />
       </section>
       <p className="mt-4 max-w-[80ch] text-[15px] text-muted">
-        The red part of each bar is money that isn’t settled yet. These posts were not picked at random, so a longer red part doesn’t prove that a group pays later.
+        The red part of each bar is overdue or refused money. App faults are not counted in it. These posts were not picked at random, so a longer red part doesn’t prove that a group pays later.
         Too few posts mention the amount, the size of the group or how people paid, so we don’t compare those.
       </p>
 
       {cc.reread ? (
         <section className="mt-16">
-          <h2 className="display h2">Did we miss any late posts?</h2>
+          <h2 className="display h2">Did we miss any overdue posts?</h2>
           <p className="mt-4 max-w-[70ch] text-[17px] text-ink-2">
-            We count a post only when two AIs agree. They disagreed on {cc.disagreed}. In {cc.reread} of those, the first AI saw late money, so we had them read a third time, without showing the earlier answers.{' '}
+            We count a post only when two AIs agree. They disagreed on {cc.disagreed}. In {cc.reread} of those, the first AI saw overdue money, so we had them read a third time, without showing the earlier answers.{' '}
             {cc.posts.length === 0
               ? <><b className="text-ink">None held up.</b> They were jokes, reactions to a video, or personal loans with no shared cost.</>
               : <><b className="text-ink">{cc.posts.length} held up</b>, and {owes === 1 ? '1 was' : `${owes} were`} written by the person who owes. They are not added to our main numbers.</>}
           </p>
           <p className="mt-4 max-w-[70ch] text-[17px] text-ink-2">
-            We also re-read 620 other posts we had left out, picked at random, and found no late story about a shared cost. A sample can’t rule out a few more.
+            We also re-read 620 other posts we had left out, picked at random, and found no story of overdue money about a shared cost. A sample can’t rule out a few more.
             So the bigger gap is where we looked: public posts rarely tell the story of the person who owes, and we have to ask people.
           </p>
           <ul className="mt-6 grid gap-4 md:grid-cols-2">

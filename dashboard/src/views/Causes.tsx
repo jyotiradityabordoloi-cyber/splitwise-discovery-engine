@@ -38,6 +38,7 @@ function CauseCard({ c }: { c: Cause }) {
       </div>
       {c.observed.length > 0 && <p className="mt-3 text-[15px] text-muted">The {c.observed.length === 1 ? 'first number comes' : `first ${c.observed.length} come`} from {c.threads} separate {c.threads === 1 ? 'person or thread' : 'people or threads'} and {c.sources.length} {c.sources.length === 1 ? 'source' : 'sources'}.</p>}
       {best && from && <p className="mt-5 text-[17px]">“{best.quote}” <span className="text-[14px] text-muted">{platformName(from.platform)}</span></p>}
+      {c.caution && <p className="mt-5 max-w-[75ch] rounded-lg bg-surface p-4 text-[16px]"><b>Read this with care.</b> {c.caution}</p>}
       <dl className="mt-5 grid gap-x-10 gap-y-4 border-t border-line pt-5 text-[16px] md:grid-cols-2">
         <div><dt className="font-bold">What would prove this wrong</dt><dd className="text-ink-2">{c.wrong_if}</dd></div>
         <div><dt className="font-bold">What to ask people</dt><dd className="text-ink-2">{c.ask}</dd></div>
@@ -71,7 +72,7 @@ export default function Causes() {
       <ol className="mt-10 space-y-5">{data.causes.map((c) => <CauseCard key={c.id} c={c} />)}</ol>
       <p className="mt-6 max-w-[80ch] text-[15px] text-muted">
         We keep a reading only when both AIs link the post to the same cause. That was {fmt(a.kept ?? 0)} of {fmt(a.either ?? 0)} readings. If the link to unsettled money
-        isn’t clear, we use the weaker label. “Late” here means money that isn’t settled yet, including when an app fault stops someone from paying. Most posts don’t say if it passed 7 days. No person has checked these readings yet.
+        isn’t clear, we use the weaker label. “Unsettled” includes app faults that stop someone from settling, so it doesn’t mean a friend paid late. Most posts don’t say if it passed 7 days. No person has checked these readings yet.
       </p>
     </div>
   );

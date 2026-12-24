@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import (close_calls, TAGGED, CLEAN, CONFIG, EVIDENCE, LATE, OUT, RAW, ROOT, compute_blockers, rank_checks, load_codebook, now, screened_maybe,  # noqa: E402
+from common import (close_calls, quote_found, TAGGED, CLEAN, CONFIG, EVIDENCE, LATE, OUT, RAW, ROOT, compute_blockers, rank_checks, load_codebook, now, screened_maybe,  # noqa: E402
                     primary_tags_path, prompt_version, read_csv, read_json, read_jsonl, setup, write_json)
 
 MAX_TEXT = 700
@@ -163,6 +163,15 @@ def main():
 
     checks = [{"check": c["check"], "top": [label_for(labels, "blockers", b) for b in c["top"]]} for c in rank_checks(rel, codes, omap, MIN_SOURCE_N)]
     late = [r for r in rel if r["tags"]["settle_speed"] in LATE]
+    # The unsettled posts, split by what they show. Labels are not changed here.
+    first_read = {x["id"]: x for f in sorted(TAGGED.glob("recheck_late_*.jsonl")) for x in read_jsonl(f)}
+    second_read = {x["id"]: x for x in read_json(TAGGED / "recheck_second_late.json")} if (TAGGED / "recheck_second_late.json").exists() else {}
+    overdue_ids = [r["item_id"] for r in late if r.get("overdue")]
+    app_ids = [r["item_id"] for r in late if r["item_id"] not in overdue_ids and ("app_unreliable" in r["tags"]["blockers"]
+               or all(x.get(r["item_id"], {}).get("money") == "paid_unrecorded" for x in (first_read, second_read)))]
+    over_7_ids = [r["item_id"] for r in late if r.get("over_7_days")]
+    said = {r["item_id"]: [x.get(r["item_id"], {}).get("quote", "") for x in (first_read, second_read)] + [r["tags"]["evidence_quote"]] for r in late}
+    over_7_quotes = {i: max((q for q in said[i] if q and quote_found(q, cmap[i]["text"]) is True), key=len) for i in over_7_ids}
     steps = read_json(OUT / "detective.json")["steps"] if (OUT / "detective.json").exists() else {}
     brief = brief_answers(read_json(CONFIG / "brief_questions.json")["questions"], rel, labels, steps)
 
@@ -268,13 +277,15 @@ def main():
                    "low_confidence": sum(r["tags"]["confidence"] == "low" for r in rel)},
         "opportunities": {"scores": score_rows, "blockers": blocker_rows, "platforms_counted": platforms_counted,
                           "min_posts_per_platform": MIN_SOURCE_N, "checks": checks,
-                          "formula": "proof of late payment first, then bias-adjusted share × (pain ÷ 3) × product influence × fit with the brief's rules, scaled so the top is 100"},
+                          "formula": "proof of overdue money first, then bias-adjusted share × (pain ÷ 3) × product influence × fit with the brief's rules, scaled so the top is 100"},
         "codebook": {"version": cb.get("version"), "fields": fields},
         "brief": brief, "themes": read_json(CONFIG / "theme_review.json")["themes"],
         "recheck": read_json(OUT / "recheck.json") if (OUT / "recheck.json").exists() else None,
         "app_use": {k: {s: [r["item_id"] for r in rows if r.get("app_use", {}).get("kind") == k and r["app_use"]["step"] == s]
                         for s in ("add", "split", "check", "who", "pay", "record", "na")} for k in ("need", "benefit")},
-        "late": {"over_7_ids": [r["item_id"] for r in late if r.get("over_7_days")], "ids": [r["item_id"] for r in late], "written_by_ower": sum(r["tags"]["speaker_role"] == "owes" for r in late),
+        "late": {"over_7_ids": over_7_ids, "over_7_quotes": over_7_quotes, "overdue_ids": overdue_ids, "app_ids": app_ids,
+                 "unclear_ids": [r["item_id"] for r in late if r["item_id"] not in overdue_ids + app_ids],
+                 "overdue_outside_ids": [r["item_id"] for r in rel if r.get("overdue") and r not in late], "ids": [r["item_id"] for r in late], "written_by_ower": sum(r["tags"]["speaker_role"] == "owes" for r in late),
                  "fast_ids": [r["item_id"] for r in rel if r["tags"]["settle_speed"] == "fast_within_week"],
                  "no_speed": sum(r["tags"]["settle_speed"] == "unclear" for r in rel)},
         "close_calls": {**({k: v for k, v in read_json(TAGGED / "close_calls_third.json").items() if k != "posts"} if (TAGGED / "close_calls_third.json").exists() else {}),

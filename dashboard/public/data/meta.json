@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T01:19:20",
+  "generated_at": "2026-12-25T01:29:49",
   "fake": false,
   "status": "tagged",
   "tagging": {
@@ -207,41 +207,6 @@
   "opportunities": {
     "scores": [
       {
-        "blocker": "app_unreliable",
-        "posts": 7,
-        "bias_adjusted_share": 0.018,
-        "avg_pain": 3.0,
-        "influence": 0.3,
-        "allowed": 1.0,
-        "bucket": "C",
-        "small_sample": true,
-        "sources": 4,
-        "late_posts": 4,
-        "late_sources": [
-          "splitkaro",
-          "splitwise"
-        ],
-        "late_ids": [
-          "as_splitkaro_057120385c",
-          "as_splitkaro_693604bfcb",
-          "as_splitkaro_7d4c5c3ae0",
-          "as_splitwise_ee65f07528"
-        ],
-        "evidence": "linked",
-        "score_0_100": 5,
-        "label": "App fails or loses data",
-        "why": "Fixing crashes is engineering upkeep, not a growth bet, and it differs from app to app.",
-        "ids": [
-          "as_splitkaro_057120385c",
-          "as_splitkaro_c714ea8fd5",
-          "as_splitkaro_693604bfcb",
-          "as_splitkaro_7d4c5c3ae0",
-          "as_splitwise_ee65f07528",
-          "mn_fb49f02f1d",
-          "as_tricount_e000916db1"
-        ]
-      },
-      {
         "blocker": "unwilling_to_pay",
         "posts": 14,
         "bias_adjusted_share": 0.11,
@@ -254,7 +219,6 @@
         "late_posts": 12,
         "late_sources": [
           "reddit",
-          "splitwise_android",
           "youtube"
         ],
         "late_ids": [
@@ -264,6 +228,18 @@
           "mn_3ec6165e9f",
           "mn_518f39f109",
           "yt_3649826583",
+          "mn_9c82f10335",
+          "mn_05b8bd0edc",
+          "yt_5ae44b8dda",
+          "yt_76119058f6",
+          "mn_6911912284",
+          "yt_0295f8bbf7"
+        ],
+        "overdue_ids": [
+          "yt_2b64ba7ca2",
+          "yt_c18e53368f",
+          "mn_3ec6165e9f",
+          "mn_518f39f109",
           "mn_9c82f10335",
           "mn_05b8bd0edc",
           "yt_5ae44b8dda",
@@ -312,6 +288,12 @@
           "mn_359e516a35",
           "mn_05b8bd0edc"
         ],
+        "overdue_ids": [
+          "mn_518f39f109",
+          "mn_37eab2b98c",
+          "mn_359e516a35",
+          "mn_05b8bd0edc"
+        ],
         "evidence": "hint",
         "score_0_100": 19,
         "label": "Awkward to ask",
@@ -347,6 +329,10 @@
           "mn_518f39f109",
           "as_splitwise_c664d9e936"
         ],
+        "overdue_ids": [
+          "mn_518f39f109",
+          "as_splitwise_c664d9e936"
+        ],
         "evidence": "hint",
         "score_0_100": 1,
         "label": "Forgot or put off",
@@ -369,6 +355,7 @@
         "late_posts": 0,
         "late_sources": [],
         "late_ids": [],
+        "overdue_ids": [],
         "evidence": "unproven",
         "score_0_100": 100,
         "label": "Doubts the numbers",
@@ -424,6 +411,7 @@
         "late_posts": 0,
         "late_sources": [],
         "late_ids": [],
+        "overdue_ids": [],
         "evidence": "unproven",
         "score_0_100": 22,
         "label": "Unclear who pays whom",
@@ -453,6 +441,7 @@
         "late_posts": 0,
         "late_sources": [],
         "late_ids": [],
+        "overdue_ids": [],
         "evidence": "unproven",
         "score_0_100": 11,
         "label": "Can't mark one bill as paid",
@@ -484,6 +473,7 @@
         "late_posts": 0,
         "late_sources": [],
         "late_ids": [],
+        "overdue_ids": [],
         "evidence": "unproven",
         "score_0_100": 10,
         "label": "Disagrees on the split",
@@ -510,6 +500,39 @@
         ]
       },
       {
+        "blocker": "app_unreliable",
+        "posts": 7,
+        "bias_adjusted_share": 0.018,
+        "avg_pain": 3.0,
+        "influence": 0.3,
+        "allowed": 1.0,
+        "bucket": "C",
+        "small_sample": true,
+        "sources": 4,
+        "late_posts": 4,
+        "late_sources": [],
+        "late_ids": [
+          "as_splitkaro_057120385c",
+          "as_splitkaro_693604bfcb",
+          "as_splitkaro_7d4c5c3ae0",
+          "as_splitwise_ee65f07528"
+        ],
+        "overdue_ids": [],
+        "evidence": "unproven",
+        "score_0_100": 5,
+        "label": "App fails or loses data",
+        "why": "Fixing crashes is engineering upkeep, not a growth bet, and it differs from app to app.",
+        "ids": [
+          "as_splitkaro_057120385c",
+          "as_splitkaro_c714ea8fd5",
+          "as_splitkaro_693604bfcb",
+          "as_splitkaro_7d4c5c3ae0",
+          "as_splitwise_ee65f07528",
+          "mn_fb49f02f1d",
+          "as_tricount_e000916db1"
+        ]
+      },
+      {
         "blocker": "bill_not_final",
         "posts": 2,
         "bias_adjusted_share": 0.02,
@@ -522,6 +545,7 @@
         "late_posts": 0,
         "late_sources": [],
         "late_ids": [],
+        "overdue_ids": [],
         "evidence": "unproven",
         "score_0_100": 2,
         "label": "Bill doesn't feel final",
@@ -544,6 +568,7 @@
         "late_posts": 0,
         "late_sources": [],
         "late_ids": [],
+        "overdue_ids": [],
         "evidence": "unproven",
         "score_0_100": 1,
         "label": "Paying is hard",
@@ -573,6 +598,7 @@
         "late_posts": 0,
         "late_sources": [],
         "late_ids": [],
+        "overdue_ids": [],
         "evidence": "unproven",
         "score_0_100": 1,
         "label": "Recording is hard or limited",
@@ -594,6 +620,7 @@
         "late_posts": 0,
         "late_sources": [],
         "late_ids": [],
+        "overdue_ids": [],
         "evidence": "unproven",
         "score_0_100": 1,
         "label": "Paid but not recorded",
@@ -615,6 +642,7 @@
         "late_posts": 0,
         "late_sources": [],
         "late_ids": [],
+        "overdue_ids": [],
         "evidence": "unproven",
         "score_0_100": 0,
         "label": "Short of money",
@@ -634,6 +662,7 @@
         "late_posts": 0,
         "late_sources": [],
         "late_ids": [],
+        "overdue_ids": [],
         "evidence": "unproven",
         "score_0_100": 0,
         "label": "Too small to bother",
@@ -653,6 +682,7 @@
         "late_posts": 0,
         "late_sources": [],
         "late_ids": [],
+        "overdue_ids": [],
         "evidence": "unproven",
         "score_0_100": 0,
         "label": "Group stopped replying",
@@ -672,6 +702,7 @@
         "late_posts": 0,
         "late_sources": [],
         "late_ids": [],
+        "overdue_ids": [],
         "evidence": "unproven",
         "score_0_100": 0,
         "label": "Turns even it out",
@@ -691,6 +722,7 @@
         "late_posts": 0,
         "late_sources": [],
         "late_ids": [],
+        "overdue_ids": [],
         "evidence": "unproven",
         "score_0_100": 0,
         "label": "Other",
@@ -914,11 +946,11 @@
     "min_posts_per_platform": 10,
     "checks": [
       {
-        "check": "Proof of late payment first (used here)",
+        "check": "Proof of overdue money first (used here)",
         "top": [
-          "App fails or loses data",
           "Avoids or refuses paying",
-          "Awkward to ask"
+          "Awkward to ask",
+          "Forgot or put off"
         ]
       },
       {
@@ -946,7 +978,7 @@
         ]
       }
     ],
-    "formula": "proof of late payment first, then bias-adjusted share × (pain ÷ 3) × product influence × fit with the brief's rules, scaled so the top is 100"
+    "formula": "proof of overdue money first, then bias-adjusted share × (pain ÷ 3) × product influence × fit with the brief's rules, scaled so the top is 100"
   },
   "codebook": {
     "version": "v2",
@@ -3440,6 +3472,43 @@
       "mn_6911912284",
       "yt_0295f8bbf7"
     ],
+    "over_7_quotes": {
+      "as_splitwise_5a0298051c": "no way to mark a transaction as \"archived\" for friends who haven't returned me money in a year",
+      "mn_9c82f10335": "But then there are a few who havent paid me back in a while (>1 year).",
+      "mn_6911912284": "For the last 3 months, I have added expenses worth of 60k",
+      "yt_0295f8bbf7": "aise hi 3 saal gujar gaye, they owe me lotta money"
+    },
+    "overdue_ids": [
+      "as_splitwise_5a0298051c",
+      "yt_2b64ba7ca2",
+      "yt_c18e53368f",
+      "mn_3ec6165e9f",
+      "mn_518f39f109",
+      "mn_9c82f10335",
+      "mn_37eab2b98c",
+      "mn_359e516a35",
+      "mn_05b8bd0edc",
+      "as_splitwise_c664d9e936",
+      "yt_5ae44b8dda",
+      "yt_76119058f6",
+      "mn_6911912284",
+      "yt_0295f8bbf7"
+    ],
+    "app_ids": [
+      "as_splitkaro_057120385c",
+      "as_splitkaro_693604bfcb",
+      "as_splitkaro_7d4c5c3ae0",
+      "as_splitwise_ee65f07528",
+      "yt_31a6b24d96"
+    ],
+    "unclear_ids": [
+      "mn_01a4b12e72",
+      "yt_3649826583"
+    ],
+    "overdue_outside_ids": [
+      "mn_4ca6fdbde1",
+      "yt_aacdf65d17"
+    ],
     "ids": [
       "as_splitkaro_057120385c",
       "as_splitwise_5a0298051c",
@@ -3754,7 +3823,7 @@
         }
       ],
       "status": "mixed",
-      "status_note": "Doubting the amount is common. No post that clearly describes late money blames a confusing amount.",
+      "status_note": "Doubting the amount is common. No post that clearly describes overdue money blames a confusing amount.",
       "status_by": "Claude (proposed)",
       "evidence_posts": 63
     },
@@ -6267,6 +6336,33 @@
       "input_count": "403",
       "output_count": "403",
       "details": "0 of 50 checked by a person"
+    },
+    {
+      "timestamp": "2026-12-25T01:27:34",
+      "step": "causes_confirm",
+      "tool_or_model": "Claude (second reader)",
+      "prompt_version": "c1",
+      "input_count": "281",
+      "output_count": "136",
+      "details": "only what both AIs found is kept; not checked by a person"
+    },
+    {
+      "timestamp": "2026-12-25T01:27:36",
+      "step": "analysis",
+      "tool_or_model": "python",
+      "prompt_version": "['v2-87f0ad26']",
+      "input_count": "3479",
+      "output_count": "281",
+      "details": "top opportunities: ['unwilling_to_pay', 'awkward_to_ask', 'forgot_or_procrastinated']; quotes verified 801/830"
+    },
+    {
+      "timestamp": "2026-12-25T01:27:40",
+      "step": "check_quotes",
+      "tool_or_model": "script, exact match",
+      "prompt_version": "",
+      "input_count": "403",
+      "output_count": "403",
+      "details": "0 of 50 checked by a person"
     }
   ],
   "decisions": [
@@ -6599,6 +6695,12 @@
       "decision": "Went back to 21 posts at the researcher's request, and reworded them as \"money not settled yet\"",
       "why": "The 21 fit that wider wording, but not the word \"late\": 14 are clearly overdue or refused, and most of the others are app faults. The stricter reading is kept beside it and shown on the site",
       "evidence": "engine/04c_recheck.py, docs/DATA_AUDIT.md"
+    },
+    {
+      "date": "2026-12-25",
+      "decision": "Split the 21 unsettled posts by what they show, and ranked problems on overdue money only",
+      "why": "The researcher asked that app faults never look like proven causes. No post label changed: 14 are overdue or refused, 5 are app or record problems, 2 are unclear",
+      "evidence": "dashboard/src/components/Unsettled.tsx, engine/common.py"
     }
   ],
   "limitations": [

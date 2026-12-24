@@ -120,12 +120,12 @@ def main():
               ["blocker", "evidence", "late_posts", "score_0_100", "posts", "bias_adjusted_share", "avg_pain", "influence", "allowed", "bucket",
                "small_sample"])
     md += ["## 5. Opportunity scorecard", "",
-           "Proof of late payment comes first, because the goal is settling within 7 days. linked = 3+ late posts from 2+ sources, "
-           "hint = 1 or more late posts, unproven = none. The score only orders blockers within a level.", "",
+           "Proof of overdue money comes first, because the goal is settling within 7 days. linked = 3+ overdue posts from 2+ sources, "
+           "hint = 1 or more overdue posts, unproven = none. The score only orders blockers within a level.", "",
            "Score = bias-adjusted share x (pain / 3) x product influence x fit with constraints, scaled so the top = 100. "
            "Influence and fit are our judgement from Part 2 (config/opportunity_map.json).", "",
-           md_table(["rank", "blocker", "late payment", "late posts", "score", "posts", "bias-adj share", "pain", "influence", "fit", "bucket", "note"],
-                    [[i + 1, s["blocker"], s["evidence"], s["late_posts"], s["score_0_100"], s["posts"], pct(s["bias_adjusted_share"], 1), s["avg_pain"],
+           md_table(["rank", "blocker", "overdue money", "overdue posts", "score", "posts", "bias-adj share", "pain", "influence", "fit", "bucket", "note"],
+                    [[i + 1, s["blocker"], s["evidence"], len(s["overdue_ids"]), s["score_0_100"], s["posts"], pct(s["bias_adjusted_share"], 1), s["avg_pain"],
                       s["influence"], s["allowed"], s["bucket"], "small sample" if s["small_sample"] else ""]
                      for i, s in enumerate(score_rows) if s["posts"]]), ""]
 

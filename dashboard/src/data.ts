@@ -23,7 +23,7 @@ export interface Source {
 export interface ScoreRow {
   blocker: string; label: string; why: string; posts: number; bias_adjusted_share: number; avg_pain: number;
   influence: number; allowed: number; bucket: string; small_sample: boolean; score_0_100: number; ids: string[];
-  sources: number; late_posts: number; late_sources: string[]; late_ids: string[]; evidence: 'linked' | 'hint' | 'unproven';
+  sources: number; late_posts: number; late_sources: string[]; late_ids: string[]; overdue_ids: string[]; evidence: 'linked' | 'hint' | 'unproven';
 }
 
 export interface BlockerRow {
@@ -67,7 +67,7 @@ export interface Meta {
   quote_check: { shown: number; found: number; sample: number; human_done: number; human_right: number } | null;
   recheck: { read: number; both: number; late_before: number; late_after: number; overdue_in_unsettled: number; over_7: number } | null;
   app_use: Record<'need' | 'benefit', Record<string, string[]>>;
-  late: { ids: string[]; over_7_ids: string[]; fast_ids: string[]; written_by_ower: number; no_speed: number };
+  late: { ids: string[]; over_7_ids: string[]; over_7_quotes: Record<string, string>; overdue_ids: string[]; app_ids: string[]; unclear_ids: string[]; overdue_outside_ids: string[]; fast_ids: string[]; written_by_ower: number; no_speed: number };
   hypotheses: Hypothesis[];
   validation: null | { rater: 'human' | 'second_ai'; rater_name: string; posts: number; targets: { agreement: number; kappa: number }; results: ValidationResult[]; disagreements: number };
   evidence_log: Record<string, string>[];
@@ -83,10 +83,10 @@ export interface Detective {
   steps: Record<string, string[]>; money: Record<string, string[]>; likes: Record<string, string[]>; beliefs: Belief[];
 }
 
-/** How solid a claim is. observed: the writer says it. associated: the problem is there, the link to late money isn't stated. */
+/** How solid a claim is. observed: the writer says it. associated: the problem is there, the link to unsettled money isn't stated. */
 export type Level = 'observed' | 'associated' | 'inferred' | 'against';
 export interface Cause {
-  id: string; bucket: string; title: string; claim: string; wrong_if: string; ask: string; fits: 'yes' | 'limited'; fits_note: string;
+  id: string; bucket: string; title: string; claim: string; wrong_if: string; ask: string; fits: 'yes' | 'limited'; fits_note: string; caution?: string;
   decision: string; decided_by: string; level: Level; proven: boolean; threads: number; sources: string[];
   observed: Evidence[]; associated: Evidence[]; against: Evidence[];
 }

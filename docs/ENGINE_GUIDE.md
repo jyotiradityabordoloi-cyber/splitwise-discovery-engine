@@ -23,7 +23,7 @@ collect  ->  clean  ->  AI tags each post  ->  find new themes  ->  count + scor
 | 3 | `engine/03_clean.py` | Merges sources, removes phone numbers, UPI IDs, emails, links and @names, drops duplicates, keyword pre-filter | nothing |
 | 3b | `engine/03b_screen.py` | A quick AI check of every post the keyword filter dropped, so none is lost for lacking a keyword | Gemini key |
 | 4 | `engine/04_tag.py` | The AI tags every post with the list in `config/codebook.json` (structured JSON output) | Gemini key |
-| 4c | `engine/04c_recheck.py` | Re-reads posts with a stricter late-money question, and gives app reviews about shared costs their own group. Run `run`, then `pack` for the second AI, then `build`. Repeat `build` after 04b | Gemini key |
+| 4c | `engine/04c_recheck.py` | Re-reads posts with a stricter question about overdue money, and gives app reviews about shared costs their own group. Run `run`, then `pack` for the second AI, then `build`. Repeat `build` after 04b | Gemini key |
 | 5 | `engine/05_discover_themes.py` | The AI suggests themes the tag list misses; you decide what to add | Gemini key |
 | 6 | `engine/06_analyze.py` | Tables, comparisons, opportunity scores and verified quotes in `outputs/` | nothing |
 | 7 | `engine/07_make_check_set.py` | Picks 100 posts for you to tag by hand | nothing |
@@ -63,8 +63,8 @@ collect  ->  clean  ->  AI tags each post  ->  find new themes  ->  count + scor
 - **Beyond summaries.** Every blocker gets a frequency, pain level, group breakdown and an opportunity score:
   bias-adjusted share x pain x how much the product can influence it x how well it fits the constraints.
   The last two are our judgement and live in `config/opportunity_map.json`, so mentors can see and challenge them.
-- **Proof of late payment first.** The goal is settling within 7 days, so blockers are ranked by proof before score:
-  *linked* (3 or more late posts from 2 or more sources), *hint* (at least 1 late post) or *not proven* (none).
+- **Proof of overdue money first.** The goal is settling within 7 days, so blockers are ranked by proof before score:
+  *linked* (3 or more overdue posts from 2 or more sources), *hint* (at least 1 overdue post) or *not proven* (none).
   Step 6 also prints the top three under other assumptions. If they change, no blocker is treated as the winner.
 - **The brief's nine questions.** `config/brief_questions.json` holds a written answer to each one and names the tags that support it.
   Step 9 counts the posts and works out the strength: good (30+ posts, 3+ sources, two AIs), some (10+ posts) or weak.

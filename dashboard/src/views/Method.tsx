@@ -7,7 +7,7 @@ const STEP_NAMES: Record<string, string> = {
   collect_appstore: 'Collect App Store reviews', import_appstore_pages: 'Import saved App Store pages', collect_youtube: 'Collect YouTube comments',
   clean_and_prefilter: 'Clean and pre-filter', screen_dropped_posts: 'Quick AI check of dropped posts', tag: 'AI tagging', ai_tagging: 'AI tagging', setup_check: 'Check the AI works', theme_discovery: 'Look for missed themes', analysis: 'Analysis',
   detective: 'Find the stuck step', detective_confirm: 'Second AI checks the stuck step',
-  recheck_late: 'Re-read posts for late money', recheck_app: 'Re-read reviews about the apps', recheck_build: 'Keep what both readings agree on', translate: 'Translate posts into English', check_quotes: 'Check every quote on the site',
+  recheck_late: 'Re-read posts for overdue money', recheck_app: 'Re-read reviews about the apps', recheck_build: 'Keep what both readings agree on', translate: 'Translate posts into English', check_quotes: 'Check every quote on the site',
   causes: 'Look for evidence for and against each cause', causes_confirm: 'Second AI checks each cause',
   confirm_with_second_ai: 'Second AI confirms settling posts', collect_playstore_by_hand: 'Copy Play Store reviews by hand', make_check_set: 'Pick posts for the accuracy check', validation: 'Accuracy check',
 };
@@ -122,8 +122,8 @@ export default function Method() {
     ['Clean', `Remove repeats and personal details. ${fmt(m.collection.after_cleaning)} are left.`],
     ['Sort with AI', `Gemini reads the ${fmt(m.tagging.tagged)} most relevant posts and labels each one.`],
     ['Check', `A second AI reads every post marked as about paying back. We keep the ${m.tagging.relevant} both agree on.`],
-    ...(m.recheck ? [['Check again', `Both AIs re-read the posts with a stricter question. Of the ${m.recheck.late_before} about unsettled money, ${m.recheck.overdue_in_unsettled} are clearly overdue or refused. ${m.recheck.over_7} say it passed 7 days.`]] : []),
-    ['Compare', 'Count each problem, then ask whether its posts describe unsettled money.'],
+    ...(m.recheck ? [['Check again', `Both AIs re-read the posts with a stricter question. Of the ${m.late.ids.length} about unsettled money, ${m.late.overdue_ids.length} are overdue or refused, ${m.late.app_ids.length} are app or record problems and ${m.late.unclear_ids.length} are unclear. ${m.late.over_7_ids.length} passed 7 days.`]] : []),
+    ['Compare', 'Count each problem, then ask whether its posts describe overdue or refused money.'],
     ['Test the causes', 'Two AIs look for evidence for and against each possible cause. A person decides what to test next.'],
   ];
   return (
@@ -152,14 +152,14 @@ export default function Method() {
 
       <h2 className="display h2 mt-16">Full details, for anyone checking the work</h2>
       <div className="mt-6 border-t border-line">
-        <More title="How the problems are ranked" note="Proof of unsettled money comes first, then the score">
+        <More title="How the problems are ranked" note="Proof of overdue money comes first, then the score">
           <p className="max-w-[75ch] text-ink-2">Score = how often it comes up × how painful it is × how much the product can change it × how well it fits the brief’s rules. The last two are our own judgement. The score only orders problems with the same level of proof.</p>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[680px] text-left text-[15px]">
-              <thead><tr className="border-b border-line-strong text-[14px] text-muted"><th className={TH}>Problem</th><th className={TH}>Link to unsettled money</th><th className={`${TH} text-right`}>Unsettled posts</th><th className={`${TH} text-right`}>All posts</th><th className={`${TH} text-right`}>Sources</th><th className={`${TH} text-right`}>Score</th></tr></thead>
+              <thead><tr className="border-b border-line-strong text-[14px] text-muted"><th className={TH}>Problem</th><th className={TH}>Link to overdue money</th><th className={`${TH} text-right`}>Overdue posts</th><th className={`${TH} text-right`}>All posts</th><th className={`${TH} text-right`}>Sources</th><th className={`${TH} text-right`}>Score</th></tr></thead>
               <tbody>{o.scores.filter((s) => s.posts).map((s) => (
                 <tr key={s.blocker} className="border-b border-line"><td className={TD}><button type="button" className="link" onClick={() => select({ title: s.label, note: s.why, ids: s.ids })}>{s.label}</button></td>
-                  <td className={TD}>{LEVEL[s.evidence]}</td><td className={`${TD} text-right`}>{s.late_posts}</td><td className={`${TD} text-right`}>{s.posts}</td><td className={`${TD} text-right`}>{s.sources}</td><td className={`${TD} text-right`}>{s.score_0_100}</td></tr>
+                  <td className={TD}>{LEVEL[s.evidence]}</td><td className={`${TD} text-right`}>{s.overdue_ids.length}</td><td className={`${TD} text-right`}>{s.posts}</td><td className={`${TD} text-right`}>{s.sources}</td><td className={`${TD} text-right`}>{s.score_0_100}</td></tr>
               ))}</tbody>
             </table>
           </div>

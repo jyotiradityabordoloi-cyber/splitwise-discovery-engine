@@ -54,20 +54,20 @@ Bias-adjusted share = average of each platform's share (each app, YouTube, Reddi
 
 ## 5. Opportunity scorecard
 
-Proof of late payment comes first, because the goal is settling within 7 days. linked = 3+ late posts from 2+ sources, hint = 1 or more late posts, unproven = none. The score only orders blockers within a level.
+Proof of overdue money comes first, because the goal is settling within 7 days. linked = 3+ overdue posts from 2+ sources, hint = 1 or more overdue posts, unproven = none. The score only orders blockers within a level.
 
 Score = bias-adjusted share x (pain / 3) x product influence x fit with constraints, scaled so the top = 100. Influence and fit are our judgement from Part 2 (config/opportunity_map.json).
 
-| rank | blocker | late payment | late posts | score | posts | bias-adj share | pain | influence | fit | bucket | note |
+| rank | blocker | overdue money | overdue posts | score | posts | bias-adj share | pain | influence | fit | bucket | note |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | app_unreliable | linked | 4 | 5 | 7 | 2% | 3.0 | 0.3 | 1.0 | C | small sample |
-| 2 | unwilling_to_pay | linked | 12 | 5 | 14 | 11% | 2.36 | 0.3 | 0.2 | C |  |
-| 3 | awkward_to_ask | hint | 4 | 19 | 9 | 12% | 1.78 | 0.6 | 0.5 | C | small sample |
-| 4 | forgot_or_procrastinated | hint | 2 | 1 | 2 | 2% | 2.0 | 0.3 | 0.2 | C | small sample |
-| 5 | doubt_numbers | unproven | 0 | 100 | 35 | 16% | 2.06 | 1.0 | 1.0 | C |  |
-| 6 | who_pays_whom_confusion | unproven | 0 | 22 | 9 | 4% | 1.78 | 1.0 | 1.0 | C | small sample |
-| 7 | cannot_settle_one_bill | unproven | 0 | 11 | 11 | 3% | 1.36 | 1.0 | 1.0 | A |  |
-| 8 | split_disagreement | unproven | 0 | 10 | 18 | 4% | 1.39 | 0.6 | 1.0 | C |  |
+| 1 | unwilling_to_pay | linked | 10 | 5 | 14 | 11% | 2.36 | 0.3 | 0.2 | C |  |
+| 2 | awkward_to_ask | hint | 4 | 19 | 9 | 12% | 1.78 | 0.6 | 0.5 | C | small sample |
+| 3 | forgot_or_procrastinated | hint | 2 | 1 | 2 | 2% | 2.0 | 0.3 | 0.2 | C | small sample |
+| 4 | doubt_numbers | unproven | 0 | 100 | 35 | 16% | 2.06 | 1.0 | 1.0 | C |  |
+| 5 | who_pays_whom_confusion | unproven | 0 | 22 | 9 | 4% | 1.78 | 1.0 | 1.0 | C | small sample |
+| 6 | cannot_settle_one_bill | unproven | 0 | 11 | 11 | 3% | 1.36 | 1.0 | 1.0 | A |  |
+| 7 | split_disagreement | unproven | 0 | 10 | 18 | 4% | 1.39 | 0.6 | 1.0 | C |  |
+| 8 | app_unreliable | unproven | 0 | 5 | 7 | 2% | 3.0 | 0.3 | 1.0 | C | small sample |
 | 9 | bill_not_final | unproven | 0 | 2 | 2 | 2% | 0.5 | 0.6 | 1.0 | B | small sample |
 | 10 | payment_friction | unproven | 0 | 1 | 9 | 3% | 1.67 | 0.3 | 0.2 | C | small sample |
 | 11 | recording_effort_or_limits | unproven | 0 | 1 | 1 | 0% | 1.0 | 1.0 | 1.0 | A | small sample |
@@ -77,7 +77,7 @@ Score = bias-adjusted share x (pain / 3) x product influence x fit with constrai
 
 | assumption | first | second | third |
 |---|---|---|---|
-| Proof of late payment first (used here) | app_unreliable | unwilling_to_pay | awkward_to_ask |
+| Proof of overdue money first (used here) | unwilling_to_pay | awkward_to_ask | forgot_or_procrastinated |
 | Score only, small sources pooled | doubt_numbers | who_pays_whom_confusion | awkward_to_ask |
 | Score only, small sources ignored (the old way) | doubt_numbers | who_pays_whom_confusion | awkward_to_ask |
 | Score only, without our own judgement weights | doubt_numbers | unwilling_to_pay | awkward_to_ask |

@@ -22,7 +22,7 @@ These are reviews and comments, not people. User names were never saved, so uniq
 
 Claude re-read 1,431 posts without seeing the earlier labels.
 
-| Group | Re-read | Relevant | Late |
+| Group | Re-read | Relevant | Overdue |
 |---|---|---|---|
 | Never read by the main AI | 200 | 2 | 0 |
 | Under 4 words | 60 | 0 | 0 |
@@ -31,12 +31,12 @@ Claude re-read 1,431 posts without seeing the earlier labels.
 | The two AIs disagreed (all) | 181 | 72 | 0 |
 | Not from India | 80 | 14 | 1 |
 
-A sample can't prove zero: up to about 70 late posts could still sit among the 4,839 never read in full. The other re-read posts were the 281 themselves and 269 found by searching for typical phrases.
+A sample can't prove zero: up to about 70 overdue posts could still sit among the 4,839 never read in full. The other re-read posts were the 281 themselves and 269 found by searching for typical phrases.
 
 ## What was fixed
 
-1. **"Late" meant "unpaid".** Both AIs re-read all 281 posts with a stricter question. 16 are clearly overdue or refused: 14 of the original 21, plus 2 that had been missed. Only 4 clearly say more than 7 days. The researcher chose to keep the wider count of 21 on the site, so it is now worded as "not settled yet" instead of "late".
-2. **App faults were counted as late money.** Not being able to open an app isn't an overdue payment, so "the app breaks" is linked to unsettled money only, not to overdue money.
+1. **"Late" meant "unpaid".** Both AIs re-read all 281 posts with a stricter question. 16 are clearly overdue or refused: 14 of the original 21, plus 2 that had been missed. Only 4 clearly say more than 7 days. The researcher chose to keep the wider count of 21 on the site, so it is now worded as "not settled yet" instead of "late". The site splits them into 14 overdue or refused, 5 app or record problems and 2 unclear.
+2. **App faults were counted as overdue money.** Not being able to open an app isn't an overdue payment, so "the app breaks" is shown as an app fault, not as a cause of late payment.
 3. **App reviews were filed too broadly.** Of 1,965, both AIs agree 450 say something specific about shared costs: 327 name a problem or request, 123 a benefit. They stay separate from the 281. A check of 100 the first AI turned down found none wrong.
 
 ## What is still weak

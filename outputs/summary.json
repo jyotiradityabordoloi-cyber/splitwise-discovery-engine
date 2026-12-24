@@ -276,30 +276,6 @@
   ],
   "opportunities": [
     {
-      "blocker": "app_unreliable",
-      "posts": 7,
-      "bias_adjusted_share": 0.018,
-      "avg_pain": 3.0,
-      "influence": 0.3,
-      "allowed": 1.0,
-      "bucket": "C",
-      "small_sample": true,
-      "sources": 4,
-      "late_posts": 4,
-      "late_sources": [
-        "splitkaro",
-        "splitwise"
-      ],
-      "late_ids": [
-        "as_splitkaro_057120385c",
-        "as_splitkaro_693604bfcb",
-        "as_splitkaro_7d4c5c3ae0",
-        "as_splitwise_ee65f07528"
-      ],
-      "evidence": "linked",
-      "score_0_100": 5
-    },
-    {
       "blocker": "unwilling_to_pay",
       "posts": 14,
       "bias_adjusted_share": 0.11,
@@ -312,7 +288,6 @@
       "late_posts": 12,
       "late_sources": [
         "reddit",
-        "splitwise_android",
         "youtube"
       ],
       "late_ids": [
@@ -322,6 +297,18 @@
         "mn_3ec6165e9f",
         "mn_518f39f109",
         "yt_3649826583",
+        "mn_9c82f10335",
+        "mn_05b8bd0edc",
+        "yt_5ae44b8dda",
+        "yt_76119058f6",
+        "mn_6911912284",
+        "yt_0295f8bbf7"
+      ],
+      "overdue_ids": [
+        "yt_2b64ba7ca2",
+        "yt_c18e53368f",
+        "mn_3ec6165e9f",
+        "mn_518f39f109",
         "mn_9c82f10335",
         "mn_05b8bd0edc",
         "yt_5ae44b8dda",
@@ -352,6 +339,12 @@
         "mn_359e516a35",
         "mn_05b8bd0edc"
       ],
+      "overdue_ids": [
+        "mn_518f39f109",
+        "mn_37eab2b98c",
+        "mn_359e516a35",
+        "mn_05b8bd0edc"
+      ],
       "evidence": "hint",
       "score_0_100": 19
     },
@@ -374,6 +367,10 @@
         "mn_518f39f109",
         "as_splitwise_c664d9e936"
       ],
+      "overdue_ids": [
+        "mn_518f39f109",
+        "as_splitwise_c664d9e936"
+      ],
       "evidence": "hint",
       "score_0_100": 1
     },
@@ -390,6 +387,7 @@
       "late_posts": 0,
       "late_sources": [],
       "late_ids": [],
+      "overdue_ids": [],
       "evidence": "unproven",
       "score_0_100": 100
     },
@@ -406,6 +404,7 @@
       "late_posts": 0,
       "late_sources": [],
       "late_ids": [],
+      "overdue_ids": [],
       "evidence": "unproven",
       "score_0_100": 22
     },
@@ -422,6 +421,7 @@
       "late_posts": 0,
       "late_sources": [],
       "late_ids": [],
+      "overdue_ids": [],
       "evidence": "unproven",
       "score_0_100": 11
     },
@@ -438,8 +438,31 @@
       "late_posts": 0,
       "late_sources": [],
       "late_ids": [],
+      "overdue_ids": [],
       "evidence": "unproven",
       "score_0_100": 10
+    },
+    {
+      "blocker": "app_unreliable",
+      "posts": 7,
+      "bias_adjusted_share": 0.018,
+      "avg_pain": 3.0,
+      "influence": 0.3,
+      "allowed": 1.0,
+      "bucket": "C",
+      "small_sample": true,
+      "sources": 4,
+      "late_posts": 4,
+      "late_sources": [],
+      "late_ids": [
+        "as_splitkaro_057120385c",
+        "as_splitkaro_693604bfcb",
+        "as_splitkaro_7d4c5c3ae0",
+        "as_splitwise_ee65f07528"
+      ],
+      "overdue_ids": [],
+      "evidence": "unproven",
+      "score_0_100": 5
     },
     {
       "blocker": "bill_not_final",
@@ -454,6 +477,7 @@
       "late_posts": 0,
       "late_sources": [],
       "late_ids": [],
+      "overdue_ids": [],
       "evidence": "unproven",
       "score_0_100": 2
     },
@@ -470,6 +494,7 @@
       "late_posts": 0,
       "late_sources": [],
       "late_ids": [],
+      "overdue_ids": [],
       "evidence": "unproven",
       "score_0_100": 1
     },
@@ -486,6 +511,7 @@
       "late_posts": 0,
       "late_sources": [],
       "late_ids": [],
+      "overdue_ids": [],
       "evidence": "unproven",
       "score_0_100": 1
     },
@@ -502,6 +528,7 @@
       "late_posts": 0,
       "late_sources": [],
       "late_ids": [],
+      "overdue_ids": [],
       "evidence": "unproven",
       "score_0_100": 1
     },
@@ -518,6 +545,7 @@
       "late_posts": 0,
       "late_sources": [],
       "late_ids": [],
+      "overdue_ids": [],
       "evidence": "unproven",
       "score_0_100": 0
     },
@@ -534,6 +562,7 @@
       "late_posts": 0,
       "late_sources": [],
       "late_ids": [],
+      "overdue_ids": [],
       "evidence": "unproven",
       "score_0_100": 0
     },
@@ -550,6 +579,7 @@
       "late_posts": 0,
       "late_sources": [],
       "late_ids": [],
+      "overdue_ids": [],
       "evidence": "unproven",
       "score_0_100": 0
     },
@@ -566,6 +596,7 @@
       "late_posts": 0,
       "late_sources": [],
       "late_ids": [],
+      "overdue_ids": [],
       "evidence": "unproven",
       "score_0_100": 0
     },
@@ -582,6 +613,7 @@
       "late_posts": 0,
       "late_sources": [],
       "late_ids": [],
+      "overdue_ids": [],
       "evidence": "unproven",
       "score_0_100": 0
     }

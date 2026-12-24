@@ -93,6 +93,7 @@
     },
     {
       "id": "app_fails",
+      "caution": "These are app faults. They can stop people from settling, but they are not proof that anyone paid late.",
       "example": "as_splitkaro_7d4c5c3ae0",
       "bucket": "C",
       "title": "The app breaks or loses data",
@@ -204,6 +205,7 @@
     },
     {
       "id": "one_bill",
+      "caution": "This is about how the app records payments. It is not proof that anyone paid late.",
       "bucket": "A",
       "title": "You can't close just one bill",
       "claim": "Expenses stay open because the app makes it hard to mark one bill, or part of it, as paid.",
