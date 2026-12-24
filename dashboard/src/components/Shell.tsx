@@ -24,14 +24,13 @@ export function useRoute() {
 
 export const NAV = [
   { view: 'home', label: 'What we found' },
-  { view: 'opportunities', label: 'Opportunities' },
-  { view: 'people', label: 'Who says it' },
   { view: 'questions', label: 'Nine questions' },
-  { view: 'posts', label: 'Reviews' },
+  { view: 'opportunities', label: 'Opportunities' },
   { view: 'method', label: 'How it works' },
+  { view: 'posts', label: 'Reviews' },
 ];
-// The causes page is the evidence behind the opportunities, so it sits under them.
-const isOn = (item: string, view: string) => item === view || (item === 'opportunities' && view === 'causes');
+// Two pages hold supporting detail, so they sit under the page that links to them.
+const isOn = (item: string, view: string) => item === view || (item === 'opportunities' && view === 'causes') || (item === 'questions' && view === 'people');
 
 function Mark() {
   return (

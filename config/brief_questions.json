@@ -37,7 +37,7 @@
      "basis": [{"both": ["group_type", "settle_speed"]}], "cap": "weak",
      "unknown": "Any real difference between groups. The survey asks for group, amount and time together."},
     {"id": "b9", "question": "What unmet needs keep coming up?",
-     "answer": "People want to see how the amount was worked out, and to mark one bill as paid. Many also ask for payment inside the app or for reminders, but the brief rules those out.",
+     "answer": "People want to see how the amount was worked out, and to mark one bill as paid. Many also ask for payment inside the app or for reminders. Those are requests, and they don’t tell us why someone pays late.",
      "facts": [{"field": "requested_solutions", "values": ["clearer_breakdown", "in_app_payment", "reminders_nudges"]}, {"field": "blockers", "values": ["cannot_settle_one_bill"]}],
      "unknown": "Whether meeting these needs would make anyone pay sooner."}
   ]

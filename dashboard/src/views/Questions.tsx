@@ -20,6 +20,7 @@ export default function Questions() {
                 <h2 className="display h3">{i + 1}. {q.question}</h2>
                 <p className="mt-4 text-[17px] text-ink">{q.answer}</p>
                 <p className="mt-4 text-[16px] text-ink-2"><b className="text-ink">Still unknown:</b> {q.unknown}</p>
+                {q.id === 'b5' && <a href="#/people" className="link mt-4 inline-block text-[16px]">See who says what</a>}
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-2">

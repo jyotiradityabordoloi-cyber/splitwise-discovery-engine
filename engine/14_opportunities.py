@@ -1,14 +1,13 @@
-"""Step 14: compare the opportunity areas against the goal (more expenses settled within 7 days).
+"""Step 14: compare the problems (opportunity areas) against the goal (more expenses settled within 7 days).
 
 Run:  python engine/14_opportunities.py     (after steps 04c, 10 and 11; before the export, step 09)
-Input:  config/opportunities.json (the areas, what the brief allows, and our reasoning) and the posts two AIs agreed on
+Input:  config/opportunities.json (the problems and our reasoning) and the posts two AIs agreed on
 Output: outputs/opportunities.json
 
-Four things are measured separately and never blended into one score, because a single score would hide the trade-off:
+Three things are measured separately and never blended into one score, because a single score would hide the trade-off:
   common  - how many of the posts about paying back mention it, and its share when every source gets an equal say
   link    - how many of those posts describe overdue or refused money (step 04c)
   pain    - average pain, 0 to 3, as the AI read it
-  room    - what the brief allows us to change
 Each area also says how solid it is: how often the second AI agreed, how far the share moves when the posts are redrawn, and
 whether the link to overdue money survives losing any one source. The order is then tested under different priorities. If the top changes, counting alone can't pick, so the main problem is a stated judgement in the config, with what would change it.
 """
@@ -21,7 +20,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import CLEAN, CONFIG, OUT, TAGGED, log_evidence, pooled_sources, read_csv, read_json, read_jsonl, setup, write_json  # noqa: E402
 
 LEVEL = {"linked": 0, "hint": 1, "none": 2}
-ROOM = {"yes": 0, "limited": 1, "no": 2}
 
 
 def link_level(overdue, sources, bars):
@@ -52,10 +50,8 @@ def redraw(places, groups, areas, rounds=2000):
 
 def verdict(o, bars):
     """Where an area stands. Fixed rules, so the wording can't drift from the counts."""
-    if o["room"] == "no":
-        return "ruled_out"
     if o["link"] == "linked":
-        return "strong" if o["room"] == "yes" else "real_hard"
+        return "linked"
     if o["link"] == "hint":
         return "lead"
     n = len(o["ids"])
@@ -126,7 +122,6 @@ def main():
         o["by_ower"] = sum(rel[i]["tags"]["speaker_role"] == "owes" for i in o["ids"])
 
     enough = [o for o in out if len(o["ids"]) >= 5]
-    allowed = [o for o in enough if o["room"] != "no"]
     top = lambda pool, key: [o["title"] for o in sorted(pool, key=key)[:3]]  # noqa: E731
     for o in out:
         o["top_place"] = max(collections.Counter(thread(i) for i in o["ids"]).values(), default=0)
@@ -136,9 +131,8 @@ def main():
         {"name": "Give every source an equal say", "top": top(enough, lambda o: -o["equal_share"])},
         {"name": "Most posts about overdue money", "top": [o["title"] for o in sorted(enough, key=lambda o: -len(o["overdue_ids"])) if len(o["overdue_ids"]) >= bars["hint_posts"]][:3]},
         {"name": "Most painful", "top": top(enough, lambda o: -o["pain"])},
-        {"name": "Most freedom to act, then most common", "top": top(allowed, lambda o: (ROOM[o["room"]], -o["equal_share"]))},
     ]
-    out.sort(key=lambda o: (o["room"] == "no", LEVEL[o["link"]], len(o["ids"]) < bars["some_posts"], -o["equal_share"]))
+    out.sort(key=lambda o: (LEVEL[o["link"]], len(o["ids"]) < bars["some_posts"], -o["equal_share"]))
     # One post followed from raw text to conclusion, and what the checks removed on the way.
     t, first = cfg["trace"], read_jsonl(TAGGED / "tags_gemini.jsonl")
     r, area = next(x for x in first if x["item_id"] == t["id"]), next(o for o in out if o["id"] == t["area"])
@@ -152,9 +146,9 @@ def main():
     chosen = [o for o in out if o["id"] in cfg["problem"]["areas"]]
     problem = {**cfg["problem"], "overdue_ids": sorted({i for o in chosen for i in o["overdue_ids"]}), "ids": sorted({i for o in chosen for i in o["ids"]})}
     write_json(OUT / "opportunities.json", {"problem": problem, "trace": trace, "funnel": funnel, "version": cfg["version"], "bars": bars, "posts": len(rel), "overdue": len(overdue), "areas": out, "lenses": lenses, "first_share": firsts})
-    log_evidence("opportunities", "python", cfg["version"], len(rel), len(out), "each area measured on how common, link to overdue money, pain and room to act; no blended score")
+    log_evidence("opportunities", "python", cfg["version"], len(rel), len(out), "each area measured on how common, link to overdue money and pain; no blended score")
     for o in out:
-        print(o["id"], len(o["ids"]), f"{o['share']:.0%} equal {o['equal_share']:.0%}", "overdue", len(o["overdue_ids"]), o["link"], "pain", o["pain"], o["room"], "threads", o["threads"], "src", len(o["sources"]),
+        print(o["id"], len(o["ids"]), f"{o['share']:.0%} equal {o['equal_share']:.0%}", "overdue", len(o["overdue_ids"]), o["link"], "pain", o["pain"], "threads", o["threads"], "src", len(o["sources"]),
               "| app", len(o["app_need_ids"]), len(o["app_like_ids"]), "against", len(o["against_ids"]), "->", o["stands"], o["decision"])
     for x in lenses:
         print(x["name"], x["top"])

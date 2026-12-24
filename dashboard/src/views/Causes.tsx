@@ -42,7 +42,6 @@ function CauseCard({ c }: { c: Cause }) {
       <dl className="mt-5 grid gap-x-10 gap-y-4 border-t border-line pt-5 text-[16px] md:grid-cols-2">
         <div><dt className="font-bold">What would prove this wrong</dt><dd className="text-ink-2">{c.wrong_if}</dd></div>
         <div><dt className="font-bold">What to ask people</dt><dd className="text-ink-2">{c.ask}</dd></div>
-        <div><dt className="font-bold">{c.fits === 'yes' ? 'We could act on it' : 'The brief limits what we can do'}</dt><dd className="text-ink-2">{c.fits_note}</dd></div>
         <div><dt className="font-bold">Product manager’s decision</dt><dd className="text-ink-2">{DECISION[c.decision] ?? 'Not decided yet'}</dd></div>
       </dl>
     </li>

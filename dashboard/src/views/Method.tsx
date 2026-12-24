@@ -124,9 +124,7 @@ export default function Method() {
     ['Sort with AI', `Gemini reads the ${fmt(m.tagging.tagged)} most relevant posts and labels each one.`],
     ['Check', `A second AI reads every post marked as about paying back. We keep the ${m.tagging.relevant} both agree on.`],
     ...(m.recheck ? [['Check again', `Both AIs re-read the posts with a stricter question. Of the ${m.late.ids.length} about unsettled money, ${m.late.overdue_ids.length} are overdue or refused, ${m.late.app_ids.length} are app or record problems and ${m.late.unclear_ids.length} are unclear. ${m.late.over_7_ids.length} passed 7 days.`]] : []),
-    ['Compare', 'Count each problem, then ask whether its posts describe overdue or refused money.'],
-    ['Test the causes', 'Two AIs look for evidence for and against each possible cause. Nothing counts as proven until many separate places say it.'],
-    ['Compare opportunities', `Group the evidence into ${m.compare?.areas.length ?? ''} areas and measure each one against the 7-day goal. A person decides what to test next.`],
+    ['Compare the problems', `Group the evidence into ${m.compare?.areas.length ?? ''} problems and measure each one against the 7-day goal. A person makes the final choice.`],
   ];
   return (
     <div className="wrap pb-10 pt-10 sm:pt-16">

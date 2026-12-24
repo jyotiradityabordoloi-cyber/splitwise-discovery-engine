@@ -30,7 +30,7 @@ collect  ->  clean  ->  AI tags each post  ->  find new themes  ->  count + comp
 | 8 | `engine/08_validate.py` | Compares the AI with you (and with a second AI): agreement and kappa | your hand tags |
 | 9 | `engine/09_export_dashboard.py` | Packages everything into `dashboard/public/data/` for the website | nothing |
 | 13 | `engine/13_check_quotes.py` | Checks every quote on the site against its post and picks 50 for a person to check in `evidence/quotes_to_check.csv`. Run it after the export step, then export once more | nothing |
-| 14 | `engine/14_opportunities.py` | Compares the opportunity areas in `config/opportunities.json` on four separate measures, says how solid each one is, and tests the order under six priorities and by redrawing the posts. Run it after 4c, 10 and 11, and before the export step | nothing |
+| 14 | `engine/14_opportunities.py` | Compares the opportunity areas in `config/opportunities.json` on three separate measures, says how solid each one is, and tests the order under five priorities and by redrawing the posts. Run it after 4c, 10 and 11, and before the export step | nothing |
 | 15 | `engine/15_check_unsettled.py` | Makes a short page for a person to check the unsettled posts, then compares their answers with the AI's. It never changes a label | your answers |
 | - | `research/interviews.csv` | Your interviews. Copy `interviews_TEMPLATE.csv` and fill it in. Only rows with `yes` under `ok_to_publish` reach the site. This file is never uploaded | your time |
 | 12 | `engine/12_translate.py` | Adds English translations for posts in Indian languages. Run it before the export step | Gemini key |

@@ -45,9 +45,9 @@ export interface BriefAnswer {
   id: string; question: string; answer: string; unknown: string; facts: { label: string; ids: string[] }[];
   basis_posts: number; basis_sources: number; two_ais: boolean; strength: Strength;
 }
-export type Stands = 'strong' | 'real_hard' | 'lead' | 'common' | 'narrow' | 'small' | 'few' | 'ruled_out';
+export type Stands = 'linked' | 'lead' | 'common' | 'narrow' | 'small' | 'few';
 export interface Area {
-  id: string; title: string; need: string; room: 'yes' | 'limited' | 'no'; room_why: string; path: string; proof: string; own_data: string; caution?: string;
+  id: string; title: string; need: string; path: string; proof: string; caution?: string;
   ids: string[]; overdue_ids: string[]; against_ids: string[]; app_need_ids: string[]; app_like_ids: string[];
   share: number; equal_share: number; sources: string[]; threads: number; top_place: number; pain: number; link: 'linked' | 'hint' | 'none'; stands: Stands; decision: string;
   /** How solid it is: share if the posts were redrawn, second AI agreeing with the first, and the link without each source. */

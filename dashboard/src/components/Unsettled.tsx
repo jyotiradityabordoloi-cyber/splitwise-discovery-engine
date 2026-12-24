@@ -27,7 +27,8 @@ export function Unsettled() {
             </button>
           ))}
         </div>
-        <h3 className="display h3 mt-12">The {late.over_7_ids.length} posts that passed 7 days</h3>
+        <details className="mt-8 border-y border-line">
+        <summary className="cursor-pointer py-4 text-[18px] font-bold">Read the {late.over_7_ids.length} posts that passed 7 days</summary>
         <p className="mt-2 max-w-[68ch] text-[17px] text-ink-2">These are part of the {late.overdue_ids.length} overdue posts. The other {late.overdue_ids.length - late.over_7_ids.length} give no clear time, or the two AIs disagreed on it. In the flatmate post, the time comes from how long the unpaid expenses kept building up.</p>
         <ul className="mt-5 grid gap-4 md:grid-cols-2">
           {late.over_7_ids.map((id) => {
@@ -48,6 +49,8 @@ export function Unsettled() {
             );
           })}
         </ul>
+        <div className="h-6" />
+        </details>
         {late.overdue_outside_ids.length > 0 && <p className="mt-6 max-w-[80ch] text-[15px] text-muted">
           The stricter reading also found{' '}
           <button type="button" className="link" onClick={() => select({ title: 'Overdue, but not in the main count', note: 'Found by the stricter reading. Both AIs agreed.', ids: late.overdue_outside_ids })}>{late.overdue_outside_ids.length} more overdue posts</button>{' '}

@@ -69,7 +69,7 @@
     "need": "Show how simplified debt numbers were calculated",
     "level": "associated",
     "overdue": false,
-    "area_title": "See how the amount was worked out",
+    "area_title": "The amount looks wrong",
     "stands": "common"
   },
   "funnel": {
@@ -273,7 +273,7 @@
       "yt_feae723cb7"
     ]
   },
-  "version": "o1",
+  "version": "o2",
   "bars": {
     "linked_posts": 3,
     "linked_sources": 2,
@@ -287,13 +287,10 @@
   "areas": [
     {
       "id": "avoid",
-      "title": "Understand why a friend doesn’t pay",
+      "title": "A friend doesn’t pay back",
       "need": "The person who paid wants the money back. We don’t know what the other person needs.",
-      "room": "limited",
-      "room_why": "Pressure, rewards and automatic reminders are ruled out, so the reason behind it matters most.",
       "path": "This is the late payment itself, seen from one side. It only becomes useful once we know the reason.",
       "proof": "People who owed money explain in their own words what made them wait.",
-      "own_data": "Check whether late payers are late with everyone, or only on some kinds of expenses.",
       "caution": "These posts link to overdue money almost by definition: they are about someone not paying. That shows it happens, not why.",
       "ids": [
         "as_splitwise_c664d9e936",
@@ -346,7 +343,7 @@
       "app_like_ids": [],
       "link": "linked",
       "decision": "test",
-      "stands": "real_hard",
+      "stands": "linked",
       "range": [
         0.124,
         0.219
@@ -393,13 +390,10 @@
     },
     {
       "id": "ask",
-      "title": "Make money easier to bring up",
+      "title": "Asking for the money feels awkward",
       "need": "The person who is owed wants to raise it without looking cheap.",
-      "room": "limited",
-      "room_why": "Automatic reminders are ruled out. Helping someone start the conversation themselves is a grey area.",
       "path": "If nobody mentions the money, nobody pays. Raising it earlier could shorten the wait.",
       "proof": "People who waited say they never asked, and those who asked got paid soon after.",
-      "own_data": "Compare how fast expenses settle when a comment or message was added, and when there was none.",
       "ids": [
         "mn_05b8bd0edc",
         "mn_359e516a35",
@@ -470,13 +464,10 @@
     },
     {
       "id": "trust",
-      "title": "See how the amount was worked out",
+      "title": "The amount looks wrong",
       "need": "People want to check what they owe without redoing the maths.",
-      "room": "yes",
-      "room_why": "Showing how a balance was made is fully in the product’s hands.",
       "path": "If people hold back because the number looks wrong, trusting it sooner would let them pay sooner.",
       "proof": "People who paid late say they stopped to question the amount.",
-      "own_data": "Compare how fast expenses settle when someone opened the details or edited them, and when nobody did.",
       "ids": [
         "as_settle_up_cd83cce7da",
         "as_splid_00cd040336",
@@ -694,13 +685,10 @@
     },
     {
       "id": "split",
-      "title": "Agree on the split before paying",
+      "title": "People disagree on the split",
       "need": "People don’t want to pay for things they didn’t eat or use.",
-      "room": "yes",
-      "room_why": "The product can help a group agree on shares when the expense is added.",
       "path": "If a disagreement holds up the whole bill, agreeing early would let everyone pay at once.",
       "proof": "People describe a payment that waited because the group disagreed on shares.",
-      "own_data": "Compare how fast expenses settle when the split was changed after adding, and when it wasn’t.",
       "caution": "Most of these are comments on two comedy videos. They give opinions on fairness, not stories of a late payment.",
       "ids": [
         "mn_9f92dab71c",
@@ -837,13 +825,10 @@
     },
     {
       "id": "close",
-      "title": "Close a bill once it’s paid",
+      "title": "It’s hard to close a bill once it’s paid",
       "need": "People want to mark one bill as paid and see that it’s done.",
-      "room": "yes",
-      "room_why": "Recording a payment is a product step. It doesn’t change how people pay.",
       "path": "Some expenses may already be paid but still look open. Recording them would count towards the goal without anyone paying faster.",
       "proof": "People say they paid within a week, but the app still shows the expense as open.",
-      "own_data": "Ask a sample of groups with old open balances whether the money was already paid.",
       "ids": [
         "as_splitwise_04aabdccce",
         "as_tricount_6073fa0e9b",
@@ -921,13 +906,10 @@
     },
     {
       "id": "add",
-      "title": "Add and fix expenses quickly",
+      "title": "Adding or fixing an expense is hard",
       "need": "People want to log an expense fast and correct mistakes.",
-      "room": "yes",
-      "room_why": "Adding and editing are product steps.",
       "path": "The 7 days start when an expense is added, so this may make the record better without making payment faster.",
       "proof": "People say a missing or wrong expense made the group wait to settle.",
-      "own_data": "Compare how fast expenses settle when they were added the same day, and when they were added late.",
       "ids": [
         "as_phonepe_451a324d69",
         "as_splitwise_053d7677af",
@@ -1081,13 +1063,10 @@
     },
     {
       "id": "who",
-      "title": "Know exactly who to pay",
+      "title": "It’s unclear who should pay whom",
       "need": "People want one clear answer on who pays whom.",
-      "room": "yes",
-      "room_why": "A clearer settle-up view is a product change.",
       "path": "If people can’t tell who to pay, they may put it off.",
       "proof": "People say they were ready to pay but didn’t know who to send it to.",
-      "own_data": "Compare how fast groups of two settle against larger groups.",
       "ids": [
         "as_splid_a7049385f1",
         "as_splitkaro_9dab554fdd",
@@ -1173,14 +1152,96 @@
       "top_place": 1
     },
     {
+      "id": "pay",
+      "title": "Sending the money is a hassle",
+      "need": "Many people want to pay without leaving the app.",
+      "path": "If sending the money takes effort, people may put it off.",
+      "proof": "People say the effort of sending the money made them wait.",
+      "ids": [
+        "as_splitwise_61d45597b2",
+        "as_splitwise_d4c16004b5",
+        "as_splitwise_d8be939e7d",
+        "as_tricount_920ab867dd",
+        "mn_4f2697479d",
+        "mn_840948c07f",
+        "mn_dfb2367249",
+        "mn_ec148d90c4",
+        "yt_f0d41d951c"
+      ],
+      "overdue_ids": [],
+      "share": 0.032,
+      "equal_share": 0.033,
+      "sources": [
+        "other_split_apps",
+        "splitwise",
+        "splitwise_android",
+        "youtube"
+      ],
+      "threads": 9,
+      "pain": 1.67,
+      "against_ids": [],
+      "app_need_ids": [
+        "as_splitwise_b006a026ac",
+        "mn_867ef6ea70",
+        "as_splitwise_bb2e7dde0d",
+        "mn_579167077a",
+        "mn_6f619e69aa",
+        "as_splitwise_f141d4e9d0",
+        "as_splitwise_19dd1dc64c",
+        "as_splitwise_98b8ddfd22",
+        "as_splitwise_06c37c88ef",
+        "as_splitwise_1169cd60e4",
+        "as_splitwise_413cc88543",
+        "as_splitwise_d79a447da4",
+        "as_splitwise_b86dee6a73",
+        "as_splitwise_1147f91b5b",
+        "as_splitwise_1140e604f9",
+        "as_splitwise_d895c9a791",
+        "as_splitwise_1bb43ab5e2",
+        "as_splitwise_df9466db48",
+        "as_splitwise_8cb235faae",
+        "as_splitwise_a50a611a53",
+        "as_splitwise_964c21b85d",
+        "as_splitwise_3b4f43be2b"
+      ],
+      "app_like_ids": [
+        "mn_c7a9273e58"
+      ],
+      "link": "none",
+      "decision": "",
+      "stands": "few",
+      "range": [
+        0.013,
+        0.059
+      ],
+      "ai_agree": [
+        9,
+        11
+      ],
+      "link_without": {},
+      "say_delay": [],
+      "groups": {
+        "unknown": 7,
+        "friends_general": 1,
+        "trip": 1
+      },
+      "in_complaints": [
+        6,
+        105
+      ],
+      "in_others": [
+        3,
+        176
+      ],
+      "by_ower": 0,
+      "top_place": 1
+    },
+    {
       "id": "final",
-      "title": "Know when all the bills are in",
+      "title": "People wait until all the bills are in",
       "need": "Groups want to settle once, after the last bill is added.",
-      "room": "yes",
-      "room_why": "A clear end point needs no reminder and no payment change.",
       "path": "If early expenses wait for the end of a trip, they pass 7 days before anyone thinks of paying.",
       "proof": "People say they were waiting for the trip or month to end.",
-      "own_data": "Check whether open expenses all settle on one day, soon after the last one is added.",
       "ids": [
         "mn_3aa768f829",
         "mn_a7986569ba",
@@ -1228,13 +1289,10 @@
     },
     {
       "id": "app",
-      "title": "Rely on the app when settling",
+      "title": "The app breaks or loses data",
       "need": "People need the app to open and keep their records.",
-      "room": "yes",
-      "room_why": "Allowed, but it is repair work more than a growth idea.",
       "path": "A crash can stop someone from settling that day. Nothing shows it causes long delays.",
       "proof": "People say a fault made them pay more than a week late.",
-      "own_data": "Compare how fast expenses settle in weeks with and without a major fault.",
       "caution": "These are app faults, not proof that anyone paid late. Half are about SplitKaro, not Splitwise.",
       "ids": [
         "as_splitkaro_057120385c",
@@ -1298,13 +1356,10 @@
     },
     {
       "id": "price",
-      "title": "Settle without hitting a limit",
+      "title": "A price or limit gets in the way",
       "need": "People want to finish adding and settling without a paywall.",
-      "room": "yes",
-      "room_why": "Allowed, but it affects revenue.",
       "path": "A daily limit could delay adding or settling an expense.",
       "proof": "People say a limit or price made them leave an expense open.",
-      "own_data": "Compare how fast expenses settle for people who hit the daily limit and people who don’t.",
       "caution": "Price is the loudest complaint in low-star reviews, but very few of those reviews connect it to paying someone back.",
       "ids": [
         "as_splitwise_5a0298051c",
@@ -1352,142 +1407,46 @@
       ],
       "by_ower": 0,
       "top_place": 1
-    },
-    {
-      "id": "pay",
-      "title": "Send the money inside the app",
-      "need": "Many people want to pay without leaving the app.",
-      "room": "no",
-      "room_why": "The brief says payments and UPI can’t be changed.",
-      "path": "Not explored, because we can’t act on it.",
-      "proof": "Not needed.",
-      "own_data": "Not needed.",
-      "ids": [
-        "as_splitwise_61d45597b2",
-        "as_splitwise_d4c16004b5",
-        "as_splitwise_d8be939e7d",
-        "as_tricount_920ab867dd",
-        "mn_4f2697479d",
-        "mn_840948c07f",
-        "mn_dfb2367249",
-        "mn_ec148d90c4",
-        "yt_f0d41d951c"
-      ],
-      "overdue_ids": [],
-      "share": 0.032,
-      "equal_share": 0.033,
-      "sources": [
-        "other_split_apps",
-        "splitwise",
-        "splitwise_android",
-        "youtube"
-      ],
-      "threads": 9,
-      "pain": 1.67,
-      "against_ids": [],
-      "app_need_ids": [
-        "as_splitwise_b006a026ac",
-        "mn_867ef6ea70",
-        "as_splitwise_bb2e7dde0d",
-        "mn_579167077a",
-        "mn_6f619e69aa",
-        "as_splitwise_f141d4e9d0",
-        "as_splitwise_19dd1dc64c",
-        "as_splitwise_98b8ddfd22",
-        "as_splitwise_06c37c88ef",
-        "as_splitwise_1169cd60e4",
-        "as_splitwise_413cc88543",
-        "as_splitwise_d79a447da4",
-        "as_splitwise_b86dee6a73",
-        "as_splitwise_1147f91b5b",
-        "as_splitwise_1140e604f9",
-        "as_splitwise_d895c9a791",
-        "as_splitwise_1bb43ab5e2",
-        "as_splitwise_df9466db48",
-        "as_splitwise_8cb235faae",
-        "as_splitwise_a50a611a53",
-        "as_splitwise_964c21b85d",
-        "as_splitwise_3b4f43be2b"
-      ],
-      "app_like_ids": [
-        "mn_c7a9273e58"
-      ],
-      "link": "none",
-      "decision": "",
-      "stands": "ruled_out",
-      "range": [
-        0.013,
-        0.059
-      ],
-      "ai_agree": [
-        9,
-        11
-      ],
-      "link_without": {},
-      "say_delay": [],
-      "groups": {
-        "unknown": 7,
-        "friends_general": 1,
-        "trip": 1
-      },
-      "in_complaints": [
-        6,
-        105
-      ],
-      "in_others": [
-        3,
-        176
-      ],
-      "by_ower": 0,
-      "top_place": 1
     }
   ],
   "lenses": [
     {
       "name": "Count every post",
       "top": [
-        "Agree on the split before paying",
-        "See how the amount was worked out",
-        "Understand why a friend doesn’t pay"
+        "People disagree on the split",
+        "The amount looks wrong",
+        "A friend doesn’t pay back"
       ]
     },
     {
       "name": "Count each video or thread once",
       "top": [
-        "See how the amount was worked out",
-        "Close a bill once it’s paid",
-        "Understand why a friend doesn’t pay"
+        "The amount looks wrong",
+        "It’s hard to close a bill once it’s paid",
+        "A friend doesn’t pay back"
       ]
     },
     {
       "name": "Give every source an equal say",
       "top": [
-        "See how the amount was worked out",
-        "Understand why a friend doesn’t pay",
-        "Make money easier to bring up"
+        "The amount looks wrong",
+        "A friend doesn’t pay back",
+        "Asking for the money feels awkward"
       ]
     },
     {
       "name": "Most posts about overdue money",
       "top": [
-        "Understand why a friend doesn’t pay",
-        "Make money easier to bring up"
+        "A friend doesn’t pay back",
+        "Asking for the money feels awkward"
       ]
     },
     {
       "name": "Most painful",
       "top": [
-        "Rely on the app when settling",
-        "Understand why a friend doesn’t pay",
-        "See how the amount was worked out"
-      ]
-    },
-    {
-      "name": "Most freedom to act, then most common",
-      "top": [
-        "See how the amount was worked out",
-        "Agree on the split before paying",
-        "Close a bill once it’s paid"
+        "The app breaks or loses data",
+        "A friend doesn’t pay back",
+        "The amount looks wrong"
       ]
     }
   ],

@@ -20,7 +20,7 @@ export function Trail() {
     ['We test the cause', 'Both AIs', <p key="c">Does this post say the doubt delayed a payment? No. So it is marked <b>{LEVELS[t.level].name.toLowerCase()}</b>, not proof.</p>],
     ['Similar posts are grouped', 'Script', <p key="g">It joins {area.ids.length - 1} others under <button type="button" className="link" onClick={() => select({ title: area.title, note: 'Posts about paying back. Both AIs agreed.', ids: area.ids })}>“{area.title}”</button>.</p>],
     ['We compare with the goal', 'Script', <p key="o">{area.overdue_ids.length === 0 ? 'None' : area.overdue_ids.length} of those {area.ids.length} posts describe overdue money.</p>],
-    ['The insight', 'For the researcher to approve', <p key="i"><b>People often doubt the amount, but no post shows it makes them pay late.</b> So it is a question for interviews, not a finding to build on.</p>],
+    ['The insight', 'For the researcher to approve', <p key="i"><b>People often doubt the amount, but no post shows it makes them pay late.</b> So it is a question for interviews, not a proven cause.</p>],
   ];
   return (
     <section className="mt-16">
