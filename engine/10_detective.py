@@ -32,7 +32,8 @@ def load():
     corpus = {r["item_id"]: r for r in read_csv(CLEAN / "corpus.csv")}
     tags = read_jsonl(TAGGED / "tags_confirmed.jsonl")
     settling = [r["item_id"] for r in tags if r["tags"]["relevance"] == "settling_or_sharing" and r["item_id"] in corpus]
-    happy = [r["item_id"] for r in tags if (c := corpus.get(r["item_id"])) and c["platform"] in ("splitwise", "splitwise_android")
+    # Apple's "most helpful" list is picked by votes, so it is left out of what people like.
+    happy = [r["item_id"] for r in tags if (c := corpus.get(r["item_id"])) and c["platform"] in ("splitwise", "splitwise_android") and c.get("feed") != "mosthelpful"
              and int(c["rating"] or 0) >= 4]
     return corpus, settling, happy
 

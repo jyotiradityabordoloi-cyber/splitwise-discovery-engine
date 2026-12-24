@@ -23,7 +23,7 @@ from common import (CLEAN, CONFIG, RAW, _norm, in_recall_sample, log_evidence, m
                     read_json, read_jsonl, scrub, setup, short_hash, write_csv)
 
 FIELDS = ["item_id", "source", "platform", "url", "date", "rating", "context", "text", "words", "lang_hint",
-          "prefilter", "recall_check", "pii_removed"]
+          "prefilter", "recall_check", "pii_removed", "feed"]
 DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 HINGLISH = re.compile(r"\b(hai|hain|nahi|nahin|yaar|bhai|paise|paisa|karo|kya|kar|mein|bhi|wala|wapas|dost|hisaab|udhaar)\b", re.I)
 
@@ -40,16 +40,17 @@ def main():
     setup()
     cfg = read_json(CONFIG / "sources.json")
     always_apps = {a["name"] for a in cfg["appstore"]["apps"] if a.get("always_tag")}
+    grouped = {a["name"]: a["platform"] for a in cfg["appstore"]["apps"] if a.get("platform")}  # small apps counted as one source
     keyword_re = re.compile("|".join(f"(?:{k})" for k in cfg["prefilter_keywords"]), re.I)
     recall_rate = float(cfg.get("recall_check_rate", 0.05))
 
     raw = []
-    for f in sorted((RAW / "appstore").glob("*.jsonl")):
-        for r in read_jsonl(f):
+    for f in sorted((RAW / "appstore").glob("*.jsonl"), key=lambda f: (f.stem in grouped, f.stem)):
+        for r in sorted(read_jsonl(f), key=lambda r: r.get("feed", "mostrecent") != "mostrecent"):  # newest list first, so it wins ties
             text = (r.get("title", "").strip() + ". " + r.get("text", "").strip()).strip(". ")
             raw.append({"item_id": f"as_{r['app']}_{short_hash(r['review_id'] or text)}", "source": "app_store",
-                        "platform": r["app"], "url": f"https://apps.apple.com/in/app/id{r['app_id']}",
-                        "date": r.get("date", ""), "rating": r.get("rating", ""), "context": "", "text": text,
+                        "platform": grouped.get(r["app"], r["app"]), "feed": r.get("feed", "mostrecent"), "url": f"https://apps.apple.com/in/app/id{r['app_id']}",
+                        "date": r.get("date", ""), "rating": r.get("rating", ""), "context": f"App: {r['app'].replace('_', ' ').title()}" if r["app"] in grouped else "", "text": text,
                         "always": r["app"] in always_apps})
     videos = RAW / "youtube" / "videos.csv"
     country = {v["video_id"]: v.get("channel_country", "") for v in read_csv(videos)} if videos.exists() else {}

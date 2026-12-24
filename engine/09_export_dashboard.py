@@ -14,14 +14,15 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import (CLEAN, CONFIG, EVIDENCE, OUT, RAW, ROOT, compute_blockers, load_codebook, now,  # noqa: E402
+from common import (CLEAN, CONFIG, EVIDENCE, LATE, OUT, RAW, ROOT, compute_blockers, rank_checks, load_codebook, now, screened_maybe,  # noqa: E402
                     primary_tags_path, prompt_version, read_csv, read_json, read_jsonl, setup, write_json)
 
 MAX_TEXT = 700
 MIN_SOURCE_N = 10
 SOURCE_INFO = {
-    "splitwise": ("Splitwise", "App Store, India", "Apple's public reviews feed, most recent reviews"),
+    "splitwise": ("Splitwise", "App Store, India", "Apple's public reviews feed, most recent and most helpful lists"),
     "splitwise_android": ("Splitwise on Android", "Play Store", "Public reviews copied by hand, no names kept"),
+    "other_split_apps": ("Other split apps", "App Store, India", "Apple's public reviews feed: Splid, Splittr, tricount and other small apps"),
     "splitkaro": ("SplitKaro", "App Store, India", "Apple's public reviews feed, most recent reviews"),
     "google_pay": ("Google Pay", "App Store, India", "Apple's public reviews feed, most recent reviews"),
     "phonepe": ("PhonePe", "App Store, India", "Apple's public reviews feed, most recent reviews"),
@@ -35,6 +36,50 @@ SOURCE_INFO = {
 def label_for(labels, field, value):
     v = labels["values"]
     return v.get(f"{field}.{value}") or v.get(value) or value.replace("_", " ").capitalize()
+
+
+# Tags that two AIs both had to give (engine/04b_confirm.py). Everything else is one AI's reading.
+TWO_AI = {"relevance", "blockers", "group_type", "settle_speed", "metric_bucket", "settle_methods"}
+SILENT = {"unknown", "unclear", "na", "not_applicable", "none", "none_mentioned", "not_specific", "not_mentioned"}
+
+
+def brief_answers(questions, rel, labels, steps):
+    """Count the posts behind each answer to the brief's questions, and say how strong that evidence is."""
+    as_list = lambda v: v if isinstance(v, list) else [v]  # noqa: E731
+    platform = {r["item_id"]: r["c"]["platform"] for r in rel}
+
+    def ids_for(field, values):
+        return [r["item_id"] for r in rel if set(as_list(r["tags"][field])) & set(values)]
+
+    def spec_ids(spec):
+        if "steps" in spec:
+            return [i for s in spec["steps"] for i in steps.get(s, [])]
+        if "both" in spec:
+            return [r["item_id"] for r in rel if all(set(as_list(r["tags"][f])) - SILENT for f in spec["both"])]
+        return ids_for(spec["field"], spec["values"])
+
+    out = []
+    for q in questions:
+        facts = []
+        for spec in q["facts"]:
+            if "steps" in spec:
+                facts += [{"label": STEP_LABELS[s], "ids": steps.get(s, [])} for s in spec["steps"]]
+            else:
+                facts += [{"label": label_for(labels, spec["field"], v), "ids": ids_for(spec["field"], [v])} for v in spec["values"]]
+        basis = q.get("basis", q["facts"])
+        ids = sorted({i for s in basis for i in spec_ids(s)})
+        both_ais = all("steps" in s or set(s.get("both", [s.get("field")])) <= TWO_AI for s in basis)
+        n, sources = len(ids), len({platform[i] for i in ids})
+        strength = "good" if n >= 30 and sources >= 3 and both_ais else "some" if n >= 10 else "weak"
+        out.append({"id": q["id"], "question": q["question"], "answer": q["answer"], "unknown": q["unknown"],
+                    "facts": [f for f in facts if f["ids"]], "basis_posts": n, "basis_sources": sources,
+                    "two_ais": both_ais, "strength": q.get("cap", strength)})
+    return out
+
+
+STEP_LABELS = {"add": "Stuck adding the expense", "split": "Stuck agreeing on the split", "check_amount": "Stuck checking the amount",
+               "who_to_pay": "Stuck on who to pay", "ask": "Stuck asking for the money", "pay": "Stuck sending the money",
+               "mark_paid": "Stuck marking it as paid"}
 
 
 def parse_decisions(path):
@@ -64,7 +109,6 @@ def main():
     cb = load_codebook()
     labels = read_json(CONFIG / "labels.json")
     omap = read_json(CONFIG / "opportunity_map.json")["blockers"]
-    questions = read_json(CONFIG / "questions.json")["questions"]
     hypotheses = read_json(CONFIG / "hypotheses.json")["hypotheses"]
     corpus = read_csv(CLEAN / "corpus.csv")
     cmap = {r["item_id"]: r for r in corpus}
@@ -77,13 +121,16 @@ def main():
 
     # Collection ------------------------------------------------------------------
     raw_counts = collections.Counter()
+    grouped = {a["name"]: a["platform"] for a in read_json(CONFIG / "sources.json")["appstore"]["apps"] if a.get("platform")}
     for f in (RAW / "appstore").glob("*.jsonl"):
-        raw_counts[f.stem] = len(read_jsonl(f))
+        raw_counts[grouped.get(f.stem, f.stem)] += len(read_jsonl(f))
     raw_counts["youtube"] = len(read_jsonl(RAW / "youtube" / "comments.jsonl"))
     by_platform = collections.defaultdict(list)
     for r in corpus:
         by_platform[r["platform"]].append(r)
-    sent_ids = {r["item_id"] for r in corpus if r["prefilter"] in ("always", "keyword_match") or r.get("recall_check") == "1"}
+    maybe = screened_maybe()
+    screened_n = sum(len(read_jsonl(f)) for f in CLEAN.glob("screened_*.jsonl"))
+    sent_ids = {r["item_id"] for r in corpus if r["prefilter"] in ("always", "keyword_match") or r.get("recall_check") == "1" or r["item_id"] in maybe}
     tagged_by = collections.defaultdict(collections.Counter)
     for t in tag_rows:
         tagged_by[cmap[t["item_id"]]["platform"]][t["tags"]["relevance"]] += 1
@@ -99,7 +146,7 @@ def main():
                         "tagged": sum(tb.values()), "about_settling": tb["settling_or_sharing"],
                         "app_other_topic": tb["sharing_app_other"], "not_relevant": tb["not_relevant"],
                         "date_from": dates[0] if dates else "", "date_to": dates[-1] if dates else "",
-                        "url": rows[0]["url"] if rows[0]["source"] in ("app_store", "play_store") else ""})
+                        "url": rows[0]["url"] if rows[0]["source"] in ("app_store", "play_store") and p != "other_split_apps" else ""})
 
     # Tags --------------------------------------------------------------------------
     rows = [{**t, "c": cmap[t["item_id"]]} for t in tag_rows]
@@ -113,6 +160,11 @@ def main():
         s["ids"] = blocker_ids[s["blocker"]]
     for b in blocker_rows:
         b["label"] = label_for(labels, "blockers", b["blocker"])
+
+    checks = [{"check": c["check"], "top": [label_for(labels, "blockers", b) for b in c["top"]]} for c in rank_checks(rel, codes, omap, MIN_SOURCE_N)]
+    late = [r for r in rel if r["tags"]["settle_speed"] in LATE]
+    steps = read_json(OUT / "detective.json")["steps"] if (OUT / "detective.json").exists() else {}
+    brief = brief_answers(read_json(CONFIG / "brief_questions.json")["questions"], rel, labels, steps)
 
     recall = [r for r in rows if r["c"].get("recall_check") == "1"]
     recall_rel = sum(r["tags"]["relevance"] == "settling_or_sharing" for r in recall)
@@ -171,11 +223,18 @@ def main():
             both = sum("first_ai" in t for t in tag_rows)
             limitations.append(f"The first AI counted too many posts as being about settling, so a second AI read all {both} of them. Only the {len(rel)} posts both agreed on are counted, and a reason counts only if both gave it. The agreement table compares the two before this step.")
         limitations.append(f"No person has checked the tags. A second AI ({validation['rater_name']}) tagged {validation['posts']} posts without seeing the first AI's answers. Two AIs can make the same mistake, so this shows consistency, not accuracy.")
+    helpful = sum(r.get("feed") == "mosthelpful" for r in corpus)
+    if helpful:
+        limitations.append(f"{helpful} Splitwise reviews come from Apple's \u201cmost helpful\u201d list, which goes back to 2017. Some problems in them may be fixed by now, and they are left out of the happy and unhappy percentages.")
     if pay_apps:
         limitations.append(f"Payment-app reviews almost never mention splitting: {pay_kw} of {pay_all} matched a splitting keyword.")
     abroad = sum(r["prefilter"] == "not_india" and r["source"] == "youtube" for r in corpus)
     if abroad:
         limitations.append(f"{abroad:,} YouTube comments were set aside because the video is from outside India. YouTube does not show where a commenter lives, so some who remain may not be in India.")
+    per_video = collections.Counter(cmap[r["item_id"]]["url"] for r in rel if cmap[r["item_id"]]["platform"] == "youtube")
+    top2 = sum(n for _, n in per_video.most_common(2))
+    if per_video and top2 / sum(per_video.values()) >= 0.5:
+        limitations.append(f"{top2} of the {sum(per_video.values())} YouTube comments about paying back come from two comedy videos. Most are opinions on splitting a bill, not stories of late payment.")
     # a blocker that rests mostly on one video is one audience's reaction, not a pattern
     names = read_json(CONFIG / "labels.json")
     by_blocker = collections.defaultdict(collections.Counter)
@@ -200,16 +259,22 @@ def main():
                     "to_tag": len(sent_ids)},
         "collection": {"sources": sources, "collected": sum(s["collected"] for s in sources),
                        "after_cleaning": len(corpus), "sent_to_ai": len(sent_ids),
+                       "left_out": {k: sum(r["prefilter"] == k and r["item_id"] not in sent_ids for r in corpus) for k in ("not_india", "too_short", "dropped")},
                        "dates": [min((s["date_from"] for s in sources if s["date_from"]), default=""),
                                  max((s["date_to"] for s in sources if s["date_to"]), default="")]},
-        "checks": {"recall": {"checked": len(recall), "relevant": recall_rel, "dropped_total": dropped_total},
+        "checks": {"screened": {"read": screened_n, "maybe": len(maybe), "found": sum(r["item_id"] in maybe for r in rel)},
+                   "recall": {"checked": len(recall), "relevant": recall_rel, "dropped_total": dropped_total},
                    "quotes": {"found": q_found, "not_found": q_missing},
                    "low_confidence": sum(r["tags"]["confidence"] == "low" for r in rel)},
         "opportunities": {"scores": score_rows, "blockers": blocker_rows, "platforms_counted": platforms_counted,
-                          "min_posts_per_platform": MIN_SOURCE_N,
-                          "formula": "bias-adjusted share × (pain ÷ 3) × product influence × fit with the brief's rules, scaled so the top is 100"},
+                          "min_posts_per_platform": MIN_SOURCE_N, "checks": checks,
+                          "formula": "proof of late payment first, then bias-adjusted share × (pain ÷ 3) × product influence × fit with the brief's rules, scaled so the top is 100"},
         "codebook": {"version": cb.get("version"), "fields": fields},
-        "questions": questions, "hypotheses": hyp_out, "validation": validation,
+        "brief": brief, "themes": read_json(CONFIG / "theme_review.json")["themes"],
+        "late": {"ids": [r["item_id"] for r in late], "written_by_ower": sum(r["tags"]["speaker_role"] == "owes" for r in late),
+                 "fast_ids": [r["item_id"] for r in rel if r["tags"]["settle_speed"] == "fast_within_week"],
+                 "no_speed": sum(r["tags"]["settle_speed"] == "unclear" for r in rel)},
+        "hypotheses": hyp_out, "validation": validation,
         "evidence_log": read_csv(EVIDENCE / "evidence_log.csv") if (EVIDENCE / "evidence_log.csv").exists() else [],
         "decisions": parse_decisions(EVIDENCE / "decisions.md"), "limitations": limitations,
     }
@@ -222,12 +287,14 @@ def main():
                       "date": c["date"], "rating": int(c["rating"]) if c.get("rating") else None,
                       "context": c.get("context", ""), "text": text[:MAX_TEXT], "truncated": len(text) > MAX_TEXT,
                       "lang": c.get("lang_hint", ""), "recall_check": c.get("recall_check") == "1",
-                      "quote_ok": r.get("quote_ok"), "model": r.get("model"), "tags": r["tags"]})
+                      "feed": c.get("feed", ""), "quote_ok": r.get("quote_ok"), "model": r.get("model"), "tags": r["tags"]})
 
     write_json(out / "meta.json", meta)
     write_json(out / "posts.json", posts)
     if (OUT / "detective.json").exists() and not fake:
         write_json(out / "detective.json", read_json(OUT / "detective.json"))
+    if (OUT / "causes.json").exists() and not fake:
+        write_json(out / "causes.json", read_json(OUT / "causes.json"))
     size = sum(f.stat().st_size for f in out.glob("*.json")) / 1024
     print(f"Exported {len(posts)} tagged posts ({len(rel)} about settling) and the research meta "
           f"to {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out} ({size:.0f} KB)."

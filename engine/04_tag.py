@@ -19,7 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (CLEAN, PROVIDERS, TAGGED, ApiError, QuotaExhausted, append_jsonl, batch_schema,  # noqa: E402
                     load_codebook, log_evidence, now, parse_json_loose,
-                    prompt_version, quote_found, read_csv, read_jsonl, setup, short_hash, tagger_system_prompt,
+                    prompt_version, quote_found, read_csv, read_jsonl, screened_maybe, setup, short_hash, tagger_system_prompt,
                     validate_tags)
 
 MAX_CHARS = 1500
@@ -78,7 +78,8 @@ def main():
     else:
         # Split-app posts first, then keyword matches, then the filter check, so a small first run is useful.
         order = {"always": 0, "keyword_match": 1}
-        selected = [r for r in corpus if r["prefilter"] in order or r.get("recall_check") == "1"]
+        maybe = screened_maybe()
+        selected = [r for r in corpus if r["prefilter"] in order or r.get("recall_check") == "1" or r["item_id"] in maybe]
         selected.sort(key=lambda r: order.get(r["prefilter"], 2))
 
     out = Path(args.out) if args.out else TAGGED / f"tags_{args.provider}.jsonl"

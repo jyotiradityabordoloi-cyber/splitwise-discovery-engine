@@ -45,10 +45,10 @@ def fetch_page(url, tries=4):
     return []
 
 
-def fetch_reviews(app_id, country, pages):
+def fetch_reviews(app_id, country, pages, sort="mostrecent"):
     reviews, seen, empty_in_a_row = [], set(), 0
     for page in range(1, pages + 1):
-        url = f"https://itunes.apple.com/{country}/rss/customerreviews/page={page}/id={app_id}/sortby=mostrecent/json"
+        url = f"https://itunes.apple.com/{country}/rss/customerreviews/page={page}/id={app_id}/sortby={sort}/json"
         page_reviews = fetch_page(url)
         if not page_reviews:
             empty_in_a_row += 1
@@ -76,14 +76,14 @@ def parse_entry(e):
     }
 
 
-def merge_save(label, app_id, country, reviews, pulled_on):
+def merge_save(label, app_id, country, reviews, pulled_on, sort="mostrecent"):
     """Adds new reviews to what earlier runs saved, so the dataset grows and gaps in the feed get filled."""
     path = RAW / "appstore" / f"{label}.jsonl"
     existing = {r["review_id"]: r for r in read_jsonl(path)}
     added = 0
     for r in reviews:
         if r["review_id"] and r["review_id"] not in existing:
-            r.update({"app": label, "app_id": app_id, "country": country, "pulled_on": pulled_on})
+            r.update({"app": label, "app_id": app_id, "country": country, "pulled_on": pulled_on, "feed": sort})
             existing[r["review_id"]] = r
             added += 1
     rows = sorted(existing.values(), key=lambda r: r.get("date", ""), reverse=True)
@@ -96,6 +96,7 @@ def merge_save(label, app_id, country, reviews, pulled_on):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--import-pages", help="folder of saved feed pages named <app>_p<N>.json (instead of downloading)")
+    ap.add_argument("--only", help="comma-separated app names from config/sources.json")
     ap.add_argument("--pulled-on", help="date the saved pages were downloaded (YYYY-MM-DD)")
     args = ap.parse_args()
     setup()
@@ -104,6 +105,8 @@ def main():
     total_added = 0
     for app in cfg["apps"]:
         app_id, label = app.get("id"), app["name"]
+        if args.only and label not in args.only.split(","):
+            continue
         if args.import_pages:
             files = sorted(Path(args.import_pages).glob(f"{label}_p*.json"))
             if not files:
@@ -122,14 +125,17 @@ def main():
                     print(f"{label}: not found in the {country.upper()} App Store, skipped")
                     continue
                 print(f"{label}: matched App Store listing '{found}' (id {app_id})")
-            reviews = fetch_reviews(app_id, country, pages)
-            how = f"up to {pages} pages of most recent reviews"
-            pulled_on = now()[:10]
-        added, total, span = merge_save(label, app_id or "", country, reviews, pulled_on)
-        print(f"{label:12s} {len(reviews):4d} fetched, {added:4d} new, {total:4d} saved in total  ({span})")
-        log_evidence("collect_appstore", "Apple public reviews feed", "", f"{label} (app id {app_id})", added,
-                     f"{how}; country={country}; fetched={len(reviews)}; new={added}; total saved={total}; {span}")
-        total_added += added
+            pulled_on, how = now()[:10], ""
+        # A review in more than one list keeps the label of the first list it was found in.
+        for sort in (["mostrecent"] if args.import_pages else app.get("sorts", ["mostrecent"])):
+            if not args.import_pages:
+                reviews = fetch_reviews(app_id, country, pages, sort)
+                how = f"up to {pages} pages of the {sort} list"
+            added, total, span = merge_save(label, app_id or "", country, reviews, pulled_on, sort)
+            print(f"{label:18s} {sort:12s} {len(reviews):4d} fetched, {added:4d} new, {total:4d} saved in total  ({span})")
+            log_evidence("collect_appstore", "Apple public reviews feed", "", f"{label} (app id {app_id})", added,
+                         f"{how}; country={country}; fetched={len(reviews)}; new={added}; total saved={total}; {span}")
+            total_added += added
     print(f"\nDone: {total_added} new reviews added in data/raw/appstore/")
 
 

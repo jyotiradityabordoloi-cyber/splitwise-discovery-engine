@@ -74,6 +74,7 @@ It wasn't clear who should pay whom
 We disagreed on how to split it
 Someone forgot or kept putting it off
 Someone was short of money
+Someone avoided paying or ignored it
 It felt uncomfortable to ask for the money
 The amount felt too small to bother with
 Paying itself was a problem (no UPI ID, failed payment)
@@ -130,6 +131,7 @@ Hi! I'm doing a product project on how people split and settle shared expenses. 
 | 7, option 2 | H2: groups wait until the bill feels final |
 | 7 (amount, who pays whom) and 8 | H3: balances that don't match memory delay payment |
 | 10 | H1: money is paid but never recorded |
+| 4 with 7 (avoided or ignored) | Whether people who owe and people who are owed give different reasons |
 | 7 (uncomfortable) and 9 | H5: asking for money feels petty |
 | 6 with 3, 4 and 5 | Who settles fast, and who doesn't |
 

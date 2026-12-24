@@ -1,0 +1,29 @@
+{
+  "proposed_themes": [
+    {
+      "name": "peer_pressure_or_avoidance",
+      "field": "blockers",
+      "definition": "People avoid paying or speaking up because of social pressure, hesitation, or fear of being judged.",
+      "supporting_ids": [
+        "mn_dbdb8f2a1e",
+        "mn_359e516a35",
+        "mn_05b8bd0edc"
+      ],
+      "example_quote": "whenever i go out with this team, i always try to minimize my expenses.. so that i won't be the one to pay the entire amount",
+      "why_it_matters": "When social hesitation stops people from asking, expenses stay open past 7 days indefinitely."
+    }
+  ],
+  "tags_to_split": [
+    {
+      "tag": "blockers",
+      "suggested_split": [
+        "app_glitches_or_data_loss",
+        "calculation_confusion"
+      ],
+      "reason": "Technical app failures and math/algorithm confusion are distinct issues that need separate tracking."
+    }
+  ],
+  "rarely_useful_tags": [
+    "other_topic"
+  ]
+}

@@ -1,10 +1,10 @@
 {
   "version": "d1",
-  "settling": 156,
+  "settling": 295,
   "happy": 416,
   "agree": {
-    "step": 0.782,
-    "money": 0.878
+    "step": 0.702,
+    "money": 0.898
   },
   "steps": {
     "add": [
@@ -16,7 +16,10 @@
       "as_splitwise_66cac7f2d4",
       "as_splitwise_6efb38ade9",
       "as_splitwise_053d7677af",
-      "mn_f98fd8c6bf"
+      "mn_f98fd8c6bf",
+      "as_splitwise_53efc2dd53",
+      "as_splitwise_5b30b4b358",
+      "yt_1d03eb6c70"
     ],
     "split": [
       "yt_ee7698a61c",
@@ -32,7 +35,19 @@
       "yt_13297578e6",
       "mn_f7c92f5b3e",
       "mn_095140ae42",
-      "mn_9c0af37039"
+      "mn_9c0af37039",
+      "as_splitwise_02f7c9b863",
+      "yt_75c5e99d40",
+      "yt_506fa75f77",
+      "yt_cfd54b24f7",
+      "yt_06db6b11b6",
+      "yt_673fafb4f4",
+      "yt_ba13452c8c",
+      "yt_e32aeed521",
+      "yt_80ddfa6f17",
+      "yt_3f7939a4cb",
+      "yt_e5af236cda",
+      "yt_ef6f2e6b0c"
     ],
     "check_amount": [
       "as_splitwise_4037a3abc3",
@@ -56,14 +71,26 @@
       "mn_659b2900f1",
       "mn_f00594b622",
       "mn_5ca101f74c",
-      "mn_d334eea2fa"
+      "mn_d334eea2fa",
+      "as_splitwise_c030be61af",
+      "as_settle_up_cd83cce7da",
+      "as_splitwise_158b88295a",
+      "as_splitwise_a45d86cf07",
+      "as_splitwise_ae4b822edc",
+      "as_splid_00cd040336",
+      "as_tricount_7ca9998bbd",
+      "as_splid_ff76ed8ea9",
+      "as_tricount_bb64ed8aa6",
+      "as_tricount_e000916db1"
     ],
     "who_to_pay": [
       "mn_4a4a69d6aa",
       "mn_0385f907dc",
       "mn_b84ceb6632",
       "mn_36d443c6db",
-      "mn_137b78a8d8"
+      "mn_137b78a8d8",
+      "as_splitwise_648954d620",
+      "as_splid_a7049385f1"
     ],
     "ask": [
       "as_splitwise_7d93787cd8",
@@ -73,7 +100,12 @@
       "mn_b02ab3827c",
       "mn_dbdb8f2a1e",
       "mn_4ca6fdbde1",
-      "mn_37eab2b98c"
+      "mn_37eab2b98c",
+      "as_splitwise_3ec420b1e3",
+      "as_splitwise_400fcc5fdb",
+      "as_splitwise_a24600cc9c",
+      "as_splitwise_c664d9e936",
+      "yt_d902515d9b"
     ],
     "pay": [
       "as_splitwise_61d45597b2",
@@ -100,7 +132,33 @@
       "as_splitkaro_7d4c5c3ae0",
       "as_splitwise_8f662aff33",
       "as_splitwise_ed7e4849b7",
-      "mn_fb49f02f1d"
+      "mn_fb49f02f1d",
+      "as_splitwise_c38cec8db3",
+      "as_splitwise_96dfe56f54",
+      "as_splitwise_06f9460a02",
+      "as_splitwise_34b803e8b7",
+      "as_splitwise_fa98399765",
+      "as_splitwise_76e3e92edc",
+      "as_splitwise_3c80168ed5",
+      "as_splitwise_c4b5471e1b",
+      "as_splitwise_fe185a8fee",
+      "as_splitwise_bf0e31cbba",
+      "as_splitwise_9c81b92082",
+      "as_splitwise_4c333053d9",
+      "as_splitwise_d4c16004b5",
+      "as_tricount_920ab867dd",
+      "yt_5ae44b8dda",
+      "yt_76119058f6",
+      "yt_ba0e04a4c2",
+      "yt_d9a2329028",
+      "yt_31a6b24d96",
+      "mn_6911912284",
+      "yt_0295f8bbf7",
+      "yt_aacdf65d17",
+      "yt_baf8d0de4e",
+      "yt_368327592e",
+      "yt_09acd095a8",
+      "yt_9ea742e1a7"
     ],
     "mark_paid": [
       "yt_f0d41d951c",
@@ -123,7 +181,10 @@
       "mn_182e99baba",
       "mn_20c85dceda",
       "mn_32db5b6dea",
-      "mn_0492e92174"
+      "mn_0492e92174",
+      "as_splitwise_c834cceb9e",
+      "as_splitwise_ffe7f9381c",
+      "as_splitwise_9b34a19a97"
     ],
     "none": [
       "yt_3106fb3018",
@@ -143,7 +204,31 @@
       "yt_9f8e6cdc97",
       "mn_72fda435a8",
       "mn_8f642865d2",
-      "mn_3aa768f829"
+      "mn_3aa768f829",
+      "as_splitwise_89da80c206",
+      "as_splitwise_3eecbe97d1",
+      "as_splid_805ba905a1",
+      "as_splid_8e13c19c04",
+      "as_splitwise_5f1c0bfea9",
+      "yt_079926ba08",
+      "yt_03fec7d90b",
+      "yt_05528f9f5d",
+      "yt_18f97538ca",
+      "yt_1aa6308d55",
+      "yt_33901e979b",
+      "yt_ab776edd48",
+      "yt_b1dd300ecb",
+      "yt_eaf4a9380a",
+      "yt_ec47045035",
+      "yt_33d565c6d0",
+      "yt_5b3d2bff7c",
+      "yt_8644e98fb6",
+      "yt_942b0a775a",
+      "yt_b02bcfc901",
+      "yt_c4bf0ebbad",
+      "yt_f9025d82c5",
+      "yt_77a76071c4",
+      "yt_aeda8a3249"
     ]
   },
   "money": {
@@ -158,7 +243,13 @@
       "mn_4ca6fdbde1",
       "mn_37eab2b98c",
       "mn_359e516a35",
-      "mn_05b8bd0edc"
+      "mn_05b8bd0edc",
+      "as_splitwise_c664d9e936",
+      "yt_5ae44b8dda",
+      "yt_76119058f6",
+      "yt_31a6b24d96",
+      "mn_6911912284",
+      "yt_0295f8bbf7"
     ],
     "paid_recorded": [],
     "paid_not_recorded": [
@@ -289,7 +380,129 @@
       "mn_0492e92174",
       "mn_3aa768f829",
       "mn_d334eea2fa",
-      "mn_146fcf22ed"
+      "mn_146fcf22ed",
+      "as_splitwise_c030be61af",
+      "as_splitwise_f3f7857c51",
+      "as_splitwise_c834cceb9e",
+      "as_splitwise_53efc2dd53",
+      "as_splitwise_ffe7f9381c",
+      "as_splitwise_c38cec8db3",
+      "as_splitwise_427067b263",
+      "as_splitwise_89da80c206",
+      "as_splitwise_3eecbe97d1",
+      "as_splitwise_02f7c9b863",
+      "as_memogo_7826c53a02",
+      "as_settle_up_cd83cce7da",
+      "as_tricount_8617789788",
+      "yt_1fc08a247c",
+      "yt_67df8c02fd",
+      "as_splitwise_5e0d75e767",
+      "as_splitwise_5ea567b903",
+      "as_splitwise_648954d620",
+      "as_splitwise_96dfe56f54",
+      "as_splitwise_04aabdccce",
+      "as_splitwise_06f9460a02",
+      "as_splitwise_1710dca25c",
+      "as_splitwise_34b803e8b7",
+      "as_splitwise_fa98399765",
+      "as_splitwise_158b88295a",
+      "as_splitwise_a45d86cf07",
+      "as_splitwise_ae4b822edc",
+      "as_splid_00cd040336",
+      "as_tricount_7ca9998bbd",
+      "yt_506fa75f77",
+      "as_splitwise_400fcc5fdb",
+      "as_splitwise_5b30b4b358",
+      "as_splitwise_76e3e92edc",
+      "as_splitwise_3c80168ed5",
+      "as_splitwise_c4b5471e1b",
+      "as_splid_a7049385f1",
+      "as_splid_8e13c19c04",
+      "as_tricount_7bce49e3b9",
+      "as_tricount_147ef93763",
+      "as_tricount_6073fa0e9b",
+      "yt_92004c23fe",
+      "yt_cfd54b24f7",
+      "as_splitwise_bf0e31cbba",
+      "as_splitwise_9c81b92082",
+      "as_splitwise_4c333053d9",
+      "as_splitwise_a24600cc9c",
+      "as_splitwise_9b34a19a97",
+      "as_splitwise_d4c16004b5",
+      "as_splid_fbdd518047",
+      "as_splid_ff76ed8ea9",
+      "as_tricount_bb64ed8aa6",
+      "as_tricount_e000916db1",
+      "as_tricount_920ab867dd",
+      "yt_e1db0e76c4",
+      "yt_01b7dcec06",
+      "yt_06db6b11b6",
+      "yt_079926ba08",
+      "yt_673fafb4f4",
+      "yt_7d31d2d747",
+      "yt_8799a200f2",
+      "yt_949c6cc1a2",
+      "yt_9df6415632",
+      "yt_a138563558",
+      "yt_d1d3f2af43",
+      "yt_f9899475a3",
+      "yt_01fd9567c7",
+      "yt_03fec7d90b",
+      "yt_05528f9f5d",
+      "yt_18f97538ca",
+      "yt_1aa6308d55",
+      "yt_33901e979b",
+      "yt_419dec2bda",
+      "yt_4b050e9cfd",
+      "yt_940897736a",
+      "yt_ab776edd48",
+      "yt_b1dd300ecb",
+      "yt_c170c7e03d",
+      "yt_d902515d9b",
+      "yt_e32aeed521",
+      "yt_e7c4bead2f",
+      "yt_eaf4a9380a",
+      "yt_ec47045035",
+      "yt_efc04b316b",
+      "yt_2f8c579669",
+      "yt_33d565c6d0",
+      "yt_374502e8aa",
+      "yt_3ea08785d0",
+      "yt_4775f74624",
+      "yt_48836088de",
+      "yt_509aed814b",
+      "yt_5b3d2bff7c",
+      "yt_6c02bb40cd",
+      "yt_80ddfa6f17",
+      "yt_8644e98fb6",
+      "yt_942b0a775a",
+      "yt_b02bcfc901",
+      "yt_c4bf0ebbad",
+      "yt_d0bfe42b2c",
+      "yt_d6c3e40681",
+      "yt_dce6b4beeb",
+      "yt_ef842a6d99",
+      "yt_f9025d82c5",
+      "yt_9eb620ebb4",
+      "yt_9f5a958681",
+      "yt_a0c6c778fa",
+      "mn_a7986569ba",
+      "yt_77a76071c4",
+      "yt_30070e09c7",
+      "yt_aacdf65d17",
+      "yt_3f7939a4cb",
+      "yt_e5af236cda",
+      "yt_1d03eb6c70",
+      "yt_e39b75aa38",
+      "yt_248cf3ed31",
+      "yt_aeda8a3249",
+      "yt_943b957195",
+      "yt_09acd095a8",
+      "yt_6e1c599d6f",
+      "yt_8f3397e61d",
+      "yt_84732a5257",
+      "yt_22d47d12e5",
+      "yt_ef6f2e6b0c"
     ]
   },
   "likes": {
@@ -674,7 +887,7 @@
       ],
       "ask_people": "When you delayed paying a shared expense, was it because you doubted the app's calculation, or simply because you forgot or felt awkward?",
       "proposed": {
-        "support": 23,
+        "support": 38,
         "against": 0
       },
       "support": [
@@ -779,7 +992,7 @@
       ],
       "ask_people": "Did you fail to settle up because you couldn't mark one specific bill as paid, or because you were waiting on someone to send the money?",
       "proposed": {
-        "support": 14,
+        "support": 16,
         "against": 0
       },
       "support": [
@@ -844,7 +1057,7 @@
       ],
       "ask_people": "When you delayed paying your friend back, was it because you genuinely forgot, or were you intentionally putting it off?",
       "proposed": {
-        "support": 8,
+        "support": 14,
         "against": 0
       },
       "support": [
@@ -871,6 +1084,10 @@
         {
           "id": "mn_146fcf22ed",
           "quote": "The small UPI payments are easy to forget by the time everyone gets home."
+        },
+        {
+          "id": "as_splitwise_c664d9e936",
+          "quote": "There should be reminder if someone hasn’t settled up the expenses."
         }
       ],
       "against": []
@@ -889,7 +1106,7 @@
       ],
       "ask_people": "Did you actually transfer the money outside the app, or did the payment simply fail to process?",
       "proposed": {
-        "support": 3,
+        "support": 4,
         "against": 0
       },
       "support": [
@@ -919,7 +1136,7 @@
       ],
       "ask_people": "Do you avoid asking for money back because it feels awkward, or is there another reason?",
       "proposed": {
-        "support": 9,
+        "support": 14,
         "against": 1
       },
       "support": [

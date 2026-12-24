@@ -1,6 +1,7 @@
 """Step 4b: keep only what two AIs agree on.
 
 Run:  python engine/04b_confirm.py second_ai_file.json [more files...]
+      Posts confirmed in an earlier run are kept as they are, so only new posts need a second reading.
 Needs: data/tagged/tags_gemini.jsonl, and json lists of tags by a second AI that did not see the first one's answers
 Output: data/tagged/tags_confirmed.jsonl (the analysis and dashboard use it when it exists)
 
@@ -26,7 +27,11 @@ def main():
     setup()
     second = {x["item_id"]: x for f in args.files for x in read_json(Path(f))}
     rows, kept, removed, unread = read_jsonl(TAGGED / "tags_gemini.jsonl"), 0, 0, []
+    earlier = {r["item_id"]: r for r in read_jsonl(TAGGED / "tags_confirmed.jsonl") if "first_ai" in r}
+    rows = [earlier.get(r["item_id"], r) for r in rows]
     for r in rows:
+        if r["item_id"] in earlier:
+            continue
         t = r["tags"]
         if t["relevance"] != "settling_or_sharing":
             continue
@@ -48,7 +53,7 @@ def main():
     if unread:
         raise SystemExit(f"{len(unread)} settling posts have no second reading yet. Nothing was saved.")
     (TAGGED / "tags_confirmed.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
-    print(f"{kept + removed} settling posts read by both AIs: {kept} confirmed, {removed} removed")
+    print(f"{kept + removed} new settling posts read by both AIs: {kept} confirmed, {removed} removed")
     log_evidence("confirm_with_second_ai", "Claude (second reader, blind)", "", kept + removed, kept,
                  f"removed={removed}; a reason counts only if both AIs gave it; not checked by a person")
 

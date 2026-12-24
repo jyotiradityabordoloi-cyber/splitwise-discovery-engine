@@ -1,24 +1,8 @@
-import type { ReactNode } from 'react';
-import { ArrowRight, Check, Frown, Meh, Smile, X } from 'lucide-react';
-import { fmt, useIndex, useSelect, type Post } from '../data';
+import { ArrowRight, Frown, Meh, Smile } from 'lucide-react';
+import { fmt, useIndex, useSelect, type Post, type ScoreRow } from '../data';
+import { NotTagged } from '../components/Bits';
 
-// The plain-language front page. Every number is counted here from the posts, and opens them.
-// A quote is shown only if those exact words are in the post, so none can be made up or drift.
-
-const flat = (s: string) => s.replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ').toLowerCase();
-
-function Quote({ id, words }: { id: string; words: string }) {
-  const p = useIndex().byId.get(id);
-  if (!p || !flat(p.text).includes(flat(words))) return null;
-  return (
-    <blockquote className="border-l-[3px] border-accent pl-4">
-      <p className="text-[17px] leading-relaxed text-ink">“{words}”</p>
-      <footer className="mt-1 text-[14px] text-muted">
-        {p.rating}-star review, {p.platform === 'splitwise_android' ? 'Android' : 'iPhone'}
-      </footer>
-    </blockquote>
-  );
-}
+// The plain-language front page. Every number is counted from the posts, and opens them.
 
 const PROBLEMS = [
   { key: 'paywall_pricing', title: 'Price, ads and daily limits' },
@@ -30,16 +14,28 @@ const LIKES: Record<string, string> = {
   tracks: 'Keeps track of who owes what', easy: 'Easy to use', trips: 'Great for trips', does_maths: 'Does the maths for you',
   home: 'Good for flatmates and couples', settles: 'Helps people settle up', less_awkward: 'Avoids awkward money talks',
 };
-// The steps of paying a friend back, in order.
-const STEPS = [
-  { key: 'add', title: 'Add the expense', stuck: 'Limits and errors get in the way' },
-  { key: 'split', title: 'Agree on the split', stuck: 'People disagree on who owes what share' },
-  { key: 'check_amount', title: 'Check the amount', stuck: 'The total looks wrong, and people can’t see why' },
-  { key: 'who_to_pay', title: 'See who to pay', stuck: 'It’s not clear who should get the money' },
-  { key: 'ask', title: 'Ask for the money', stuck: 'Asking a friend feels awkward' },
-  { key: 'pay', title: 'Send the money', stuck: 'A friend doesn’t pay, or people want a pay button in the app' },
-  { key: 'mark_paid', title: 'Mark it as paid', stuck: 'You can’t tick off just one bill' },
+// The same reasons as the tag list, in everyday words.
+const REASONS: Record<string, string> = {
+  unwilling_to_pay: 'A friend avoids paying', awkward_to_ask: 'Asking for the money feels awkward', app_unreliable: 'The app breaks or loses data',
+  doubt_numbers: 'The amount looks wrong', cannot_settle_one_bill: 'You can\u2019t mark one bill as paid', split_disagreement: 'People disagree on the split',
+  payment_friction: 'Sending the money is a hassle', who_pays_whom_confusion: 'It\u2019s unclear who should pay whom',
+};
+const LINK: Record<ScoreRow['evidence'], [string, string]> = {
+  linked: ['Linked to late payment', 'bg-bad text-white'], hint: ['Only a hint', 'bg-surface text-ink'], unproven: ['Not proven', 'bg-surface text-ink-2'],
+};
+
+// The journey from adding an expense to closing it. 'limit' marks steps where the brief rules out the most requested fix.
+const STEPS: { key: string; title: string; says: string; limit?: string }[] = [
+  { key: 'add', title: 'Adding the expense', says: 'People want to log advances and credits, or fix an entry.' },
+  { key: 'split', title: 'Agreeing on the split', says: 'People don\u2019t want to pay for what they didn\u2019t eat or use.' },
+  { key: 'check_amount', title: 'Checking the amount', says: 'The total doesn\u2019t match what people work out themselves.' },
+  { key: 'who_to_pay', title: 'Knowing who to pay', says: 'It isn\u2019t clear who owes whom.' },
+  { key: 'ask', title: 'Asking for the money', says: 'Most want the app to remind their friends for them.', limit: 'The brief rules out automatic reminders' },
+  { key: 'pay', title: 'Sending the money', says: 'Most want to pay inside the app. In others, the friend just doesn\u2019t pay.', limit: 'The brief rules out changing payments' },
+  { key: 'mark_paid', title: 'Marking it as paid', says: 'People can\u2019t mark one bill as paid, or worry that anyone can mark it.' },
 ];
+
+const STAR_FILL: Record<number, string> = { 5: 'bg-star5', 4: 'bg-star4', 3: 'bg-star3', 2: 'bg-star2', 1: 'bg-bad' };
 
 function Row({ title, n, of, fill, unit, onClick }: { title: string; n: number; of: number; fill: string; unit: string; onClick: () => void }) {
   return (
@@ -55,13 +51,46 @@ function Row({ title, n, of, fill, unit, onClick }: { title: string; n: number; 
   );
 }
 
-function Advice({ good, title, children }: { good: boolean; title: string; children: ReactNode }) {
+function Step({ i, step, list, late, most }: { i: number; step: (typeof STEPS)[number]; list: string[]; late: number; most: number }) {
+  const select = useSelect();
   return (
-    <li className="flex gap-3">
-      <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white ${good ? 'bg-good' : 'bg-bad'}`} aria-hidden>
-        {good ? <Check size={17} /> : <X size={17} />}
-      </span>
-      <span><span className="block text-[18px] font-bold leading-snug">{title}</span><span className="mt-1 block text-[16px] text-ink-2">{children}</span></span>
+    <li>
+      <button type="button" className="card card--link grid w-full items-center gap-x-6 gap-y-3 p-4 sm:p-5 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"
+        onClick={() => select({ title: step.title, note: 'Posts about this step. Both AIs agreed.', ids: list })}>
+        <span>
+          <span className="block text-[18px] font-bold leading-snug">{i}. {step.title}</span>
+          <span className="mt-1 block text-[15px] text-ink-2">{step.says}</span>
+          {step.limit && <span className="mt-1 block text-[14px] text-muted">{step.limit}.</span>}
+        </span>
+        <span>
+          <span className="block text-[15px] text-ink-2"><b className="text-ink">{list.length}</b> posts{late > 0 && `, ${late} about late money`}</span>
+          <span className="mt-1.5 block h-3 rounded-full bg-surface" aria-hidden>
+            <span className="block h-3 rounded-full bg-accent" style={{ width: `${(100 * list.length) / most}%` }} />
+          </span>
+        </span>
+      </button>
+    </li>
+  );
+}
+
+function Reason({ r, most }: { r: ScoreRow; most: number }) {
+  const select = useSelect();
+  const [text, look] = LINK[r.evidence];
+  const title = REASONS[r.blocker] ?? r.label;
+  return (
+    <li>
+      <button type="button" className="card card--link grid w-full items-center gap-x-6 gap-y-3 p-4 sm:p-5 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_210px]"
+        onClick={() => select({ title, note: `${r.posts} posts mention this, ${r.late_posts} describe late money`, ids: [...r.late_ids, ...r.ids.filter((i) => !r.late_ids.includes(i))] })}>
+        <span className="text-[18px] font-bold leading-snug">{title}</span>
+        <span>
+          <span className="block text-[15px] text-ink-2"><b className="text-ink">{r.late_posts}</b> of {r.posts} posts describe late money</span>
+          <span className="mt-1.5 flex h-3 rounded-full" aria-hidden>
+            <span className="h-3 rounded-l-full bg-bad" style={{ width: `${(100 * r.late_posts) / most}%` }} />
+            <span className={`h-3 rounded-r-full bg-mid ${r.late_posts ? '' : 'rounded-l-full'}`} style={{ width: `${(100 * (r.posts - r.late_posts)) / most}%` }} />
+          </span>
+        </span>
+        <span className="md:text-right"><span className={`inline-flex h-7 items-center rounded-full px-3 text-[14px] font-bold ${look}`}>{text}</span></span>
+      </button>
     </li>
   );
 }
@@ -70,9 +99,13 @@ export default function Home() {
   const ix = useIndex();
   const select = useSelect();
   const d = ix.detective;
+  const { late, opportunities, tagging } = ix.meta;
   const ids = (l: Post[]) => l.map((p) => p.id);
-  const ours = ix.posts.filter((p) => p.platform === 'splitwise' || p.platform === 'splitwise_android');
+  // Apple's "most helpful" list is picked by votes, so it says nothing about how happy people are overall.
+  const ours = ix.posts.filter((p) => (p.platform === 'splitwise' && p.feed !== 'mosthelpful') || p.platform === 'splitwise_android');
   const iphone = ours.filter((p) => p.platform === 'splitwise' && p.rating != null);
+  const android = ours.filter((p) => p.platform === 'splitwise_android' && p.rating != null);
+  const byStar = [5, 4, 3, 2, 1].map((n) => ({ n, fill: STAR_FILL[n], list: android.filter((p) => p.rating === n) }));
   const moods = [
     { name: 'Unhappy', stars: '1 or 2 stars', Icon: Frown, fill: 'bg-bad', ink: 'text-bad', list: iphone.filter((p) => p.rating! <= 2) },
     { name: 'Mixed', stars: '3 stars', Icon: Meh, fill: 'bg-mid', ink: 'text-muted', list: iphone.filter((p) => p.rating === 3) },
@@ -87,22 +120,96 @@ export default function Home() {
   })).sort((a, b) => b.list.length - a.list.length);
   const likes = d ? Object.entries(d.likes).map(([key, list]) => ({ key, list })).sort((a, b) => b.list.length - a.list.length).slice(0, 5) : [];
   const named = d ? new Set(Object.values(d.likes).flat()).size : 0;
-  const steps = d ? STEPS.map((x) => ({ ...x, list: d.steps[x.key] ?? [] })) : [];
-  const most = Math.max(1, ...steps.map((x) => x.list.length));
-  const top = new Set([...steps].sort((a, b) => b.list.length - a.list.length).slice(0, 3).map((x) => x.key));
-  const stuckN = steps.reduce((a, x) => a + x.list.length, 0);
+  if (ix.meta.status !== 'tagged') return <div className="wrap py-16"><h1 className="display h2 mb-8">Why do friends pay each other back late?</h1><NotTagged what="The findings page" /></div>;
+
+  const reasons = opportunities.scores.filter((r) => r.posts >= 5).sort((a, b) => b.late_posts - a.late_posts || b.posts - a.posts);
+  const mostPosts = Math.max(...reasons.map((r) => r.posts));
+  const withReason = new Set(reasons.flatMap((r) => r.ids)).size;
+  const lateIds = new Set(late.ids);
+  const steps = d ? STEPS.map((step) => { const list = d.steps[step.key] ?? []; return { step, list, late: list.filter((i) => lateIds.has(i)).length }; }) : [];
+  const withStep = steps.reduce((n, x) => n + x.list.length, 0);
+  const facts = [
+    { n: tagging.tagged, text: 'reviews and comments read by AI' },
+    { n: tagging.relevant, text: 'are about paying each other back' },
+    { n: late.ids.length, text: 'describe money that is late or still unpaid', open: () => select({ title: 'Posts about late money', note: 'Both AIs agreed on each one', ids: late.ids }) },
+  ];
 
   return (
     <>
-      <section className="wrap pb-14 pt-10 sm:pt-16">
-        <h1 className="display h1 max-w-[18ch]">What people say about Splitwise</h1>
-        <p className="lead mt-5 max-w-[56ch] text-ink-2">
-          We read {fmt(ours.length)} Splitwise reviews, plus comments from YouTube, Reddit and other apps.
-          See what people like, what goes wrong, where paying back gets stuck, and what to do about it. Tap any number to read the real reviews.
+      <section className="wrap pb-14 pt-10 sm:pb-20 sm:pt-16">
+        <h1 className="display h1 max-w-[20ch]">Why do friends pay each other back late?</h1>
+        <p className="lead mt-5 max-w-[60ch] text-ink-2">
+          Most posts about late money describe a friend who hasn’t paid, or someone who finds it awkward to ask. Many people also say the amount looks wrong,
+          but we haven’t shown that this alone makes anyone pay late.
         </p>
+        <dl className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-3">
+          {facts.map((f) => (
+            <div key={f.text} className="flex flex-col-reverse justify-end">
+              <dt className="mt-1 text-[16px] text-ink-2">{f.text}</dt>
+              <dd className="text-[36px] font-bold leading-none sm:text-[44px]">
+                {f.open ? <button type="button" className="link text-accent" onClick={f.open} aria-label={`${f.n} posts ${f.text}. Read them.`}>{fmt(f.n)}</button> : fmt(f.n)}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
-        <div className="card mt-10 p-6 sm:p-8">
-          <h2 className="display h2">Are people happy with it?</h2>
+      {steps.length > 0 && <section className="border-t border-line bg-surface py-14 sm:py-20">
+        <div className="wrap">
+          <h2 className="display h2 max-w-[26ch]">Where does it go wrong?</h2>
+          <p className="lead mt-3 max-w-[62ch] text-ink-2">
+            These are the steps from adding an expense to closing it. {withStep} of the {tagging.relevant} posts have a problem or a request at one of them. Select a step to read the posts.
+          </p>
+          <ol className="mt-8 space-y-2">{steps.map((x, i) => <Step key={x.step.key} i={i + 1} {...x} most={Math.max(...steps.map((y) => y.list.length))} />)}</ol>
+          <p className="mt-4 max-w-[80ch] text-[15px] text-muted">
+            The other {tagging.relevant - withStep} posts don’t point to one step, or the two AIs disagreed. A long bar means many posts, not that the step makes people pay late.
+          </p>
+        </div>
+      </section>}
+
+      <section className="border-y border-line bg-surface py-14 sm:py-20">
+        <div className="wrap">
+          <h2 className="display h2 max-w-[26ch]">Which problems come with late payment?</h2>
+          <p className="lead mt-3 max-w-[62ch] text-ink-2">
+            The goal is to settle expenses within 7 days, so this checks each problem against late money. Only {withReason} posts name one of these problems. The red part counts posts about late or unpaid money.
+          </p>
+          <ol className="mt-8 space-y-2">{reasons.map((r) => <Reason key={r.blocker} r={r} most={mostPosts} />)}</ol>
+          <p className="mt-4 max-w-[80ch] text-[15px] text-muted">
+            “A friend avoids paying” describes what happened. It doesn’t tell us why, so we still need to ask. One post can give several reasons. Reasons with fewer than five posts are left out. “Linked” means at least three late posts from two or more sources. It shows the two
+            appear together, not that one causes the other. In two of the late posts, an app failure left people unsure what they owed.
+          </p>
+          <a href="#/causes" className="btn btn--secondary mt-6">See the evidence by cause <ArrowRight size={18} aria-hidden /></a>
+        </div>
+      </section>
+
+      <section className="wrap py-14 sm:py-20">
+        <h2 className="display h2 max-w-[26ch]">What we need to ask people next</h2>
+        <p className="lead mt-3 max-w-[62ch] text-ink-2">
+          {late.written_by_ower === 0 ? 'None' : `Only ${late.written_by_ower}`} of the {late.ids.length} late posts {late.written_by_ower > 1 ? 'were' : 'was'} written by the person who owes the money.{' '}We need their side before choosing what to build.
+        </p>
+        <div className="mt-8 grid gap-4 lg:grid-cols-2">
+          {[
+            ['The person who is owed', '“I paid for everyone, and I can’t bring it up without looking cheap.”', 'Seen in a few posts, mostly from Reddit.', 'When a friend owes you money, what do you do?'],
+            ['The person who owes', '“I’m not sure this amount is right, so I’ll leave it for later.”', 'This is our guess. No post shows it yet.', 'Think of the last time you owed a friend. What happened before you paid?'],
+          ].map(([who, belief, basis, ask]) => (
+            <article key={who} className="card p-6 sm:p-8">
+              <h3 className="display h3">{who}</h3>
+              <p className="mt-4 text-[18px] leading-relaxed">{belief}</p>
+              <p className="mt-2 text-[15px] text-muted">Our words, not a real quote. {basis}</p>
+              <p className="mt-5 border-t border-line pt-4 text-[16px] text-ink-2"><b className="text-ink">We’ll ask:</b> {ask}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-y border-line bg-surface py-14 sm:py-20">
+        <div className="wrap">
+          <h2 className="display h2">What people say about Splitwise overall</h2>
+          <p className="lead mt-3 max-w-[60ch] text-ink-2">
+            People like how it keeps track of shared costs. The biggest complaint is money: {share(problems[0].list.length, low.length)}% of bad reviews are about price, ads or limits.
+          </p>
+        <div className="card mt-8 p-6 sm:p-8">
+          <h3 className="display h3">Are people happy with it?</h3>
           <p className="mt-2 text-[17px] text-ink-2">People are split: about half are unhappy, and nearly as many are happy.</p>
           <div className="mt-7 flex h-10 gap-[2px] overflow-hidden rounded-md" aria-hidden>
             {moods.map((m) => <div key={m.name} className={m.fill} style={{ width: `${(100 * m.list.length) / iphone.length}%` }} />)}
@@ -121,16 +228,17 @@ export default function Home() {
             ))}
           </div>
           <p className="mt-5 text-[14px] text-muted">Based on {fmt(iphone.length)} recent iPhone reviews from India’s App Store. Unhappy people often write more reviews, so all users together may be happier than this.</p>
+          <div className="mt-8 border-t border-line pt-7">
+            <h3 className="display h3">Play Store reviews we read</h3>
+            <p className="mt-2 text-[17px] text-ink-2">This shows how many we read for each rating, not how happy people are. We copied a set from each star rating ourselves.</p>
+            <div className="mt-5 space-y-3">
+              {byStar.map((x) => { const title = `${x.n} star${x.n > 1 ? 's' : ''}`; return <Row key={x.n} title={title} n={x.list.length} of={android.length} fill={x.fill} unit="reviews"
+                onClick={() => select({ title: `Play Store: ${title}`, note: 'Splitwise reviews copied by hand', ids: ids(x.list) })} />; })}
+            </div>
+            <p className="mt-4 px-2 text-[14px] text-muted">{fmt(android.length)} Play Store reviews in total. They also count in “What people like” and “What goes wrong” below.</p>
+          </div>
         </div>
-      </section>
-
-      <section className="border-y border-line bg-surface py-14 sm:py-20">
-        <div className="wrap">
-          <h2 className="display h2">What’s good and what’s not?</h2>
-          <p className="lead mt-3 max-w-[60ch] text-ink-2">
-            People like how it keeps track of shared costs. The biggest complaint is money: {share(problems[0].list.length, low.length)}% of bad reviews are about price, ads or limits.
-          </p>
-          <div className="mt-8 grid gap-4 lg:grid-cols-2">
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
             <div className="card p-5 sm:p-6">
               <h3 className="display h3 flex items-center gap-2.5"><Smile className="text-good" aria-hidden /> What people like</h3>
               <div className="mt-4 space-y-3">
@@ -151,120 +259,20 @@ export default function Home() {
         </div>
       </section>
 
-      {d && (
-        <>
-          <section className="wrap py-14 sm:py-20">
-            <h2 className="display h2 max-w-[26ch]">Where does paying a friend back get stuck?</h2>
-            <p className="lead mt-3 max-w-[60ch] text-ink-2">
-              Paying back takes seven steps. We asked the AI to find the step where each post got stuck. The longest bars are the biggest trouble spots.
-            </p>
-            <ol className="mt-8 space-y-2">
-              {steps.map((x, i) => (
-                <li key={x.key}>
-                  <button type="button" className="card card--link grid w-full items-center gap-x-5 gap-y-2 p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
-                    onClick={() => select({ title: `Stuck at: ${x.title.toLowerCase()}`, note: x.stuck, ids: x.list })}>
-                    <span className="flex items-center gap-4">
-                      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[16px] font-bold ${top.has(x.key) ? 'bg-bad text-white' : 'bg-surface text-ink'}`} aria-hidden>{i + 1}</span>
-                      <span><span className="block text-[18px] font-bold leading-snug">{x.title}</span><span className="block text-[15px] text-ink-2">{x.stuck}</span></span>
-                    </span>
-                    <span className="flex items-center gap-3">
-                      <span className="block h-4 flex-1 rounded-full bg-surface" aria-hidden>
-                        <span className={`block h-4 rounded-full ${top.has(x.key) ? 'bg-bad' : 'bg-mid'}`} style={{ width: `${(100 * x.list.length) / most}%` }} />
-                      </span>
-                      <span className="w-16 shrink-0 text-right text-[15px] text-ink-2">{x.list.length} posts</span>
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-4 max-w-[80ch] text-[14px] text-muted">
-              Counts {stuckN} of {d.settling} posts about paying back: only those where two AIs picked the same step. In {d.money.paid_not_recorded.length} posts, someone had
-              paid but the app didn’t show it. That is probably more common in real life, because people rarely post about it.
-            </p>
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
-              <Quote id="as_splitwise_aaea6868d2" words="It show i have to pay 2700 but when I calculate it comes 2300 rs" />
-              <Quote id="mn_32db5b6dea" words="I wish there is a feature to settle up individual transactions" />
-              <Quote id="mn_659b2900f1" words="Settling up is not transparent at all" />
-            </div>
-          </section>
-
-          <section className="border-y border-line bg-surface py-14 sm:py-20">
-            <div className="wrap">
-              <h2 className="display h2 max-w-[26ch]">Which problem really makes people pay late?</h2>
-              <p className="lead mt-3 max-w-[62ch] text-ink-2">
-                A problem can be common without causing late payment. So we checked our own ideas: how many posts show each problem, and how many of those talk about money not paid back on time?
-              </p>
-              <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {[...d.beliefs].sort((a, b) => b.support.length - a.support.length).map((b) => {
-                  const late = b.support.filter((x) => b.late_ids.includes(x.id));
-                  return (
-                    <article key={b.id} className={`card flex flex-col p-5 sm:p-6 ${late.length >= 3 ? 'border-accent' : ''}`}>
-                      <h3 className="display h3">{b.question}</h3>
-                      <div className="mt-4 space-y-2">
-                        {([['show this problem', b.support, 'bg-mid'], ['talk about late money', late, 'bg-bad']] as const).map(([word, list, fill]) => (
-                          <button key={word} type="button" disabled={!list.length} className="block min-h-11 w-full rounded-md text-left enabled:hover:bg-surface"
-                            onClick={() => select({ title: b.question, note: `Posts that ${word}`, ids: list.map((x) => x.id) })}>
-                            <span className="text-[15px]"><b className="text-[18px]">{list.length}</b> {list.length === 1 ? word.replace('show', 'shows').replace('talk', 'talks') : word}</span>
-                            <span className="mt-1 block h-3 rounded-full bg-surface" aria-hidden>
-                              <span className={`block h-3 rounded-full ${fill}`} style={{ width: `${(100 * list.length) / Math.max(...d.beliefs.map((x) => x.support.length))}%` }} />
-                            </span>
-                          </button>
-                        ))}
-                      </div>
-                      <p className="mb-4 mt-4 text-[16px] text-ink-2">{b.but}</p>
-                      <p className="mt-auto border-t border-line pt-3 text-[15px] text-ink-2"><b className="text-ink">Ask in interviews:</b> {b.ask}</p>
-                    </article>
-                  );
-                })}
-              </div>
-              <p className="mt-5 max-w-[80ch] text-[14px] text-muted">
-                Only posts that two AIs both picked are counted. One AI then read them all for signs of late payment. Few posts either way, so interviews must settle it.
-              </p>
-            </div>
-          </section>
-
-          <section className="wrap py-14 sm:py-20">
-            <h2 className="display h2">What should Splitwise do?</h2>
-            <p className="lead mt-3 max-w-[60ch] text-ink-2">These are our ideas from the patterns above. We still need to test them with real users.</p>
-            <div className="mt-8 grid gap-4 lg:grid-cols-2">
-              <div className="card p-6 sm:p-8">
-                <h3 className="display h3">Do this</h3>
-                <ul className="mt-5 space-y-5">
-                  <Advice good title="Show how the amount was worked out">{d.steps.check_amount.length} posts get stuck because the number looks wrong.</Advice>
-                  <Advice good title="Let people mark one bill as paid">{d.steps.mark_paid.length} posts get stuck at marking a payment.</Advice>
-                  <Advice good title="Make it clear who pays whom, and why">Few posts say this, but it is part of the same trust problem.</Advice>
-                  <Advice good title="Make owing money less awkward">For example, let friends see a clear shared summary, so nobody has to chase anyone.</Advice>
-                  <Advice good title="Keep it easy">Being simple and keeping track are what happy users like most.</Advice>
-                </ul>
-              </div>
-              <div className="card p-6 sm:p-8">
-                <h3 className="display h3">Don’t do this</h3>
-                <ul className="mt-5 space-y-5">
-                  <Advice good={false} title="Don’t just send more reminders">Our project rules don’t allow it, and a reminder can’t fix an amount someone doubts.</Advice>
-                  <Advice good={false} title="Don’t offer cashback or rewards">Also against our project rules, and it doesn’t fix the steps above.</Advice>
-                  <Advice good={false} title="Don’t rebuild payments">Some people want a pay button, but changing how payments work is outside this project.</Advice>
-                  <Advice good={false} title="Don’t blame price alone">It is the loudest complaint, but it rarely explains why friends pay late.</Advice>
-                </ul>
-              </div>
-            </div>
-          </section>
-        </>
-      )}
-
       <section className="bg-inv py-12 text-inv-ink">
         <div className="wrap">
           <h2 className="display h2">How sure are we?</h2>
           <ul className="mt-4 max-w-[75ch] list-disc space-y-3 pl-5 text-[17px]">
-            <li>The reviews are real, and you can read each one here.</li>
-            <li>An AI sorted them, and a second AI checked what people like and everything about paying back. No person has checked them yet.</li>
-            <li>The paying-back patterns come from small numbers of posts, so treat them as hints, not proof. Most don’t say whether anyone paid late.</li>
+            <li>The reviews are real, and you can read them here.</li>
+            <li>AI sorted them. A second AI checked the posts about paying back, but no person has checked the labels yet.</li>
+            <li>{late.no_speed} of the {tagging.relevant} posts about paying back don’t say how long it took, and only {late.fast_ids.length} describe paying quickly. Treat these findings as leads, not proof.</li>
           </ul>
         </div>
       </section>
 
       <section className="wrap flex flex-wrap gap-3 pt-14">
-        <a href="#/posts" className="btn btn--primary">Read the reviews <ArrowRight size={18} aria-hidden /></a>
-        <a href="#/overview" className="btn btn--secondary">See the research details</a>
+        <a href="#/questions" className="btn btn--primary">See the nine questions <ArrowRight size={18} aria-hidden /></a>
+        <a href="#/method" className="btn btn--secondary">How it works</a>
       </section>
     </>
   );

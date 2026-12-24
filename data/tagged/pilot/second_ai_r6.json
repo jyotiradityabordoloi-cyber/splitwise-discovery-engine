@@ -1,0 +1,99 @@
+[
+ {
+  "item_id": "yt_2dd8abf646",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "step": "none",
+  "money": "not_said",
+  "backs": [],
+  "against": []
+ },
+ {
+  "item_id": "mn_6911912284",
+  "relevance": "settling_or_sharing",
+  "group_type": "flatmates",
+  "settle_speed": "never_or_still_open",
+  "metric_bucket": "C_stuck",
+  "blockers": [
+   "unwilling_to_pay",
+   "bill_not_final",
+   "awkward_to_ask"
+  ],
+  "settle_methods": [
+   "not_settled"
+  ],
+  "step": "pay",
+  "money": "not_paid",
+  "backs": [],
+  "against": []
+ },
+ {
+  "item_id": "mn_a7986569ba",
+  "relevance": "settling_or_sharing",
+  "group_type": "trip",
+  "settle_speed": "unclear",
+  "metric_bucket": "B_not_due_yet",
+  "blockers": [
+   "who_pays_whom_confusion",
+   "bill_not_final"
+  ],
+  "settle_methods": [
+   "unknown"
+  ],
+  "step": "who_to_pay",
+  "money": "not_said",
+  "backs": [],
+  "against": []
+ },
+ {
+  "item_id": "yt_4bb7d67c86",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "step": "none",
+  "money": "not_said",
+  "backs": [],
+  "against": []
+ },
+ {
+  "item_id": "yt_2fe663a845",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "step": "none",
+  "money": "not_said",
+  "backs": [],
+  "against": []
+ },
+ {
+  "item_id": "yt_fb23c74235",
+  "relevance": "not_relevant",
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "blockers": [],
+  "settle_methods": [
+   "unknown"
+  ],
+  "step": "none",
+  "money": "not_said",
+  "backs": [],
+  "against": []
+ }
+]

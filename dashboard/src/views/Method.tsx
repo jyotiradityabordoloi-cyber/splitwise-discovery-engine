@@ -1,42 +1,20 @@
+import type { ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { fmt, pct, useIndex } from '../data';
-import { SectionHead } from '../components/Bits';
+import { fmt, useIndex, useSelect } from '../data';
+import { platformPlural } from '../components/PostCard';
 
 const STEP_NAMES: Record<string, string> = {
   collect_appstore: 'Collect App Store reviews', import_appstore_pages: 'Import saved App Store pages', collect_youtube: 'Collect YouTube comments',
-  clean_and_prefilter: 'Clean and pre-filter', tag: 'AI tagging', discover_themes: 'Theme check', analyze: 'Analysis',
+  clean_and_prefilter: 'Clean and pre-filter', screen_dropped_posts: 'Quick AI check of dropped posts', tag: 'AI tagging', ai_tagging: 'AI tagging', setup_check: 'Check the AI works', theme_discovery: 'Look for missed themes', analysis: 'Analysis',
+  detective: 'Find the stuck step', detective_confirm: 'Second AI checks the stuck step',
+  causes: 'Look for evidence for and against each cause', causes_confirm: 'Second AI checks each cause',
   confirm_with_second_ai: 'Second AI confirms settling posts', collect_playstore_by_hand: 'Copy Play Store reviews by hand', make_check_set: 'Pick posts for the accuracy check', validation: 'Accuracy check',
 };
-
-function Funnel() {
-  const m = useIndex().meta;
-  const steps = [
-    { label: 'Collected', n: m.collection.collected, note: 'Public reviews and comments' },
-    { label: 'After cleaning', n: m.collection.after_cleaning, note: 'Duplicates removed, personal details scrubbed' },
-    { label: 'Sent to the AI', n: m.collection.sent_to_ai, note: `Split apps in full, payment apps by keyword, plus a ${m.checks.recall.checked ? `${m.checks.recall.checked}-post` : '5%'} check of the rest` },
-    { label: 'Tagged', n: m.tagging.tagged, note: m.tagging.tagged ? `Tag list ${m.codebook.version}` : 'Waiting for a free AI key' },
-    { label: 'About settling', n: m.tagging.relevant, note: m.tagging.tagged ? `${pct(m.tagging.relevant, m.tagging.tagged)} of the tagged posts` : 'Known after tagging' },
-  ];
-  const top = steps[0].n || 1;
-  return (
-    <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-      {steps.map((s, i) => (
-        <li key={s.label} className="card flex flex-col p-5">
-          <span className="num text-[13px] text-muted">Step {i + 1}</span>
-          <span className="mt-1 text-[16px] font-medium">{s.label}</span>
-          <span className="num mt-4 text-[30px] leading-none">{s.n ? fmt(s.n) : '–'}</span>
-          <span className="mt-3 h-1.5 w-full rounded-sm bg-surface"><span className="block h-1.5 rounded-sm bg-bar-1" style={{ width: `${Math.max(1, (100 * s.n) / top)}%` }} /></span>
-          <span className="mt-3 text-[14px] leading-snug text-muted">{s.note}</span>
-        </li>
-      ))}
-    </ol>
-  );
-}
 
 function Accuracy() {
   const m = useIndex().meta;
   const v = m.validation;
-  const r = m.checks.recall;
+  const sc = m.checks.screened;
   const q = m.checks.quotes;
   return (
     <div className="space-y-6">
@@ -88,9 +66,8 @@ python engine/08_validate.py`}
         <div className="card p-5 sm:p-6">
           <h3 className="display text-[20px]">Posts the filter dropped</h3>
           <p className="mt-2 text-ink-2">
-            {r.checked
-              ? <>Of {r.checked} dropped posts sent to the AI as a check, <span className="num font-medium text-ink">{r.relevant}</span> were about settling. Across all {fmt(r.dropped_total)} dropped posts that suggests roughly {fmt(Math.round((r.relevant / r.checked) * r.dropped_total))} missed, a rough estimate from a small sample.</>
-              : <>A fixed 5% of the {fmt(r.dropped_total)} posts the keyword filter dropped are tagged too, to measure what the filter misses. Counted after tagging.</>}
+            A quick AI check read {fmt(sc.read)} posts the keyword filter had dropped. It sent {fmt(sc.maybe)} back for a full read, and {fmt(sc.found)} of those
+            turned out to be about paying back.
           </p>
         </div>
         <div className="card p-5 sm:p-6">
@@ -106,53 +83,107 @@ python engine/08_validate.py`}
   );
 }
 
-export default function Method() {
-  const ix = useIndex();
-  const m = ix.meta;
+const STATUS = { untested: 'Can\u2019t tell yet', mixed: 'Mixed evidence', supported: 'Backed by the posts', challenged: 'The posts disagree' };
+const LEVEL = { linked: 'Linked', hint: 'Hint', unproven: 'Not proven' };
+
+function More({ title, note, children }: { title: string; note: string; children: ReactNode }) {
   return (
-    <div className="pb-10 pt-12">
-      <div className="wrap">
-        <p className="label">Method and quality</p>
-        <h1 className="display h2 mt-3 max-w-[26ch]">How the posts were collected, tagged and checked</h1>
-        <p className="lead mt-5 max-w-[64ch] text-ink-2">
-          A Python pipeline using free tools only: public feeds, a free AI model that returns structured tags, and checks a person can repeat.
-          The dashboard reads its output files and computes nothing new.
-        </p>
-        <div className="mt-12"><Funnel /></div>
-      </div>
+    <details className="group/more border-b border-line">
+      <summary className="flex min-h-16 cursor-pointer list-none items-center gap-4 py-4 [&::-webkit-details-marker]:hidden">
+        <span><span className="block text-[18px] font-bold leading-snug">{title}</span><span className="block text-[15px] text-muted">{note}</span></span>
+        <ChevronDown size={20} className="ml-auto shrink-0 transition-transform group-open/more:rotate-180" aria-hidden />
+      </summary>
+      <div className="pb-8 pt-2">{children}</div>
+    </details>
+  );
+}
 
-      <section className="wrap mt-20 border-t border-line pt-14">
-        <SectionHead title="Three accuracy checks on the AI">
-          Agreement between two AIs, recall of what the filter dropped, and quotes that must appear in the post.
-        </SectionHead>
-        <Accuracy />
-      </section>
+const TH = 'py-2 pr-4 font-medium';
+const TD = 'py-3 pr-4';
 
-      <section className="wrap mt-20 border-t border-line pt-14">
-        <SectionHead title="Bias in public posts and the counterweights">
-          Public posts are not a random sample of people who split money. These are the known skews and the counterweight for each.
-        </SectionHead>
-        <ul className="grid gap-x-10 gap-y-6 md:grid-cols-2">
-          {[
-            ['Complaint bias', 'Unhappy people post more. Each blocker’s share among complaints is shown beside its share among other posts.'],
-            ['Quiet settlers', 'People who settle fast and people who paid but never recorded it rarely post. Those hypotheses are flagged as expected to be rare in public posts, and interviews test them.'],
-            ['One loud source', 'Frequency is averaged across platforms, so the biggest source cannot outvote the others.'],
-            ['iPhone-only reviews', 'App Store reviews skew to iPhone users. Play Store reviews and Reddit threads, both copied by hand, and YouTube comments widen the mix.'],
-            ['Writers who are owed', 'Writers are more often the person owed money. The speaker’s role is tagged and shown on the Groups page.'],
-            ['The AI’s own reading', 'Every tag links to its post and its quote, and a second AI confirms every post counted as settling. No person has checked them.'],
-          ].map(([t, d]) => (
-            <li key={t} className="border-t border-line pt-4">
-              <h3 className="text-[17px] font-medium">{t}</h3>
-              <p className="mt-1 text-ink-2">{d}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+export default function Method() {
+  const m = useIndex().meta;
+  const select = useSelect();
+  const o = m.opportunities;
+  const steps = [
+    ['Collect', `${fmt(m.collection.collected)} public posts from app stores, YouTube and Reddit.`],
+    ['Clean', `Remove repeats and personal details. ${fmt(m.collection.after_cleaning)} are left.`],
+    ['Sort with AI', `Gemini reads the ${fmt(m.tagging.tagged)} most relevant posts and labels each one.`],
+    ['Check', `A second AI reads every post marked as about paying back. We keep the ${m.tagging.relevant} both agree on.`],
+    ['Compare', 'Count each problem, then ask whether its posts describe late payment.'],
+    ['Test the causes', 'Two AIs look for evidence for and against each possible cause. A person decides what to test next.'],
+  ];
+  return (
+    <div className="wrap pb-10 pt-10 sm:pt-16">
+      <h1 className="display h1 max-w-[22ch]">How it works</h1>
+      <p className="lead mt-5 max-w-[60ch] text-ink-2">An AI discovery engine turns thousands of public posts into a short list of problems worth testing. It runs on free tools.</p>
+      <ol className="mt-10 border-t border-line">
+        {steps.map(([t, d], i) => (
+          <li key={t} className="grid gap-x-6 gap-y-1 border-b border-line py-4 sm:grid-cols-[40px_180px_minmax(0,1fr)] sm:items-baseline">
+            <span className="hidden text-[18px] font-bold text-accent sm:block" aria-hidden>{i + 1}</span>
+            <span className="text-[19px] font-bold">{t}</span>
+            <span className="text-[17px] text-ink-2">{d}</span>
+          </li>
+        ))}
+      </ol>
 
-      <section className="wrap mt-20 border-t border-line pt-14">
-        <SectionHead title={`The tag list, version ${m.codebook.version}`}>
-          The AI may only use these values. Each field has a question the AI answers and a definition for every value. Values that mean “the post doesn’t say” are counted apart and never shown as findings.
-        </SectionHead>
+      <h2 className="display h2 mt-16">What could make this wrong</h2>
+      <ul className="mt-6 grid gap-x-12 gap-y-6 md:grid-cols-2">
+        {[
+          ['Unhappy people post more', 'We compare each problem in complaints with the same problem in other posts, and we don’t treat a loud complaint as a cause.'],
+          ['People who pay quickly stay silent', `Only ${m.late.fast_ids.length} posts describe paying quickly. We show that gap instead of guessing, and the survey asks about it.`],
+          ['One source can drown out the rest', 'Each source gets an equal say. Small sources are grouped together so they still count.'],
+          ['The AI can be wrong', 'Every label links to its post. Two AIs agreeing shows they are consistent, not that they are right. A person still needs to check 100 posts.'],
+        ].map(([t, d]) => <li key={t}><h3 className="text-[18px] font-bold">{t}</h3><p className="mt-1 text-[16px] text-ink-2">{d}</p></li>)}
+      </ul>
+
+      <h2 className="display h2 mt-16">Full details, for anyone checking the work</h2>
+      <div className="mt-6 border-t border-line">
+        <More title="How the problems are ranked" note="Proof of late payment comes first, then the score">
+          <p className="max-w-[75ch] text-ink-2">Score = how often it comes up × how painful it is × how much the product can change it × how well it fits the brief’s rules. The last two are our own judgement. The score only orders problems with the same level of proof.</p>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[680px] text-left text-[15px]">
+              <thead><tr className="border-b border-line-strong text-[14px] text-muted"><th className={TH}>Problem</th><th className={TH}>Late payment</th><th className={`${TH} text-right`}>Late posts</th><th className={`${TH} text-right`}>All posts</th><th className={`${TH} text-right`}>Sources</th><th className={`${TH} text-right`}>Score</th></tr></thead>
+              <tbody>{o.scores.filter((s) => s.posts).map((s) => (
+                <tr key={s.blocker} className="border-b border-line"><td className={TD}><button type="button" className="link" onClick={() => select({ title: s.label, note: s.why, ids: s.ids })}>{s.label}</button></td>
+                  <td className={TD}>{LEVEL[s.evidence]}</td><td className={`${TD} text-right`}>{s.late_posts}</td><td className={`${TD} text-right`}>{s.posts}</td><td className={`${TD} text-right`}>{s.sources}</td><td className={`${TD} text-right`}>{s.score_0_100}</td></tr>
+              ))}</tbody>
+            </table>
+          </div>
+          <h3 className="mt-8 text-[18px] font-bold">Does the order hold up?</h3>
+          <p className="mt-1 max-w-[75ch] text-ink-2">No. The top three change when the assumptions change, so we don’t name a winner yet.</p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[680px] text-left text-[15px]">
+              <thead><tr className="border-b border-line-strong text-[14px] text-muted"><th className={TH}>Assumption</th><th className={TH}>First</th><th className={TH}>Second</th><th className={TH}>Third</th></tr></thead>
+              <tbody>{o.checks.map((c) => <tr key={c.check} className="border-b border-line"><td className={TD}>{c.check}</td>{[0, 1, 2].map((i) => <td key={i} className={TD}>{c.top[i] ?? '–'}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        </More>
+        <More title="What we expected, and what the posts show" note="Six ideas written before the AI read anything">
+          <ul className="space-y-5">{m.hypotheses.map((h) => (
+            <li key={h.id} className="max-w-[80ch]"><p className="font-bold">{h.title}</p><p className="text-ink-2"><b className="text-ink">{STATUS[h.status]}.</b> {h.status_note}</p></li>
+          ))}</ul>
+          <p className="mt-5 text-[14px] text-muted">These results were proposed by an AI and still need the researcher’s approval.</p>
+        </More>
+        <More title="How themes are found" note="A starting list, then a search for what it missed">
+          <p className="max-w-[75ch] text-ink-2">We began with a list of possible reasons. After sorting, the AI reread the {m.tagging.relevant} posts about paying back and suggested anything the list had missed.</p>
+          <ul className="mt-5 space-y-5">{m.themes.map((t) => (
+            <li key={t.name} className="max-w-[80ch]"><p className="font-bold">{t.name}</p><p className="text-ink-2"><b className="text-ink">{t.decision}.</b> {t.why}</p>
+              <p className="text-[14px] text-muted">Found by {t.found_by}. {t.ids.length > 0 && <button type="button" className="link" onClick={() => select({ title: t.name, note: t.why, ids: t.ids })}>Read {t.ids.length} posts</button>}</p></li>
+          ))}</ul>
+          <p className="mt-5 text-[14px] text-muted">These decisions are proposals until the researcher approves them.</p>
+        </More>
+        <More title="Accuracy checks" note="How often two AIs agree, what the filter missed, and whether quotes are real"><Accuracy /></More>
+        <More title="Sources" note="Where the posts came from, and how many were useful">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] text-left text-[15px]">
+              <thead><tr className="border-b border-line-strong text-[14px] text-muted"><th className={TH}>Source</th><th className={TH}>How we got them</th><th className={`${TH} text-right`}>Collected</th><th className={`${TH} text-right`}>Read by AI</th><th className={`${TH} text-right`}>About paying back</th></tr></thead>
+              <tbody>{m.collection.sources.map((s) => <tr key={s.platform} className="border-b border-line align-top"><td className={TD}>{platformPlural(s.platform)}</td><td className={`${TD} text-ink-2`}>{s.access}</td><td className={`${TD} text-right`}>{fmt(s.collected)}</td><td className={`${TD} text-right`}>{fmt(s.tagged)}</td><td className={`${TD} text-right`}>{s.about_settling}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <ul className="mt-6 max-w-[85ch] list-disc space-y-2 pl-5 text-ink-2">{m.limitations.map((l) => <li key={l}>{l}</li>)}</ul>
+        </More>
+        <More title="The label list" note={`Every label the AI may use, version ${m.codebook.version}`}>
         <div className="divide-y divide-line border-y border-line">
           {m.codebook.fields.map((f) => (
             <details key={f.name} className="group">
@@ -173,12 +204,8 @@ export default function Method() {
             </details>
           ))}
         </div>
-      </section>
-
-      <section className="wrap mt-20 border-t border-line pt-14">
-        <SectionHead title="Decisions and the reasons for them">
-          The research log keeps every change of plan with its reason, so a reviewer can see what was tried and dropped.
-        </SectionHead>
+        </More>
+        <More title="Decisions" note="What we changed along the way, and why">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] border-collapse text-left text-[15px]">
             <thead><tr className="border-b border-line-strong text-[13px] text-muted">
@@ -195,12 +222,8 @@ export default function Method() {
             </tbody>
           </table>
         </div>
-      </section>
-
-      <section className="wrap mt-20 border-t border-line pt-14">
-        <SectionHead title="AI evidence log">
-          Every run, with its tool and counts. Written by the pipeline itself after each real run. Test runs on fake data are never logged.
-        </SectionHead>
+        </More>
+        <More title="AI evidence log" note={`${m.evidence_log.length} runs, recorded by the engine itself`}>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[820px] border-collapse text-left text-[14px]">
             <thead><tr className="border-b border-line-strong text-[13px] text-muted">
@@ -220,12 +243,8 @@ export default function Method() {
             </tbody>
           </table>
         </div>
-      </section>
-
-      <section className="wrap mt-20 border-t border-line pt-14">
-        <SectionHead title="Commands to rebuild every number">
-          Python 3 with no extra packages. Keys for the free AI and YouTube go in a local .env file that is never shared.
-        </SectionHead>
+        </More>
+        <More title="Run it yourself" note="Python 3, with free AI and YouTube keys">
         <pre className="num overflow-x-auto rounded-md bg-inv p-6 text-[14px] leading-loose text-inv-ink">
 {`python engine/00_check_setup.py          # which free keys work
 python engine/01_collect_appstore.py     # public App Store reviews
@@ -239,7 +258,8 @@ python engine/07_make_check_set.py       # 100 posts for the accuracy check
 python engine/08_validate.py             # first AI against a second AI
 python engine/09_export_dashboard.py     # the files this site reads`}
         </pre>
-      </section>
+        </More>
+      </div>
     </div>
   );
 }

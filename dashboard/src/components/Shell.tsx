@@ -10,7 +10,7 @@ export function parseHash(h: string): Route {
   const raw = h.replace(/^#\/?/, '');
   const [path, query = ''] = raw.split('?');
   const [view = '', param = ''] = path.split('/');
-  return { view: view || 'overview', param, query: new URLSearchParams(query) };
+  return { view: view || 'home', param, query: new URLSearchParams(query) };
 }
 export function useRoute() {
   const [hash, setHash] = useState(location.hash);
@@ -23,34 +23,13 @@ export function useRoute() {
 }
 
 export const NAV = [
-  { view: 'overview', label: 'Research details' },
-  { view: 'home', label: 'Summary' },
-  { view: 'posts', label: 'Read the reviews' },
+  { view: 'home', label: 'What we found' },
+  { view: 'causes', label: 'Possible causes' },
+  { view: 'questions', label: 'Nine questions' },
+  { view: 'posts', label: 'Reviews' },
+  { view: 'method', label: 'How it works' },
 ];
-// The technical pages, for anyone who wants to check the work.
-const DETAILS = [
-  { view: 'overview', label: 'Overview' },
-  { view: 'questions', label: 'Questions' },
-  { view: 'opportunities', label: 'Scores' },
-  { view: 'groups', label: 'Groups' },
-  { view: 'method', label: 'Method' },
-];
-const inDetails = (view: string) => DETAILS.some((d) => d.view === view);
-const isOn = (item: string, view: string) => item === view || (item === 'overview' && inDetails(view));
-
-export function DetailsNav({ view }: { view: string }) {
-  if (!inDetails(view)) return null;
-  return (
-    <nav aria-label="Research details" className="border-b border-line bg-surface">
-      <div className="wrap flex flex-wrap gap-x-6">
-        {DETAILS.map((d) => (
-          <a key={d.view} href={`#/${d.view}`} aria-current={view === d.view ? 'page' : undefined}
-            className={`flex h-11 items-center text-[15px] ${view === d.view ? 'font-bold text-ink' : 'text-ink-2 hover:text-ink'}`}>{d.label}</a>
-        ))}
-      </div>
-    </nav>
-  );
-}
+const isOn = (item: string, view: string) => item === view;
 
 function Mark() {
   return (
@@ -67,10 +46,10 @@ export function Nav({ view }: { view: string }) {
     <header className="fixed inset-x-0 top-0 z-30 h-[var(--nav)] border-b border-line bg-bg">
       <div className="wrap flex h-full items-center gap-8">
         <a className="skip-link btn btn--secondary bg-bg" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
-        <a href="#/overview" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-[18px] font-medium tracking-[-0.02em] text-ink sm:text-[20px]">
+        <a href="#/home" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-[18px] font-medium tracking-[-0.02em] text-ink sm:text-[20px]">
           <Mark /> Splitwise reviews, explained
         </a>
-        <nav aria-label="Main" className="ml-auto hidden items-center gap-8 md:flex">
+        <nav aria-label="Main" className="ml-auto hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-8">
           {NAV.map((n) => (
             <a key={n.view} href={`#/${n.view}`} aria-current={isOn(n.view, view) ? 'page' : undefined}
               className={`relative py-2 text-[15px] font-medium transition-colors ${isOn(n.view, view) ? 'text-ink after:absolute after:inset-x-0 after:-bottom-[15px] after:h-0.5 after:bg-ink' : 'text-muted hover:text-ink'}`}>
@@ -78,13 +57,13 @@ export function Nav({ view }: { view: string }) {
             </a>
           ))}
         </nav>
-        <button type="button" className="btn btn--secondary btn--small ml-auto w-11 px-0 md:hidden" aria-expanded={open}
+        <button type="button" className="btn btn--secondary btn--small ml-auto w-11 px-0 lg:hidden" aria-expanded={open}
           aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
           {open ? <X size={18} /> : <Menu size={18} />}
         </button>
       </div>
       {open && (
-        <div className="fixed inset-x-0 bottom-0 top-[var(--nav)] z-30 overflow-y-auto bg-bg md:hidden">
+        <div className="fixed inset-x-0 bottom-0 top-[var(--nav)] z-30 overflow-y-auto bg-bg lg:hidden">
           <nav aria-label="Menu" className="wrap flex flex-col py-4">
             {NAV.map((n) => (
               <a key={n.view} href={`#/${n.view}`} aria-current={isOn(n.view, view) ? 'page' : undefined}

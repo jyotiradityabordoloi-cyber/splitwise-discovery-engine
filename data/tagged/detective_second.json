@@ -624,6 +624,1218 @@
   "mn_05b8bd0edc": {
    "step": "ask",
    "money": "not_paid"
+  },
+  "as_wexpense_7c519fe388": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_89da80c206": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_a7049385f1": {
+   "step": "who_to_pay",
+   "money": "not_said"
+  },
+  "yt_4775f74624": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_648954d620": {
+   "step": "who_to_pay",
+   "money": "not_said"
+  },
+  "as_splitwise_f3f7857c51": {
+   "step": "check_amount",
+   "money": "not_said"
+  },
+  "as_splid_62ee3b68e1": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_3ec420b1e3": {
+   "step": "ask",
+   "money": "not_said"
+  },
+  "as_splitwise_53efc2dd53": {
+   "step": "add",
+   "money": "not_said"
+  },
+  "as_splitwise_ffb21531f6": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_13a0de6480": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_fbdd518047": {
+   "step": "who_to_pay",
+   "money": "not_said"
+  },
+  "as_splitwise_dcd383fb73": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_9293966b35": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_32cfa3cf46": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_1d44bf7af0": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_a24600cc9c": {
+   "step": "ask",
+   "money": "not_said"
+  },
+  "as_splid_8e13c19c04": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_ae4b822edc": {
+   "step": "check_amount",
+   "money": "not_said"
+  },
+  "yt_03fec7d90b": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_bd99cbca88": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_374502e8aa": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_5b30b4b358": {
+   "step": "add",
+   "money": "not_said"
+  },
+  "as_splid_7d31dbe7d7": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_c834cceb9e": {
+   "step": "mark_paid",
+   "money": "not_said"
+  },
+  "as_splitwise_14f5bc3927": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_c4b5471e1b": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "as_splid_fcdd170d25": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_33d565c6d0": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_b8860941a6": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_024d2f860f": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_ffe7f9381c": {
+   "step": "mark_paid",
+   "money": "not_said"
+  },
+  "as_splitwise_d4c16004b5": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "as_splid_138c5e0542": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_5569d55c59": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_3c80168ed5": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "yt_6c02bb40cd": {
+   "step": "split",
+   "money": "not_said"
+  },
+  "yt_4cb30e8a60": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_1bb43ab5e2": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "as_splitwise_1710dca25c": {
+   "step": "mark_paid",
+   "money": "not_said"
+  },
+  "as_splitwise_fa98399765": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "yt_079926ba08": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_9accf4616f": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_c5c7b4ddbc": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_76e3e92edc": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "as_google_pay_2b2b24f19e": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_wexpense_c4b3e56992": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_48836088de": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_ac3b9ac626": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_400fcc5fdb": {
+   "step": "ask",
+   "money": "not_said"
+  },
+  "as_splitwise_5f1c0bfea9": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_c706fbbaf7": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_523fc75411": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_01fd9567c7": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_01b7dcec06": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_31a6b24d96": {
+   "step": "pay",
+   "money": "not_paid"
+  },
+  "yt_15cee3ebf8": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_2f8c579669": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_578d38aba6": {
+   "step": "split",
+   "money": "not_said"
+  },
+  "as_splitwise_a45d86cf07": {
+   "step": "check_amount",
+   "money": "not_said"
+  },
+  "yt_183a45e822": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_5ea567b903": {
+   "step": "check_amount",
+   "money": "not_said"
+  },
+  "yt_152e1034a9": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_0e8023e6e5": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_00cd040336": {
+   "step": "check_amount",
+   "money": "not_said"
+  },
+  "yt_8b9acd9c15": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splittr_99d0bdcb4c": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_c664d9e936": {
+   "step": "ask",
+   "money": "not_paid"
+  },
+  "yt_5b3d2bff7c": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_b46f2b9c20": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_34b803e8b7": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "yt_6032e846de": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_fe185a8fee": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "yt_06db6b11b6": {
+   "step": "split",
+   "money": "not_said"
+  },
+  "yt_33901e979b": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_8644e98fb6": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_d8c480d40b": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_66068bf7ad": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_1bdc4c38c7": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_tricount_7ca9998bbd": {
+   "step": "check_amount",
+   "money": "not_said"
+  },
+  "yt_47166829cd": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_75f5679399": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_c38cec8db3": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "as_splitwise_04aabdccce": {
+   "step": "mark_paid",
+   "money": "not_said"
+  },
+  "yt_80ddfa6f17": {
+   "step": "split",
+   "money": "not_said"
+  },
+  "yt_1aa6308d55": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_2f006a8294": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_4b050e9cfd": {
+   "step": "split",
+   "money": "not_said"
+  },
+  "yt_1f07474f91": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_05b4fcaf83": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splittr_496b74ffea": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_34532e44e0": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_dc1c6e3fb8": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_871e2cdc6d": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_359fedab64": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_06f9460a02": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "as_splitwise_bf0e31cbba": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "yt_0eefb25e89": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_4e4344e78c": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_2bed4c3353": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_1ae0381c90": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_50a68eef23": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_3897882cad": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_3ea08785d0": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_942b0a775a": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_5bd1d76928": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_427067b263": {
+   "step": "check_amount",
+   "money": "not_said"
+  },
+  "as_splid_ff76ed8ea9": {
+   "step": "check_amount",
+   "money": "not_said"
+  },
+  "yt_1645464057": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_9c81b92082": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "yt_19edf7650f": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_218408961b": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_9b34a19a97": {
+   "step": "mark_paid",
+   "money": "not_said"
+  },
+  "yt_8f39c2d69b": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_509aed814b": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_memogo_7826c53a02": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_1900903055": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_ad4de6e471": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_1c915386fb": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_131c7932ef": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_b6f666a045": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_4c333053d9": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "as_settle_up_a20ca9c79d": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_e8f1d55db1": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_3eecbe97d1": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_02f7c9b863": {
+   "step": "split",
+   "money": "not_said"
+  },
+  "yt_05528f9f5d": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_805ba905a1": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_419dec2bda": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_eef6d30c2c": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_158b88295a": {
+   "step": "check_amount",
+   "money": "not_said"
+  },
+  "yt_785af30518": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_24fc7f9346": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_tricount_f05e8d0ec8": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_18f97538ca": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_settle_up_cd83cce7da": {
+   "step": "check_amount",
+   "money": "not_said"
+  },
+  "as_splitwise_ef96557408": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_96dfe56f54": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "yt_995a184cb7": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_940897736a": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_21bc5755c5": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_328c965d4c": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_949c6cc1a2": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_67df8c02fd": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_cfd54b24f7": {
+   "step": "split",
+   "money": "not_said"
+  },
+  "yt_e1db0e76c4": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_d0bfe42b2c": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_dce6b4beeb": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_wexpense_a75ce30b23": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_wexpense_07c6216c79": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_fcb145e74d": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_8799a200f2": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_e7600c3495": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_cfaff2d14b": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_e46d935850": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_4ff5ecfeaa": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_20117fd89e": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_tricount_8617789788": {
+   "step": "who_to_pay",
+   "money": "not_said"
+  },
+  "as_splid_34ffbd8d58": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_5ae44b8dda": {
+   "step": "pay",
+   "money": "not_paid"
+  },
+  "yt_e3ecb2e485": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_dc1906bcb9": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_cd945761cb": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_9eb620ebb4": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_3ab698e0c0": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_cb0ac38ec9": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_eb7fe2c18a": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_673fafb4f4": {
+   "step": "split",
+   "money": "not_said"
+  },
+  "as_splid_851e9473ee": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_efc04b316b": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splittr_ca51a9e48e": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_e1dba5049b": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_f16c20c6c5": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_43955b86ee": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_9587070c62": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_ab776edd48": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_75c5e99d40": {
+   "step": "split",
+   "money": "not_said"
+  },
+  "yt_9df6415632": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_ba0e04a4c2": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "yt_b4f9e79e8f": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_bb394a592e": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_b1debc2c4d": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_78f0f5e54d": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_d9a2329028": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "as_splid_8bafd1d568": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_ab4545694b": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_b5a752057d": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_a40be1c9dd": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_e7c4bead2f": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_c5d12a1b51": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_ce96e56dc7": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splittr_fe40f76e68": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_tricount_920ab867dd": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "as_splid_7eaff4d5ea": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_tricount_6073fa0e9b": {
+   "step": "mark_paid",
+   "money": "not_said"
+  },
+  "yt_b02bcfc901": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_4c8ecff97c": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_cf7137a8bb": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_ba13452c8c": {
+   "step": "split",
+   "money": "not_said"
+  },
+  "yt_f3b0cee0de": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_5d103f6687": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_c170c7e03d": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_1e8ac654b8": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_9f5a958681": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_11e02aacee": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_e31a189f14": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splittr_2b8057b360": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_7d31d2d747": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_a0c6c778fa": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_d7946a73a1": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_d1d3f2af43": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_8272dc7246": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_a25ec2f199": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_c0b35d5faf": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_16a792f59c": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_dee841b480": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_f3fb41fff2": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_ef842a6d99": {
+   "step": "split",
+   "money": "not_said"
+  },
+  "yt_b1dd300ecb": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_wexpense_2da06f6ce9": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_979caf9e9d": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_f6321944ad": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_9d9dfedc23": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_tricount_bb64ed8aa6": {
+   "step": "check_amount",
+   "money": "not_said"
+  },
+  "as_splid_5f94eff481": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_a8ce77de33": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_afa455a785": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_f26dc601a8": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_0927018628": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_b86881b009": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_76119058f6": {
+   "step": "pay",
+   "money": "not_paid"
+  },
+  "yt_ec47045035": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_276b504ea7": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_ef8dc26f71": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_fd3403cef9": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_c3e0829832": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_d6c3e40681": {
+   "step": "split",
+   "money": "not_said"
+  },
+  "yt_1fc08a247c": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_9e5cc77f18": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_e9d39b36c6": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_206cd7292c": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_49782c7edb": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_e32aeed521": {
+   "step": "split",
+   "money": "not_said"
+  },
+  "yt_33fa4d1e35": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_f9025d82c5": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_c4bf0ebbad": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_506fa75f77": {
+   "step": "split",
+   "money": "not_said"
+  },
+  "yt_e65b6f4355": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_a1b4f528aa": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_7f4da6276b": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_8965320e0a": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_f9899475a3": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_488f4cc6e2": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_9492828ff3": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_5e0d75e767": {
+   "step": "add",
+   "money": "not_said"
+  },
+  "yt_7c31d207be": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_bf80758ffe": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_e01b479126": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_eaf4a9380a": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_d902515d9b": {
+   "step": "ask",
+   "money": "not_said"
+  },
+  "as_tricount_e000916db1": {
+   "step": "check_amount",
+   "money": "not_said"
+  },
+  "yt_a57b85ad8d": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_a89eace8dd": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_92004c23fe": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splid_ad5541a1fa": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_a138563558": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "as_splid_631d516048": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_tricount_7bce49e3b9": {
+   "step": "who_to_pay",
+   "money": "not_said"
+  },
+  "as_tricount_147ef93763": {
+   "step": "check_amount",
+   "money": "not_said"
+  },
+  "as_splitwise_2fea88015b": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_c030be61af": {
+   "step": "check_amount",
+   "money": "not_said"
+  },
+  "as_splitwise_db346e6604": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_136a73614b": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_944aab94c4": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_399097692d": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_4b20aad3b2": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "as_splitwise_a5bde18428": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_2dd8abf646": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "mn_6911912284": {
+   "step": "pay",
+   "money": "not_paid"
+  },
+  "mn_a7986569ba": {
+   "step": "who_to_pay",
+   "money": "not_said"
+  },
+  "yt_4bb7d67c86": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_2fe663a845": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_fb23c74235": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_0295f8bbf7": {
+   "step": "pay",
+   "money": "not_paid"
+  },
+  "yt_77a76071c4": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_30070e09c7": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_aacdf65d17": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "yt_3f7939a4cb": {
+   "step": "split",
+   "money": "not_said"
+  },
+  "yt_e5af236cda": {
+   "step": "split",
+   "money": "not_said"
+  },
+  "yt_1d03eb6c70": {
+   "step": "add",
+   "money": "not_said"
+  },
+  "yt_e39b75aa38": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_248cf3ed31": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_aeda8a3249": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_baf8d0de4e": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "yt_943b957195": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_368327592e": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "yt_09acd095a8": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "yt_6e1c599d6f": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_8f3397e61d": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_84732a5257": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_9ea742e1a7": {
+   "step": "pay",
+   "money": "not_said"
+  },
+  "yt_22d47d12e5": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "yt_ef6f2e6b0c": {
+   "step": "split",
+   "money": "not_said"
   }
  },
  "beliefs": {
@@ -699,7 +1911,8 @@
     "mn_760f4018c8",
     "mn_58dc0a59d3",
     "mn_b02ab3827c",
-    "mn_146fcf22ed"
+    "mn_146fcf22ed",
+    "as_splitwise_c664d9e936"
    ],
    "against": [
     "mn_3ec6165e9f",
@@ -707,7 +1920,8 @@
     "yt_bfc77be430",
     "mn_9c82f10335",
     "mn_359e516a35",
-    "mn_05b8bd0edc"
+    "mn_05b8bd0edc",
+    "yt_ba0e04a4c2"
    ]
   },
   "unrecorded": {

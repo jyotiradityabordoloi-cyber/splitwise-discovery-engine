@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T18:28:20",
+  "generated_at": "2026-12-25T00:17:49",
   "fake": false,
   "status": "tagged",
   "tagging": {
@@ -12,11 +12,11 @@
     ],
     "current_prompt_version": "v2-87f0ad26",
     "codebook_version": "v2",
-    "tagged": 1739,
-    "relevant": 156,
-    "app_other_topic": 946,
-    "not_relevant": 637,
-    "to_tag": 1739
+    "tagged": 3479,
+    "relevant": 295,
+    "app_other_topic": 1965,
+    "not_relevant": 1219,
+    "to_tag": 3479
   },
   "collection": {
     "sources": [
@@ -25,34 +25,51 @@
         "name": "YouTube comments",
         "where": "YouTube",
         "access": "YouTube Data API, public comments, no names kept",
-        "collected": 9686,
-        "after_cleaning": 8704,
-        "keyword_match": 441,
-        "sent_to_ai": 665,
-        "tagged": 665,
-        "about_settling": 24,
-        "app_other_topic": 40,
-        "not_relevant": 601,
+        "collected": 10987,
+        "after_cleaning": 9825,
+        "keyword_match": 497,
+        "sent_to_ai": 1447,
+        "tagged": 1447,
+        "about_settling": 108,
+        "app_other_topic": 159,
+        "not_relevant": 1180,
         "date_from": "2014-04-25",
-        "date_to": "2026-12-22",
+        "date_to": "2026-12-23",
         "url": ""
       },
       {
         "platform": "splitwise",
         "name": "Splitwise",
         "where": "App Store, India",
-        "access": "Apple's public reviews feed, most recent reviews",
-        "collected": 501,
-        "after_cleaning": 490,
-        "keyword_match": 474,
-        "sent_to_ai": 474,
-        "tagged": 474,
-        "about_settling": 32,
-        "app_other_topic": 441,
+        "access": "Apple's public reviews feed, most recent and most helpful lists",
+        "collected": 874,
+        "after_cleaning": 863,
+        "keyword_match": 846,
+        "sent_to_ai": 846,
+        "tagged": 846,
+        "about_settling": 69,
+        "app_other_topic": 776,
         "not_relevant": 1,
-        "date_from": "2024-05-19",
-        "date_to": "2026-12-19",
+        "date_from": "2017-09-27",
+        "date_to": "2026-12-22",
         "url": "https://apps.apple.com/in/app/id458023433"
+      },
+      {
+        "platform": "other_split_apps",
+        "name": "Other split apps",
+        "where": "App Store, India",
+        "access": "Apple's public reviews feed: Splid, Splittr, tricount and other small apps",
+        "collected": 611,
+        "after_cleaning": 603,
+        "keyword_match": 579,
+        "sent_to_ai": 579,
+        "tagged": 579,
+        "about_settling": 16,
+        "app_other_topic": 563,
+        "not_relevant": 0,
+        "date_from": "2013-02-23",
+        "date_to": "2026-12-20",
+        "url": ""
       },
       {
         "platform": "splitwise_android",
@@ -79,11 +96,11 @@
         "collected": 506,
         "after_cleaning": 454,
         "keyword_match": 2,
-        "sent_to_ai": 15,
-        "tagged": 15,
+        "sent_to_ai": 18,
+        "tagged": 18,
         "about_settling": 0,
-        "app_other_topic": 5,
-        "not_relevant": 10,
+        "app_other_topic": 6,
+        "not_relevant": 12,
         "date_from": "2026-11-17",
         "date_to": "2026-12-19",
         "url": "https://apps.apple.com/in/app/id1193357041"
@@ -96,11 +113,11 @@
         "collected": 514,
         "after_cleaning": 427,
         "keyword_match": 3,
-        "sent_to_ai": 24,
-        "tagged": 24,
+        "sent_to_ai": 25,
+        "tagged": 25,
         "about_settling": 2,
         "app_other_topic": 7,
-        "not_relevant": 15,
+        "not_relevant": 16,
         "date_from": "2026-11-18",
         "date_to": "2026-12-19",
         "url": "https://apps.apple.com/in/app/id1170055821"
@@ -113,10 +130,10 @@
         "collected": 450,
         "after_cleaning": 406,
         "keyword_match": 3,
-        "sent_to_ai": 12,
-        "tagged": 12,
+        "sent_to_ai": 13,
+        "tagged": 13,
         "about_settling": 0,
-        "app_other_topic": 2,
+        "app_other_topic": 3,
         "not_relevant": 10,
         "date_from": "2026-11-03",
         "date_to": "2026-12-20",
@@ -144,12 +161,12 @@
         "name": "Reddit",
         "where": "Reddit",
         "access": "Public threads copied by hand",
-        "collected": 10,
-        "after_cleaning": 10,
-        "keyword_match": 10,
-        "sent_to_ai": 10,
-        "tagged": 10,
-        "about_settling": 9,
+        "collected": 15,
+        "after_cleaning": 15,
+        "keyword_match": 12,
+        "sent_to_ai": 12,
+        "tagged": 12,
+        "about_settling": 11,
         "app_other_topic": 1,
         "not_relevant": 0,
         "date_from": "",
@@ -157,37 +174,206 @@
         "url": ""
       }
     ],
-    "collected": 12264,
-    "after_cleaning": 11087,
-    "sent_to_ai": 1739,
+    "collected": 14554,
+    "after_cleaning": 13189,
+    "sent_to_ai": 3479,
+    "left_out": {
+      "not_india": 3011,
+      "too_short": 1860,
+      "dropped": 4839
+    },
     "dates": [
-      "2014-04-25",
-      "2026-12-22"
+      "2013-02-23",
+      "2026-12-23"
     ]
   },
   "checks": {
+    "screened": {
+      "read": 5837,
+      "maybe": 726,
+      "found": 71
+    },
     "recall": {
-      "checked": 267,
+      "checked": 299,
       "relevant": 2,
-      "dropped_total": 5061
+      "dropped_total": 5837
     },
     "quotes": {
-      "found": 360,
-      "not_found": 10
+      "found": 801,
+      "not_found": 29
     },
     "low_confidence": 1
   },
   "opportunities": {
     "scores": [
       {
+        "blocker": "app_unreliable",
+        "posts": 7,
+        "bias_adjusted_share": 0.018,
+        "avg_pain": 3.0,
+        "influence": 0.3,
+        "allowed": 1.0,
+        "bucket": "C",
+        "small_sample": true,
+        "sources": 4,
+        "late_posts": 4,
+        "late_sources": [
+          "splitkaro",
+          "splitwise"
+        ],
+        "late_ids": [
+          "as_splitkaro_057120385c",
+          "as_splitkaro_693604bfcb",
+          "as_splitkaro_7d4c5c3ae0",
+          "as_splitwise_ee65f07528"
+        ],
+        "evidence": "linked",
+        "score_0_100": 5,
+        "label": "App fails or loses data",
+        "why": "Fixing crashes is engineering upkeep, not a growth bet, and it differs from app to app.",
+        "ids": [
+          "as_splitkaro_057120385c",
+          "as_splitkaro_c714ea8fd5",
+          "as_splitkaro_693604bfcb",
+          "as_splitkaro_7d4c5c3ae0",
+          "as_splitwise_ee65f07528",
+          "mn_fb49f02f1d",
+          "as_tricount_e000916db1"
+        ]
+      },
+      {
+        "blocker": "unwilling_to_pay",
+        "posts": 18,
+        "bias_adjusted_share": 0.116,
+        "avg_pain": 2.11,
+        "influence": 0.3,
+        "allowed": 0.2,
+        "bucket": "C",
+        "small_sample": false,
+        "sources": 3,
+        "late_posts": 12,
+        "late_sources": [
+          "reddit",
+          "splitwise_android",
+          "youtube"
+        ],
+        "late_ids": [
+          "yt_2b64ba7ca2",
+          "yt_c18e53368f",
+          "mn_01a4b12e72",
+          "mn_3ec6165e9f",
+          "mn_518f39f109",
+          "yt_3649826583",
+          "mn_9c82f10335",
+          "mn_05b8bd0edc",
+          "yt_5ae44b8dda",
+          "yt_76119058f6",
+          "mn_6911912284",
+          "yt_0295f8bbf7"
+        ],
+        "evidence": "linked",
+        "score_0_100": 4,
+        "label": "Avoids or refuses paying",
+        "why": "Mostly a people problem; pressure on the person who owes is banned.",
+        "ids": [
+          "yt_2b64ba7ca2",
+          "yt_c18e53368f",
+          "mn_01a4b12e72",
+          "mn_3ec6165e9f",
+          "mn_518f39f109",
+          "yt_bfc77be430",
+          "yt_3649826583",
+          "mn_9c82f10335",
+          "mn_05b8bd0edc",
+          "yt_5ae44b8dda",
+          "yt_76119058f6",
+          "yt_ba0e04a4c2",
+          "mn_6911912284",
+          "yt_0295f8bbf7",
+          "yt_baf8d0de4e",
+          "yt_368327592e",
+          "yt_09acd095a8",
+          "yt_9ea742e1a7"
+        ]
+      },
+      {
+        "blocker": "awkward_to_ask",
+        "posts": 9,
+        "bias_adjusted_share": 0.115,
+        "avg_pain": 1.78,
+        "influence": 0.6,
+        "allowed": 0.5,
+        "bucket": "C",
+        "small_sample": true,
+        "sources": 2,
+        "late_posts": 4,
+        "late_sources": [
+          "reddit"
+        ],
+        "late_ids": [
+          "mn_518f39f109",
+          "mn_37eab2b98c",
+          "mn_359e516a35",
+          "mn_05b8bd0edc"
+        ],
+        "evidence": "hint",
+        "score_0_100": 19,
+        "label": "Awkward to ask",
+        "why": "Easy to slip into reminders, which are banned.",
+        "ids": [
+          "mn_518f39f109",
+          "mn_dbdb8f2a1e",
+          "mn_4ca6fdbde1",
+          "mn_37eab2b98c",
+          "mn_359e516a35",
+          "mn_05b8bd0edc",
+          "yt_75c5e99d40",
+          "yt_506fa75f77",
+          "yt_cfd54b24f7"
+        ]
+      },
+      {
+        "blocker": "forgot_or_procrastinated",
+        "posts": 2,
+        "bias_adjusted_share": 0.021,
+        "avg_pain": 2.0,
+        "influence": 0.3,
+        "allowed": 0.2,
+        "bucket": "C",
+        "small_sample": true,
+        "sources": 2,
+        "late_posts": 2,
+        "late_sources": [
+          "reddit",
+          "splitwise"
+        ],
+        "late_ids": [
+          "mn_518f39f109",
+          "as_splitwise_c664d9e936"
+        ],
+        "evidence": "hint",
+        "score_0_100": 1,
+        "label": "Forgot or put off",
+        "why": "The obvious fix is reminders, which are banned.",
+        "ids": [
+          "mn_518f39f109",
+          "as_splitwise_c664d9e936"
+        ]
+      },
+      {
         "blocker": "doubt_numbers",
-        "posts": 24,
-        "bias_adjusted_share": 0.151,
-        "avg_pain": 2.04,
+        "posts": 35,
+        "bias_adjusted_share": 0.159,
+        "avg_pain": 2.06,
         "influence": 1.0,
         "allowed": 1.0,
         "bucket": "C",
         "small_sample": false,
+        "sources": 4,
+        "late_posts": 0,
+        "late_sources": [],
+        "late_ids": [],
+        "evidence": "unproven",
         "score_0_100": 100,
         "label": "Doubts the numbers",
         "why": "Explaining and verifying balances is fully in the product's hands.",
@@ -215,19 +401,64 @@
           "mn_f00594b622",
           "mn_f7c92f5b3e",
           "mn_5ca101f74c",
-          "mn_d334eea2fa"
+          "mn_d334eea2fa",
+          "as_splitwise_c030be61af",
+          "as_splitwise_f3f7857c51",
+          "as_splitwise_427067b263",
+          "as_settle_up_cd83cce7da",
+          "as_splitwise_ae4b822edc",
+          "as_splid_00cd040336",
+          "as_tricount_7ca9998bbd",
+          "as_tricount_147ef93763",
+          "as_splid_ff76ed8ea9",
+          "as_tricount_bb64ed8aa6",
+          "as_tricount_e000916db1"
+        ]
+      },
+      {
+        "blocker": "who_pays_whom_confusion",
+        "posts": 9,
+        "bias_adjusted_share": 0.041,
+        "avg_pain": 1.78,
+        "influence": 1.0,
+        "allowed": 1.0,
+        "bucket": "C",
+        "small_sample": true,
+        "sources": 4,
+        "late_posts": 0,
+        "late_sources": [],
+        "late_ids": [],
+        "evidence": "unproven",
+        "score_0_100": 22,
+        "label": "Unclear who pays whom",
+        "why": "Clearer settle-up routes are a product fix.",
+        "ids": [
+          "mn_4a4a69d6aa",
+          "as_splitwise_86bee7bd5b",
+          "mn_70e7c4a5d4",
+          "as_splitkaro_9dab554fdd",
+          "mn_659b2900f1",
+          "as_tricount_8617789788",
+          "as_splitwise_5ea567b903",
+          "as_splitwise_648954d620",
+          "as_splid_a7049385f1"
         ]
       },
       {
         "blocker": "cannot_settle_one_bill",
         "posts": 11,
-        "bias_adjusted_share": 0.045,
+        "bias_adjusted_share": 0.027,
         "avg_pain": 1.36,
         "influence": 1.0,
         "allowed": 1.0,
         "bucket": "A",
         "small_sample": false,
-        "score_0_100": 20,
+        "sources": 1,
+        "late_posts": 0,
+        "late_sources": [],
+        "late_ids": [],
+        "evidence": "unproven",
+        "score_0_100": 11,
         "label": "Can't mark one bill as paid",
         "why": "Showing which bills a payment covers is a product decision, with no reminder or payment change.",
         "ids": [
@@ -245,35 +476,20 @@
         ]
       },
       {
-        "blocker": "who_pays_whom_confusion",
-        "posts": 5,
-        "bias_adjusted_share": 0.023,
-        "avg_pain": 2.0,
-        "influence": 1.0,
-        "allowed": 1.0,
-        "bucket": "C",
-        "small_sample": true,
-        "score_0_100": 15,
-        "label": "Unclear who pays whom",
-        "why": "Clearer settle-up routes are a product fix.",
-        "ids": [
-          "mn_4a4a69d6aa",
-          "as_splitwise_86bee7bd5b",
-          "mn_70e7c4a5d4",
-          "as_splitkaro_9dab554fdd",
-          "mn_659b2900f1"
-        ]
-      },
-      {
         "blocker": "split_disagreement",
-        "posts": 7,
-        "bias_adjusted_share": 0.097,
-        "avg_pain": 0.71,
+        "posts": 21,
+        "bias_adjusted_share": 0.039,
+        "avg_pain": 1.33,
         "influence": 0.6,
         "allowed": 1.0,
         "bucket": "C",
-        "small_sample": true,
-        "score_0_100": 14,
+        "small_sample": false,
+        "sources": 1,
+        "late_posts": 0,
+        "late_sources": [],
+        "late_ids": [],
+        "evidence": "unproven",
+        "score_0_100": 9,
         "label": "Disagrees on the split",
         "why": "Product can make splits clearer; fairness is partly social.",
         "ids": [
@@ -283,80 +499,60 @@
           "yt_d211d70893",
           "yt_76f1b4ee1c",
           "yt_5258ceed9d",
-          "yt_9bfd7f7170"
+          "yt_9bfd7f7170",
+          "yt_75c5e99d40",
+          "yt_506fa75f77",
+          "yt_cfd54b24f7",
+          "yt_06db6b11b6",
+          "yt_673fafb4f4",
+          "yt_a138563558",
+          "yt_4b050e9cfd",
+          "yt_ba13452c8c",
+          "yt_e32aeed521",
+          "yt_6c02bb40cd",
+          "yt_80ddfa6f17",
+          "yt_ef842a6d99",
+          "yt_3f7939a4cb",
+          "yt_ef6f2e6b0c"
         ]
       },
       {
-        "blocker": "paid_not_recorded",
-        "posts": 1,
-        "bias_adjusted_share": 0.014,
-        "avg_pain": 1.0,
-        "influence": 1.0,
+        "blocker": "bill_not_final",
+        "posts": 2,
+        "bias_adjusted_share": 0.02,
+        "avg_pain": 0.5,
+        "influence": 0.6,
         "allowed": 1.0,
-        "bucket": "A",
+        "bucket": "B",
         "small_sample": true,
-        "score_0_100": 5,
-        "label": "Paid but not recorded",
-        "why": "Recording payments made outside the app is a product flow.",
+        "sources": 2,
+        "late_posts": 0,
+        "late_sources": [],
+        "late_ids": [],
+        "evidence": "unproven",
+        "score_0_100": 2,
+        "label": "Bill doesn't feel final",
+        "why": "The product can create a clear 'bill is final' moment.",
         "ids": [
-          "yt_1bf8be541b"
-        ]
-      },
-      {
-        "blocker": "app_unreliable",
-        "posts": 6,
-        "bias_adjusted_share": 0.014,
-        "avg_pain": 3.0,
-        "influence": 0.3,
-        "allowed": 1.0,
-        "bucket": "C",
-        "small_sample": true,
-        "score_0_100": 4,
-        "label": "App fails or loses data",
-        "why": "Fixing crashes is engineering upkeep, not a growth bet, and it differs from app to app.",
-        "ids": [
-          "as_splitkaro_057120385c",
-          "as_splitkaro_c714ea8fd5",
-          "as_splitkaro_693604bfcb",
-          "as_splitkaro_7d4c5c3ae0",
-          "as_splitwise_ee65f07528",
-          "mn_fb49f02f1d"
-        ]
-      },
-      {
-        "blocker": "unwilling_to_pay",
-        "posts": 9,
-        "bias_adjusted_share": 0.06,
-        "avg_pain": 2.44,
-        "influence": 0.3,
-        "allowed": 0.2,
-        "bucket": "C",
-        "small_sample": true,
-        "score_0_100": 3,
-        "label": "Avoids or refuses paying",
-        "why": "Mostly a people problem; pressure on the person who owes is banned.",
-        "ids": [
-          "yt_2b64ba7ca2",
-          "yt_c18e53368f",
-          "mn_01a4b12e72",
-          "mn_3ec6165e9f",
-          "mn_518f39f109",
-          "yt_bfc77be430",
-          "yt_3649826583",
-          "mn_9c82f10335",
-          "mn_05b8bd0edc"
+          "yt_f9025d82c5",
+          "mn_a7986569ba"
         ]
       },
       {
         "blocker": "payment_friction",
-        "posts": 7,
-        "bias_adjusted_share": 0.051,
-        "avg_pain": 1.86,
+        "posts": 9,
+        "bias_adjusted_share": 0.033,
+        "avg_pain": 1.67,
         "influence": 0.3,
         "allowed": 0.2,
         "bucket": "C",
         "small_sample": true,
-        "score_0_100": 2,
+        "sources": 4,
+        "late_posts": 0,
+        "late_sources": [],
+        "late_ids": [],
+        "evidence": "unproven",
+        "score_0_100": 1,
         "label": "Paying is hard",
         "why": "Payments and UPI cannot be changed; the brief says paying is easy.",
         "ids": [
@@ -366,18 +562,25 @@
           "mn_ec148d90c4",
           "as_splitwise_d8be939e7d",
           "mn_dfb2367249",
-          "mn_4f2697479d"
+          "mn_4f2697479d",
+          "as_splitwise_d4c16004b5",
+          "as_tricount_920ab867dd"
         ]
       },
       {
         "blocker": "recording_effort_or_limits",
         "posts": 1,
-        "bias_adjusted_share": 0.004,
+        "bias_adjusted_share": 0.002,
         "avg_pain": 1.0,
         "influence": 1.0,
         "allowed": 1.0,
         "bucket": "A",
         "small_sample": true,
+        "sources": 1,
+        "late_posts": 0,
+        "late_sources": [],
+        "late_ids": [],
+        "evidence": "unproven",
         "score_0_100": 1,
         "label": "Recording is hard or limited",
         "why": "Recording effort and plan limits are product decisions.",
@@ -386,54 +589,24 @@
         ]
       },
       {
-        "blocker": "bill_not_final",
-        "posts": 0,
-        "bias_adjusted_share": 0.0,
-        "avg_pain": 0,
-        "influence": 0.6,
-        "allowed": 1.0,
-        "bucket": "B",
-        "small_sample": true,
-        "score_0_100": 0,
-        "label": "Bill doesn't feel final",
-        "why": "The product can create a clear 'bill is final' moment.",
-        "ids": []
-      },
-      {
-        "blocker": "awkward_to_ask",
-        "posts": 6,
-        "bias_adjusted_share": 0.0,
-        "avg_pain": 1.83,
-        "influence": 0.6,
-        "allowed": 0.5,
-        "bucket": "C",
-        "small_sample": true,
-        "score_0_100": 0,
-        "label": "Awkward to ask",
-        "why": "Easy to slip into reminders, which are banned.",
-        "ids": [
-          "mn_518f39f109",
-          "mn_dbdb8f2a1e",
-          "mn_4ca6fdbde1",
-          "mn_37eab2b98c",
-          "mn_359e516a35",
-          "mn_05b8bd0edc"
-        ]
-      },
-      {
-        "blocker": "forgot_or_procrastinated",
+        "blocker": "paid_not_recorded",
         "posts": 1,
-        "bias_adjusted_share": 0.0,
-        "avg_pain": 2.0,
-        "influence": 0.3,
-        "allowed": 0.2,
-        "bucket": "C",
+        "bias_adjusted_share": 0.002,
+        "avg_pain": 1.0,
+        "influence": 1.0,
+        "allowed": 1.0,
+        "bucket": "A",
         "small_sample": true,
-        "score_0_100": 0,
-        "label": "Forgot or put off",
-        "why": "The obvious fix is reminders, which are banned.",
+        "sources": 1,
+        "late_posts": 0,
+        "late_sources": [],
+        "late_ids": [],
+        "evidence": "unproven",
+        "score_0_100": 1,
+        "label": "Paid but not recorded",
+        "why": "Recording payments made outside the app is a product flow.",
         "ids": [
-          "mn_518f39f109"
+          "yt_1bf8be541b"
         ]
       },
       {
@@ -445,6 +618,11 @@
         "allowed": 0.2,
         "bucket": "C",
         "small_sample": true,
+        "sources": 0,
+        "late_posts": 0,
+        "late_sources": [],
+        "late_ids": [],
+        "evidence": "unproven",
         "score_0_100": 0,
         "label": "Short of money",
         "why": "Depends on people's money; incentives are banned.",
@@ -459,6 +637,11 @@
         "allowed": 0.5,
         "bucket": "C",
         "small_sample": true,
+        "sources": 0,
+        "late_posts": 0,
+        "late_sources": [],
+        "late_ids": [],
+        "evidence": "unproven",
         "score_0_100": 0,
         "label": "Too small to bother",
         "why": "Mostly a people choice.",
@@ -473,6 +656,11 @@
         "allowed": 0.5,
         "bucket": "B",
         "small_sample": true,
+        "sources": 0,
+        "late_posts": 0,
+        "late_sources": [],
+        "late_ids": [],
+        "evidence": "unproven",
         "score_0_100": 0,
         "label": "Group stopped replying",
         "why": "Product can shape the end-of-trip moment without nudging debtors.",
@@ -487,6 +675,11 @@
         "allowed": 0.5,
         "bucket": "D",
         "small_sample": true,
+        "sources": 0,
+        "late_posts": 0,
+        "late_sources": [],
+        "late_ids": [],
+        "evidence": "unproven",
         "score_0_100": 0,
         "label": "Turns even it out",
         "why": "Often not a real problem for users.",
@@ -501,6 +694,11 @@
         "allowed": 0.5,
         "bucket": "?",
         "small_sample": true,
+        "sources": 0,
+        "late_posts": 0,
+        "late_sources": [],
+        "late_ids": [],
+        "evidence": "unproven",
         "score_0_100": 0,
         "label": "Other",
         "why": "Review case by case.",
@@ -510,147 +708,147 @@
     "blockers": [
       {
         "blocker": "doubt_numbers",
-        "posts": 24,
-        "share": 0.154,
-        "bias_adjusted_share": 0.151,
-        "avg_pain": 2.04,
-        "share_in_complaints": 0.319,
-        "share_in_non_complaints": 0.023,
+        "posts": 35,
+        "share": 0.119,
+        "bias_adjusted_share": 0.159,
+        "avg_pain": 2.06,
+        "share_in_complaints": 0.299,
+        "share_in_non_complaints": 0.016,
         "top_group": "trip",
         "bucket": "C",
         "label": "Doubts the numbers"
       },
       {
-        "blocker": "cannot_settle_one_bill",
-        "posts": 11,
-        "share": 0.071,
-        "bias_adjusted_share": 0.045,
-        "avg_pain": 1.36,
-        "share_in_complaints": 0.072,
-        "share_in_non_complaints": 0.069,
-        "top_group": "flatmates",
-        "bucket": "A",
-        "label": "Can't mark one bill as paid"
-      },
-      {
-        "blocker": "unwilling_to_pay",
-        "posts": 9,
-        "share": 0.058,
-        "bias_adjusted_share": 0.06,
-        "avg_pain": 2.44,
-        "share_in_complaints": 0.072,
-        "share_in_non_complaints": 0.046,
-        "top_group": "friends_general",
-        "bucket": "C",
-        "label": "Avoids or refuses paying"
-      },
-      {
         "blocker": "split_disagreement",
-        "posts": 7,
-        "share": 0.045,
-        "bias_adjusted_share": 0.097,
-        "avg_pain": 0.71,
-        "share_in_complaints": 0.043,
-        "share_in_non_complaints": 0.046,
+        "posts": 21,
+        "share": 0.071,
+        "bias_adjusted_share": 0.039,
+        "avg_pain": 1.33,
+        "share_in_complaints": 0.103,
+        "share_in_non_complaints": 0.053,
         "top_group": "friends_general",
         "bucket": "C",
         "label": "Disagrees on the split"
       },
       {
-        "blocker": "payment_friction",
-        "posts": 7,
-        "share": 0.045,
-        "bias_adjusted_share": 0.051,
-        "avg_pain": 1.86,
-        "share_in_complaints": 0.072,
-        "share_in_non_complaints": 0.023,
-        "top_group": "trip",
+        "blocker": "unwilling_to_pay",
+        "posts": 18,
+        "share": 0.061,
+        "bias_adjusted_share": 0.116,
+        "avg_pain": 2.11,
+        "share_in_complaints": 0.084,
+        "share_in_non_complaints": 0.048,
+        "top_group": "friends_general",
         "bucket": "C",
-        "label": "Paying is hard"
+        "label": "Avoids or refuses paying"
+      },
+      {
+        "blocker": "cannot_settle_one_bill",
+        "posts": 11,
+        "share": 0.037,
+        "bias_adjusted_share": 0.027,
+        "avg_pain": 1.36,
+        "share_in_complaints": 0.047,
+        "share_in_non_complaints": 0.032,
+        "top_group": "flatmates",
+        "bucket": "A",
+        "label": "Can't mark one bill as paid"
+      },
+      {
+        "blocker": "who_pays_whom_confusion",
+        "posts": 9,
+        "share": 0.031,
+        "bias_adjusted_share": 0.041,
+        "avg_pain": 1.78,
+        "share_in_complaints": 0.065,
+        "share_in_non_complaints": 0.011,
+        "top_group": "event",
+        "bucket": "C",
+        "label": "Unclear who pays whom"
       },
       {
         "blocker": "awkward_to_ask",
-        "posts": 6,
-        "share": 0.038,
-        "bias_adjusted_share": 0.0,
-        "avg_pain": 1.83,
-        "share_in_complaints": 0.0,
-        "share_in_non_complaints": 0.069,
+        "posts": 9,
+        "share": 0.031,
+        "bias_adjusted_share": 0.115,
+        "avg_pain": 1.78,
+        "share_in_complaints": 0.009,
+        "share_in_non_complaints": 0.043,
         "top_group": "friends_general",
         "bucket": "C",
         "label": "Awkward to ask"
       },
       {
+        "blocker": "payment_friction",
+        "posts": 9,
+        "share": 0.031,
+        "bias_adjusted_share": 0.033,
+        "avg_pain": 1.67,
+        "share_in_complaints": 0.056,
+        "share_in_non_complaints": 0.016,
+        "top_group": "trip",
+        "bucket": "C",
+        "label": "Paying is hard"
+      },
+      {
         "blocker": "app_unreliable",
-        "posts": 6,
-        "share": 0.038,
-        "bias_adjusted_share": 0.014,
+        "posts": 7,
+        "share": 0.024,
+        "bias_adjusted_share": 0.018,
         "avg_pain": 3.0,
-        "share_in_complaints": 0.087,
+        "share_in_complaints": 0.065,
         "share_in_non_complaints": 0.0,
         "top_group": "friends_general",
         "bucket": "C",
         "label": "App fails or loses data"
       },
       {
-        "blocker": "who_pays_whom_confusion",
-        "posts": 5,
-        "share": 0.032,
-        "bias_adjusted_share": 0.023,
-        "avg_pain": 2.0,
-        "share_in_complaints": 0.072,
-        "share_in_non_complaints": 0.0,
-        "top_group": "event",
-        "bucket": "C",
-        "label": "Unclear who pays whom"
-      },
-      {
-        "blocker": "paid_not_recorded",
-        "posts": 1,
-        "share": 0.006,
-        "bias_adjusted_share": 0.014,
-        "avg_pain": 1.0,
+        "blocker": "bill_not_final",
+        "posts": 2,
+        "share": 0.007,
+        "bias_adjusted_share": 0.02,
+        "avg_pain": 0.5,
         "share_in_complaints": 0.0,
         "share_in_non_complaints": 0.011,
-        "top_group": "",
-        "bucket": "A",
-        "label": "Paid but not recorded"
+        "top_group": "trip",
+        "bucket": "B",
+        "label": "Bill doesn't feel final"
       },
       {
         "blocker": "forgot_or_procrastinated",
-        "posts": 1,
-        "share": 0.006,
-        "bias_adjusted_share": 0.0,
+        "posts": 2,
+        "share": 0.007,
+        "bias_adjusted_share": 0.021,
         "avg_pain": 2.0,
-        "share_in_complaints": 0.0,
-        "share_in_non_complaints": 0.011,
+        "share_in_complaints": 0.009,
+        "share_in_non_complaints": 0.005,
         "top_group": "friends_general",
         "bucket": "C",
         "label": "Forgot or put off"
       },
       {
-        "blocker": "recording_effort_or_limits",
+        "blocker": "paid_not_recorded",
         "posts": 1,
-        "share": 0.006,
-        "bias_adjusted_share": 0.004,
+        "share": 0.003,
+        "bias_adjusted_share": 0.002,
         "avg_pain": 1.0,
         "share_in_complaints": 0.0,
-        "share_in_non_complaints": 0.011,
+        "share_in_non_complaints": 0.005,
+        "top_group": "",
+        "bucket": "A",
+        "label": "Paid but not recorded"
+      },
+      {
+        "blocker": "recording_effort_or_limits",
+        "posts": 1,
+        "share": 0.003,
+        "bias_adjusted_share": 0.002,
+        "avg_pain": 1.0,
+        "share_in_complaints": 0.0,
+        "share_in_non_complaints": 0.005,
         "top_group": "",
         "bucket": "A",
         "label": "Recording is hard or limited"
-      },
-      {
-        "blocker": "bill_not_final",
-        "posts": 0,
-        "share": 0.0,
-        "bias_adjusted_share": 0.0,
-        "avg_pain": 0,
-        "share_in_complaints": 0.0,
-        "share_in_non_complaints": 0.0,
-        "top_group": "",
-        "bucket": "B",
-        "label": "Bill doesn't feel final"
       },
       {
         "blocker": "cash_flow",
@@ -714,12 +912,48 @@
       }
     ],
     "platforms_counted": [
+      "other_split_apps",
+      "reddit",
       "splitwise",
       "splitwise_android",
       "youtube"
     ],
     "min_posts_per_platform": 10,
-    "formula": "bias-adjusted share × (pain ÷ 3) × product influence × fit with the brief's rules, scaled so the top is 100"
+    "checks": [
+      {
+        "check": "Proof of late payment first (used here)",
+        "top": [
+          "App fails or loses data",
+          "Avoids or refuses paying",
+          "Awkward to ask"
+        ]
+      },
+      {
+        "check": "Score only, small sources pooled",
+        "top": [
+          "Doubts the numbers",
+          "Unclear who pays whom",
+          "Awkward to ask"
+        ]
+      },
+      {
+        "check": "Score only, small sources ignored (the old way)",
+        "top": [
+          "Doubts the numbers",
+          "Unclear who pays whom",
+          "Awkward to ask"
+        ]
+      },
+      {
+        "check": "Score only, without our own judgement weights",
+        "top": [
+          "Doubts the numbers",
+          "Avoids or refuses paying",
+          "Awkward to ask"
+        ]
+      }
+    ],
+    "formula": "proof of late payment first, then bias-adjusted share × (pain ÷ 3) × product influence × fit with the brief's rules, scaled so the top is 100"
   },
   "codebook": {
     "version": "v2",
@@ -1501,238 +1735,1281 @@
       }
     ]
   },
-  "questions": [
+  "brief": [
     {
-      "id": "q01",
-      "theme": "Adding",
-      "question": "Why do people add shared expenses?",
-      "views": [
+      "id": "b1",
+      "question": "Why do people add shared expenses, and what do they expect next?",
+      "answer": "Mostly to keep things fair, or because one person paid for everyone, often on a trip. Almost nobody says what they expect to happen after adding an expense.",
+      "unknown": "What people expect to happen next, and how soon they expect the money.",
+      "facts": [
         {
-          "type": "dist",
-          "field": "add_reasons"
+          "label": "Trip or event costs",
+          "ids": [
+            "mn_92aed3f99f",
+            "mn_840948c07f",
+            "mn_ae89597ff1",
+            "mn_f12d254063",
+            "mn_c7ce671c78",
+            "mn_bfacff95f8",
+            "mn_7e798865b8",
+            "mn_7a1a336400",
+            "mn_3ec6165e9f",
+            "yt_bfc77be430",
+            "yt_9f44e72814",
+            "mn_d5dfb20453",
+            "mn_941c610280",
+            "mn_cc7a986cb3",
+            "mn_aed7fc9cdd",
+            "mn_01c45f72d7",
+            "mn_ff7e23478d",
+            "mn_239698134b",
+            "mn_9c82f10335",
+            "mn_4ca6fdbde1",
+            "as_phonepe_451a324d69",
+            "as_splitkaro_9dab554fdd",
+            "as_splitwise_a5efa4458d",
+            "as_splitwise_acd4cb4d71",
+            "as_splitwise_053d7677af",
+            "mn_f00594b622",
+            "mn_7c1941a59e",
+            "mn_2506b5e63a",
+            "mn_3aa768f829",
+            "mn_359e516a35",
+            "mn_146fcf22ed",
+            "as_splitwise_89da80c206",
+            "as_memogo_7826c53a02",
+            "as_splitwise_158b88295a",
+            "as_splitwise_76e3e92edc",
+            "as_splitwise_3c80168ed5",
+            "as_splid_805ba905a1",
+            "as_splid_8e13c19c04",
+            "as_tricount_920ab867dd",
+            "yt_673fafb4f4",
+            "yt_d902515d9b",
+            "yt_eaf4a9380a",
+            "yt_f9025d82c5",
+            "mn_a7986569ba",
+            "yt_0295f8bbf7",
+            "yt_aacdf65d17",
+            "yt_1d03eb6c70",
+            "yt_09acd095a8",
+            "yt_9ea742e1a7",
+            "yt_ef6f2e6b0c"
+          ]
+        },
+        {
+          "label": "To keep it fair",
+          "ids": [
+            "yt_ee7698a61c",
+            "yt_e212c35e64",
+            "yt_1443a7ac07",
+            "yt_3106fb3018",
+            "yt_9341a642a4",
+            "mn_ae89597ff1",
+            "mn_9f92dab71c",
+            "mn_c7ce671c78",
+            "as_splitkaro_8012100d0a",
+            "yt_d211d70893",
+            "yt_38c752f220",
+            "yt_9d1f9cc66a",
+            "yt_76f1b4ee1c",
+            "mn_941c610280",
+            "mn_2116dc13d1",
+            "mn_1d63813cdf",
+            "mn_aed7fc9cdd",
+            "mn_15261fc935",
+            "mn_94406cbb48",
+            "mn_dbdb8f2a1e",
+            "yt_5258ceed9d",
+            "yt_3574c666b9",
+            "yt_9bfd7f7170",
+            "yt_0cc02621f7",
+            "yt_13297578e6",
+            "mn_955ce108f7",
+            "mn_f7c92f5b3e",
+            "mn_7c1941a59e",
+            "mn_f98fd8c6bf",
+            "mn_095140ae42",
+            "mn_9c0af37039",
+            "as_splitwise_53efc2dd53",
+            "as_splitwise_02f7c9b863",
+            "as_tricount_8617789788",
+            "yt_1fc08a247c",
+            "yt_67df8c02fd",
+            "as_splitwise_5e0d75e767",
+            "yt_75c5e99d40",
+            "yt_506fa75f77",
+            "as_tricount_147ef93763",
+            "yt_92004c23fe",
+            "yt_cfd54b24f7",
+            "as_splitwise_5f1c0bfea9",
+            "yt_e1db0e76c4",
+            "yt_01b7dcec06",
+            "yt_06db6b11b6",
+            "yt_079926ba08",
+            "yt_76119058f6",
+            "yt_7d31d2d747",
+            "yt_8799a200f2",
+            "yt_949c6cc1a2",
+            "yt_a138563558",
+            "yt_d1d3f2af43",
+            "yt_f9899475a3",
+            "yt_01fd9567c7",
+            "yt_03fec7d90b",
+            "yt_05528f9f5d",
+            "yt_18f97538ca",
+            "yt_1aa6308d55",
+            "yt_33901e979b",
+            "yt_419dec2bda",
+            "yt_4b050e9cfd",
+            "yt_940897736a",
+            "yt_ab776edd48",
+            "yt_b1dd300ecb",
+            "yt_ba13452c8c",
+            "yt_e32aeed521",
+            "yt_e7c4bead2f",
+            "yt_eaf4a9380a",
+            "yt_ec47045035",
+            "yt_efc04b316b",
+            "yt_2f8c579669",
+            "yt_33d565c6d0",
+            "yt_374502e8aa",
+            "yt_3ea08785d0",
+            "yt_4775f74624",
+            "yt_48836088de",
+            "yt_509aed814b",
+            "yt_80ddfa6f17",
+            "yt_8644e98fb6",
+            "yt_942b0a775a",
+            "yt_b02bcfc901",
+            "yt_c4bf0ebbad",
+            "yt_d0bfe42b2c",
+            "yt_d6c3e40681",
+            "yt_dce6b4beeb",
+            "yt_ef842a6d99",
+            "yt_9eb620ebb4",
+            "yt_9f5a958681",
+            "yt_a0c6c778fa",
+            "yt_77a76071c4",
+            "yt_30070e09c7",
+            "yt_e5af236cda",
+            "yt_e39b75aa38",
+            "yt_248cf3ed31",
+            "yt_943b957195",
+            "yt_6e1c599d6f",
+            "yt_8f3397e61d",
+            "yt_22d47d12e5",
+            "yt_ef6f2e6b0c"
+          ]
+        },
+        {
+          "label": "One person paid for all",
+          "ids": [
+            "yt_2b64ba7ca2",
+            "yt_c18e53368f",
+            "yt_8819b06d88",
+            "mn_8d1c6c7d6e",
+            "mn_92ad2ff74b",
+            "mn_58dc0a59d3",
+            "mn_bfacff95f8",
+            "mn_3ec6165e9f",
+            "mn_518f39f109",
+            "yt_bfc77be430",
+            "mn_d5dfb20453",
+            "mn_167f7ba953",
+            "mn_fb45d94094",
+            "mn_70e7c4a5d4",
+            "mn_ff7e23478d",
+            "mn_1e1119c321",
+            "mn_9c82f10335",
+            "mn_dbdb8f2a1e",
+            "mn_4ca6fdbde1",
+            "mn_37eab2b98c",
+            "as_splitkaro_9dab554fdd",
+            "as_splitwise_d0b7c9cbf2",
+            "mn_3aa768f829",
+            "mn_359e516a35",
+            "mn_05b8bd0edc",
+            "as_splitwise_53efc2dd53",
+            "as_splitwise_3eecbe97d1",
+            "as_splitwise_02f7c9b863",
+            "as_memogo_7826c53a02",
+            "as_tricount_8617789788",
+            "as_splitwise_158b88295a",
+            "as_splid_00cd040336",
+            "as_splitwise_fe185a8fee",
+            "yt_5ae44b8dda",
+            "yt_673fafb4f4",
+            "yt_76119058f6",
+            "yt_9df6415632",
+            "yt_a138563558",
+            "yt_ba0e04a4c2",
+            "yt_f9899475a3",
+            "yt_ba13452c8c",
+            "yt_c170c7e03d",
+            "yt_f9025d82c5",
+            "mn_6911912284",
+            "yt_aeda8a3249",
+            "yt_baf8d0de4e"
+          ]
+        },
+        {
+          "label": "To remember who owes",
+          "ids": [
+            "mn_3c9e3d17bf",
+            "mn_92aed3f99f",
+            "mn_0385f907dc",
+            "mn_5408feda08",
+            "mn_760f4018c8",
+            "mn_dea04d4575",
+            "mn_ed6fab4b64",
+            "mn_7a1a336400",
+            "as_splitkaro_c714ea8fd5",
+            "as_splitkaro_693604bfcb",
+            "mn_2116dc13d1",
+            "mn_7ff4650065",
+            "mn_d0bbfcc4d3",
+            "mn_6758f695c4",
+            "mn_9347776c90",
+            "as_splitwise_66cac7f2d4",
+            "as_splitwise_a5efa4458d",
+            "as_splitwise_acd4cb4d71",
+            "mn_0584fee358",
+            "mn_60d163ff23",
+            "mn_5ca101f74c",
+            "mn_72fda435a8",
+            "mn_8f642865d2",
+            "mn_137b78a8d8",
+            "as_splitwise_c38cec8db3",
+            "as_splitwise_1710dca25c",
+            "as_splitwise_a45d86cf07",
+            "as_splitwise_ae4b822edc",
+            "as_splitwise_5b30b4b358",
+            "as_tricount_7bce49e3b9",
+            "as_tricount_6073fa0e9b",
+            "yt_1d03eb6c70"
+          ]
+        },
+        {
+          "label": "Household bills",
+          "ids": [
+            "yt_ee7698a61c",
+            "yt_2b64ba7ca2",
+            "yt_c18e53368f",
+            "yt_e212c35e64",
+            "mn_760f4018c8",
+            "mn_dea04d4575",
+            "mn_ed6fab4b64",
+            "mn_7e798865b8",
+            "yt_3649826583",
+            "mn_941c610280",
+            "mn_e866bfcb99",
+            "mn_d0bbfcc4d3",
+            "mn_239698134b",
+            "mn_94406cbb48",
+            "mn_84fa9daa3e",
+            "mn_37eab2b98c",
+            "as_splitwise_66cac7f2d4",
+            "yt_5258ceed9d",
+            "yt_3e80380f11",
+            "yt_3574c666b9",
+            "yt_9f8e6cdc97",
+            "mn_4c1f3607e4",
+            "mn_2506b5e63a",
+            "mn_f98fd8c6bf",
+            "as_splitwise_1710dca25c",
+            "as_splitwise_5b30b4b358",
+            "as_splid_8e13c19c04",
+            "yt_92004c23fe",
+            "yt_e7c4bead2f",
+            "yt_ec47045035",
+            "yt_33d565c6d0",
+            "yt_5b3d2bff7c",
+            "yt_6c02bb40cd",
+            "mn_6911912284",
+            "yt_3f7939a4cb"
+          ]
         }
       ],
-      "limit": "Most posts don't say why the expense was added. Interviews ask directly."
+      "basis_posts": 202,
+      "basis_sources": 7,
+      "two_ais": false,
+      "strength": "some"
     },
     {
-      "id": "q02",
-      "theme": "Waiting",
+      "id": "b2",
       "question": "What happens between adding an expense and settling it?",
-      "views": [
+      "answer": "People check the amount, work out who to pay, ask for the money, pay, and mark it as paid. Posts most often get stuck at sending the money, checking the amount and marking it as paid.",
+      "unknown": "How long each step takes. Posts rarely give dates.",
+      "facts": [
         {
-          "type": "dist",
-          "field": "journey_stages"
-        },
-        {
-          "type": "dist",
-          "field": "off_app_talk"
-        },
-        {
-          "type": "text",
-          "field": "time_mentioned"
-        }
-      ],
-      "limit": "Posts rarely give exact dates, so time to settle comes from what writers say."
-    },
-    {
-      "id": "q03",
-      "theme": "Speed",
-      "question": "What differentiates quick settlements from delayed ones?",
-      "views": [
-        {
-          "type": "compare",
-          "field": "blockers"
-        },
-        {
-          "type": "compare",
-          "field": "settle_methods"
-        },
-        {
-          "type": "compare",
-          "field": "trust_signals"
-        }
-      ],
-      "limit": "People who settle fast rarely post, so the fast side is thin. Treat differences as leads for interviews."
-    },
-    {
-      "id": "q04",
-      "theme": "Settling",
-      "question": "What payment methods do people use?",
-      "views": [
-        {
-          "type": "dist",
-          "field": "settle_methods"
-        }
-      ],
-      "limit": "Shows the methods people mention. How often each is used needs the survey."
-    },
-    {
-      "id": "q05",
-      "theme": "Settling",
-      "question": "Do people pay outside the app and forget to record it?",
-      "views": [
-        {
-          "type": "dist",
-          "field": "recorded_in_app"
-        },
-        {
-          "type": "focus",
-          "field": "blockers",
-          "values": [
-            "paid_not_recorded",
-            "recording_effort_or_limits"
-          ]
-        }
-      ],
-      "limit": "Someone who paid and never recorded it rarely knows, so this is expected to be under-reported in public posts."
-    },
-    {
-      "id": "q06",
-      "theme": "Roles",
-      "question": "Who usually pays first?",
-      "views": [
-        {
-          "type": "dist",
-          "field": "speaker_role"
-        }
-      ],
-      "limit": "Shows the writer's own role only. Who pays first across a whole group needs interviews."
-    },
-    {
-      "id": "q07",
-      "theme": "Roles",
-      "question": "How do payer and debtor roles affect settling?",
-      "views": [
-        {
-          "type": "cross",
-          "row": "speaker_role",
-          "col": "blockers"
-        }
-      ],
-      "limit": "People who owe write less often than people who are owed."
-    },
-    {
-      "id": "q08",
-      "theme": "Trust",
-      "question": "Why do people trust or distrust the balances shown?",
-      "views": [
-        {
-          "type": "dist",
-          "field": "trust_signals"
-        },
-        {
-          "type": "focus",
-          "field": "blockers",
-          "values": [
-            "doubt_numbers",
-            "who_pays_whom_confusion",
-            "split_disagreement"
-          ]
-        }
-      ],
-      "limit": ""
-    },
-    {
-      "id": "q09",
-      "theme": "Talk",
-      "question": "How do people talk about money that is still owed?",
-      "views": [
-        {
-          "type": "dist",
-          "field": "off_app_talk"
-        }
-      ],
-      "limit": "Group chats are private, so we only see what people choose to describe."
-    },
-    {
-      "id": "q10",
-      "theme": "Talk",
-      "question": "What stops people from reminding friends?",
-      "views": [
-        {
-          "type": "focus",
-          "field": "blockers",
-          "values": [
-            "awkward_to_ask",
-            "amount_too_small",
-            "turn_taking_evens_out"
+          "label": "Stuck sending the money",
+          "ids": [
+            "as_splitwise_61d45597b2",
+            "as_splitwise_b0506121c6",
+            "yt_2b64ba7ca2",
+            "yt_c18e53368f",
+            "yt_8819b06d88",
+            "mn_840948c07f",
+            "mn_92ad2ff74b",
+            "mn_ec148d90c4",
+            "mn_3ec6165e9f",
+            "as_phonepe_54485790f6",
+            "as_splitwise_d8be939e7d",
+            "as_splitwise_cb09807401",
+            "as_splitwise_e204e6c227",
+            "yt_bfc77be430",
+            "yt_3649826583",
+            "mn_dfb2367249",
+            "mn_941c610280",
+            "mn_4f2697479d",
+            "mn_a7edab2519",
+            "mn_7965477d7f",
+            "mn_74afdf1123",
+            "as_splitkaro_7d4c5c3ae0",
+            "as_splitwise_8f662aff33",
+            "as_splitwise_ed7e4849b7",
+            "mn_fb49f02f1d",
+            "as_splitwise_c38cec8db3",
+            "as_splitwise_96dfe56f54",
+            "as_splitwise_06f9460a02",
+            "as_splitwise_34b803e8b7",
+            "as_splitwise_fa98399765",
+            "as_splitwise_76e3e92edc",
+            "as_splitwise_3c80168ed5",
+            "as_splitwise_c4b5471e1b",
+            "as_splitwise_fe185a8fee",
+            "as_splitwise_bf0e31cbba",
+            "as_splitwise_9c81b92082",
+            "as_splitwise_4c333053d9",
+            "as_splitwise_d4c16004b5",
+            "as_tricount_920ab867dd",
+            "yt_5ae44b8dda",
+            "yt_76119058f6",
+            "yt_ba0e04a4c2",
+            "yt_d9a2329028",
+            "yt_31a6b24d96",
+            "mn_6911912284",
+            "yt_0295f8bbf7",
+            "yt_aacdf65d17",
+            "yt_baf8d0de4e",
+            "yt_368327592e",
+            "yt_09acd095a8",
+            "yt_9ea742e1a7"
           ]
         },
         {
-          "type": "focus",
-          "field": "off_app_talk",
-          "values": [
-            "avoids_talking"
+          "label": "Stuck checking the amount",
+          "ids": [
+            "as_splitwise_4037a3abc3",
+            "mn_01117b0b19",
+            "mn_3c9e3d17bf",
+            "mn_92aed3f99f",
+            "mn_dea04d4575",
+            "as_splitkaro_c714ea8fd5",
+            "as_splitwise_39efab7ab8",
+            "as_splitwise_aaea6868d2",
+            "as_splitwise_63aab7eccd",
+            "as_splitwise_8e802ca67f",
+            "as_splitwise_8feb1f2162",
+            "mn_f37612d3a5",
+            "mn_167f7ba953",
+            "mn_9347776c90",
+            "mn_84fa9daa3e",
+            "as_splitwise_3a54d2ec13",
+            "as_splitwise_d0b7c9cbf2",
+            "as_splitwise_fab535d46d",
+            "mn_659b2900f1",
+            "mn_f00594b622",
+            "mn_5ca101f74c",
+            "mn_d334eea2fa",
+            "as_splitwise_c030be61af",
+            "as_settle_up_cd83cce7da",
+            "as_splitwise_158b88295a",
+            "as_splitwise_a45d86cf07",
+            "as_splitwise_ae4b822edc",
+            "as_splid_00cd040336",
+            "as_tricount_7ca9998bbd",
+            "as_splid_ff76ed8ea9",
+            "as_tricount_bb64ed8aa6",
+            "as_tricount_e000916db1"
+          ]
+        },
+        {
+          "label": "Stuck marking it as paid",
+          "ids": [
+            "yt_f0d41d951c",
+            "mn_b54ee3077b",
+            "mn_8d1c6c7d6e",
+            "mn_760f4018c8",
+            "mn_b5ab17a9e7",
+            "mn_483753432b",
+            "mn_cced15cddb",
+            "mn_8c3185813b",
+            "mn_70e7c4a5d4",
+            "mn_d0bbfcc4d3",
+            "mn_6758f695c4",
+            "mn_579b02e275",
+            "as_splitwise_ee65f07528",
+            "yt_1bf8be541b",
+            "mn_955ce108f7",
+            "mn_4c1f3607e4",
+            "mn_60d163ff23",
+            "mn_182e99baba",
+            "mn_20c85dceda",
+            "mn_32db5b6dea",
+            "mn_0492e92174",
+            "as_splitwise_c834cceb9e",
+            "as_splitwise_ffe7f9381c",
+            "as_splitwise_9b34a19a97"
+          ]
+        },
+        {
+          "label": "Stuck agreeing on the split",
+          "ids": [
+            "yt_ee7698a61c",
+            "yt_e212c35e64",
+            "yt_9341a642a4",
+            "mn_ae89597ff1",
+            "yt_d211d70893",
+            "yt_76f1b4ee1c",
+            "yt_5258ceed9d",
+            "yt_3574c666b9",
+            "yt_9bfd7f7170",
+            "yt_0cc02621f7",
+            "yt_13297578e6",
+            "mn_f7c92f5b3e",
+            "mn_095140ae42",
+            "mn_9c0af37039",
+            "as_splitwise_02f7c9b863",
+            "yt_75c5e99d40",
+            "yt_506fa75f77",
+            "yt_cfd54b24f7",
+            "yt_06db6b11b6",
+            "yt_673fafb4f4",
+            "yt_ba13452c8c",
+            "yt_e32aeed521",
+            "yt_80ddfa6f17",
+            "yt_3f7939a4cb",
+            "yt_e5af236cda",
+            "yt_ef6f2e6b0c"
+          ]
+        },
+        {
+          "label": "Stuck asking for the money",
+          "ids": [
+            "as_splitwise_7d93787cd8",
+            "as_splitwise_87f9ad485c",
+            "as_splitwise_58e88a9741",
+            "mn_518f39f109",
+            "mn_b02ab3827c",
+            "mn_dbdb8f2a1e",
+            "mn_4ca6fdbde1",
+            "mn_37eab2b98c",
+            "as_splitwise_3ec420b1e3",
+            "as_splitwise_400fcc5fdb",
+            "as_splitwise_a24600cc9c",
+            "as_splitwise_c664d9e936",
+            "yt_d902515d9b"
           ]
         }
       ],
-      "limit": ""
+      "basis_posts": 146,
+      "basis_sources": 7,
+      "two_ais": true,
+      "strength": "good"
     },
     {
-      "id": "q11",
-      "theme": "Groups",
-      "question": "Do flatmates, friends, travellers, couples and colleagues settle differently?",
-      "views": [
+      "id": "b3",
+      "question": "Why do some expenses settle in days and others stay open for months?",
+      "answer": "We can't answer this yet. The late posts are mostly about a friend who hasn't paid, or someone who finds it awkward to ask. Very few posts describe settling fast, so there is nothing solid to compare with.",
+      "unknown": "What fast groups do differently. This needs interviews with people who settle quickly.",
+      "facts": [
         {
-          "type": "cross",
-          "row": "group_type",
-          "col": "settle_speed"
+          "label": "Never, or still open",
+          "ids": [
+            "as_splitkaro_057120385c",
+            "as_splitwise_5a0298051c",
+            "yt_2b64ba7ca2",
+            "yt_c18e53368f",
+            "mn_01a4b12e72",
+            "mn_3ec6165e9f",
+            "mn_518f39f109",
+            "as_splitkaro_693604bfcb",
+            "yt_3649826583",
+            "mn_9c82f10335",
+            "mn_37eab2b98c",
+            "as_splitkaro_7d4c5c3ae0",
+            "as_splitwise_ee65f07528",
+            "mn_359e516a35",
+            "mn_05b8bd0edc",
+            "as_splitwise_c664d9e936",
+            "yt_5ae44b8dda",
+            "yt_76119058f6",
+            "yt_31a6b24d96",
+            "mn_6911912284",
+            "yt_0295f8bbf7"
+          ]
         },
         {
-          "type": "cross",
-          "row": "group_type",
-          "col": "metric_bucket"
+          "label": "Within a week",
+          "ids": [
+            "mn_f12d254063",
+            "as_splitwise_56bd243aea",
+            "yt_bfc77be430",
+            "mn_1e1119c321",
+            "as_splid_805ba905a1"
+          ]
         }
       ],
-      "limit": "Many posts don't name the group. Shares use only posts that do."
+      "basis_posts": 5,
+      "basis_sources": 4,
+      "two_ais": true,
+      "strength": "weak"
     },
     {
-      "id": "q12",
-      "theme": "Groups",
-      "question": "Do the amount or the group size change settling?",
-      "views": [
+      "id": "b4",
+      "question": "How do people settle in practice, and what do they do afterwards?",
+      "answer": "Posts almost never name the method. When people describe what happens after paying, the common problem is that the app still shows the old bill, or won't let them mark just one bill as paid.",
+      "unknown": "How often people pay by UPI or cash and never record it. They may not notice, so they don't post about it.",
+      "facts": [
         {
-          "type": "cross",
-          "row": "amount",
-          "col": "settle_speed"
+          "label": "Recorded in the app",
+          "ids": [
+            "mn_92ad2ff74b",
+            "yt_9f44e72814",
+            "mn_dfb2367249",
+            "mn_70e7c4a5d4",
+            "as_splitwise_5f1c0bfea9"
+          ]
         },
         {
-          "type": "cross",
-          "row": "group_size",
-          "col": "settle_speed"
-        }
-      ],
-      "limit": "Few posts state an amount or a group size, so small numbers here are directional only."
-    },
-    {
-      "id": "q13",
-      "theme": "Workarounds",
-      "question": "What workarounds do people use today?",
-      "views": [
-        {
-          "type": "dist",
-          "field": "workarounds"
-        }
-      ],
-      "limit": ""
-    },
-    {
-      "id": "q14",
-      "theme": "Needs",
-      "question": "What unmet needs could Splitwise address?",
-      "views": [
-        {
-          "type": "dist",
-          "field": "requested_solutions"
+          "label": "Cash",
+          "ids": [
+            "yt_1bf8be541b"
+          ]
         },
         {
-          "type": "text",
-          "field": "unmet_need"
+          "label": "UPI outside the app",
+          "ids": [
+            "as_splitwise_c38cec8db3"
+          ]
+        },
+        {
+          "label": "Offset by other expenses",
+          "ids": [
+            "mn_1e1119c321"
+          ]
+        },
+        {
+          "label": "After settling",
+          "ids": [
+            "yt_8819b06d88",
+            "mn_8d1c6c7d6e",
+            "mn_5408feda08",
+            "mn_92ad2ff74b",
+            "mn_b5ab17a9e7",
+            "mn_cced15cddb",
+            "mn_6758f695c4",
+            "mn_579b02e275",
+            "mn_239698134b",
+            "as_splitwise_acd4cb4d71",
+            "as_splitwise_e61b81d0ff",
+            "yt_1bf8be541b",
+            "mn_32db5b6dea",
+            "mn_0492e92174",
+            "as_splitwise_ffe7f9381c",
+            "as_tricount_bb64ed8aa6",
+            "as_tricount_e000916db1"
+          ]
+        },
+        {
+          "label": "Can't mark one bill as paid",
+          "ids": [
+            "mn_8d1c6c7d6e",
+            "mn_760f4018c8",
+            "mn_b5ab17a9e7",
+            "mn_8c3185813b",
+            "mn_d0bbfcc4d3",
+            "mn_6758f695c4",
+            "mn_0584fee358",
+            "mn_955ce108f7",
+            "mn_4c1f3607e4",
+            "mn_20c85dceda",
+            "mn_32db5b6dea"
+          ]
         }
       ],
-      "limit": "Requests for reminders or in-app payment fall outside this project's rules. Look for the need behind them."
+      "basis_posts": 8,
+      "basis_sources": 3,
+      "two_ais": true,
+      "strength": "weak"
+    },
+    {
+      "id": "b5",
+      "question": "Who pays first, who settles last, and how do they describe themselves?",
+      "answer": "Most people who describe their own part paid first and are owed money. Nobody calls themselves the last to settle, and only one late post is written by someone who owes. That person says they had already paid, but the app didn't show it.",
+      "unknown": "Why the person who owes waits. This is the biggest gap in the research.",
+      "facts": [
+        {
+          "label": "Paid first, is owed",
+          "ids": [
+            "as_splitwise_5a0298051c",
+            "yt_2b64ba7ca2",
+            "yt_c18e53368f",
+            "yt_e212c35e64",
+            "yt_8819b06d88",
+            "yt_f0d41d951c",
+            "mn_8d1c6c7d6e",
+            "mn_92ad2ff74b",
+            "mn_760f4018c8",
+            "mn_58dc0a59d3",
+            "mn_3ec6165e9f",
+            "mn_518f39f109",
+            "as_splitwise_56bd243aea",
+            "yt_bfc77be430",
+            "yt_9f44e72814",
+            "mn_fb45d94094",
+            "mn_70e7c4a5d4",
+            "mn_579b02e275",
+            "mn_b02ab3827c",
+            "mn_94406cbb48",
+            "mn_1e1119c321",
+            "mn_9c82f10335",
+            "mn_dbdb8f2a1e",
+            "mn_4ca6fdbde1",
+            "mn_37eab2b98c",
+            "as_splitkaro_9dab554fdd",
+            "as_splitwise_d0b7c9cbf2",
+            "as_splitwise_e61b81d0ff",
+            "mn_359e516a35",
+            "mn_05b8bd0edc",
+            "as_splitwise_53efc2dd53",
+            "as_splitwise_ffe7f9381c",
+            "as_splitwise_400fcc5fdb",
+            "as_splitwise_fe185a8fee",
+            "as_splitwise_a24600cc9c",
+            "as_splitwise_c664d9e936",
+            "yt_06db6b11b6",
+            "yt_5ae44b8dda",
+            "yt_673fafb4f4",
+            "yt_76119058f6",
+            "yt_a138563558",
+            "yt_e32aeed521",
+            "yt_3ea08785d0",
+            "mn_6911912284",
+            "yt_0295f8bbf7",
+            "yt_aacdf65d17",
+            "yt_baf8d0de4e"
+          ]
+        },
+        {
+          "label": "Organiser",
+          "ids": [
+            "mn_840948c07f",
+            "mn_ae89597ff1",
+            "mn_c7ce671c78",
+            "mn_cc7a986cb3",
+            "mn_aed7fc9cdd",
+            "mn_ff7e23478d",
+            "mn_239698134b",
+            "mn_84fa9daa3e",
+            "as_phonepe_451a324d69",
+            "as_splitwise_053d7677af",
+            "as_splitwise_89da80c206",
+            "as_memogo_7826c53a02",
+            "as_splitwise_158b88295a",
+            "as_splitwise_5b30b4b358",
+            "yt_f9025d82c5",
+            "mn_a7986569ba",
+            "yt_1d03eb6c70"
+          ]
+        },
+        {
+          "label": "Owes money",
+          "ids": [
+            "mn_dea04d4575",
+            "as_splitkaro_8012100d0a",
+            "mn_d5dfb20453",
+            "mn_8c3185813b",
+            "mn_b84ceb6632",
+            "mn_a7edab2519",
+            "yt_3e80380f11",
+            "mn_955ce108f7",
+            "mn_8f642865d2",
+            "yt_506fa75f77",
+            "yt_9df6415632",
+            "yt_f9899475a3",
+            "yt_01fd9567c7",
+            "yt_31a6b24d96",
+            "yt_4b050e9cfd",
+            "yt_940897736a",
+            "yt_ba13452c8c",
+            "yt_9eb620ebb4",
+            "yt_9f5a958681",
+            "yt_3f7939a4cb"
+          ]
+        }
+      ],
+      "basis_posts": 84,
+      "basis_sources": 7,
+      "two_ais": false,
+      "strength": "some"
+    },
+    {
+      "id": "b6",
+      "question": "What do people check, trust or doubt about their balance?",
+      "answer": "Doubt comes up far more than trust. People say the total doesn't match their own sums, and that the app doesn't show how it got there. We can't yet say that doubt alone makes people pay late.",
+      "unknown": "Whether doubting the amount delays the payment. Happy users rarely mention that they trust the numbers.",
+      "facts": [
+        {
+          "label": "Doubts the balance",
+          "ids": [
+            "as_splitwise_4037a3abc3",
+            "yt_8819b06d88",
+            "yt_f0d41d951c",
+            "mn_4a4a69d6aa",
+            "mn_01117b0b19",
+            "mn_3c9e3d17bf",
+            "mn_92aed3f99f",
+            "mn_483753432b",
+            "mn_dea04d4575",
+            "as_splitkaro_8012100d0a",
+            "as_splitkaro_c714ea8fd5",
+            "as_splitkaro_693604bfcb",
+            "as_splitwise_39efab7ab8",
+            "as_splitwise_86bee7bd5b",
+            "as_splitwise_aaea6868d2",
+            "as_splitwise_63aab7eccd",
+            "as_splitwise_8e802ca67f",
+            "as_splitwise_8feb1f2162",
+            "mn_f37612d3a5",
+            "mn_d5dfb20453",
+            "mn_8c3185813b",
+            "mn_167f7ba953",
+            "mn_fb45d94094",
+            "mn_2116dc13d1",
+            "mn_70e7c4a5d4",
+            "mn_1d63813cdf",
+            "mn_7ff4650065",
+            "mn_6758f695c4",
+            "mn_9347776c90",
+            "mn_84fa9daa3e",
+            "as_splitkaro_9dab554fdd",
+            "as_splitwise_3a54d2ec13",
+            "as_splitwise_d0b7c9cbf2",
+            "as_splitwise_6efb38ade9",
+            "as_splitwise_fab535d46d",
+            "as_splitwise_ee65f07528",
+            "as_splitwise_e61b81d0ff",
+            "yt_1bf8be541b",
+            "mn_659b2900f1",
+            "mn_955ce108f7",
+            "mn_f00594b622",
+            "mn_f7c92f5b3e",
+            "mn_5ca101f74c",
+            "mn_d334eea2fa",
+            "as_splitwise_c030be61af",
+            "as_splitwise_f3f7857c51",
+            "as_splitwise_53efc2dd53",
+            "as_splitwise_427067b263",
+            "as_settle_up_cd83cce7da",
+            "as_tricount_8617789788",
+            "as_splitwise_5ea567b903",
+            "as_splitwise_648954d620",
+            "as_splitwise_ae4b822edc",
+            "as_splid_00cd040336",
+            "as_tricount_7ca9998bbd",
+            "as_splid_a7049385f1",
+            "as_tricount_7bce49e3b9",
+            "as_tricount_147ef93763",
+            "as_splid_ff76ed8ea9",
+            "as_tricount_bb64ed8aa6",
+            "as_tricount_e000916db1",
+            "yt_06db6b11b6",
+            "yt_31a6b24d96",
+            "yt_3f7939a4cb"
+          ]
+        },
+        {
+          "label": "Trusts the balance",
+          "ids": [
+            "yt_e212c35e64",
+            "mn_ed6fab4b64",
+            "mn_94406cbb48",
+            "mn_1e1119c321",
+            "as_splitwise_a5efa4458d",
+            "as_splitwise_acd4cb4d71",
+            "mn_72fda435a8",
+            "mn_8f642865d2",
+            "as_splitwise_5f1c0bfea9",
+            "yt_1d03eb6c70"
+          ]
+        },
+        {
+          "label": "Checks the maths",
+          "ids": [
+            "mn_92aed3f99f",
+            "as_splitwise_39efab7ab8",
+            "yt_9f44e72814",
+            "yt_92004c23fe",
+            "yt_079926ba08",
+            "yt_efc04b316b"
+          ]
+        }
+      ],
+      "basis_posts": 78,
+      "basis_sources": 5,
+      "two_ais": false,
+      "strength": "some"
+    },
+    {
+      "id": "b7",
+      "question": "What do people say to each other about money owed?",
+      "answer": "The few posts we have describe sharing the amount in a chat or raising it in person. Some people then go quiet because asking again feels petty.",
+      "unknown": "Most of this happens in private chats, so public posts can't show it.",
+      "facts": [
+        {
+          "label": "Chat messages",
+          "ids": [
+            "as_splitwise_d8be939e7d",
+            "mn_4ca6fdbde1",
+            "mn_7c1941a59e",
+            "mn_359e516a35",
+            "mn_05b8bd0edc",
+            "as_splitwise_a24600cc9c",
+            "mn_a7986569ba"
+          ]
+        },
+        {
+          "label": "In person",
+          "ids": [
+            "mn_05b8bd0edc",
+            "yt_75c5e99d40",
+            "yt_06db6b11b6",
+            "yt_f9899475a3",
+            "yt_01fd9567c7",
+            "mn_6911912284"
+          ]
+        },
+        {
+          "label": "Avoids talking",
+          "ids": [
+            "mn_dbdb8f2a1e",
+            "yt_506fa75f77"
+          ]
+        }
+      ],
+      "basis_posts": 14,
+      "basis_sources": 4,
+      "two_ais": false,
+      "strength": "some"
+    },
+    {
+      "id": "b8",
+      "question": "Do trips, flatmates, couples and colleagues settle differently?",
+      "answer": "We can't tell yet. Friends, flatmates and trips all appear, but very few posts say both what kind of group it was and how long it took. Even fewer mention the amount or group size.",
+      "unknown": "Any real difference between groups. The survey asks for group, amount and time together.",
+      "facts": [
+        {
+          "label": "Friends",
+          "ids": [
+            "as_splitkaro_057120385c",
+            "as_splitwise_5a0298051c",
+            "yt_1443a7ac07",
+            "yt_3106fb3018",
+            "yt_9341a642a4",
+            "yt_8819b06d88",
+            "mn_8d1c6c7d6e",
+            "mn_bfacff95f8",
+            "mn_3ec6165e9f",
+            "mn_518f39f109",
+            "yt_d211d70893",
+            "yt_38c752f220",
+            "yt_9d1f9cc66a",
+            "yt_76f1b4ee1c",
+            "mn_cced15cddb",
+            "mn_4f2697479d",
+            "mn_167f7ba953",
+            "mn_9347776c90",
+            "mn_15261fc935",
+            "mn_9c82f10335",
+            "mn_dbdb8f2a1e",
+            "mn_4ca6fdbde1",
+            "as_splitkaro_a15654d7b0",
+            "yt_9bfd7f7170",
+            "yt_0cc02621f7",
+            "yt_13297578e6",
+            "mn_60d163ff23",
+            "mn_182e99baba",
+            "mn_8f642865d2",
+            "mn_359e516a35",
+            "mn_05b8bd0edc",
+            "as_splitwise_3eecbe97d1",
+            "yt_1fc08a247c",
+            "yt_67df8c02fd",
+            "as_splitwise_648954d620",
+            "yt_75c5e99d40",
+            "as_splitwise_400fcc5fdb",
+            "as_tricount_6073fa0e9b",
+            "yt_cfd54b24f7",
+            "as_splitwise_fe185a8fee",
+            "as_splitwise_5f1c0bfea9",
+            "yt_e1db0e76c4",
+            "yt_01b7dcec06",
+            "yt_06db6b11b6",
+            "yt_079926ba08",
+            "yt_76119058f6",
+            "yt_7d31d2d747",
+            "yt_8799a200f2",
+            "yt_9df6415632",
+            "yt_a138563558",
+            "yt_ba0e04a4c2",
+            "yt_d1d3f2af43",
+            "yt_d9a2329028",
+            "yt_f9899475a3",
+            "yt_01fd9567c7",
+            "yt_03fec7d90b",
+            "yt_05528f9f5d",
+            "yt_18f97538ca",
+            "yt_1aa6308d55",
+            "yt_33901e979b",
+            "yt_419dec2bda",
+            "yt_4b050e9cfd",
+            "yt_940897736a",
+            "yt_ab776edd48",
+            "yt_b1dd300ecb",
+            "yt_c170c7e03d",
+            "yt_e32aeed521",
+            "yt_eaf4a9380a",
+            "yt_2f8c579669",
+            "yt_374502e8aa",
+            "yt_3ea08785d0",
+            "yt_4775f74624",
+            "yt_48836088de",
+            "yt_509aed814b",
+            "yt_80ddfa6f17",
+            "yt_8644e98fb6",
+            "yt_942b0a775a",
+            "yt_b02bcfc901",
+            "yt_c4bf0ebbad",
+            "yt_d0bfe42b2c",
+            "yt_d6c3e40681",
+            "yt_dce6b4beeb",
+            "yt_ef842a6d99",
+            "yt_9eb620ebb4",
+            "yt_9f5a958681",
+            "yt_a0c6c778fa",
+            "yt_77a76071c4",
+            "yt_e5af236cda",
+            "yt_248cf3ed31",
+            "yt_84732a5257",
+            "yt_22d47d12e5"
+          ]
+        },
+        {
+          "label": "Flatmates",
+          "ids": [
+            "yt_ee7698a61c",
+            "yt_2b64ba7ca2",
+            "yt_c18e53368f",
+            "yt_e212c35e64",
+            "mn_760f4018c8",
+            "mn_dea04d4575",
+            "mn_ed6fab4b64",
+            "yt_3649826583",
+            "mn_d0bbfcc4d3",
+            "mn_94406cbb48",
+            "mn_1e1119c321",
+            "mn_84fa9daa3e",
+            "as_splitwise_66cac7f2d4",
+            "yt_5258ceed9d",
+            "yt_3e80380f11",
+            "yt_3574c666b9",
+            "mn_4c1f3607e4",
+            "mn_f98fd8c6bf",
+            "as_splitwise_5b30b4b358",
+            "yt_92004c23fe",
+            "yt_e7c4bead2f",
+            "yt_ec47045035",
+            "yt_33d565c6d0",
+            "yt_6c02bb40cd",
+            "mn_6911912284",
+            "yt_3f7939a4cb"
+          ]
+        },
+        {
+          "label": "Trip",
+          "ids": [
+            "mn_840948c07f",
+            "mn_ae89597ff1",
+            "mn_7e798865b8",
+            "mn_7a1a336400",
+            "yt_bfc77be430",
+            "mn_d5dfb20453",
+            "mn_cc7a986cb3",
+            "mn_ff7e23478d",
+            "as_splitkaro_9dab554fdd",
+            "as_splitwise_a5efa4458d",
+            "as_splitwise_acd4cb4d71",
+            "as_splitwise_053d7677af",
+            "mn_f00594b622",
+            "mn_7c1941a59e",
+            "mn_3aa768f829",
+            "mn_146fcf22ed",
+            "as_memogo_7826c53a02",
+            "as_splitwise_158b88295a",
+            "as_tricount_7ca9998bbd",
+            "as_splitwise_76e3e92edc",
+            "as_splid_805ba905a1",
+            "yt_d902515d9b",
+            "yt_f9025d82c5",
+            "mn_a7986569ba",
+            "yt_aacdf65d17",
+            "yt_1d03eb6c70",
+            "yt_9ea742e1a7",
+            "yt_ef6f2e6b0c"
+          ]
+        },
+        {
+          "label": "Couple",
+          "ids": [
+            "as_splitwise_56bd243aea",
+            "as_splitwise_7d61c8c1fc",
+            "mn_6758f695c4",
+            "yt_9f8e6cdc97",
+            "mn_955ce108f7",
+            "mn_9c0af37039",
+            "yt_efc04b316b",
+            "yt_5b3d2bff7c"
+          ]
+        },
+        {
+          "label": "Colleagues",
+          "ids": [
+            "mn_37eab2b98c",
+            "yt_ba13452c8c"
+          ]
+        }
+      ],
+      "basis_posts": 17,
+      "basis_sources": 6,
+      "two_ais": true,
+      "strength": "weak"
+    },
+    {
+      "id": "b9",
+      "question": "What unmet needs keep coming up?",
+      "answer": "People want to see how the amount was worked out, and to mark one bill as paid. Many also ask for payment inside the app or for reminders, but the brief rules those out.",
+      "unknown": "Whether meeting these needs would make anyone pay sooner.",
+      "facts": [
+        {
+          "label": "Clearer breakdown",
+          "ids": [
+            "as_splitwise_09b2ba262a",
+            "yt_8819b06d88",
+            "mn_3c9e3d17bf",
+            "mn_92aed3f99f",
+            "mn_0385f907dc",
+            "mn_b5ab17a9e7",
+            "mn_dea04d4575",
+            "as_splitkaro_8012100d0a",
+            "as_splitwise_86bee7bd5b",
+            "as_splitwise_aaea6868d2",
+            "as_splitwise_63aab7eccd",
+            "as_splitwise_8e802ca67f",
+            "mn_f37612d3a5",
+            "mn_d5dfb20453",
+            "mn_167f7ba953",
+            "mn_fb45d94094",
+            "mn_2116dc13d1",
+            "mn_70e7c4a5d4",
+            "mn_1d63813cdf",
+            "mn_7ff4650065",
+            "mn_6758f695c4",
+            "mn_9347776c90",
+            "mn_15261fc935",
+            "as_splitkaro_9dab554fdd",
+            "as_splitwise_d0b7c9cbf2",
+            "as_splitwise_fab535d46d",
+            "as_splitwise_ce057e1acf",
+            "mn_659b2900f1",
+            "mn_5ca101f74c",
+            "mn_137b78a8d8",
+            "mn_d334eea2fa",
+            "as_splitwise_f3f7857c51",
+            "as_splitwise_53efc2dd53",
+            "as_tricount_8617789788",
+            "as_splitwise_5ea567b903",
+            "as_splitwise_648954d620",
+            "as_splitwise_158b88295a",
+            "as_splitwise_a45d86cf07",
+            "as_splitwise_ae4b822edc",
+            "as_splid_00cd040336",
+            "as_tricount_7ca9998bbd",
+            "as_splid_a7049385f1",
+            "as_tricount_7bce49e3b9",
+            "yt_92004c23fe",
+            "as_splid_fbdd518047",
+            "yt_06db6b11b6",
+            "yt_7d31d2d747",
+            "yt_f9899475a3",
+            "yt_e7c4bead2f",
+            "yt_efc04b316b",
+            "yt_a0c6c778fa",
+            "yt_3f7939a4cb",
+            "yt_ef6f2e6b0c"
+          ]
+        },
+        {
+          "label": "Pay inside the app",
+          "ids": [
+            "as_splitwise_61d45597b2",
+            "yt_f0d41d951c",
+            "mn_840948c07f",
+            "mn_483753432b",
+            "mn_ec148d90c4",
+            "mn_58dc0a59d3",
+            "as_phonepe_54485790f6",
+            "as_splitwise_d8be939e7d",
+            "as_splitwise_cb09807401",
+            "as_splitwise_e204e6c227",
+            "mn_dfb2367249",
+            "mn_cced15cddb",
+            "mn_4f2697479d",
+            "mn_b84ceb6632",
+            "mn_a7edab2519",
+            "mn_7965477d7f",
+            "mn_74afdf1123",
+            "as_splitwise_8f662aff33",
+            "as_splitwise_ed7e4849b7",
+            "mn_8f642865d2",
+            "as_splitwise_c38cec8db3",
+            "as_splitwise_96dfe56f54",
+            "as_splitwise_06f9460a02",
+            "as_splitwise_34b803e8b7",
+            "as_splitwise_76e3e92edc",
+            "as_splitwise_3c80168ed5",
+            "as_splitwise_c4b5471e1b",
+            "as_splitwise_bf0e31cbba",
+            "as_splitwise_9c81b92082",
+            "as_splitwise_4c333053d9",
+            "as_splitwise_d4c16004b5",
+            "as_tricount_920ab867dd"
+          ]
+        },
+        {
+          "label": "Reminders",
+          "ids": [
+            "as_splitwise_7d93787cd8",
+            "as_splitwise_87f9ad485c",
+            "as_splitwise_58e88a9741",
+            "mn_58dc0a59d3",
+            "mn_518f39f109",
+            "mn_b02ab3827c",
+            "mn_9c82f10335",
+            "mn_20c85dceda",
+            "mn_359e516a35",
+            "as_splitwise_3ec420b1e3",
+            "as_splitwise_400fcc5fdb",
+            "as_splitwise_a24600cc9c",
+            "as_splitwise_c664d9e936",
+            "yt_ba0e04a4c2",
+            "mn_6911912284"
+          ]
+        },
+        {
+          "label": "Can't mark one bill as paid",
+          "ids": [
+            "mn_8d1c6c7d6e",
+            "mn_760f4018c8",
+            "mn_b5ab17a9e7",
+            "mn_8c3185813b",
+            "mn_d0bbfcc4d3",
+            "mn_6758f695c4",
+            "mn_0584fee358",
+            "mn_955ce108f7",
+            "mn_4c1f3607e4",
+            "mn_20c85dceda",
+            "mn_32db5b6dea"
+          ]
+        }
+      ],
+      "basis_posts": 107,
+      "basis_sources": 7,
+      "two_ais": false,
+      "strength": "some"
     }
   ],
+  "themes": [
+    {
+      "name": "Avoiding payment or staying quiet because of social pressure",
+      "found_by": "Gemini, engine/05_discover_themes.py",
+      "decision": "Not added",
+      "why": "It repeats two tags we already have: awkward to ask, and avoids or refuses paying.",
+      "decided_by": "Claude (proposed)",
+      "ids": [
+        "mn_dbdb8f2a1e",
+        "mn_359e516a35",
+        "mn_05b8bd0edc"
+      ]
+    },
+    {
+      "name": "Split app failures from confusing sums",
+      "found_by": "Gemini, engine/05_discover_themes.py",
+      "decision": "Already done",
+      "why": "The tag list already separates an app that fails from numbers people doubt.",
+      "decided_by": "Claude (proposed)",
+      "ids": []
+    },
+    {
+      "name": "The person who gets the money should confirm it",
+      "found_by": "Claude, reading the posts after the automatic step",
+      "decision": "Worth adding",
+      "why": "Several people say anyone can mark a debt as settled. No current tag covers this. We don't know if it delays payment.",
+      "decided_by": "Claude (proposed)",
+      "ids": [
+        "mn_483753432b",
+        "mn_579b02e275",
+        "mn_182e99baba",
+        "mn_0492e92174"
+      ]
+    }
+  ],
+  "late": {
+    "ids": [
+      "as_splitkaro_057120385c",
+      "as_splitwise_5a0298051c",
+      "yt_2b64ba7ca2",
+      "yt_c18e53368f",
+      "mn_01a4b12e72",
+      "mn_3ec6165e9f",
+      "mn_518f39f109",
+      "as_splitkaro_693604bfcb",
+      "yt_3649826583",
+      "mn_9c82f10335",
+      "mn_37eab2b98c",
+      "as_splitkaro_7d4c5c3ae0",
+      "as_splitwise_ee65f07528",
+      "mn_359e516a35",
+      "mn_05b8bd0edc",
+      "as_splitwise_c664d9e936",
+      "yt_5ae44b8dda",
+      "yt_76119058f6",
+      "yt_31a6b24d96",
+      "mn_6911912284",
+      "yt_0295f8bbf7"
+    ],
+    "written_by_ower": 1,
+    "fast_ids": [
+      "mn_f12d254063",
+      "as_splitwise_56bd243aea",
+      "yt_bfc77be430",
+      "mn_1e1119c321",
+      "as_splid_805ba905a1"
+    ],
+    "no_speed": 269
+  },
   "hypotheses": [
     {
       "id": "H1",
@@ -1750,7 +3027,7 @@
             "Paid but not recorded"
           ],
           "posts": 1,
-          "base": 156,
+          "base": 295,
           "base_name": "posts about settling",
           "ids": [
             "yt_1bf8be541b"
@@ -1764,8 +3041,8 @@
           "labels": [
             "No"
           ],
-          "posts": 11,
-          "base": 156,
+          "posts": 15,
+          "base": 295,
           "base_name": "posts about settling",
           "ids": [
             "mn_8d1c6c7d6e",
@@ -1778,7 +3055,11 @@
             "yt_1bf8be541b",
             "mn_955ce108f7",
             "mn_0492e92174",
-            "mn_05b8bd0edc"
+            "mn_05b8bd0edc",
+            "as_splitwise_c38cec8db3",
+            "as_tricount_6073fa0e9b",
+            "as_splitwise_d4c16004b5",
+            "yt_31a6b24d96"
           ]
         },
         {
@@ -1790,7 +3071,7 @@
             "A: paid but not recorded"
           ],
           "posts": 1,
-          "base": 156,
+          "base": 295,
           "base_name": "posts about settling",
           "ids": [
             "yt_1bf8be541b"
@@ -1798,8 +3079,9 @@
         }
       ],
       "status": "untested",
-      "status_note": "",
-      "evidence_posts": 11
+      "status_note": "Some posts mention payments nobody recorded, but almost none say it kept the debt open. People may not notice it.",
+      "status_by": "Claude (proposed)",
+      "evidence_posts": 15
     },
     {
       "id": "H2",
@@ -1818,10 +3100,13 @@
             "Bill doesn't feel final",
             "Group stopped replying"
           ],
-          "posts": 0,
-          "base": 156,
+          "posts": 2,
+          "base": 295,
           "base_name": "posts about settling",
-          "ids": []
+          "ids": [
+            "yt_f9025d82c5",
+            "mn_a7986569ba"
+          ]
         },
         {
           "field": "metric_bucket",
@@ -1831,18 +3116,21 @@
           "labels": [
             "B: not due yet"
           ],
-          "posts": 2,
-          "base": 156,
+          "posts": 4,
+          "base": 295,
           "base_name": "posts about settling",
           "ids": [
             "as_splitwise_66cac7f2d4",
-            "mn_7c1941a59e"
+            "mn_7c1941a59e",
+            "yt_f9025d82c5",
+            "mn_a7986569ba"
           ]
         }
       ],
       "status": "untested",
-      "status_note": "",
-      "evidence_posts": 2
+      "status_note": "Very few posts touch on this, too few to judge.",
+      "status_by": "Claude (proposed)",
+      "evidence_posts": 4
     },
     {
       "id": "H3",
@@ -1861,8 +3149,8 @@
             "Doubts the numbers",
             "Unclear who pays whom"
           ],
-          "posts": 28,
-          "base": 156,
+          "posts": 43,
+          "base": 295,
           "base_name": "posts about settling",
           "ids": [
             "as_splitwise_4037a3abc3",
@@ -1892,7 +3180,22 @@
             "mn_f00594b622",
             "mn_f7c92f5b3e",
             "mn_5ca101f74c",
-            "mn_d334eea2fa"
+            "mn_d334eea2fa",
+            "as_splitwise_c030be61af",
+            "as_splitwise_f3f7857c51",
+            "as_splitwise_427067b263",
+            "as_settle_up_cd83cce7da",
+            "as_tricount_8617789788",
+            "as_splitwise_5ea567b903",
+            "as_splitwise_648954d620",
+            "as_splitwise_ae4b822edc",
+            "as_splid_00cd040336",
+            "as_tricount_7ca9998bbd",
+            "as_splid_a7049385f1",
+            "as_tricount_147ef93763",
+            "as_splid_ff76ed8ea9",
+            "as_tricount_bb64ed8aa6",
+            "as_tricount_e000916db1"
           ]
         },
         {
@@ -1903,8 +3206,8 @@
           "labels": [
             "Doubts the balance"
           ],
-          "posts": 44,
-          "base": 156,
+          "posts": 64,
+          "base": 295,
           "base_name": "posts about settling",
           "ids": [
             "as_splitwise_4037a3abc3",
@@ -1950,13 +3253,34 @@
             "mn_f00594b622",
             "mn_f7c92f5b3e",
             "mn_5ca101f74c",
-            "mn_d334eea2fa"
+            "mn_d334eea2fa",
+            "as_splitwise_c030be61af",
+            "as_splitwise_f3f7857c51",
+            "as_splitwise_53efc2dd53",
+            "as_splitwise_427067b263",
+            "as_settle_up_cd83cce7da",
+            "as_tricount_8617789788",
+            "as_splitwise_5ea567b903",
+            "as_splitwise_648954d620",
+            "as_splitwise_ae4b822edc",
+            "as_splid_00cd040336",
+            "as_tricount_7ca9998bbd",
+            "as_splid_a7049385f1",
+            "as_tricount_7bce49e3b9",
+            "as_tricount_147ef93763",
+            "as_splid_ff76ed8ea9",
+            "as_tricount_bb64ed8aa6",
+            "as_tricount_e000916db1",
+            "yt_06db6b11b6",
+            "yt_31a6b24d96",
+            "yt_3f7939a4cb"
           ]
         }
       ],
-      "status": "untested",
-      "status_note": "",
-      "evidence_posts": 44
+      "status": "mixed",
+      "status_note": "Doubting the amount is common. In the only late posts that involve a confusing balance, an app failure caused it.",
+      "status_by": "Claude (proposed)",
+      "evidence_posts": 64
     },
     {
       "id": "H4",
@@ -1974,15 +3298,16 @@
             "Recording is hard or limited"
           ],
           "posts": 1,
-          "base": 156,
+          "base": 295,
           "base_name": "posts about settling",
           "ids": [
             "mn_e866bfcb99"
           ]
         }
       ],
-      "status": "untested",
-      "status_note": "",
+      "status": "mixed",
+      "status_note": "People say they can’t mark one bill as paid, but no late post blames this.",
+      "status_by": "Claude (proposed)",
       "evidence_posts": 1
     },
     {
@@ -2002,8 +3327,8 @@
             "Awkward to ask",
             "Too small to bother"
           ],
-          "posts": 6,
-          "base": 156,
+          "posts": 9,
+          "base": 295,
           "base_name": "posts about settling",
           "ids": [
             "mn_518f39f109",
@@ -2011,7 +3336,10 @@
             "mn_4ca6fdbde1",
             "mn_37eab2b98c",
             "mn_359e516a35",
-            "mn_05b8bd0edc"
+            "mn_05b8bd0edc",
+            "yt_75c5e99d40",
+            "yt_506fa75f77",
+            "yt_cfd54b24f7"
           ]
         },
         {
@@ -2022,17 +3350,19 @@
           "labels": [
             "Avoids talking"
           ],
-          "posts": 1,
-          "base": 156,
+          "posts": 2,
+          "base": 295,
           "base_name": "posts about settling",
           "ids": [
-            "mn_dbdb8f2a1e"
+            "mn_dbdb8f2a1e",
+            "yt_506fa75f77"
           ]
         }
       ],
-      "status": "untested",
-      "status_note": "",
-      "evidence_posts": 6
+      "status": "mixed",
+      "status_note": "The late posts that mention awkwardness all come from Reddit, where threads were picked by hand.",
+      "status_by": "Claude (proposed)",
+      "evidence_posts": 9
     },
     {
       "id": "H6",
@@ -2049,8 +3379,8 @@
           "labels": [
             "Paywall and pricing"
           ],
-          "posts": 341,
-          "base": 1739,
+          "posts": 443,
+          "base": 3479,
           "base_name": "all tagged posts",
           "ids": [
             "as_splitwise_fe45b727a9",
@@ -2393,13 +3723,116 @@
             "mn_663bdaa665",
             "mn_20b1dcd86c",
             "mn_1f293d5ada",
-            "mn_c7a9273e58"
+            "mn_c7a9273e58",
+            "as_splitwise_0a2c2562d4",
+            "as_splitwise_db346e6604",
+            "as_splitwise_4b20aad3b2",
+            "as_splitwise_a5bde18428",
+            "as_splitwise_509d53bc69",
+            "as_splitwise_cee282eef8",
+            "as_splitwise_5288a95611",
+            "as_splitwise_caff398483",
+            "as_splitwise_c1a73c5d2f",
+            "as_splitwise_958fc6d140",
+            "as_splitwise_85787e1d1d",
+            "as_splitwise_0bffef832a",
+            "as_splitwise_b250bf2947",
+            "as_splitwise_a56f010520",
+            "as_splitwise_9e40352b4b",
+            "as_splitwise_a9fd8d80f1",
+            "as_splitwise_e945c5959e",
+            "as_splitwise_8b9d9b8807",
+            "as_splitwise_150df3f5a1",
+            "as_splitwise_a10afa7e47",
+            "as_splitwise_b5baa1f09e",
+            "as_splitwise_110da3ac6b",
+            "as_splitwise_93f1f33c01",
+            "as_splitwise_c9e24f19ed",
+            "as_splitwise_5d79a5c65e",
+            "as_splitwise_4862e8e8ed",
+            "as_splitwise_438983cf61",
+            "as_splitwise_05c3146628",
+            "as_splitwise_80577bfb97",
+            "as_splitwise_eb6271f38c",
+            "as_splitwise_a367e46e11",
+            "as_splitwise_fecd8d1512",
+            "as_splitwise_4d5e1cead9",
+            "as_splitwise_136a73614b",
+            "as_splitwise_841abe4fd4",
+            "as_splitwise_cd9c4aa856",
+            "as_splitwise_3fcba11174",
+            "as_splitwise_bde35e3d0a",
+            "as_splitwise_54a082f145",
+            "as_splitwise_a7e4bf89c4",
+            "as_splitwise_a867dbba3c",
+            "as_splitwise_49e0349b79",
+            "as_splitwise_944aab94c4",
+            "as_splitwise_c2ecf28732",
+            "as_splitwise_43db83833f",
+            "as_splitwise_399097692d",
+            "as_splitwise_ad7dad4635",
+            "as_splitwise_ec85776a8c",
+            "as_splitwise_3901b91505",
+            "as_splitwise_9a6d2deabd",
+            "as_splitwise_e5b4332b91",
+            "as_splitwise_0a2d4fae5b",
+            "as_splitwise_fd3f0cdf0b",
+            "as_splitwise_626cd7c885",
+            "as_splitwise_aa684f2b52",
+            "as_splitwise_9c74e6b558",
+            "as_splid_1d1a946730",
+            "as_splid_ecacf69e80",
+            "as_splid_884c4b475d",
+            "as_splid_a07f26b457",
+            "as_splid_6cfbd9932b",
+            "as_splid_851e9473ee",
+            "as_splittr_0642df57fe",
+            "as_tricount_bbde681758",
+            "as_wexpense_4ed5935bba",
+            "as_splitwise_7317ca3802",
+            "as_splitwise_0744a12c09",
+            "as_splitwise_2f0e733cdc",
+            "as_splitwise_82bc5a67bd",
+            "as_spend_together_6f188352f9",
+            "as_splid_f3fb41fff2",
+            "as_splid_408cb2ec14",
+            "as_splid_c4261cc608",
+            "as_splid_024d2f860f",
+            "as_splid_5471eca822",
+            "as_splid_849849dff7",
+            "as_splid_5b8f494307",
+            "as_splitser_23b8a87055",
+            "as_splittr_54ce882cdd",
+            "as_splittr_2d5bcf133e",
+            "as_splittr_341d9f7408",
+            "as_wexpense_6c7e2ef65e",
+            "as_splitwise_424074be57",
+            "as_splitwise_7fdc9ea271",
+            "as_splitwise_273efb7f61",
+            "as_splitwise_425cb28c06",
+            "as_splitwise_0b8f855d2d",
+            "as_splid_6501fd6e11",
+            "as_splittr_acec8184ad",
+            "as_splitwise_c636ad6f94",
+            "as_splitwise_5042e73f01",
+            "as_splitwise_ff34070ec7",
+            "as_expense_split_f637cd490c",
+            "as_splid_560866e563",
+            "as_splid_ddc2f98e15",
+            "as_splital_ba19894063",
+            "as_splittr_ca51a9e48e",
+            "as_tricount_0c3afb3613",
+            "as_splid_41402b35c6",
+            "as_splid_205bda4406",
+            "as_splid_2a3ef26b4c",
+            "yt_ba0549804e"
           ]
         }
       ],
-      "status": "untested",
-      "status_note": "",
-      "evidence_posts": 341
+      "status": "supported",
+      "status_note": "Price is the loudest complaint, and no late post blames it for the delay.",
+      "status_by": "Claude (proposed)",
+      "evidence_posts": 443
     }
   ],
   "validation": {
@@ -3341,6 +4774,726 @@
       "input_count": "572",
       "output_count": "",
       "details": "only answers both AIs gave are counted; not checked by a person"
+    },
+    {
+      "timestamp": "2026-12-24T18:26:59",
+      "step": "theme_discovery",
+      "tool_or_model": "gemini:gemini-3.5-flash-lite",
+      "prompt_version": "09d811ce",
+      "input_count": "156",
+      "output_count": "1",
+      "details": "AI proposed new themes; human review pending (see outputs/theme_suggestions.md)"
+    },
+    {
+      "timestamp": "2026-12-24T18:35:53",
+      "step": "analysis",
+      "tool_or_model": "python",
+      "prompt_version": "['v2-87f0ad26']",
+      "input_count": "1739",
+      "output_count": "156",
+      "details": "top opportunities: ['app_unreliable', 'unwilling_to_pay', 'awkward_to_ask']; quotes verified 360/370"
+    },
+    {
+      "timestamp": "2026-12-24T18:39:16",
+      "step": "analysis",
+      "tool_or_model": "python",
+      "prompt_version": "['v2-87f0ad26']",
+      "input_count": "1739",
+      "output_count": "156",
+      "details": "top opportunities: ['app_unreliable', 'unwilling_to_pay', 'awkward_to_ask']; quotes verified 360/370"
+    },
+    {
+      "timestamp": "2026-12-24T22:09:04",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "splitwise (app id 458023433)",
+      "output_count": "2",
+      "details": "up to 10 pages of the mostrecent list; country=in; fetched=500; new=2; total saved=503; 2024-05-19 to 2026-12-22"
+    },
+    {
+      "timestamp": "2026-12-24T22:09:06",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "splitwise (app id 458023433)",
+      "output_count": "371",
+      "details": "up to 10 pages of the mosthelpful list; country=in; fetched=500; new=371; total saved=874; 2017-09-27 to 2026-12-22"
+    },
+    {
+      "timestamp": "2026-12-24T22:09:29",
+      "step": "collect_youtube",
+      "tool_or_model": "YouTube Data API v3",
+      "prompt_version": "",
+      "input_count": "chosen extra videos",
+      "output_count": "435",
+      "details": "44 videos; ~48 quota units; region=IN; no author names stored"
+    },
+    {
+      "timestamp": "2026-12-24T22:09:44",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "wexpense (app id 1150902475)",
+      "output_count": "38",
+      "details": "up to 10 pages of the mostrecent list; country=in; fetched=38; new=38; total saved=38; 2019-01-10 to 2026-12-03"
+    },
+    {
+      "timestamp": "2026-12-24T22:09:44",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "splitser (app id 1154059529)",
+      "output_count": "7",
+      "details": "up to 10 pages of the mostrecent list; country=in; fetched=7; new=7; total saved=7; 2022-12-06 to 2026-08-28"
+    },
+    {
+      "timestamp": "2026-12-24T22:09:44",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "memogo (app id 6467386108)",
+      "output_count": "3",
+      "details": "up to 10 pages of the mostrecent list; country=in; fetched=3; new=3; total saved=3; 2024-11-04 to 2026-10-08"
+    },
+    {
+      "timestamp": "2026-12-24T22:09:45",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "splid (app id 991473495)",
+      "output_count": "320",
+      "details": "up to 10 pages of the mostrecent list; country=in; fetched=320; new=320; total saved=320; 2015-11-15 to 2026-12-16"
+    },
+    {
+      "timestamp": "2026-12-24T22:09:51",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "splitkaro (app id 1573115695)",
+      "output_count": "0",
+      "details": "up to 10 pages of the mostrecent list; country=in; fetched=122; new=0; total saved=122; 2021-10-11 to 2026-11-13"
+    },
+    {
+      "timestamp": "2026-12-24T22:10:28",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "splitser (app id 1154059529)",
+      "output_count": "0",
+      "details": "up to 10 pages of the mosthelpful list; country=in; fetched=7; new=0; total saved=7; 2022-12-06 to 2026-08-28"
+    },
+    {
+      "timestamp": "2026-12-24T22:10:28",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "memogo (app id 6467386108)",
+      "output_count": "0",
+      "details": "up to 10 pages of the mosthelpful list; country=in; fetched=3; new=0; total saved=3; 2024-11-04 to 2026-10-08"
+    },
+    {
+      "timestamp": "2026-12-24T22:10:28",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "wexpense (app id 1150902475)",
+      "output_count": "0",
+      "details": "up to 10 pages of the mosthelpful list; country=in; fetched=38; new=0; total saved=38; 2019-01-10 to 2026-12-03"
+    },
+    {
+      "timestamp": "2026-12-24T22:10:34",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "splid (app id 991473495)",
+      "output_count": "0",
+      "details": "up to 10 pages of the mosthelpful list; country=in; fetched=320; new=0; total saved=320; 2015-11-15 to 2026-12-16"
+    },
+    {
+      "timestamp": "2026-12-24T22:11:09",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "splital (app id 6501984581)",
+      "output_count": "5",
+      "details": "up to 10 pages of the mostrecent list; country=in; fetched=5; new=5; total saved=5; 2026-04-08 to 2026-12-20"
+    },
+    {
+      "timestamp": "2026-12-24T22:11:10",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "splito (app id 6477442217)",
+      "output_count": "30",
+      "details": "up to 10 pages of the mostrecent list; country=in; fetched=30; new=30; total saved=30; 2024-11-30 to 2026-09-17"
+    },
+    {
+      "timestamp": "2026-12-24T22:11:10",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "sesterce (app id 1239566667)",
+      "output_count": "3",
+      "details": "up to 10 pages of the mostrecent list; country=in; fetched=3; new=3; total saved=3; 2021-06-07 to 2025-08-14"
+    },
+    {
+      "timestamp": "2026-12-24T22:11:16",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "splittr (app id 588332804)",
+      "output_count": "108",
+      "details": "up to 10 pages of the mostrecent list; country=in; fetched=108; new=108; total saved=108; 2013-06-08 to 2026-11-26"
+    },
+    {
+      "timestamp": "2026-12-24T22:11:52",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "splito (app id 6477442217)",
+      "output_count": "0",
+      "details": "up to 10 pages of the mosthelpful list; country=in; fetched=30; new=0; total saved=30; 2024-11-30 to 2026-09-17"
+    },
+    {
+      "timestamp": "2026-12-24T22:11:52",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "splital (app id 6501984581)",
+      "output_count": "0",
+      "details": "up to 10 pages of the mosthelpful list; country=in; fetched=5; new=0; total saved=5; 2026-04-08 to 2026-12-20"
+    },
+    {
+      "timestamp": "2026-12-24T22:11:52",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "sesterce (app id 1239566667)",
+      "output_count": "0",
+      "details": "up to 10 pages of the mosthelpful list; country=in; fetched=3; new=0; total saved=3; 2021-06-07 to 2025-08-14"
+    },
+    {
+      "timestamp": "2026-12-24T22:11:59",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "splittr (app id 588332804)",
+      "output_count": "0",
+      "details": "up to 10 pages of the mosthelpful list; country=in; fetched=108; new=0; total saved=108; 2013-06-08 to 2026-11-26"
+    },
+    {
+      "timestamp": "2026-12-24T22:12:34",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "settle_up (app id 737534985)",
+      "output_count": "18",
+      "details": "up to 10 pages of the mostrecent list; country=in; fetched=18; new=18; total saved=18; 2015-07-17 to 2026-07-31"
+    },
+    {
+      "timestamp": "2026-12-24T22:12:35",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "split_with_friends (app id 1561044235)",
+      "output_count": "2",
+      "details": "up to 10 pages of the mostrecent list; country=in; fetched=2; new=2; total saved=2; 2023-11-24 to 2025-02-15"
+    },
+    {
+      "timestamp": "2026-12-24T22:12:35",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "spend_together (app id 1446549608)",
+      "output_count": "4",
+      "details": "up to 10 pages of the mostrecent list; country=in; fetched=4; new=4; total saved=4; 2019-11-24 to 2026-01-04"
+    },
+    {
+      "timestamp": "2026-12-24T22:12:42",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "tricount (app id 349866256)",
+      "output_count": "54",
+      "details": "up to 10 pages of the mostrecent list; country=in; fetched=54; new=54; total saved=54; 2013-02-23 to 2026-11-20"
+    },
+    {
+      "timestamp": "2026-12-24T22:13:17",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "settle_up (app id 737534985)",
+      "output_count": "0",
+      "details": "up to 10 pages of the mosthelpful list; country=in; fetched=18; new=0; total saved=18; 2015-07-17 to 2026-07-31"
+    },
+    {
+      "timestamp": "2026-12-24T22:13:17",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "split_with_friends (app id 1561044235)",
+      "output_count": "0",
+      "details": "up to 10 pages of the mosthelpful list; country=in; fetched=2; new=0; total saved=2; 2023-11-24 to 2025-02-15"
+    },
+    {
+      "timestamp": "2026-12-24T22:13:18",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "spend_together (app id 1446549608)",
+      "output_count": "0",
+      "details": "up to 10 pages of the mosthelpful list; country=in; fetched=4; new=0; total saved=4; 2019-11-24 to 2026-01-04"
+    },
+    {
+      "timestamp": "2026-12-24T22:13:26",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "tricount (app id 349866256)",
+      "output_count": "0",
+      "details": "up to 10 pages of the mosthelpful list; country=in; fetched=54; new=0; total saved=54; 2013-02-23 to 2026-11-20"
+    },
+    {
+      "timestamp": "2026-12-24T22:14:00",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "banana_split (app id 497258676)",
+      "output_count": "2",
+      "details": "up to 10 pages of the mostrecent list; country=in; fetched=2; new=2; total saved=2; 2018-12-01 to 2023-01-05"
+    },
+    {
+      "timestamp": "2026-12-24T22:14:00",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "expense_split (app id 1041478586)",
+      "output_count": "4",
+      "details": "up to 10 pages of the mostrecent list; country=in; fetched=4; new=4; total saved=4; 2024-02-18 to 2026-01-22"
+    },
+    {
+      "timestamp": "2026-12-24T22:14:00",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "plates (app id 669801762)",
+      "output_count": "13",
+      "details": "up to 10 pages of the mostrecent list; country=in; fetched=13; new=13; total saved=13; 2014-10-30 to 2023-08-20"
+    },
+    {
+      "timestamp": "2026-12-24T22:14:16",
+      "step": "clean_and_prefilter",
+      "tool_or_model": "python (keyword filter, privacy scrub)",
+      "prompt_version": "",
+      "input_count": "13683",
+      "output_count": "12424",
+      "details": "duplicates=1259; pii_removed={'USER': 854, 'LINK': 143, 'EMAIL': 8, 'PHONE': 15, 'NAME': 9}; to_ai=2454; recall_check=279 (5% of dropped); by_prefilter={'dropped': 5307, 'too_short': 1655, 'keyword_match': 480, 'always': 1974, 'not_india': 3008}"
+    },
+    {
+      "timestamp": "2026-12-24T22:14:44",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "banana_split (app id 497258676)",
+      "output_count": "0",
+      "details": "up to 10 pages of the mosthelpful list; country=in; fetched=2; new=0; total saved=2; 2018-12-01 to 2023-01-05"
+    },
+    {
+      "timestamp": "2026-12-24T22:14:44",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "expense_split (app id 1041478586)",
+      "output_count": "0",
+      "details": "up to 10 pages of the mosthelpful list; country=in; fetched=4; new=0; total saved=4; 2024-02-18 to 2026-01-22"
+    },
+    {
+      "timestamp": "2026-12-24T22:14:44",
+      "step": "collect_appstore",
+      "tool_or_model": "Apple public reviews feed",
+      "prompt_version": "",
+      "input_count": "plates (app id 669801762)",
+      "output_count": "0",
+      "details": "up to 10 pages of the mosthelpful list; country=in; fetched=13; new=0; total saved=13; 2014-10-30 to 2023-08-20"
+    },
+    {
+      "timestamp": "2026-12-24T22:18:32",
+      "step": "screen_dropped_posts",
+      "tool_or_model": "gemini (broad yes/no check)",
+      "prompt_version": "",
+      "input_count": "1720",
+      "output_count": "206",
+      "details": "part 3 of 3; failed_batches=0"
+    },
+    {
+      "timestamp": "2026-12-24T22:18:56",
+      "step": "screen_dropped_posts",
+      "tool_or_model": "gemini (broad yes/no check)",
+      "prompt_version": "",
+      "input_count": "1832",
+      "output_count": "234",
+      "details": "part 1 of 3; failed_batches=0"
+    },
+    {
+      "timestamp": "2026-12-24T22:19:33",
+      "step": "screen_dropped_posts",
+      "tool_or_model": "gemini (broad yes/no check)",
+      "prompt_version": "",
+      "input_count": "1755",
+      "output_count": "157",
+      "details": "part 2 of 3; failed_batches=0"
+    },
+    {
+      "timestamp": "2026-12-24T22:22:47",
+      "step": "ai_tagging",
+      "tool_or_model": "gemini:gemini-3.5-flash-lite (json_schema)",
+      "prompt_version": "v2-87f0ad26",
+      "input_count": "229",
+      "output_count": "229",
+      "details": "batches=12; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=1; output=v8_1.jsonl"
+    },
+    {
+      "timestamp": "2026-12-24T22:23:39",
+      "step": "ai_tagging",
+      "tool_or_model": "gemini:gemini-3.5-flash-lite (json_schema)",
+      "prompt_version": "v2-87f0ad26",
+      "input_count": "228",
+      "output_count": "208",
+      "details": "batches=12; failed_batches=1; batch_size=20; posts_with_field_problems=0; quotes_not_found=0; output=v8_3.jsonl"
+    },
+    {
+      "timestamp": "2026-12-24T22:23:52",
+      "step": "ai_tagging",
+      "tool_or_model": "gemini:gemini-3.5-flash-lite (json_schema)",
+      "prompt_version": "v2-87f0ad26",
+      "input_count": "228",
+      "output_count": "228",
+      "details": "batches=12; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=0; output=v8_2.jsonl"
+    },
+    {
+      "timestamp": "2026-12-24T22:24:09",
+      "step": "ai_tagging",
+      "tool_or_model": "gemini:gemini-3.5-flash-lite (json_schema)",
+      "prompt_version": "v2-87f0ad26",
+      "input_count": "191",
+      "output_count": "171",
+      "details": "batches=10; failed_batches=1; batch_size=20; posts_with_field_problems=0; quotes_not_found=4; output=v8_6.jsonl"
+    },
+    {
+      "timestamp": "2026-12-24T22:24:27",
+      "step": "ai_tagging",
+      "tool_or_model": "gemini:gemini-3.5-flash-lite (json_schema)",
+      "prompt_version": "v2-87f0ad26",
+      "input_count": "229",
+      "output_count": "209",
+      "details": "batches=12; failed_batches=1; batch_size=20; posts_with_field_problems=0; quotes_not_found=2; output=v8_0.jsonl"
+    },
+    {
+      "timestamp": "2026-12-24T22:26:16",
+      "step": "ai_tagging",
+      "tool_or_model": "gemini:gemini-3.5-flash-lite (json_schema)",
+      "prompt_version": "v2-87f0ad26",
+      "input_count": "192",
+      "output_count": "172",
+      "details": "batches=10; failed_batches=1; batch_size=20; posts_with_field_problems=0; quotes_not_found=3; output=v8_4.jsonl"
+    },
+    {
+      "timestamp": "2026-12-24T22:26:17",
+      "step": "ai_tagging",
+      "tool_or_model": "gemini:gemini-3.5-flash-lite (json_schema)",
+      "prompt_version": "v2-87f0ad26",
+      "input_count": "20",
+      "output_count": "20",
+      "details": "batches=1; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=0; output=v8_6.jsonl"
+    },
+    {
+      "timestamp": "2026-12-24T22:26:20",
+      "step": "ai_tagging",
+      "tool_or_model": "gemini:gemini-3.5-flash-lite (json_schema)",
+      "prompt_version": "v2-87f0ad26",
+      "input_count": "20",
+      "output_count": "20",
+      "details": "batches=1; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=1; output=v8_0.jsonl"
+    },
+    {
+      "timestamp": "2026-12-24T22:26:24",
+      "step": "ai_tagging",
+      "tool_or_model": "gemini:gemini-3.5-flash-lite (json_schema)",
+      "prompt_version": "v2-87f0ad26",
+      "input_count": "20",
+      "output_count": "20",
+      "details": "batches=1; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=0; output=v8_3.jsonl"
+    },
+    {
+      "timestamp": "2026-12-24T22:27:26",
+      "step": "ai_tagging",
+      "tool_or_model": "gemini:gemini-3.5-flash-lite (json_schema)",
+      "prompt_version": "v2-87f0ad26",
+      "input_count": "191",
+      "output_count": "191",
+      "details": "batches=10; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=3; output=v8_5.jsonl"
+    },
+    {
+      "timestamp": "2026-12-24T22:27:30",
+      "step": "ai_tagging",
+      "tool_or_model": "gemini:none (no answer received)",
+      "prompt_version": "v2-87f0ad26",
+      "input_count": "0",
+      "output_count": "0",
+      "details": "batches=0; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=0; output=v8_5.jsonl"
+    },
+    {
+      "timestamp": "2026-12-24T22:27:40",
+      "step": "ai_tagging",
+      "tool_or_model": "gemini:gemini-3.5-flash-lite (json_schema)",
+      "prompt_version": "v2-87f0ad26",
+      "input_count": "20",
+      "output_count": "20",
+      "details": "batches=1; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=0; output=v8_4.jsonl"
+    },
+    {
+      "timestamp": "2026-12-24T22:29:25",
+      "step": "confirm_with_second_ai",
+      "tool_or_model": "Claude (second reader, blind)",
+      "prompt_version": "",
+      "input_count": "217",
+      "output_count": "117",
+      "details": "removed=100; a reason counts only if both AIs gave it; not checked by a person"
+    },
+    {
+      "timestamp": "2026-12-24T22:30:23",
+      "step": "detective",
+      "tool_or_model": "Gemini",
+      "prompt_version": "d1",
+      "input_count": "689",
+      "output_count": "689",
+      "details": "stuck step, likes, beliefs challenged"
+    },
+    {
+      "timestamp": "2026-12-24T22:30:33",
+      "step": "detective_confirm",
+      "tool_or_model": "Claude (second reader)",
+      "prompt_version": "d1",
+      "input_count": "689",
+      "output_count": "",
+      "details": "only answers both AIs gave are counted; not checked by a person"
+    },
+    {
+      "timestamp": "2026-12-24T22:30:34",
+      "step": "analysis",
+      "tool_or_model": "python",
+      "prompt_version": "['v2-87f0ad26']",
+      "input_count": "3307",
+      "output_count": "273",
+      "details": "top opportunities: ['app_unreliable', 'unwilling_to_pay', 'awkward_to_ask']; quotes verified 725/750"
+    },
+    {
+      "timestamp": "2026-12-24T23:00:50",
+      "step": "clean_and_prefilter",
+      "tool_or_model": "python (keyword filter, privacy scrub)",
+      "prompt_version": "",
+      "input_count": "13688",
+      "output_count": "12429",
+      "details": "duplicates=1259; pii_removed={'USER': 854, 'LINK': 143, 'EMAIL': 8, 'PHONE': 15, 'NAME': 9}; to_ai=2456; recall_check=279 (5% of dropped); by_prefilter={'dropped': 5307, 'too_short': 1655, 'keyword_match': 480, 'always': 1976, 'not_india': 3011}"
+    },
+    {
+      "timestamp": "2026-12-24T23:01:01",
+      "step": "ai_tagging",
+      "tool_or_model": "gemini:gemini-3.5-flash-lite (json_schema)",
+      "prompt_version": "v2-87f0ad26",
+      "input_count": "2",
+      "output_count": "2",
+      "details": "batches=1; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=0; output=tags_gemini.jsonl"
+    },
+    {
+      "timestamp": "2026-12-24T23:01:39",
+      "step": "confirm_with_second_ai",
+      "tool_or_model": "Claude (second reader, blind)",
+      "prompt_version": "",
+      "input_count": "2",
+      "output_count": "2",
+      "details": "removed=0; a reason counts only if both AIs gave it; not checked by a person"
+    },
+    {
+      "timestamp": "2026-12-24T23:01:51",
+      "step": "detective",
+      "tool_or_model": "Gemini",
+      "prompt_version": "d1",
+      "input_count": "691",
+      "output_count": "691",
+      "details": "stuck step, likes, beliefs challenged"
+    },
+    {
+      "timestamp": "2026-12-24T23:01:52",
+      "step": "detective_confirm",
+      "tool_or_model": "Claude (second reader)",
+      "prompt_version": "d1",
+      "input_count": "691",
+      "output_count": "",
+      "details": "only answers both AIs gave are counted; not checked by a person"
+    },
+    {
+      "timestamp": "2026-12-24T23:01:54",
+      "step": "analysis",
+      "tool_or_model": "python",
+      "prompt_version": "['v2-87f0ad26']",
+      "input_count": "3309",
+      "output_count": "275",
+      "details": "top opportunities: ['app_unreliable', 'unwilling_to_pay', 'awkward_to_ask']; quotes verified 727/752"
+    },
+    {
+      "timestamp": "2026-12-24T23:55:53",
+      "step": "causes",
+      "tool_or_model": "Gemini",
+      "prompt_version": "c1",
+      "input_count": "275",
+      "output_count": "273",
+      "details": "each possible cause of late settling, for and against"
+    },
+    {
+      "timestamp": "2026-12-24T23:56:08",
+      "step": "causes",
+      "tool_or_model": "Gemini",
+      "prompt_version": "c1",
+      "input_count": "275",
+      "output_count": "275",
+      "details": "each possible cause of late settling, for and against"
+    },
+    {
+      "timestamp": "2026-12-24T23:56:10",
+      "step": "causes_confirm",
+      "tool_or_model": "Claude (second reader)",
+      "prompt_version": "c1",
+      "input_count": "275",
+      "output_count": "134",
+      "details": "only what both AIs found is kept; not checked by a person"
+    },
+    {
+      "timestamp": "2026-12-24T23:56:37",
+      "step": "causes_confirm",
+      "tool_or_model": "Claude (second reader)",
+      "prompt_version": "c1",
+      "input_count": "275",
+      "output_count": "134",
+      "details": "only what both AIs found is kept; not checked by a person"
+    },
+    {
+      "timestamp": "2026-12-25T00:00:23",
+      "step": "causes_confirm",
+      "tool_or_model": "Claude (second reader)",
+      "prompt_version": "c1",
+      "input_count": "275",
+      "output_count": "134",
+      "details": "only what both AIs found is kept; not checked by a person"
+    },
+    {
+      "timestamp": "2026-12-25T00:13:18",
+      "step": "collect_youtube",
+      "tool_or_model": "YouTube Data API v3",
+      "prompt_version": "",
+      "input_count": "chosen extra videos",
+      "output_count": "866",
+      "details": "9 videos; ~16 quota units; region=IN; no author names stored"
+    },
+    {
+      "timestamp": "2026-12-25T00:13:21",
+      "step": "clean_and_prefilter",
+      "tool_or_model": "python (keyword filter, privacy scrub)",
+      "prompt_version": "",
+      "input_count": "14554",
+      "output_count": "13189",
+      "details": "duplicates=1365; pii_removed={'USER': 896, 'LINK': 153, 'EMAIL': 8, 'PHONE': 15, 'NAME': 9}; to_ai=2481; recall_check=299 (5% of dropped); by_prefilter={'dropped': 5837, 'too_short': 1860, 'keyword_match': 505, 'always': 1976, 'not_india': 3011}"
+    },
+    {
+      "timestamp": "2026-12-25T00:13:53",
+      "step": "screen_dropped_posts",
+      "tool_or_model": "gemini (broad yes/no check)",
+      "prompt_version": "",
+      "input_count": "185",
+      "output_count": "46",
+      "details": "part 1 of 3; failed_batches=0"
+    },
+    {
+      "timestamp": "2026-12-25T00:13:56",
+      "step": "screen_dropped_posts",
+      "tool_or_model": "gemini (broad yes/no check)",
+      "prompt_version": "",
+      "input_count": "173",
+      "output_count": "46",
+      "details": "part 3 of 3; failed_batches=0"
+    },
+    {
+      "timestamp": "2026-12-25T00:13:56",
+      "step": "screen_dropped_posts",
+      "tool_or_model": "gemini (broad yes/no check)",
+      "prompt_version": "",
+      "input_count": "172",
+      "output_count": "37",
+      "details": "part 2 of 3; failed_batches=0"
+    },
+    {
+      "timestamp": "2026-12-25T00:15:49",
+      "step": "ai_tagging",
+      "tool_or_model": "gemini:gemini-3.5-flash-lite (json_schema)",
+      "prompt_version": "v2-87f0ad26",
+      "input_count": "170",
+      "output_count": "170",
+      "details": "batches=9; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=4; output=tags_gemini.jsonl"
+    },
+    {
+      "timestamp": "2026-12-25T00:17:37",
+      "step": "confirm_with_second_ai",
+      "tool_or_model": "Claude (second reader, blind)",
+      "prompt_version": "",
+      "input_count": "45",
+      "output_count": "20",
+      "details": "removed=25; a reason counts only if both AIs gave it; not checked by a person"
+    },
+    {
+      "timestamp": "2026-12-25T00:17:45",
+      "step": "causes",
+      "tool_or_model": "Gemini",
+      "prompt_version": "c1",
+      "input_count": "295",
+      "output_count": "295",
+      "details": "each possible cause of late settling, for and against"
+    },
+    {
+      "timestamp": "2026-12-25T00:17:45",
+      "step": "detective",
+      "tool_or_model": "Gemini",
+      "prompt_version": "d1",
+      "input_count": "711",
+      "output_count": "711",
+      "details": "stuck step, likes, beliefs challenged"
+    },
+    {
+      "timestamp": "2026-12-25T00:17:46",
+      "step": "detective_confirm",
+      "tool_or_model": "Claude (second reader)",
+      "prompt_version": "d1",
+      "input_count": "711",
+      "output_count": "",
+      "details": "only answers both AIs gave are counted; not checked by a person"
+    },
+    {
+      "timestamp": "2026-12-25T00:17:47",
+      "step": "causes_confirm",
+      "tool_or_model": "Claude (second reader)",
+      "prompt_version": "c1",
+      "input_count": "295",
+      "output_count": "138",
+      "details": "only what both AIs found is kept; not checked by a person"
+    },
+    {
+      "timestamp": "2026-12-25T00:17:48",
+      "step": "analysis",
+      "tool_or_model": "python",
+      "prompt_version": "['v2-87f0ad26']",
+      "input_count": "3479",
+      "output_count": "295",
+      "details": "top opportunities: ['app_unreliable', 'unwilling_to_pay', 'awkward_to_ask']; quotes verified 801/830"
     }
   ],
   "decisions": [
@@ -3541,16 +5694,101 @@
       "decision": "User types not built yet",
       "why": "77 of 156 posts do not say what kind of group it is; interviews are needed first",
       "evidence": ""
+    },
+    {
+      "date": "2026-12-24",
+      "decision": "Rank problems by proof of late payment first, then by score. Linked = 3+ late posts from 2+ sources, hint = 1 or more, not proven = none",
+      "why": "The goal is settling within 7 days. The old top problem, doubting the amount, has 24 posts and none describes late money. The cut-offs are our own choice",
+      "evidence": "outputs/opportunity_scores.csv"
+    },
+    {
+      "date": "2026-12-24",
+      "decision": "Pool sources with fewer than 10 posts instead of dropping them",
+      "why": "Reddit has 9 posts, so the old rule gave awkwardness about asking a score of 0",
+      "evidence": "engine/common.py"
+    },
+    {
+      "date": "2026-12-24",
+      "decision": "Do not name a winning problem yet",
+      "why": "The top three change under four sets of assumptions, and no late post is written by the person who owes",
+      "evidence": "outputs/summary.md"
+    },
+    {
+      "date": "2026-12-24",
+      "decision": "Answer the brief's nine questions directly, with a strength rating and what is still unknown. The earlier 14 questions were removed",
+      "why": "The brief asks nine questions, and the 14 did not map to them one to one",
+      "evidence": "config/brief_questions.json"
+    },
+    {
+      "date": "2026-12-24",
+      "decision": "Site cut from seven pages to four, and the product advice removed",
+      "why": "It was hard for a new reader to follow, and advice came before the problem was proven",
+      "evidence": "dashboard/src/views/Home.tsx"
+    },
+    {
+      "date": "2026-12-24",
+      "decision": "PROPOSED by Claude, not yet confirmed by the researcher: decisions on three suggested themes, and a status for each of the six hypotheses",
+      "why": "The theme step ran for the first time today. A person must accept or change each one",
+      "evidence": "config/theme_review.json"
+    },
+    {
+      "date": "2026-12-24",
+      "decision": "Collected more from India: Apple's most helpful list for Splitwise (371 new reviews), 15 other split apps (611 reviews) and 44 chosen YouTube videos (435 comments)",
+      "why": "156 posts about paying back was thin. No review in these lists appeared in the other countries' lists we compared",
+      "evidence": "config/sources.json"
+    },
+    {
+      "date": "2026-12-24",
+      "decision": "A quick AI check now reads every post the keyword filter dropped",
+      "why": "It read 5,307 dropped posts, sent 597 back for a full read, and 58 were confirmed as about paying back",
+      "evidence": "engine/03b_screen.py"
+    },
+    {
+      "date": "2026-12-24",
+      "decision": "Kept the rule that two AIs must agree, although it removed 100 of the 217 new posts",
+      "why": "Counting posts only one AI accepted would raise the total without adding evidence. Confirmed posts went from 156 to 273; late posts only from 15 to 19",
+      "evidence": "data/tagged/tags_confirmed.jsonl"
+    },
+    {
+      "date": "2026-12-24",
+      "decision": "Researcher supplied 6 Reddit posts: 2 counted, 1 was already in the study, 3 set aside",
+      "why": "Two of the three set aside use euros or dollars; the third gives no sign of being from India and promotes the writer's own app",
+      "evidence": "data/raw/manual/reddit.csv"
+    },
+    {
+      "date": "2026-12-24",
+      "decision": "Checked the 1,655 posts with fewer than four words and added none",
+      "why": "Claude read every one that contains letters; 159 YouTube ones are only emojis, numbers or symbols. The closest matches are on a video about personal loans, which the study leaves out, or are bare agreement such as \"She is right\"",
+      "evidence": "data/clean/corpus.csv"
+    },
+    {
+      "date": "2026-12-24",
+      "decision": "Front page now shows where in the journey trouble happens, before the late payment check",
+      "why": "The late payment chart uses only the 105 posts that name one of its problems. The step view uses 155 and answers one of the nine questions in the brief. Steps where the brief rules out the most requested fix are marked",
+      "evidence": "dashboard/src/views/Home.tsx"
+    },
+    {
+      "date": "2026-12-24",
+      "decision": "Added a test of 11 possible causes, for and against, with observed, associated and inferred labels",
+      "why": "The earlier belief check counted any mention of a problem as support and found nothing against. The new rules were written before any post was read for this check. Two AIs kept 134 of 224 readings, and no cause passes the bar of 10 separate people or threads from 3 sources",
+      "evidence": "config/causes.json, outputs/causes.json"
+    },
+    {
+      "date": "2026-12-24",
+      "decision": "The researcher chose \"friend avoids paying\" as the first cause to test in interviews",
+      "why": "It has the most posts saying it kept money late, but all 10 are told by the person who is owed",
+      "evidence": "research/interview_guide.md"
     }
   ],
   "limitations": [
     "475 Play Store reviews were copied by hand, a set from each star rating, so they do not show the real mix of ratings. The Play Store does not say where a reviewer lives, so some may not be in India.",
     "Public posts lean towards complaints and towards people who are owed money. People who settle fast rarely post.",
     "Every tag is an AI reading of a post. Each one links to its post so it can be checked.",
-    "The first AI counted too many posts as being about settling, so a second AI read all 212 of them. Only the 156 posts both agreed on are counted, and a reason counts only if both gave it. The agreement table compares the two before this step.",
+    "The first AI counted too many posts as being about settling, so a second AI read all 476 of them. Only the 295 posts both agreed on are counted, and a reason counts only if both gave it. The agreement table compares the two before this step.",
     "No person has checked the tags. A second AI (Claude) tagged 100 posts without seeing the first AI's answers. Two AIs can make the same mistake, so this shows consistency, not accuracy.",
+    "371 Splitwise reviews come from Apple's “most helpful” list, which goes back to 2017. Some problems in them may be fixed by now, and they are left out of the happy and unhappy percentages.",
     "Payment-app reviews almost never mention splitting: 8 of 1287 matched a splitting keyword.",
     "2,954 YouTube comments were set aside because the video is from outside India. YouTube does not show where a commenter lives, so some who remain may not be in India.",
-    "“Disagrees on the split” rests on one video: 5 of its 7 posts are comments on it, so treat it as weak evidence."
+    "59 of the 108 YouTube comments about paying back come from two comedy videos. Most are opinions on splitting a bill, not stories of late payment."
   ]
 }

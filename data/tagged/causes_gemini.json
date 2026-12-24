@@ -1,0 +1,1447 @@
+{
+  "version": "c1",
+  "posts": {
+    "as_splitkaro_057120385c": [
+      {
+        "cause": "app_fails",
+        "level": "says_delay",
+        "quote": "Login otp not receiving. I am not able to open the app i not am reciving otp to enter the app..i needed my balance to settle with my friends..and now i am stuck"
+      }
+    ],
+    "as_splitwise_5a0298051c": [
+      {
+        "cause": "price",
+        "level": "says_delay",
+        "quote": "I can only add three expenses per day and there's no way to mark a transaction as \"archived\" for friends who haven't returned me money in a year"
+      }
+    ],
+    "as_splitwise_7d93787cd8": [
+      {
+        "cause": "forget",
+        "level": "mentions",
+        "quote": "No option auto reminder atleast once in a month"
+      }
+    ],
+    "as_splitwise_09b2ba262a": [],
+    "as_splitwise_61d45597b2": [],
+    "as_splitwise_b0506121c6": [],
+    "as_splitwise_87f9ad485c": [
+      {
+        "cause": "forget",
+        "level": "mentions",
+        "quote": "Should have option for auto-remainder for settup."
+      }
+    ],
+    "as_splitwise_4037a3abc3": [
+      {
+        "cause": "doubt",
+        "level": "says_delay",
+        "quote": "Wrong Calculation. Always approach for pro and all the information is not worth manually we made the calculation and make payment"
+      }
+    ],
+    "as_splitwise_58e88a9741": [
+      {
+        "cause": "forget",
+        "level": "mentions",
+        "quote": "Need to show notification who hasn’t paid money"
+      }
+    ],
+    "yt_ee7698a61c": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "If a flatmate is not using doodh then obviously she will not pay for that."
+      }
+    ],
+    "yt_2b64ba7ca2": [
+      {
+        "cause": "avoids",
+        "level": "says_delay",
+        "quote": "foods ka bhi main hi pay karti thi usne 1rs bhi nhi diya kabhi bhi"
+      }
+    ],
+    "yt_c18e53368f": [
+      {
+        "cause": "avoids",
+        "level": "says_delay",
+        "quote": "very few times paid bills n always verbally abuse"
+      }
+    ],
+    "yt_e212c35e64": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Ac wala point is correct though...I am d one with ac mere flatmates 700 dete...baaki hum..."
+      }
+    ],
+    "yt_1443a7ac07": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Per coffee bhi to pee h"
+      }
+    ],
+    "yt_3106fb3018": [],
+    "yt_9341a642a4": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "why will she split equally when she drank only water worth 20 rs"
+      }
+    ],
+    "yt_8819b06d88": [
+      {
+        "cause": "app_fails",
+        "level": "mentions",
+        "quote": "another 7500 ma friend ki amount credit avvaledu sir"
+      }
+    ],
+    "yt_f0d41d951c": [
+      {
+        "cause": "unrecorded",
+        "level": "mentions",
+        "quote": "1000 ped kiya per wo split me chla gya hai"
+      }
+    ],
+    "mn_b54ee3077b": [
+      {
+        "cause": "price",
+        "level": "mentions",
+        "quote": "Free tier is worse than useless."
+      }
+    ],
+    "mn_4a4a69d6aa": [
+      {
+        "cause": "doubt",
+        "level": "says_delay",
+        "quote": "Its always 1-2 cents that remain to be settled."
+      }
+    ],
+    "mn_01117b0b19": [
+      {
+        "cause": "app_fails",
+        "level": "mentions",
+        "quote": "It's showing owe balance of only 1 member whereas we have 3 members in total."
+      }
+    ],
+    "mn_3c9e3d17bf": [
+      {
+        "cause": "price",
+        "level": "mentions",
+        "quote": "you have to buy a pro license if you want to do more than 4 Entries."
+      },
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "there is no way to reconstruction of how this number was created"
+      }
+    ],
+    "mn_8d1c6c7d6e": [
+      {
+        "cause": "one_bill",
+        "level": "says_delay",
+        "quote": "so the total amount owed becomes useless if even one friend pays you back for say, a single large expense that they didn't want to put off. There's no way to tell the app that that one expense has been paid"
+      }
+    ],
+    "mn_92aed3f99f": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "Somehow the calculations aren't quite right. There has to be more transparency"
+      }
+    ],
+    "mn_840948c07f": [
+      {
+        "cause": "app_fails",
+        "level": "mentions",
+        "quote": "some of the transactions didn't go through and I had to maneuver a round about"
+      }
+    ],
+    "mn_0385f907dc": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "I sometimes have problem to find some very basic information, like to whom I owe or who ows me."
+      }
+    ],
+    "mn_5408feda08": [
+      {
+        "cause": "app_fails",
+        "level": "mentions",
+        "quote": "he is not even able to see the transactions which took place"
+      }
+    ],
+    "mn_ae89597ff1": [
+      {
+        "cause": "price",
+        "level": "mentions",
+        "quote": "Also the Pro version is forbiddingly pricey."
+      }
+    ],
+    "mn_92ad2ff74b": [
+      {
+        "cause": "one_bill",
+        "level": "mentions",
+        "quote": "it's hard to send money for a single expense. Would love to be able to select an expense and just tap a single button"
+      }
+    ],
+    "mn_9f92dab71c": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "We want to split depending on how much each group member drinks."
+      }
+    ],
+    "mn_760f4018c8": [
+      {
+        "cause": "awkward",
+        "level": "against",
+        "quote": "do not have deal with that akward conversation with friends"
+      },
+      {
+        "cause": "one_bill",
+        "level": "mentions",
+        "quote": "settle up cant be done for individual bills within the group"
+      }
+    ],
+    "mn_01a4b12e72": [],
+    "mn_b5ab17a9e7": [
+      {
+        "cause": "one_bill",
+        "level": "mentions",
+        "quote": "add an indicator on the expense list to the expense item to convey that the expense has been settled"
+      }
+    ],
+    "mn_483753432b": [],
+    "mn_ec148d90c4": [],
+    "mn_dea04d4575": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "you have to blindly trust the math"
+      }
+    ],
+    "mn_58dc0a59d3": [],
+    "mn_98b4759371": [],
+    "mn_ed6fab4b64": [
+      {
+        "cause": "doubt",
+        "level": "against",
+        "quote": "We always know who owes what and when and also have a record of it."
+      }
+    ],
+    "mn_f12d254063": [],
+    "mn_c7ce671c78": [],
+    "mn_bfacff95f8": [],
+    "mn_7e798865b8": [],
+    "mn_7a1a336400": [],
+    "mn_3ec6165e9f": [
+      {
+        "cause": "avoids",
+        "level": "says_delay",
+        "quote": "friends who fucking never pay the bill. Like Some pretend to take their purse out to pay Some just like look away"
+      }
+    ],
+    "mn_518f39f109": [
+      {
+        "cause": "forget",
+        "level": "says_delay",
+        "quote": "Friend forgets to pay his share of our outings"
+      },
+      {
+        "cause": "awkward",
+        "level": "says_delay",
+        "quote": "I feel awkward in reminding him to pay his share for the food."
+      },
+      {
+        "cause": "avoids",
+        "level": "says_delay",
+        "quote": "He has started receiving calls or getting busy on his phone at the time of bill payment to avoid paying for the food."
+      }
+    ],
+    "as_phonepe_54485790f6": [],
+    "as_splitkaro_8012100d0a": [
+      {
+        "cause": "doubt",
+        "level": "says_delay",
+        "quote": "it allocates more money to pay back than needed"
+      }
+    ],
+    "as_splitkaro_c714ea8fd5": [
+      {
+        "cause": "app_fails",
+        "level": "says_delay",
+        "quote": "It crashes every month and the app has huge data losses and you’ll never get to know what was the balance"
+      }
+    ],
+    "as_splitkaro_693604bfcb": [
+      {
+        "cause": "app_fails",
+        "level": "says_delay",
+        "quote": "They somehow crashed their db and are asking to update 3 months expenses"
+      }
+    ],
+    "as_splitwise_39efab7ab8": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "Calculate mistakes."
+      }
+    ],
+    "as_splitwise_86bee7bd5b": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "Debts confusion. It’s really making confusion in debts"
+      }
+    ],
+    "as_splitwise_aaea6868d2": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "Error in calculation. It show i have to pay 2700 but when I calculate it comes 2300 rs"
+      }
+    ],
+    "as_splitwise_d8be939e7d": [],
+    "as_splitwise_56bd243aea": [
+      {
+        "cause": "avoids",
+        "level": "against",
+        "quote": "Gf pays on time"
+      }
+    ],
+    "as_splitwise_cb09807401": [],
+    "as_splitwise_63aab7eccd": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "This app miscalculates"
+      }
+    ],
+    "as_splitwise_7d61c8c1fc": [
+      {
+        "cause": "not_exact",
+        "level": "mentions",
+        "quote": "money owed by wife will never be settled to husband :)"
+      }
+    ],
+    "as_splitwise_8e802ca67f": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "Amount mismatch very big gap"
+      }
+    ],
+    "as_splitwise_e204e6c227": [],
+    "as_splitwise_8feb1f2162": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "It shows wrong amount of expenses owed to users"
+      }
+    ],
+    "yt_bfc77be430": [
+      {
+        "cause": "avoids",
+        "level": "says_delay",
+        "quote": "We once had to literally shame a guy to pay his share after he didn't twice."
+      }
+    ],
+    "yt_3649826583": [],
+    "yt_d211d70893": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "why would you have to split the bill when all you had was just water , instead of splitting to going dutch"
+      }
+    ],
+    "yt_38c752f220": [
+      {
+        "cause": "not_exact",
+        "level": "against",
+        "quote": "I will always split the bill equally kyuki me and my friends always share food whenever going out"
+      }
+    ],
+    "yt_9d1f9cc66a": [],
+    "yt_76f1b4ee1c": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "agar koi bole bhi to nahi denge jitna khaya hai utna denge"
+      }
+    ],
+    "yt_9f44e72814": [],
+    "mn_f37612d3a5": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "showing the wrong amount that is owed."
+      }
+    ],
+    "mn_d5dfb20453": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "me and the other guy ended up footing one third of the bill for the other person."
+      }
+    ],
+    "mn_dfb2367249": [],
+    "mn_cced15cddb": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "the group shows the same remaining balance"
+      }
+    ],
+    "mn_941c610280": [],
+    "mn_8c3185813b": [
+      {
+        "cause": "one_bill",
+        "level": "mentions",
+        "quote": "check off payments for individual items rather than settling whole amounts"
+      }
+    ],
+    "mn_4f2697479d": [],
+    "mn_e866bfcb99": [],
+    "mn_167f7ba953": [
+      {
+        "cause": "app_fails",
+        "level": "mentions",
+        "quote": "its not sending and in queue ."
+      }
+    ],
+    "mn_fb45d94094": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "it shows I owe one of the group members when all of the payments were made by me - which makes no sense!"
+      }
+    ],
+    "mn_2116dc13d1": [],
+    "mn_70e7c4a5d4": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "Unfortunately the app then picked random friends of my friend to say they owe me now"
+      }
+    ],
+    "mn_1d63813cdf": [],
+    "mn_7ff4650065": [],
+    "mn_d0bbfcc4d3": [
+      {
+        "cause": "one_bill",
+        "level": "mentions",
+        "quote": "ability to mark individual expenses as paid"
+      }
+    ],
+    "mn_6758f695c4": [
+      {
+        "cause": "one_bill",
+        "level": "mentions",
+        "quote": "select an item specifically to pay, and once it was paid it could be crossed off"
+      }
+    ],
+    "mn_cc7a986cb3": [],
+    "mn_aed7fc9cdd": [],
+    "mn_b84ceb6632": [],
+    "mn_a7edab2519": [],
+    "mn_9347776c90": [],
+    "mn_01c45f72d7": [],
+    "mn_15261fc935": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "group split function needs to be a bit smarter"
+      }
+    ],
+    "mn_579b02e275": [],
+    "mn_b02ab3827c": [
+      {
+        "cause": "forget",
+        "level": "mentions",
+        "quote": "option for sending reminders"
+      }
+    ],
+    "mn_7965477d7f": [],
+    "mn_74afdf1123": [],
+    "mn_ff7e23478d": [],
+    "mn_239698134b": [],
+    "mn_94406cbb48": [],
+    "mn_1e1119c321": [
+      {
+        "cause": "not_exact",
+        "level": "against",
+        "quote": "He doesn't have to pay me right away, as it's expected that I would get that value back somehow, which I did."
+      }
+    ],
+    "mn_84fa9daa3e": [
+      {
+        "cause": "app_fails",
+        "level": "mentions",
+        "quote": "stops counting in one of my roommates and does not calculate him in our expanses any more"
+      }
+    ],
+    "mn_9c82f10335": [
+      {
+        "cause": "avoids",
+        "level": "says_delay",
+        "quote": "Worst are those, who doesnt even care for paying back."
+      }
+    ],
+    "mn_dbdb8f2a1e": [
+      {
+        "cause": "awkward",
+        "level": "says_delay",
+        "quote": "i find it uncomfortable to ask others to give their share"
+      }
+    ],
+    "mn_4ca6fdbde1": [
+      {
+        "cause": "awkward",
+        "level": "says_delay",
+        "quote": "I feel too awkward to ask them as well"
+      }
+    ],
+    "mn_37eab2b98c": [
+      {
+        "cause": "awkward",
+        "level": "says_delay",
+        "quote": "Asking them the money right away doesn't feel right"
+      }
+    ],
+    "as_phonepe_451a324d69": [],
+    "as_splitkaro_9dab554fdd": [],
+    "as_splitkaro_7d4c5c3ae0": [
+      {
+        "cause": "app_fails",
+        "level": "says_delay",
+        "quote": "App not working crashing. App is not working for last 4 days. I have important amount to settle"
+      }
+    ],
+    "as_splitkaro_a15654d7b0": [],
+    "as_splitwise_66cac7f2d4": [
+      {
+        "cause": "price",
+        "level": "mentions",
+        "quote": "Only drawback is expense record limits on the free tier"
+      }
+    ],
+    "as_splitwise_a5efa4458d": [
+      {
+        "cause": "awkward",
+        "level": "against",
+        "quote": "you did not even ask for the money because everything is recorded"
+      }
+    ],
+    "as_splitwise_acd4cb4d71": [],
+    "as_splitwise_8f662aff33": [],
+    "as_splitwise_3a54d2ec13": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "Both amount is different, expenses added amount total and the total owe amount is different"
+      }
+    ],
+    "as_splitwise_d0b7c9cbf2": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "Wrong amount shown as your share"
+      }
+    ],
+    "as_splitwise_6efb38ade9": [],
+    "as_splitwise_ed7e4849b7": [],
+    "as_splitwise_fab535d46d": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "Wrong calculation. Very difficult as it shows wrong details and its calculation"
+      }
+    ],
+    "as_splitwise_053d7677af": [],
+    "as_splitwise_ee65f07528": [
+      {
+        "cause": "app_fails",
+        "level": "says_delay",
+        "quote": "Bills for entire month has gone wrong and has got settled automatically. Now I don't have the track of the amount how much to pay to whom"
+      }
+    ],
+    "as_splitwise_ce057e1acf": [],
+    "as_splitwise_e61b81d0ff": [
+      {
+        "cause": "unrecorded",
+        "level": "says_delay",
+        "quote": "one persons he actually owe 500+ to me but the app just shows settled up"
+      }
+    ],
+    "yt_5258ceed9d": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Why do you expect your flatmate to pay for the things you use?"
+      }
+    ],
+    "yt_3574c666b9": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "How do you split rent: equal or by room size?"
+      }
+    ],
+    "yt_9bfd7f7170": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "I eat very less when I go out but still I have to pay more bill cuz of this splitting habit"
+      }
+    ],
+    "yt_0cc02621f7": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "She is correct this is justified way of splitting"
+      }
+    ],
+    "yt_13297578e6": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Yaar bill split ese hi hona chahiye jisne jo khaya wo uske paise de naa"
+      }
+    ],
+    "yt_1bf8be541b": [
+      {
+        "cause": "unrecorded",
+        "level": "mentions",
+        "quote": "hand cash echina valladi velladi paid ani phonepe split expense lo am cheyyali"
+      }
+    ],
+    "mn_0584fee358": [
+      {
+        "cause": "one_bill",
+        "level": "mentions",
+        "quote": "having a feature to mark specific items as settled for people who like to pay back certain things at a time"
+      },
+      {
+        "cause": "price",
+        "level": "says_delay",
+        "quote": "They added a daily limit to how many expenses you can add. Booooooooooooooo."
+      }
+    ],
+    "mn_659b2900f1": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "Settling up is not transparent at all, it creates custom balances between people and I'm just meant to trust this and not ask questions."
+      }
+    ],
+    "mn_fb49f02f1d": [
+      {
+        "cause": "app_fails",
+        "level": "says_delay",
+        "quote": "I cannot get my payments in the timely manner even with the paid version. I'm fine with ads to use this but it's non functional"
+      }
+    ],
+    "mn_955ce108f7": [
+      {
+        "cause": "one_bill",
+        "level": "mentions",
+        "quote": "I want to be able to pay individual expenses, mark them as paid, not mark the entire balance as paid."
+      }
+    ],
+    "mn_f00594b622": [
+      {
+        "cause": "doubt",
+        "level": "says_delay",
+        "quote": "the numbers just weren't working out as some were in £ and others in €. It looked close to being settled... but after doing a change... the numbers completely changed."
+      }
+    ],
+    "mn_4c1f3607e4": [
+      {
+        "cause": "one_bill",
+        "level": "mentions",
+        "quote": "Ideally there would be a way to record payment for specific expenses that you don't wish to settle up as part of a whole debt"
+      }
+    ],
+    "mn_60d163ff23": [
+      {
+        "cause": "one_bill",
+        "level": "mentions",
+        "quote": "lacks the option when someone Pays other friend partial amount"
+      },
+      {
+        "cause": "awkward",
+        "level": "mentions",
+        "quote": "reduce awkward transactions sometimes"
+      }
+    ],
+    "mn_f7c92f5b3e": [],
+    "mn_182e99baba": [],
+    "mn_20c85dceda": [
+      {
+        "cause": "one_bill",
+        "level": "mentions",
+        "quote": "Paid and unpaid labeling. So we would know which items in the list of debts that has been paid before the final settlement."
+      }
+    ],
+    "mn_5ca101f74c": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "you have to trust blindly that everything is correct or you need to calculate everything separately"
+      },
+      {
+        "cause": "doubt",
+        "level": "against",
+        "quote": "however, so far it was always correct :)"
+      }
+    ],
+    "mn_72fda435a8": [],
+    "mn_8f642865d2": [
+      {
+        "cause": "awkward",
+        "level": "mentions",
+        "quote": "i am the only one who has the habbit of not talking money with me"
+      }
+    ],
+    "mn_7c1941a59e": [],
+    "mn_32db5b6dea": [
+      {
+        "cause": "one_bill",
+        "level": "mentions",
+        "quote": "feature to settle up individual transactions."
+      }
+    ],
+    "mn_2506b5e63a": [],
+    "mn_f98fd8c6bf": [
+      {
+        "cause": "price",
+        "level": "mentions",
+        "quote": "all the best features (mainly receipt scanning) are premium only"
+      }
+    ],
+    "mn_095140ae42": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "by adjustment should allow to input someone paying less that the rest"
+      }
+    ],
+    "mn_9c0af37039": [],
+    "mn_36d443c6db": [
+      {
+        "cause": "price",
+        "level": "mentions",
+        "quote": "paid version to expensive"
+      }
+    ],
+    "mn_137b78a8d8": [],
+    "mn_0492e92174": [
+      {
+        "cause": "one_bill",
+        "level": "mentions",
+        "quote": "The payment should only be marked as fully settled or removed from"
+      }
+    ],
+    "mn_3aa768f829": [
+      {
+        "cause": "waiting",
+        "level": "mentions",
+        "quote": "We take turns paying and then we settle up in the end."
+      }
+    ],
+    "mn_d334eea2fa": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "it does show some random amount which is being owed/owe within the group members."
+      }
+    ],
+    "mn_359e516a35": [
+      {
+        "cause": "awkward",
+        "level": "mentions",
+        "quote": "(I feel a bit awkward about that)."
+      },
+      {
+        "cause": "avoids",
+        "level": "says_delay",
+        "quote": "They all read the message but haven’t paid yet."
+      }
+    ],
+    "mn_146fcf22ed": [
+      {
+        "cause": "forget",
+        "level": "mentions",
+        "quote": "The small UPI payments are easy to forget by the time everyone gets home."
+      }
+    ],
+    "mn_05b8bd0edc": [
+      {
+        "cause": "avoids",
+        "level": "says_delay",
+        "quote": "rest didn’t, even though i shared my qr in the group"
+      }
+    ],
+    "as_splitwise_c030be61af": [
+      {
+        "cause": "app_fails",
+        "level": "mentions",
+        "quote": "Lately the app has been messing up payments and amounts owed within groups."
+      }
+    ],
+    "as_splitwise_f3f7857c51": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "It was showing the wrong calculations when simply debts was turned on."
+      }
+    ],
+    "as_splitwise_c834cceb9e": [
+      {
+        "cause": "app_fails",
+        "level": "mentions",
+        "quote": "any one can access someone's settlements"
+      }
+    ],
+    "as_splitwise_53efc2dd53": [
+      {
+        "cause": "app_fails",
+        "level": "mentions",
+        "quote": "Unable to change amount after adding in group."
+      }
+    ],
+    "as_splitwise_ffe7f9381c": [
+      {
+        "cause": "one_bill",
+        "level": "mentions",
+        "quote": "there should be confirmation from owed because there are so many people in the group and so many transactions have been done so sometime we don’t know who did the make the payment"
+      }
+    ],
+    "as_splitwise_c38cec8db3": [
+      {
+        "cause": "unrecorded",
+        "level": "mentions",
+        "quote": "Now settlement is done outside the app and here it’s just a notional capture"
+      }
+    ],
+    "as_splitwise_427067b263": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "discrepancy in settlement. Found some discrepancy in the app."
+      }
+    ],
+    "as_splitwise_89da80c206": [
+      {
+        "cause": "waiting",
+        "level": "mentions",
+        "quote": "instead of people adding the amount, there should be a way where a single person collects X amount"
+      }
+    ],
+    "as_splitwise_3eecbe97d1": [],
+    "as_splitwise_02f7c9b863": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "once that’s received it’s pretty confusing how to split it."
+      }
+    ],
+    "as_memogo_7826c53a02": [],
+    "as_settle_up_cd83cce7da": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "Gives wrong bifurcation and wrong expenses!"
+      }
+    ],
+    "as_tricount_8617789788": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Tricount dont knows how to spli bills."
+      }
+    ],
+    "yt_1fc08a247c": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Khane ka divide krlo, daru ka khud de do"
+      }
+    ],
+    "yt_67df8c02fd": [],
+    "as_splitwise_5e0d75e767": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "split the bill among all based on what they have eaten"
+      }
+    ],
+    "as_splitwise_5ea567b903": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "When we enabled simplify debt in a group, people who didn’t pay single penny in expense got the money back."
+      }
+    ],
+    "as_splitwise_648954d620": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "It is very difficult to understand"
+      }
+    ],
+    "as_splitwise_96dfe56f54": [],
+    "as_splitwise_3ec420b1e3": [
+      {
+        "cause": "forget",
+        "level": "mentions",
+        "quote": "Need “reminder” notification option on phone, to make/ receive pending payments."
+      }
+    ],
+    "as_splitwise_04aabdccce": [
+      {
+        "cause": "one_bill",
+        "level": "mentions",
+        "quote": "Part payment to an individual should be allowed"
+      }
+    ],
+    "as_splitwise_06f9460a02": [],
+    "as_splitwise_1710dca25c": [
+      {
+        "cause": "one_bill",
+        "level": "mentions",
+        "quote": "currently we have to select each and every member of the group and settle each one."
+      }
+    ],
+    "as_splitwise_34b803e8b7": [],
+    "as_splitwise_fa98399765": [],
+    "as_splitwise_158b88295a": [],
+    "as_splitwise_a45d86cf07": [],
+    "as_splitwise_ae4b822edc": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "whenever there is a disagreement in the balances"
+      }
+    ],
+    "as_splid_00cd040336": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "Worst calculations"
+      }
+    ],
+    "as_tricount_7ca9998bbd": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "The calculations aren’t correct!"
+      }
+    ],
+    "yt_75c5e99d40": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "so I split the entire bill equally except for the drinks"
+      }
+    ],
+    "yt_506fa75f77": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "fir bhi bill split krna padta hai"
+      },
+      {
+        "cause": "awkward",
+        "level": "mentions",
+        "quote": "aur me bol bhi nhi paati"
+      }
+    ],
+    "as_splitwise_400fcc5fdb": [],
+    "as_splitwise_5b30b4b358": [],
+    "as_splitwise_76e3e92edc": [],
+    "as_splitwise_3c80168ed5": [],
+    "as_splitwise_c4b5471e1b": [],
+    "as_splid_805ba905a1": [],
+    "as_splid_a7049385f1": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "Confusing suggested payments"
+      }
+    ],
+    "as_splid_8e13c19c04": [],
+    "as_tricount_7bce49e3b9": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "it doesn’t show u properly who owes u wat n all"
+      }
+    ],
+    "as_tricount_147ef93763": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "app every time split bill equally in two people whereas the figure is different"
+      }
+    ],
+    "as_tricount_6073fa0e9b": [
+      {
+        "cause": "one_bill",
+        "level": "mentions",
+        "quote": "Option should be available to pay the expenses in between and the same reflected in the total amount"
+      }
+    ],
+    "yt_92004c23fe": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "rent should be spilt according to the amount of square footage being used"
+      }
+    ],
+    "yt_cfd54b24f7": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Why split the bill? Ask for one bill for convenience and pay for your own food."
+      }
+    ],
+    "as_splitwise_fe185a8fee": [
+      {
+        "cause": "avoids",
+        "level": "says_delay",
+        "quote": "friends who don’t pay you back after you pay for them"
+      }
+    ],
+    "as_splitwise_bf0e31cbba": [],
+    "as_splitwise_9c81b92082": [],
+    "as_splitwise_4c333053d9": [],
+    "as_splitwise_a24600cc9c": [
+      {
+        "cause": "forget",
+        "level": "mentions",
+        "quote": "Plz include reminder via push notifications to friends."
+      }
+    ],
+    "as_splitwise_c664d9e936": [
+      {
+        "cause": "forget",
+        "level": "says_delay",
+        "quote": "this app doesn’t come of much use if someone doesn’t remember to pay back."
+      }
+    ],
+    "as_splitwise_9b34a19a97": [],
+    "as_splitwise_5f1c0bfea9": [],
+    "as_splitwise_d4c16004b5": [],
+    "as_splid_fbdd518047": [],
+    "as_splid_ff76ed8ea9": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "Calculation mistakes"
+      }
+    ],
+    "as_tricount_bb64ed8aa6": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "Our split got all messed up. Tricount confused the heck out of us and got our expenses wrong."
+      }
+    ],
+    "as_tricount_e000916db1": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "the balances in my phone were different than that of my friends"
+      }
+    ],
+    "as_tricount_920ab867dd": [],
+    "yt_e1db0e76c4": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "True friends will themselves say the non drinker not to split equally."
+      }
+    ],
+    "yt_01b7dcec06": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "bill spilliting tabhi karo jab khana spilliting ho"
+      }
+    ],
+    "yt_06db6b11b6": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "veg and non veg ka bhi break up karke calculation me jo panga hua"
+      }
+    ],
+    "yt_079926ba08": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "you have to be precise its not about money its about unnecessary spendings"
+      }
+    ],
+    "yt_5ae44b8dda": [
+      {
+        "cause": "avoids",
+        "level": "says_delay",
+        "quote": "मैने एकजण को खाना खिला है भैया व पैसा ही नहीं दे रहा है"
+      }
+    ],
+    "yt_673fafb4f4": [],
+    "yt_76119058f6": [
+      {
+        "cause": "avoids",
+        "level": "says_delay",
+        "quote": "samosa khae thai 10 ki aab 5 rupay dene sai mana kar raha hai"
+      }
+    ],
+    "yt_7d31d2d747": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "jissne sharaab nahi oe hai usse paisa kyun."
+      }
+    ],
+    "yt_8799a200f2": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "she didn't eat any food just drank water"
+      }
+    ],
+    "yt_949c6cc1a2": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "every single penny should be and must be divided."
+      }
+    ],
+    "yt_9df6415632": [],
+    "yt_a138563558": [],
+    "yt_ba0e04a4c2": [
+      {
+        "cause": "avoids",
+        "level": "mentions",
+        "quote": "dost pese denge gaali dene par toh dete nhi hai"
+      }
+    ],
+    "yt_d1d3f2af43": [],
+    "yt_d9a2329028": [],
+    "yt_f9899475a3": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Main sirf maine khaye hua paneer ke paise bharungi!"
+      }
+    ],
+    "yt_01fd9567c7": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "koi kuch bhi nahi pee tho fir main bilkul bhi paise nahi dunga"
+      }
+    ],
+    "yt_03fec7d90b": [],
+    "yt_05528f9f5d": [],
+    "yt_18f97538ca": [],
+    "yt_1aa6308d55": [],
+    "yt_31a6b24d96": [
+      {
+        "cause": "app_fails",
+        "level": "mentions",
+        "quote": "payment complete nahi hua show aur paisa vapas lena tab kya kare"
+      }
+    ],
+    "yt_33901e979b": [],
+    "yt_419dec2bda": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Just pay for what you ate."
+      }
+    ],
+    "yt_4b050e9cfd": [],
+    "yt_940897736a": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Btw khud Apne paise baharo na jisne jo khaya hai😂"
+      }
+    ],
+    "yt_ab776edd48": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Dusroke bill woh kiyu bhare vala?"
+      }
+    ],
+    "yt_b1dd300ecb": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "jo khaya nhi uska contribute kyo kre"
+      }
+    ],
+    "yt_ba13452c8c": [
+      {
+        "cause": "split",
+        "level": "says_delay",
+        "quote": "Same mene to kch nhi khaya pia office parti me or sbme drinks ye wo sb or mjhe 1700 rs pay krne pde"
+      }
+    ],
+    "yt_c170c7e03d": [],
+    "yt_d902515d9b": [
+      {
+        "cause": "awkward",
+        "level": "mentions",
+        "quote": "how do you say that?"
+      }
+    ],
+    "yt_e32aeed521": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "n we can’t pay if someone wants to eat a 2k lobster"
+      }
+    ],
+    "yt_e7c4bead2f": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Agar AC ussi ne lagaya hai toh voh zyaada hi bharega light bill"
+      }
+    ],
+    "yt_eaf4a9380a": [],
+    "yt_ec47045035": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Yes they  should pay more"
+      }
+    ],
+    "yt_efc04b316b": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "So the real debate is the mine part."
+      }
+    ],
+    "yt_2f8c579669": [],
+    "yt_33d565c6d0": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Yes they should pay more or no office....."
+      }
+    ],
+    "yt_374502e8aa": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "If we eat more or less equally we can equally contribute"
+      }
+    ],
+    "yt_3ea08785d0": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Bhai why I pay when you’re picking the Haddiya."
+      }
+    ],
+    "yt_4775f74624": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Pay for what u order."
+      }
+    ],
+    "yt_48836088de": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Agar usne sirf Pani piya hai toh Pani ka hi paisa degi na"
+      }
+    ],
+    "yt_509aed814b": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Drinks are expensive and only people who drink should pay."
+      }
+    ],
+    "yt_5b3d2bff7c": [],
+    "yt_6c02bb40cd": [],
+    "yt_80ddfa6f17": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "veg food and non veg food.....\n\nSeriously I had revolted as veg is cheaper than non veg"
+      }
+    ],
+    "yt_8644e98fb6": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "That's called going dutch"
+      }
+    ],
+    "yt_942b0a775a": [],
+    "yt_b02bcfc901": [],
+    "yt_c4bf0ebbad": [],
+    "yt_d0bfe42b2c": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Advance me hi bola kr daru ka bill nai jodne ka total bill me"
+      }
+    ],
+    "yt_d6c3e40681": [],
+    "yt_dce6b4beeb": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "jisne jitna khaya usko Bina bolo he paise dedene chahiye"
+      }
+    ],
+    "yt_ef842a6d99": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "I m vegetarian and my friends non vegetarian"
+      }
+    ],
+    "yt_f9025d82c5": [
+      {
+        "cause": "waiting",
+        "level": "mentions",
+        "quote": "after completing vaccation see what more we have to pay"
+      }
+    ],
+    "yt_9eb620ebb4": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Why do I need to pay for their nonsense!"
+      }
+    ],
+    "yt_9f5a958681": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "I am also non drinker and I don't pay actually"
+      }
+    ],
+    "yt_a0c6c778fa": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "ड्रिंक्स का तो आपका अलग से होना ना"
+      }
+    ],
+    "mn_a7986569ba": [
+      {
+        "cause": "forget",
+        "level": "mentions",
+        "quote": "someone forgetting to pay"
+      },
+      {
+        "cause": "unrecorded",
+        "level": "mentions",
+        "quote": "cash spends nobody logged"
+      }
+    ],
+    "mn_6911912284": [
+      {
+        "cause": "avoids",
+        "level": "says_delay",
+        "quote": "bhai mere bhi kuch expenses daalne bache hain, daalne ke baad settle kar dunga\", and avoid the situation."
+      },
+      {
+        "cause": "awkward",
+        "level": "mentions",
+        "quote": "in the daily hustle of life, I don't have bandwidth to start a quarrel."
+      }
+    ],
+    "yt_3e80380f11": [],
+    "yt_9f8e6cdc97": [],
+    "yt_0295f8bbf7": [
+      {
+        "cause": "avoids",
+        "level": "says_delay",
+        "quote": "They never pay.. One says maine cash nho laaya. Other says mera network nhi chal raha."
+      }
+    ],
+    "yt_77a76071c4": [],
+    "yt_30070e09c7": [],
+    "yt_aacdf65d17": [],
+    "yt_3f7939a4cb": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "coke తాగని splitwise లో అది తీసేయండి"
+      }
+    ],
+    "yt_e5af236cda": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "restaurant bill split karna sabse difficult task!"
+      }
+    ],
+    "yt_1d03eb6c70": [
+      {
+        "cause": "app_fails",
+        "level": "mentions",
+        "quote": "ब्राऊझर रिफ्रेश झालं की परत सुरुवाती पासून करावं लागेल"
+      }
+    ],
+    "yt_e39b75aa38": [],
+    "yt_248cf3ed31": [],
+    "yt_aeda8a3249": [],
+    "yt_baf8d0de4e": [],
+    "yt_943b957195": [],
+    "yt_368327592e": [],
+    "yt_09acd095a8": [],
+    "yt_6e1c599d6f": [],
+    "yt_8f3397e61d": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "200 pe larai kr rhe hain"
+      }
+    ],
+    "yt_84732a5257": [
+      {
+        "cause": "not_exact",
+        "level": "against",
+        "quote": "Ham bhai log tho mein pay karunga karunga"
+      }
+    ],
+    "yt_9ea742e1a7": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Mai kyu du"
+      }
+    ],
+    "yt_22d47d12e5": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Why You Need to Stop Splitting Restaurant Bills Evenly"
+      }
+    ],
+    "yt_ef6f2e6b0c": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "darucha kharch barobar kasa divide karaycha"
+      }
+    ]
+  }
+}

@@ -6,7 +6,7 @@ export type TagValue = string | string[];
 
 export interface Post {
   id: string; platform: string; source: string; url: string; date: string; rating: number | null;
-  context: string; text: string; truncated: boolean; lang: string; recall_check: boolean;
+  context: string; text: string; truncated: boolean; lang: string; recall_check: boolean; feed: string;
   quote_ok: boolean | null; model: string; tags: Record<string, TagValue>;
 }
 
@@ -22,6 +22,7 @@ export interface Source {
 export interface ScoreRow {
   blocker: string; label: string; why: string; posts: number; bias_adjusted_share: number; avg_pain: number;
   influence: number; allowed: number; bucket: string; small_sample: boolean; score_0_100: number; ids: string[];
+  sources: number; late_posts: number; late_sources: string[]; late_ids: string[]; evidence: 'linked' | 'hint' | 'unproven';
 }
 
 export interface BlockerRow {
@@ -34,17 +35,16 @@ export interface HypothesisTest {
 }
 export interface Hypothesis {
   id: string; bucket: string; title: string; statement: string; expect_quiet: boolean; tests: HypothesisTest[];
-  evidence_posts: number; status: 'untested' | 'supported' | 'challenged' | 'mixed'; status_note: string;
+  evidence_posts: number; status: 'untested' | 'supported' | 'challenged' | 'mixed'; status_note: string; status_by?: string;
 }
 
-export type View =
-  | { type: 'dist'; field: string }
-  | { type: 'cross'; row: string; col: string }
-  | { type: 'compare'; field: string }
-  | { type: 'focus'; field: string; values: string[] }
-  | { type: 'text'; field: string };
-
-export interface Question { id: string; theme: string; question: string; views: View[]; limit: string }
+export type Strength = 'good' | 'some' | 'weak';
+/** One question from the brief: a written answer, and the posts counted behind it. */
+export interface BriefAnswer {
+  id: string; question: string; answer: string; unknown: string; facts: { label: string; ids: string[] }[];
+  basis_posts: number; basis_sources: number; two_ais: boolean; strength: Strength;
+}
+export interface Theme { name: string; found_by: string; decision: string; why: string; decided_by: string; ids: string[] }
 
 export interface ValidationResult {
   left: string; right: string; field: string; n: number; agreement: number; kappa: number | null; pass: boolean; measure?: string;
@@ -54,11 +54,14 @@ export interface Meta {
   generated_at: string; fake: boolean; status: 'tagged' | 'collected_only';
   tagging: { file: string; models: string[]; prompt_versions: string[]; current_prompt_version: string; codebook_version: string;
     tagged: number; relevant: number; app_other_topic: number; not_relevant: number; to_tag: number };
-  collection: { sources: Source[]; collected: number; after_cleaning: number; sent_to_ai: number; dates: [string, string] };
-  checks: { recall: { checked: number; relevant: number; dropped_total: number }; quotes: { found: number; not_found: number }; low_confidence: number };
-  opportunities: { scores: ScoreRow[]; blockers: BlockerRow[]; platforms_counted: string[]; min_posts_per_platform: number; formula: string };
+  collection: { sources: Source[]; collected: number; after_cleaning: number; sent_to_ai: number; dates: [string, string];
+    left_out: { not_india: number; too_short: number; dropped: number } };
+  checks: { screened: { read: number; maybe: number; found: number }; recall: { checked: number; relevant: number; dropped_total: number }; quotes: { found: number; not_found: number }; low_confidence: number };
+  opportunities: { scores: ScoreRow[]; blockers: BlockerRow[]; platforms_counted: string[]; min_posts_per_platform: number; formula: string; checks: { check: string; top: string[] }[] };
   codebook: { version: string; fields: FieldDef[] };
-  questions: Question[];
+  brief: BriefAnswer[];
+  themes: Theme[];
+  late: { ids: string[]; fast_ids: string[]; written_by_ower: number; no_speed: number };
   hypotheses: Hypothesis[];
   validation: null | { rater: 'human' | 'second_ai'; rater_name: string; posts: number; targets: { agreement: number; kappa: number }; results: ValidationResult[]; disagreements: number };
   evidence_log: Record<string, string>[];
@@ -73,15 +76,26 @@ export interface Detective {
   settling: number; happy: number; agree: { step: number; money: number };
   steps: Record<string, string[]>; money: Record<string, string[]>; likes: Record<string, string[]>; beliefs: Belief[];
 }
-export interface Data { meta: Meta; posts: Post[]; detective: Detective | null }
+
+/** How solid a claim is. observed: the writer says it. associated: the problem is there, the link to late money isn't stated. */
+export type Level = 'observed' | 'associated' | 'inferred' | 'against';
+export interface Cause {
+  id: string; bucket: string; title: string; claim: string; wrong_if: string; ask: string; fits: 'yes' | 'limited'; fits_note: string;
+  decision: string; decided_by: string; level: Level; proven: boolean; threads: number; sources: string[];
+  observed: Evidence[]; associated: Evidence[]; against: Evidence[];
+}
+/** engine/11_causes.py: each possible cause, with the evidence two AIs both found for and against it. */
+export interface Causes { posts: number; bar: { posts: number; sources: number }; agreement: Record<string, number>; causes: Cause[] }
+export interface Claim { cause: string; level: Level; quote: string }
+export interface Data { meta: Meta; posts: Post[]; detective: Detective | null; causes: Causes | null }
 
 export async function loadData(): Promise<Data> {
   const get = (f: string) => fetch(`${import.meta.env.BASE_URL}data/${f}`, { cache: 'no-cache' }).then((r) => {
     if (!r.ok) throw new Error(`${f}: ${r.status}`);
     return r.json();
   });
-  const [meta, posts, detective] = await Promise.all([get('meta.json'), get('posts.json'), get('detective.json').catch(() => null)]);
-  return { meta, posts, detective };
+  const [meta, posts, detective, causes] = await Promise.all([get('meta.json'), get('posts.json'), get('detective.json').catch(() => null), get('causes.json').catch(() => null)]);
+  return { meta, posts, detective, causes };
 }
 
 export const asList = (v: TagValue | undefined): string[] => (v == null ? [] : Array.isArray(v) ? v : [v]);
@@ -93,10 +107,13 @@ export class Index {
   fields: Map<string, FieldDef>;
   byId: Map<string, Post>;
   relevant: Post[];
-  constructor(public meta: Meta, public posts: Post[], public detective: Detective | null = null) {
+  claims = new Map<string, Claim[]>();
+  constructor(public meta: Meta, public posts: Post[], public detective: Detective | null = null, public causes: Causes | null = null) {
     this.fields = new Map(meta.codebook.fields.map((f) => [f.name, f]));
     this.byId = new Map(posts.map((p) => [p.id, p]));
     this.relevant = posts.filter((p) => p.tags.relevance === 'settling_or_sharing');
+    for (const c of causes?.causes ?? []) for (const level of ['observed', 'associated', 'against'] as const) for (const e of c[level])
+      this.claims.set(e.id, [...(this.claims.get(e.id) ?? []), { cause: c.title, level, quote: e.quote }]);
   }
   field(name: string) { return this.fields.get(name); }
   fieldLabel(name: string) {

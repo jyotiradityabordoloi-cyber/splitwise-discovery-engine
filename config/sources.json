@@ -3,11 +3,26 @@
     "country": "in",
     "pages": 10,
     "apps": [
-      {"name": "splitwise", "id": 458023433, "always_tag": true},
+      {"name": "splitwise", "id": 458023433, "always_tag": true, "sorts": ["mostrecent", "mosthelpful"]},
       {"name": "splitkaro", "id": 1573115695, "always_tag": true},
       {"name": "google_pay", "id": 1193357041, "always_tag": false},
       {"name": "phonepe", "id": 1170055821, "always_tag": false},
-      {"name": "paytm", "search": "Paytm", "always_tag": false}
+      {"name": "paytm", "search": "Paytm", "always_tag": false},
+      {"name": "splid", "id": 991473495, "always_tag": true, "platform": "other_split_apps"},
+      {"name": "splittr", "id": 588332804, "always_tag": true, "platform": "other_split_apps"},
+      {"name": "tricount", "id": 349866256, "always_tag": true, "platform": "other_split_apps"},
+      {"name": "wexpense", "id": 1150902475, "always_tag": true, "platform": "other_split_apps"},
+      {"name": "splito", "id": 6477442217, "always_tag": true, "platform": "other_split_apps"},
+      {"name": "settle_up", "id": 737534985, "always_tag": true, "platform": "other_split_apps"},
+      {"name": "plates", "id": 669801762, "always_tag": true, "platform": "other_split_apps"},
+      {"name": "splitser", "id": 1154059529, "always_tag": true, "platform": "other_split_apps"},
+      {"name": "splital", "id": 6501984581, "always_tag": true, "platform": "other_split_apps"},
+      {"name": "spend_together", "id": 1446549608, "always_tag": true, "platform": "other_split_apps"},
+      {"name": "expense_split", "id": 1041478586, "always_tag": true, "platform": "other_split_apps"},
+      {"name": "memogo", "id": 6467386108, "always_tag": true, "platform": "other_split_apps"},
+      {"name": "sesterce", "id": 1239566667, "always_tag": true, "platform": "other_split_apps"},
+      {"name": "split_with_friends", "id": 1561044235, "always_tag": true, "platform": "other_split_apps"},
+      {"name": "banana_split", "id": 497258676, "always_tag": true, "platform": "other_split_apps"}
     ]
   },
   "youtube": {
@@ -15,6 +30,15 @@
     "videos_per_query": 8,
     "not_india_note": "Videos from channels registered outside India are set aside. These have no country listed and neither the title nor the comments show a link to India (checked by reading, 2026-12-22).",
     "not_india_videos": ["_8MKlCtn2gg", "1kENRLJ1s20", "F1-_Ot66Qms", "tVFvnHa6eYU", "fAA3BQrs6d8", "gSnSwPPLT38", "t38dy2EmQno", "legbEsCW1H4"],
+    "extra_videos_note": "Added 2026-12-24 from 24 more searches: Indian or unlisted videos whose title is about splitting a bill, settling up or trip accounts. Videos on personal loans, dating, tax and app referral offers were left out.",
+    "extra_videos": [
+      "v9n9ejhJ288", "_W7agvVQ67o", "ZbhCyF3OXZo", "5gwoLdMy9gM", "PT20wsxYWyU", "v8h8aXfNDb8", "5TQhxUjqfqA", "-8G61MmqK98",
+      "oaRYB6WNjEI", "Fz9lBVGjVBQ", "0b97ePkEUds", "2-1MtD2ERrg", "qt60qTYE_IQ", "NlQYTGxNEro", "zfzevbGsdc8", "xGq-vWc2Hgg",
+      "Npp7b4dObsM", "UHcgGJE4e7A", "SaY1BTFDTa8", "eywe9NM1Ofc", "GZDiU2TGDyM", "KOdqttIW5_8", "24lswVrVTm0", "dowzxjPO1r8",
+      "x6cp2diEzu8", "HKgT1rAbJkc", "bzJsQ3gi7RY", "57PgH0aChu4", "XQqcZj2rfwI", "ksA78MYsZ9M", "PKSFPDC0a5k", "_PQ609iIIrI",
+      "U5n99AoNE8Y", "WNE4_gOTwa4", "Ojob64RLH1Y", "EjH5mGw5sSo", "BFGBg8gaHk0", "-DOX1aVyONg", "vU4UsfKW_Lo", "qDCn-IpyhBc",
+      "_4WB1zYWm6k", "8u8TCyvz1xA", "BSt75rY_kXE", "ZSgQdCoOoVs", "zYeHJjIV3tI", "-0TObJTBXfk", "dNBX7548haU", "csV0XJ5tNtU", "pIC2wiJ9n78", "CJmwp2rBmPQ", "scEk7_G0qik", "U2QIPafCer4", "zldfYRk8-aI"
+    ],
     "comment_pages_per_video": 3,
     "queries": [
       "splitwise app review",

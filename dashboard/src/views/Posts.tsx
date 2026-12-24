@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
-import { asList, fmt, useIndex } from '../data';
+import { asList, fmt, SILENT, useIndex, type Post } from '../data';
 import { NotTagged } from '../components/Bits';
-import { PostCard, platformName } from '../components/PostCard';
+import { PostCard, platformPlural } from '../components/PostCard';
 
 const PAGE = 24;
 const RELEVANCE = [
@@ -38,18 +38,35 @@ export default function Posts({ query }: { query: URLSearchParams }) {
   }, [rel, platform, field, value, text, verified]);
 
   const filterable = ix.meta.codebook.fields.filter((f) => f.name !== 'relevance');
+  const { collection, tagging } = ix.meta;
   const fieldDef = ix.field(field);
-  const platforms = useMemo(() => [...new Set(ix.posts.map((p) => p.platform))], [ix.posts]);
 
-  const results = useMemo(() => {
+  // Each list counts the posts left by every OTHER filter, so a choice that leads to no posts is never offered.
+  const { results, topics, platforms, fields, values } = useMemo(() => {
     const t = text.trim().toLowerCase();
-    return ix.posts.filter((p) =>
-      (rel === 'all' || p.tags.relevance === rel) &&
-      (!platform || p.platform === platform) &&
-      (!field || !value || asList(p.tags[field]).includes(value)) &&
-      (!verified || p.quote_ok === true) &&
-      (!t || p.text.toLowerCase().includes(t) || String(p.tags.unmet_need ?? '').toLowerCase().includes(t)));
-  }, [ix.posts, rel, platform, field, value, verified, text]);
+    const tests: Record<string, (p: Post) => boolean> = {
+      topic: (p) => rel === 'all' || p.tags.relevance === rel,
+      platform: (p) => !platform || p.platform === platform,
+      label: (p) => !field || !value || asList(p.tags[field]).includes(value),
+      quote: (p) => !verified || p.quote_ok === true,
+      words: (p) => !t || p.text.toLowerCase().includes(t) || String(p.tags.unmet_need ?? '').toLowerCase().includes(t),
+    };
+    const passing = (skip?: string) => ix.posts.filter((p) => Object.entries(tests).every(([k, test]) => k === skip || test(p)));
+    const count = (list: Post[], get: (p: Post) => string[]) => {
+      const n = new Map<string, number>();
+      for (const p of list) for (const v of new Set(get(p))) n.set(v, (n.get(v) ?? 0) + 1);
+      return n;
+    };
+    const unlabelled = passing('label');
+    return {
+      results: passing(),
+      topics: count(passing('topic'), (p) => [String(p.tags.relevance), 'all']),
+      platforms: count(passing('platform'), (p) => [p.platform]),
+      fields: new Set(ix.meta.codebook.fields.map((f) => f.name).filter((n) => unlabelled.some((p) => asList(p.tags[n]).some((v) => !SILENT.has(v))))),
+      values: count(unlabelled, (p) => (field ? asList(p.tags[field]) : [])),
+    };
+  }, [ix, rel, platform, field, value, verified, text]);
+  const sources = [...new Set([...platforms.keys(), ...(platform ? [platform] : [])])].sort((a, b) => (platforms.get(b) ?? 0) - (platforms.get(a) ?? 0));
 
   if (ix.meta.status !== 'tagged') {
     return <div className="wrap py-16"><h1 className="display h2 mb-8">Every tagged post, with its source</h1><NotTagged what="Browsing the tagged posts" /></div>;
@@ -63,6 +80,19 @@ export default function Posts({ query }: { query: URLSearchParams }) {
       <p className="lead mt-5 max-w-[64ch] text-ink-2">
         These are the real posts, in people’s own words. Search for a word, or pick a topic. The labels under each post were added by an AI.
       </p>
+      <details className="mt-5 max-w-[64ch] text-[16px] text-ink-2">
+        <summary className="cursor-pointer py-2 font-bold text-ink">Why {fmt(tagging.tagged)} posts, when we collected {fmt(collection.collected)}?</summary>
+        <p className="mt-2">The rest were left out before the full read:</p>
+        <ul className="mt-2 list-disc space-y-1 pl-5">
+          {([
+            [collection.left_out.dropped, 'show nothing about sharing money, by keyword and by a quick AI check'],
+            [collection.left_out.not_india, 'are on videos or posts from outside India'],
+            [collection.left_out.too_short, 'have fewer than four words'],
+            [collection.collected - collection.after_cleaning, 'are repeats or empty'],
+          ] as const).map(([n, why]) => <li key={why}><b className="text-ink">{fmt(n)}</b> {why}</li>)}
+        </ul>
+        <p className="mt-2">Google Pay, PhonePe and Paytm reviews almost never mention splitting a bill, so very few of them appear here.</p>
+      </details>
 
       <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
         <form role="search" aria-label="Filter the posts" onSubmit={(e) => e.preventDefault()}
@@ -78,14 +108,14 @@ export default function Posts({ query }: { query: URLSearchParams }) {
           <div>
             <label htmlFor="f-rel" className="label mb-1.5 block">Topic</label>
             <select id="f-rel" className={selectCls} value={rel} onChange={(e) => setRel(e.target.value)}>
-              {RELEVANCE.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
+              {RELEVANCE.filter((r) => topics.has(r.value) || r.value === rel).map((r) => <option key={r.value} value={r.value}>{r.label} ({fmt(topics.get(r.value) ?? 0)})</option>)}
             </select>
           </div>
           <div>
             <label htmlFor="f-platform" className="label mb-1.5 block">Source</label>
             <select id="f-platform" className={selectCls} value={platform} onChange={(e) => setPlatform(e.target.value)}>
               <option value="">Every source</option>
-              {platforms.map((p) => <option key={p} value={p}>{platformName(p)}s</option>)}
+              {sources.map((p) => <option key={p} value={p}>{platformPlural(p)} ({fmt(platforms.get(p) ?? 0)})</option>)}
             </select>
           </div>
           <details open={!!field || verified} className="space-y-5">
@@ -94,7 +124,7 @@ export default function Posts({ query }: { query: URLSearchParams }) {
             <label htmlFor="f-field" className="label mb-1.5 block">Label</label>
             <select id="f-field" className={selectCls} value={field} onChange={(e) => { setField(e.target.value); setValue(''); }}>
               <option value="">Any label</option>
-              {filterable.map((f) => <option key={f.name} value={f.name}>{f.label}</option>)}
+              {filterable.filter((f) => fields.has(f.name) || f.name === field).map((f) => <option key={f.name} value={f.name}>{f.label}</option>)}
             </select>
           </div>
           {fieldDef && (
@@ -102,7 +132,8 @@ export default function Posts({ query }: { query: URLSearchParams }) {
               <label htmlFor="f-value" className="label mb-1.5 block">{fieldDef.label}</label>
               <select id="f-value" className={selectCls} value={value} onChange={(e) => setValue(e.target.value)}>
                 <option value="">Any value</option>
-                {fieldDef.values.map((v) => <option key={v.value} value={v.value}>{v.label}</option>)}
+                {fieldDef.values.filter((v) => (values.has(v.value) && !SILENT.has(v.value)) || v.value === value)
+                  .map((v) => <option key={v.value} value={v.value}>{v.label} ({fmt(values.get(v.value) ?? 0)})</option>)}
               </select>
               {value && <p className="mt-2 text-[13px] leading-snug text-muted">{ix.definition(field, value)}</p>}
             </div>

@@ -95,3 +95,83 @@
 2026-12-23T18:26:37,detective_confirm,Claude (second reader),d1,572,,only answers both AIs gave are counted; not checked by a person
 2026-12-23T18:27:42,detective_confirm,Claude (second reader),d1,572,,only answers both AIs gave are counted; not checked by a person
 2026-12-23T18:28:20,detective_confirm,Claude (second reader),d1,572,,only answers both AIs gave are counted; not checked by a person
+2026-12-24T18:26:59,theme_discovery,gemini:gemini-3.5-flash-lite,09d811ce,156,1,AI proposed new themes; human review pending (see outputs/theme_suggestions.md)
+2026-12-24T18:35:53,analysis,python,['v2-87f0ad26'],1739,156,"top opportunities: ['app_unreliable', 'unwilling_to_pay', 'awkward_to_ask']; quotes verified 360/370"
+2026-12-24T18:39:16,analysis,python,['v2-87f0ad26'],1739,156,"top opportunities: ['app_unreliable', 'unwilling_to_pay', 'awkward_to_ask']; quotes verified 360/370"
+2026-12-24T22:09:04,collect_appstore,Apple public reviews feed,,splitwise (app id 458023433),2,up to 10 pages of the mostrecent list; country=in; fetched=500; new=2; total saved=503; 2024-05-19 to 2026-12-22
+2026-12-24T22:09:06,collect_appstore,Apple public reviews feed,,splitwise (app id 458023433),371,up to 10 pages of the mosthelpful list; country=in; fetched=500; new=371; total saved=874; 2017-09-27 to 2026-12-22
+2026-12-24T22:09:29,collect_youtube,YouTube Data API v3,,chosen extra videos,435,44 videos; ~48 quota units; region=IN; no author names stored
+2026-12-24T22:09:44,collect_appstore,Apple public reviews feed,,wexpense (app id 1150902475),38,up to 10 pages of the mostrecent list; country=in; fetched=38; new=38; total saved=38; 2019-01-10 to 2026-12-03
+2026-12-24T22:09:44,collect_appstore,Apple public reviews feed,,splitser (app id 1154059529),7,up to 10 pages of the mostrecent list; country=in; fetched=7; new=7; total saved=7; 2022-12-06 to 2026-08-28
+2026-12-24T22:09:44,collect_appstore,Apple public reviews feed,,memogo (app id 6467386108),3,up to 10 pages of the mostrecent list; country=in; fetched=3; new=3; total saved=3; 2024-11-04 to 2026-10-08
+2026-12-24T22:09:45,collect_appstore,Apple public reviews feed,,splid (app id 991473495),320,up to 10 pages of the mostrecent list; country=in; fetched=320; new=320; total saved=320; 2015-11-15 to 2026-12-16
+2026-12-24T22:09:51,collect_appstore,Apple public reviews feed,,splitkaro (app id 1573115695),0,up to 10 pages of the mostrecent list; country=in; fetched=122; new=0; total saved=122; 2021-10-11 to 2026-11-13
+2026-12-24T22:10:28,collect_appstore,Apple public reviews feed,,splitser (app id 1154059529),0,up to 10 pages of the mosthelpful list; country=in; fetched=7; new=0; total saved=7; 2022-12-06 to 2026-08-28
+2026-12-24T22:10:28,collect_appstore,Apple public reviews feed,,memogo (app id 6467386108),0,up to 10 pages of the mosthelpful list; country=in; fetched=3; new=0; total saved=3; 2024-11-04 to 2026-10-08
+2026-12-24T22:10:28,collect_appstore,Apple public reviews feed,,wexpense (app id 1150902475),0,up to 10 pages of the mosthelpful list; country=in; fetched=38; new=0; total saved=38; 2019-01-10 to 2026-12-03
+2026-12-24T22:10:34,collect_appstore,Apple public reviews feed,,splid (app id 991473495),0,up to 10 pages of the mosthelpful list; country=in; fetched=320; new=0; total saved=320; 2015-11-15 to 2026-12-16
+2026-12-24T22:11:09,collect_appstore,Apple public reviews feed,,splital (app id 6501984581),5,up to 10 pages of the mostrecent list; country=in; fetched=5; new=5; total saved=5; 2026-04-08 to 2026-12-20
+2026-12-24T22:11:10,collect_appstore,Apple public reviews feed,,splito (app id 6477442217),30,up to 10 pages of the mostrecent list; country=in; fetched=30; new=30; total saved=30; 2024-11-30 to 2026-09-17
+2026-12-24T22:11:10,collect_appstore,Apple public reviews feed,,sesterce (app id 1239566667),3,up to 10 pages of the mostrecent list; country=in; fetched=3; new=3; total saved=3; 2021-06-07 to 2025-08-14
+2026-12-24T22:11:16,collect_appstore,Apple public reviews feed,,splittr (app id 588332804),108,up to 10 pages of the mostrecent list; country=in; fetched=108; new=108; total saved=108; 2013-06-08 to 2026-11-26
+2026-12-24T22:11:52,collect_appstore,Apple public reviews feed,,splito (app id 6477442217),0,up to 10 pages of the mosthelpful list; country=in; fetched=30; new=0; total saved=30; 2024-11-30 to 2026-09-17
+2026-12-24T22:11:52,collect_appstore,Apple public reviews feed,,splital (app id 6501984581),0,up to 10 pages of the mosthelpful list; country=in; fetched=5; new=0; total saved=5; 2026-04-08 to 2026-12-20
+2026-12-24T22:11:52,collect_appstore,Apple public reviews feed,,sesterce (app id 1239566667),0,up to 10 pages of the mosthelpful list; country=in; fetched=3; new=0; total saved=3; 2021-06-07 to 2025-08-14
+2026-12-24T22:11:59,collect_appstore,Apple public reviews feed,,splittr (app id 588332804),0,up to 10 pages of the mosthelpful list; country=in; fetched=108; new=0; total saved=108; 2013-06-08 to 2026-11-26
+2026-12-24T22:12:34,collect_appstore,Apple public reviews feed,,settle_up (app id 737534985),18,up to 10 pages of the mostrecent list; country=in; fetched=18; new=18; total saved=18; 2015-07-17 to 2026-07-31
+2026-12-24T22:12:35,collect_appstore,Apple public reviews feed,,split_with_friends (app id 1561044235),2,up to 10 pages of the mostrecent list; country=in; fetched=2; new=2; total saved=2; 2023-11-24 to 2025-02-15
+2026-12-24T22:12:35,collect_appstore,Apple public reviews feed,,spend_together (app id 1446549608),4,up to 10 pages of the mostrecent list; country=in; fetched=4; new=4; total saved=4; 2019-11-24 to 2026-01-04
+2026-12-24T22:12:42,collect_appstore,Apple public reviews feed,,tricount (app id 349866256),54,up to 10 pages of the mostrecent list; country=in; fetched=54; new=54; total saved=54; 2013-02-23 to 2026-11-20
+2026-12-24T22:13:17,collect_appstore,Apple public reviews feed,,settle_up (app id 737534985),0,up to 10 pages of the mosthelpful list; country=in; fetched=18; new=0; total saved=18; 2015-07-17 to 2026-07-31
+2026-12-24T22:13:17,collect_appstore,Apple public reviews feed,,split_with_friends (app id 1561044235),0,up to 10 pages of the mosthelpful list; country=in; fetched=2; new=0; total saved=2; 2023-11-24 to 2025-02-15
+2026-12-24T22:13:18,collect_appstore,Apple public reviews feed,,spend_together (app id 1446549608),0,up to 10 pages of the mosthelpful list; country=in; fetched=4; new=0; total saved=4; 2019-11-24 to 2026-01-04
+2026-12-24T22:13:26,collect_appstore,Apple public reviews feed,,tricount (app id 349866256),0,up to 10 pages of the mosthelpful list; country=in; fetched=54; new=0; total saved=54; 2013-02-23 to 2026-11-20
+2026-12-24T22:14:00,collect_appstore,Apple public reviews feed,,banana_split (app id 497258676),2,up to 10 pages of the mostrecent list; country=in; fetched=2; new=2; total saved=2; 2018-12-01 to 2023-01-05
+2026-12-24T22:14:00,collect_appstore,Apple public reviews feed,,expense_split (app id 1041478586),4,up to 10 pages of the mostrecent list; country=in; fetched=4; new=4; total saved=4; 2024-02-18 to 2026-01-22
+2026-12-24T22:14:00,collect_appstore,Apple public reviews feed,,plates (app id 669801762),13,up to 10 pages of the mostrecent list; country=in; fetched=13; new=13; total saved=13; 2014-10-30 to 2023-08-20
+2026-12-24T22:14:16,clean_and_prefilter,"python (keyword filter, privacy scrub)",,13683,12424,"duplicates=1259; pii_removed={'USER': 854, 'LINK': 143, 'EMAIL': 8, 'PHONE': 15, 'NAME': 9}; to_ai=2454; recall_check=279 (5% of dropped); by_prefilter={'dropped': 5307, 'too_short': 1655, 'keyword_match': 480, 'always': 1974, 'not_india': 3008}"
+2026-12-24T22:14:44,collect_appstore,Apple public reviews feed,,banana_split (app id 497258676),0,up to 10 pages of the mosthelpful list; country=in; fetched=2; new=0; total saved=2; 2018-12-01 to 2023-01-05
+2026-12-24T22:14:44,collect_appstore,Apple public reviews feed,,expense_split (app id 1041478586),0,up to 10 pages of the mosthelpful list; country=in; fetched=4; new=0; total saved=4; 2024-02-18 to 2026-01-22
+2026-12-24T22:14:44,collect_appstore,Apple public reviews feed,,plates (app id 669801762),0,up to 10 pages of the mosthelpful list; country=in; fetched=13; new=0; total saved=13; 2014-10-30 to 2023-08-20
+2026-12-24T22:18:32,screen_dropped_posts,gemini (broad yes/no check),,1720,206,part 3 of 3; failed_batches=0
+2026-12-24T22:18:56,screen_dropped_posts,gemini (broad yes/no check),,1832,234,part 1 of 3; failed_batches=0
+2026-12-24T22:19:33,screen_dropped_posts,gemini (broad yes/no check),,1755,157,part 2 of 3; failed_batches=0
+2026-12-24T22:22:47,ai_tagging,gemini:gemini-3.5-flash-lite (json_schema),v2-87f0ad26,229,229,batches=12; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=1; output=v8_1.jsonl
+2026-12-24T22:23:39,ai_tagging,gemini:gemini-3.5-flash-lite (json_schema),v2-87f0ad26,228,208,batches=12; failed_batches=1; batch_size=20; posts_with_field_problems=0; quotes_not_found=0; output=v8_3.jsonl
+2026-12-24T22:23:52,ai_tagging,gemini:gemini-3.5-flash-lite (json_schema),v2-87f0ad26,228,228,batches=12; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=0; output=v8_2.jsonl
+2026-12-24T22:24:09,ai_tagging,gemini:gemini-3.5-flash-lite (json_schema),v2-87f0ad26,191,171,batches=10; failed_batches=1; batch_size=20; posts_with_field_problems=0; quotes_not_found=4; output=v8_6.jsonl
+2026-12-24T22:24:27,ai_tagging,gemini:gemini-3.5-flash-lite (json_schema),v2-87f0ad26,229,209,batches=12; failed_batches=1; batch_size=20; posts_with_field_problems=0; quotes_not_found=2; output=v8_0.jsonl
+2026-12-24T22:26:16,ai_tagging,gemini:gemini-3.5-flash-lite (json_schema),v2-87f0ad26,192,172,batches=10; failed_batches=1; batch_size=20; posts_with_field_problems=0; quotes_not_found=3; output=v8_4.jsonl
+2026-12-24T22:26:17,ai_tagging,gemini:gemini-3.5-flash-lite (json_schema),v2-87f0ad26,20,20,batches=1; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=0; output=v8_6.jsonl
+2026-12-24T22:26:20,ai_tagging,gemini:gemini-3.5-flash-lite (json_schema),v2-87f0ad26,20,20,batches=1; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=1; output=v8_0.jsonl
+2026-12-24T22:26:24,ai_tagging,gemini:gemini-3.5-flash-lite (json_schema),v2-87f0ad26,20,20,batches=1; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=0; output=v8_3.jsonl
+2026-12-24T22:27:26,ai_tagging,gemini:gemini-3.5-flash-lite (json_schema),v2-87f0ad26,191,191,batches=10; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=3; output=v8_5.jsonl
+2026-12-24T22:27:30,ai_tagging,gemini:none (no answer received),v2-87f0ad26,0,0,batches=0; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=0; output=v8_5.jsonl
+2026-12-24T22:27:40,ai_tagging,gemini:gemini-3.5-flash-lite (json_schema),v2-87f0ad26,20,20,batches=1; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=0; output=v8_4.jsonl
+2026-12-24T22:29:25,confirm_with_second_ai,"Claude (second reader, blind)",,217,117,removed=100; a reason counts only if both AIs gave it; not checked by a person
+2026-12-24T22:30:23,detective,Gemini,d1,689,689,"stuck step, likes, beliefs challenged"
+2026-12-24T22:30:33,detective_confirm,Claude (second reader),d1,689,,only answers both AIs gave are counted; not checked by a person
+2026-12-24T22:30:34,analysis,python,['v2-87f0ad26'],3307,273,"top opportunities: ['app_unreliable', 'unwilling_to_pay', 'awkward_to_ask']; quotes verified 725/750"
+2026-12-24T23:00:50,clean_and_prefilter,"python (keyword filter, privacy scrub)",,13688,12429,"duplicates=1259; pii_removed={'USER': 854, 'LINK': 143, 'EMAIL': 8, 'PHONE': 15, 'NAME': 9}; to_ai=2456; recall_check=279 (5% of dropped); by_prefilter={'dropped': 5307, 'too_short': 1655, 'keyword_match': 480, 'always': 1976, 'not_india': 3011}"
+2026-12-24T23:01:01,ai_tagging,gemini:gemini-3.5-flash-lite (json_schema),v2-87f0ad26,2,2,batches=1; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=0; output=tags_gemini.jsonl
+2026-12-24T23:01:39,confirm_with_second_ai,"Claude (second reader, blind)",,2,2,removed=0; a reason counts only if both AIs gave it; not checked by a person
+2026-12-24T23:01:51,detective,Gemini,d1,691,691,"stuck step, likes, beliefs challenged"
+2026-12-24T23:01:52,detective_confirm,Claude (second reader),d1,691,,only answers both AIs gave are counted; not checked by a person
+2026-12-24T23:01:54,analysis,python,['v2-87f0ad26'],3309,275,"top opportunities: ['app_unreliable', 'unwilling_to_pay', 'awkward_to_ask']; quotes verified 727/752"
+2026-12-24T23:55:53,causes,Gemini,c1,275,273,"each possible cause of late settling, for and against"
+2026-12-24T23:56:08,causes,Gemini,c1,275,275,"each possible cause of late settling, for and against"
+2026-12-24T23:56:10,causes_confirm,Claude (second reader),c1,275,134,only what both AIs found is kept; not checked by a person
+2026-12-24T23:56:37,causes_confirm,Claude (second reader),c1,275,134,only what both AIs found is kept; not checked by a person
+2026-12-25T00:00:23,causes_confirm,Claude (second reader),c1,275,134,only what both AIs found is kept; not checked by a person
+2026-12-25T00:13:18,collect_youtube,YouTube Data API v3,,chosen extra videos,866,9 videos; ~16 quota units; region=IN; no author names stored
+2026-12-25T00:13:21,clean_and_prefilter,"python (keyword filter, privacy scrub)",,14554,13189,"duplicates=1365; pii_removed={'USER': 896, 'LINK': 153, 'EMAIL': 8, 'PHONE': 15, 'NAME': 9}; to_ai=2481; recall_check=299 (5% of dropped); by_prefilter={'dropped': 5837, 'too_short': 1860, 'keyword_match': 505, 'always': 1976, 'not_india': 3011}"
+2026-12-25T00:13:53,screen_dropped_posts,gemini (broad yes/no check),,185,46,part 1 of 3; failed_batches=0
+2026-12-25T00:13:56,screen_dropped_posts,gemini (broad yes/no check),,173,46,part 3 of 3; failed_batches=0
+2026-12-25T00:13:56,screen_dropped_posts,gemini (broad yes/no check),,172,37,part 2 of 3; failed_batches=0
+2026-12-25T00:15:49,ai_tagging,gemini:gemini-3.5-flash-lite (json_schema),v2-87f0ad26,170,170,batches=9; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=4; output=tags_gemini.jsonl
+2026-12-25T00:17:37,confirm_with_second_ai,"Claude (second reader, blind)",,45,20,removed=25; a reason counts only if both AIs gave it; not checked by a person
+2026-12-25T00:17:45,causes,Gemini,c1,295,295,"each possible cause of late settling, for and against"
+2026-12-25T00:17:45,detective,Gemini,d1,711,711,"stuck step, likes, beliefs challenged"
+2026-12-25T00:17:46,detective_confirm,Claude (second reader),d1,711,,only answers both AIs gave are counted; not checked by a person
+2026-12-25T00:17:47,causes_confirm,Claude (second reader),c1,295,138,only what both AIs found is kept; not checked by a person
+2026-12-25T00:17:48,analysis,python,['v2-87f0ad26'],3479,295,"top opportunities: ['app_unreliable', 'unwilling_to_pay', 'awkward_to_ask']; quotes verified 801/830"

@@ -1,0 +1,817 @@
+{
+  "version": "c1",
+  "posts": 295,
+  "bar": {
+    "posts": 10,
+    "sources": 3
+  },
+  "agreement": {
+    "either": 243,
+    "kept": 138,
+    "same_level": 128,
+    "one_ai_only": 102,
+    "opposite": 3
+  },
+  "causes": [
+    {
+      "id": "avoids",
+      "example": "mn_05b8bd0edc",
+      "bucket": "C",
+      "title": "The friend avoids paying",
+      "claim": "The person who owes is able to pay but avoids, refuses or ignores it.",
+      "wrong_if": "People who owed say they meant to pay and something else held them up.",
+      "ask": "Think of the last time you owed a friend. What happened before you paid?",
+      "fits": "limited",
+      "fits_note": "Pressure, rewards and automatic reminders are ruled out.",
+      "decision": "test",
+      "decided_by": "researcher, 2026-12-24",
+      "observed": [
+        {
+          "id": "mn_05b8bd0edc",
+          "quote": "only one dude paid his share back to me, rest didn't, even though i shared my qr in the group"
+        },
+        {
+          "id": "yt_2b64ba7ca2",
+          "quote": "foods ka bhi main hi pay karti thi usne 1rs bhi nhi diya kabhi bhi"
+        },
+        {
+          "id": "mn_3ec6165e9f",
+          "quote": "they wont even send their share even if i have asked them to"
+        },
+        {
+          "id": "mn_518f39f109",
+          "quote": "He has started receiving calls or getting busy on his phone at the time of bill payment to avoid paying for the food."
+        },
+        {
+          "id": "yt_bfc77be430",
+          "quote": "We once had to literally shame a guy to pay his share after he didn't twice."
+        },
+        {
+          "id": "mn_9c82f10335",
+          "quote": "I have tried sending nudges through Spltiwise app and email reminders but no luck"
+        },
+        {
+          "id": "mn_359e516a35",
+          "quote": "They all read the message but haven’t paid yet."
+        },
+        {
+          "id": "yt_5ae44b8dda",
+          "quote": "व पैसा ही नहीं दे रहा है"
+        },
+        {
+          "id": "yt_76119058f6",
+          "quote": "5 rupay dene sai mana kar raha hai"
+        },
+        {
+          "id": "mn_6911912284",
+          "quote": "and avoid the situation"
+        },
+        {
+          "id": "yt_0295f8bbf7",
+          "quote": "One says maine cash nho laaya.\nOther says mera network nhi chal raha.\nTrust me...aise hi 3 saal gujar gaye, they owe me lotta money"
+        }
+      ],
+      "associated": [
+        {
+          "id": "yt_ba0e04a4c2",
+          "quote": "notification se dost pese denge gaali dene par toh dete nhi hai"
+        }
+      ],
+      "against": [
+        {
+          "id": "as_splitwise_56bd243aea",
+          "quote": "Gf pays on time"
+        }
+      ],
+      "level": "observed",
+      "threads": 10,
+      "sources": [
+        "reddit",
+        "youtube"
+      ],
+      "proven": false
+    },
+    {
+      "id": "app_fails",
+      "example": "as_splitkaro_7d4c5c3ae0",
+      "bucket": "C",
+      "title": "The app breaks or loses data",
+      "claim": "People can't settle, or no longer know what they owe, because the app crashes, locks them out or loses data.",
+      "wrong_if": "People whose app failed settled on time another way.",
+      "ask": "Has the app ever stopped working when you needed it? How did you settle?",
+      "fits": "yes",
+      "fits_note": "Reliability is allowed, but it is repair work more than a growth idea.",
+      "decision": "",
+      "decided_by": "",
+      "observed": [
+        {
+          "id": "as_splitkaro_7d4c5c3ae0",
+          "quote": "App is not working for last 4 days. I have important amount to settle."
+        },
+        {
+          "id": "as_splitkaro_057120385c",
+          "quote": "i needed my balance to settle with my friends..and now i am stuck"
+        },
+        {
+          "id": "as_splitkaro_c714ea8fd5",
+          "quote": "It crashes every month and the app has huge data losses and you’ll never get to know what was the balance you owe"
+        },
+        {
+          "id": "as_splitkaro_693604bfcb",
+          "quote": "it’s impossible now to track expenditure and I have to settle amount in lakhs"
+        },
+        {
+          "id": "as_splitwise_ee65f07528",
+          "quote": "Now I don't have the track of the amount how much to pay to whom."
+        },
+        {
+          "id": "mn_fb49f02f1d",
+          "quote": "I cannot get my payments in the timely manner even with the paid version."
+        }
+      ],
+      "associated": [
+        {
+          "id": "mn_840948c07f",
+          "quote": "some of the transactions didn't go through and I had to maneuver a round about in order to accept payments"
+        },
+        {
+          "id": "yt_1d03eb6c70",
+          "quote": "ब्राऊझर रिफ्रेश झालं की परत सुरुवाती पासून करावं लागेल"
+        }
+      ],
+      "against": [],
+      "level": "observed",
+      "threads": 6,
+      "sources": [
+        "splitkaro",
+        "splitwise",
+        "splitwise_android"
+      ],
+      "proven": false
+    },
+    {
+      "id": "awkward",
+      "example": "mn_518f39f109",
+      "bucket": "C",
+      "title": "Asking for the money feels awkward",
+      "claim": "The person who is owed doesn't ask, or stops asking, because it feels awkward or petty.",
+      "wrong_if": "People who are owed say they ask freely and still wait more than 7 days.",
+      "ask": "When a friend owes you money, what do you do?",
+      "fits": "limited",
+      "fits_note": "Automatic reminders are ruled out. Making the balance easier to talk about is allowed.",
+      "decision": "",
+      "decided_by": "",
+      "observed": [
+        {
+          "id": "mn_518f39f109",
+          "quote": "I feel awkward in reminding him to pay his share for the food."
+        },
+        {
+          "id": "mn_4ca6fdbde1",
+          "quote": "Till now nobody has voluntarily come ahead to share the tab and I feel too awkward to ask them as well."
+        },
+        {
+          "id": "mn_37eab2b98c",
+          "quote": "Asking them the money right away doesn't feel right but they haven't paid me since a week"
+        }
+      ],
+      "associated": [
+        {
+          "id": "mn_dbdb8f2a1e",
+          "quote": "i find it uncomfortable to ask others to give their share"
+        },
+        {
+          "id": "mn_359e516a35",
+          "quote": "Or remind them again? (I feel a bit awkward about that)"
+        },
+        {
+          "id": "yt_d902515d9b",
+          "quote": "when2-3 people share it like how do you say that?"
+        }
+      ],
+      "against": [
+        {
+          "id": "mn_760f4018c8",
+          "quote": "I just remind people through the app and so I do not have deal with that akward conversation with friends."
+        },
+        {
+          "id": "as_splitwise_a5efa4458d",
+          "quote": "you did not even ask for the money because everything is recorded"
+        }
+      ],
+      "level": "observed",
+      "threads": 3,
+      "sources": [
+        "reddit"
+      ],
+      "proven": false
+    },
+    {
+      "id": "one_bill",
+      "bucket": "A",
+      "title": "You can't close just one bill",
+      "claim": "Expenses stay open because the app makes it hard to mark one bill, or part of it, as paid.",
+      "wrong_if": "People who want this feature still clear the whole balance within 7 days.",
+      "ask": "When you paid someone back, how did you both know which bills that covered?",
+      "fits": "yes",
+      "fits_note": "Marking one bill as paid is a product change.",
+      "decision": "",
+      "decided_by": "",
+      "observed": [
+        {
+          "id": "mn_8d1c6c7d6e",
+          "quote": "There's no way to tell the app that that one expense has been paid"
+        }
+      ],
+      "associated": [
+        {
+          "id": "mn_92ad2ff74b",
+          "quote": "it's hard to send money for a single expense"
+        },
+        {
+          "id": "mn_760f4018c8",
+          "quote": "the settle up cant be done for individual bills within the group"
+        },
+        {
+          "id": "mn_b5ab17a9e7",
+          "quote": "add an indicator on the expense list to the expense item to convey that the expense has been settled"
+        },
+        {
+          "id": "mn_8c3185813b",
+          "quote": "It would be great if we could check off payments for individual items rather than settling whole amounts with individuals"
+        },
+        {
+          "id": "mn_d0bbfcc4d3",
+          "quote": "one essential feature that's missing is the ability to mark individual expenses as paid"
+        },
+        {
+          "id": "mn_6758f695c4",
+          "quote": "Though I'm paying items off, things that were entered last year still show up in the list"
+        },
+        {
+          "id": "mn_0584fee358",
+          "quote": "having a feature to mark specific items as settled for people who like to pay back certain things at a time"
+        },
+        {
+          "id": "mn_955ce108f7",
+          "quote": "I want to be able to pay individual expenses, mark them as paid, not mark the entire balance as paid"
+        },
+        {
+          "id": "mn_4c1f3607e4",
+          "quote": "Ideally there would be a way to record payment for specific expenses that you don't wish to settle up as part of a whole debt"
+        },
+        {
+          "id": "mn_60d163ff23",
+          "quote": "it lacks the option when someone Pays other friend partial amount"
+        },
+        {
+          "id": "mn_20c85dceda",
+          "quote": "we would know which items in the list of debts that has been paid before the final settlement"
+        },
+        {
+          "id": "mn_32db5b6dea",
+          "quote": "I wish there is a feature to settle up individual transactions."
+        },
+        {
+          "id": "as_splitwise_04aabdccce",
+          "quote": "Part payment to an individual should be allowed"
+        },
+        {
+          "id": "as_tricount_6073fa0e9b",
+          "quote": "Option should be available to pay the expenses in between and the same reflected in the total amount"
+        }
+      ],
+      "against": [],
+      "level": "observed",
+      "threads": 1,
+      "sources": [
+        "splitwise_android"
+      ],
+      "proven": false
+    },
+    {
+      "id": "forget",
+      "example": "as_splitwise_c664d9e936",
+      "bucket": "C",
+      "title": "People forget or put it off",
+      "claim": "The person who owes forgets, or keeps postponing it, without meaning to avoid it.",
+      "wrong_if": "People who paid late say they remembered it all along.",
+      "ask": "Tell me about a time you paid someone back late. What happened?",
+      "fits": "limited",
+      "fits_note": "The obvious fix is a reminder, and automatic ones are ruled out.",
+      "decision": "",
+      "decided_by": "",
+      "observed": [
+        {
+          "id": "as_splitwise_c664d9e936",
+          "quote": "Things don’t get settled and hence this app doesn’t come of much use if someone doesn’t remember to pay back"
+        }
+      ],
+      "associated": [
+        {
+          "id": "mn_146fcf22ed",
+          "quote": "The small UPI payments are easy to forget by the time everyone gets home."
+        },
+        {
+          "id": "mn_a7986569ba",
+          "quote": "someone forgetting to pay"
+        }
+      ],
+      "against": [],
+      "level": "observed",
+      "threads": 1,
+      "sources": [
+        "splitwise"
+      ],
+      "proven": false
+    },
+    {
+      "id": "split",
+      "example": "yt_9341a642a4",
+      "bucket": "C",
+      "title": "People disagree on the split",
+      "claim": "Payment waits because people disagree about who should pay how much.",
+      "wrong_if": "People who disagree still pay on time and only complain.",
+      "ask": "When did you last feel a split was unfair? Did you pay, wait or say something?",
+      "fits": "yes",
+      "fits_note": "Agreeing the split earlier is a product change.",
+      "decision": "",
+      "decided_by": "",
+      "observed": [],
+      "associated": [
+        {
+          "id": "yt_9341a642a4",
+          "quote": "why will she split equally when she drank only water worth 20 rs."
+        },
+        {
+          "id": "yt_ee7698a61c",
+          "quote": "If a flatmate is not using doodh then obviously she will not pay for that"
+        },
+        {
+          "id": "yt_e212c35e64",
+          "quote": "Ac wala point is correct though"
+        },
+        {
+          "id": "mn_9f92dab71c",
+          "quote": "We want to split depending on how much each group member drinks"
+        },
+        {
+          "id": "yt_d211d70893",
+          "quote": "why would you have to split the bill when all you had was just water"
+        },
+        {
+          "id": "yt_76f1b4ee1c",
+          "quote": "jitna khaya hai utna denge"
+        },
+        {
+          "id": "yt_5258ceed9d",
+          "quote": "They shouldn't be paying for the things they don't use anyways"
+        },
+        {
+          "id": "yt_9bfd7f7170",
+          "quote": "I eat very less when I go out but still I have to pay more bill"
+        },
+        {
+          "id": "yt_0cc02621f7",
+          "quote": "She is correct this is justified way of splitting"
+        },
+        {
+          "id": "yt_13297578e6",
+          "quote": "jisne jo khaya wo uske paise de naa"
+        },
+        {
+          "id": "yt_1fc08a247c",
+          "quote": "samajhdar log daru k kharche ka alag se hisab lagate hai"
+        },
+        {
+          "id": "yt_75c5e99d40",
+          "quote": "I split the entire bill equally except for the drinks"
+        },
+        {
+          "id": "yt_506fa75f77",
+          "quote": "jo main nahin piti fir bhi bill split krna padta hai"
+        },
+        {
+          "id": "yt_92004c23fe",
+          "quote": "rent should be spilt according to the amount of square footage being used"
+        },
+        {
+          "id": "yt_cfd54b24f7",
+          "quote": "People should be paying for their own foods"
+        },
+        {
+          "id": "yt_e1db0e76c4",
+          "quote": "True friends will themselves say the non drinker not to split equally."
+        },
+        {
+          "id": "yt_01b7dcec06",
+          "quote": "agr apna apna khana hai to apna apna pay b krna sikho"
+        },
+        {
+          "id": "yt_06db6b11b6",
+          "quote": "I literally fought with my friends once for not paying for unki pi hui daaru"
+        },
+        {
+          "id": "yt_079926ba08",
+          "quote": "you have to be precise its not about money its about unnecessary spendings"
+        },
+        {
+          "id": "yt_7d31d2d747",
+          "quote": "jissne sharaab nahi oe hai usse paisa kyun"
+        },
+        {
+          "id": "yt_8799a200f2",
+          "quote": "she is right as she didn't eat any food just drank water"
+        },
+        {
+          "id": "yt_f9899475a3",
+          "quote": "Main sirf maine khaye hua paneer ke paise bharungi"
+        },
+        {
+          "id": "yt_01fd9567c7",
+          "quote": "koi kuch bhi nahi pee tho fir main bilkul bhi paise nahi dunga"
+        },
+        {
+          "id": "yt_419dec2bda",
+          "quote": "Just pay for what you ate."
+        },
+        {
+          "id": "yt_940897736a",
+          "quote": "Mai bol deti ki Mai paise nhi bharungi drinks ki"
+        },
+        {
+          "id": "yt_ab776edd48",
+          "quote": "Dusroke bill woh kiyu bhare vala?"
+        },
+        {
+          "id": "yt_b1dd300ecb",
+          "quote": "jo khaya nhi uska contribute kyo kre"
+        },
+        {
+          "id": "yt_ba13452c8c",
+          "quote": "mjhe 1700 rs pay krne pde"
+        },
+        {
+          "id": "yt_e32aeed521",
+          "quote": "I can’t afford to pay for their food all the time"
+        },
+        {
+          "id": "yt_e7c4bead2f",
+          "quote": "Agar AC ussi ne lagaya hai toh voh zyaada hi bharega light bill"
+        },
+        {
+          "id": "yt_ec47045035",
+          "quote": "Yes they  should pay more"
+        },
+        {
+          "id": "yt_efc04b316b",
+          "quote": "the only fix is a higher percentage for the higher earner"
+        },
+        {
+          "id": "yt_33d565c6d0",
+          "quote": "Yes they should pay more or no office"
+        },
+        {
+          "id": "yt_374502e8aa",
+          "quote": "If we eat more or less equally we can equally contribute"
+        },
+        {
+          "id": "yt_3ea08785d0",
+          "quote": "They’re welcome to share a bite of my order but I am not paying for theirs"
+        },
+        {
+          "id": "yt_4775f74624",
+          "quote": "Pay for what u order"
+        },
+        {
+          "id": "yt_48836088de",
+          "quote": "Agar usne sirf Pani piya hai toh Pani ka hi paisa degi na"
+        },
+        {
+          "id": "yt_509aed814b",
+          "quote": "only people who drink should pay"
+        },
+        {
+          "id": "yt_80ddfa6f17",
+          "quote": "Seriously I had revolted as veg is cheaper than non veg"
+        },
+        {
+          "id": "yt_8644e98fb6",
+          "quote": "That's called going dutch.... The best way"
+        },
+        {
+          "id": "yt_d0bfe42b2c",
+          "quote": "Advance me hi bola kr daru ka bill nai jodne ka total bill me"
+        },
+        {
+          "id": "yt_dce6b4beeb",
+          "quote": "jisne jitna khaya usko Bina bolo he paise dedene chahiye"
+        },
+        {
+          "id": "yt_ef842a6d99",
+          "quote": "I m vegetarian and my friends non vegetarian"
+        },
+        {
+          "id": "yt_9eb620ebb4",
+          "quote": "Why do I need to pay for their nonsense!"
+        },
+        {
+          "id": "yt_9f5a958681",
+          "quote": "I am also non drinker and I don't pay actually"
+        },
+        {
+          "id": "yt_a0c6c778fa",
+          "quote": "ड्रिंक्स का तो आपका अलग से होना ना"
+        },
+        {
+          "id": "yt_3f7939a4cb",
+          "quote": "నేను coke తాగని splitwise లో అది తీసేయండి"
+        },
+        {
+          "id": "yt_e5af236cda",
+          "quote": "restaurant bill split karna sabse difficult task"
+        }
+      ],
+      "against": [],
+      "level": "inferred",
+      "threads": 0,
+      "sources": [],
+      "proven": false
+    },
+    {
+      "id": "doubt",
+      "example": "mn_3c9e3d17bf",
+      "bucket": "C",
+      "title": "The amount looks wrong or unclear",
+      "claim": "Someone holds off paying because the balance looks wrong, or can't be explained.",
+      "wrong_if": "People who doubt the amount pay within 7 days anyway.",
+      "ask": "Has an amount in the app ever looked wrong to you? What did you do next?",
+      "fits": "yes",
+      "fits_note": "Showing how a balance was worked out is fully in the product's hands.",
+      "decision": "",
+      "decided_by": "",
+      "observed": [],
+      "associated": [
+        {
+          "id": "mn_3c9e3d17bf",
+          "quote": "there is no way to reconstruction of how this number was created"
+        },
+        {
+          "id": "mn_4a4a69d6aa",
+          "quote": "whenever transactions are added persons to be paid change"
+        },
+        {
+          "id": "mn_92aed3f99f",
+          "quote": "didn't tally with our manual spreadsheet cross-check"
+        },
+        {
+          "id": "mn_dea04d4575",
+          "quote": "there isn't a breakdown where your total is coming from"
+        },
+        {
+          "id": "as_splitkaro_8012100d0a",
+          "quote": "I have to manually take multiple screenshots to prove that I owe far less than this stupid app states"
+        },
+        {
+          "id": "as_splitwise_39efab7ab8",
+          "quote": "203.3+203.3+125=531.6 but i get total 534.99"
+        },
+        {
+          "id": "as_splitwise_86bee7bd5b",
+          "quote": "It’s really making confusion in debts or other settlements"
+        },
+        {
+          "id": "as_splitwise_aaea6868d2",
+          "quote": "It show i have to pay 2700 but  when I calculate it comes 2300 rs"
+        },
+        {
+          "id": "as_splitwise_63aab7eccd",
+          "quote": "This app miscalculates"
+        },
+        {
+          "id": "as_splitwise_8e802ca67f",
+          "quote": "Amount mismatch very big gap approx 12000"
+        },
+        {
+          "id": "as_splitwise_8feb1f2162",
+          "quote": "It shows wrong amount of expenses owed to users"
+        },
+        {
+          "id": "mn_f37612d3a5",
+          "quote": "showing the wrong amount that is owed"
+        },
+        {
+          "id": "mn_fb45d94094",
+          "quote": "it shows I owe one of the group members when all of the payments were made by me"
+        },
+        {
+          "id": "mn_70e7c4a5d4",
+          "quote": "the app then picked random friends of my friend to say they owe me now"
+        },
+        {
+          "id": "as_splitwise_3a54d2ec13",
+          "quote": "expenses added amount total and the total owe amount is different"
+        },
+        {
+          "id": "as_splitwise_d0b7c9cbf2",
+          "quote": "Wrong amount shown as your share"
+        },
+        {
+          "id": "as_splitwise_fab535d46d",
+          "quote": "it shows wrong details and its calculation"
+        },
+        {
+          "id": "mn_659b2900f1",
+          "quote": "Settling up is not transparent at all"
+        },
+        {
+          "id": "mn_d334eea2fa",
+          "quote": "it should show zero amount but it does show some random amount"
+        },
+        {
+          "id": "as_splitwise_f3f7857c51",
+          "quote": "It was showing the wrong calculations when simply debts was turned on."
+        },
+        {
+          "id": "as_splitwise_427067b263",
+          "quote": "now I'm unsure if the previous settlement were buggy as well"
+        },
+        {
+          "id": "as_settle_up_cd83cce7da",
+          "quote": "Gives wrong bifurcation and wrong expenses"
+        },
+        {
+          "id": "as_splitwise_5ea567b903",
+          "quote": "people who didn’t pay single penny in expense got the money back"
+        },
+        {
+          "id": "as_splitwise_648954d620",
+          "quote": "how do I know how much my friends owes other friends. It is very difficult to understand"
+        },
+        {
+          "id": "as_splitwise_ae4b822edc",
+          "quote": "whenever there is a disagreement in the balances (made in the past), members of the group require the total balance"
+        },
+        {
+          "id": "as_splid_00cd040336",
+          "quote": "the balance on A should be 250 but according to this app A owes 625 to B"
+        },
+        {
+          "id": "as_tricount_7ca9998bbd",
+          "quote": "the calculated amount isn’t correct"
+        },
+        {
+          "id": "as_splid_a7049385f1",
+          "quote": "the only problem I face is to understand the calculation of suggested payments, who owes to whom"
+        },
+        {
+          "id": "as_tricount_7bce49e3b9",
+          "quote": "it doesn’t show u properly who owes u wat n all"
+        },
+        {
+          "id": "as_splid_ff76ed8ea9",
+          "quote": "Calculation mistakes"
+        },
+        {
+          "id": "as_tricount_bb64ed8aa6",
+          "quote": "Tricount confused the heck out of us and got our expenses wrong"
+        },
+        {
+          "id": "as_tricount_e000916db1",
+          "quote": "the balances in my phone were different than that of my friends"
+        }
+      ],
+      "against": [
+        {
+          "id": "mn_ed6fab4b64",
+          "quote": "We always know who owes what and when and also have a record of it."
+        },
+        {
+          "id": "mn_5ca101f74c",
+          "quote": "so far it was always correct"
+        }
+      ],
+      "level": "inferred",
+      "threads": 0,
+      "sources": [],
+      "proven": false
+    },
+    {
+      "id": "price",
+      "example": "as_splitwise_5a0298051c",
+      "bucket": "C",
+      "title": "Limits or price stop people",
+      "claim": "Daily limits, ads or the paid plan stop someone from adding, checking, paying or recording an expense, so it stays open.",
+      "wrong_if": "People who hit the limit complain but still settle as usual.",
+      "ask": "Has the daily limit ever changed how you share or settle costs?",
+      "fits": "yes",
+      "fits_note": "Changing limits is allowed, but it affects revenue.",
+      "decision": "",
+      "decided_by": "",
+      "observed": [],
+      "associated": [
+        {
+          "id": "as_splitwise_5a0298051c",
+          "quote": "I can only add three expenses per day"
+        },
+        {
+          "id": "mn_3c9e3d17bf",
+          "quote": "you have to buy a pro license if you want to do more than 4 Entries"
+        },
+        {
+          "id": "as_splitwise_66cac7f2d4",
+          "quote": "Only drawback is expense record limits on the free tier"
+        },
+        {
+          "id": "mn_0584fee358",
+          "quote": "They added a daily limit to how many expenses you can add"
+        },
+        {
+          "id": "mn_f98fd8c6bf",
+          "quote": "currently are having to input each grocery item individually"
+        }
+      ],
+      "against": [],
+      "level": "inferred",
+      "threads": 0,
+      "sources": [],
+      "proven": false
+    },
+    {
+      "id": "waiting",
+      "bucket": "B",
+      "title": "The group waits until every bill is in",
+      "claim": "Nobody pays yet because more expenses are still to be added, or the trip or month isn't over.",
+      "wrong_if": "Groups pay as they go, or stay unpaid long after the last bill is added.",
+      "ask": "On your last trip, when did people start paying each other back? What were they waiting for?",
+      "fits": "yes",
+      "fits_note": "A clear \"all bills are in\" moment doesn't touch payments or reminders.",
+      "decision": "",
+      "decided_by": "",
+      "observed": [],
+      "associated": [
+        {
+          "id": "mn_3aa768f829",
+          "quote": "We take turns paying and then we settle up in the end"
+        },
+        {
+          "id": "yt_f9025d82c5",
+          "quote": "then after completing vaccation see what more we have to pay"
+        }
+      ],
+      "against": [],
+      "level": "inferred",
+      "threads": 0,
+      "sources": [],
+      "proven": false
+    },
+    {
+      "id": "unrecorded",
+      "bucket": "A",
+      "title": "It was paid, but nobody recorded it",
+      "claim": "The money was already paid outside the app, in cash or by UPI, and the app still shows it as open.",
+      "wrong_if": "When people open their app, nothing in it has already been paid.",
+      "ask": "Open your Splitwise. Is anything there already paid?",
+      "fits": "yes",
+      "fits_note": "Easier recording doesn't change how people pay.",
+      "decision": "",
+      "decided_by": "",
+      "observed": [],
+      "associated": [
+        {
+          "id": "yt_1bf8be541b",
+          "quote": "hand cash echina valladi velladi paid ani phonepe split expense lo am cheyyali"
+        }
+      ],
+      "against": [],
+      "level": "inferred",
+      "threads": 0,
+      "sources": [],
+      "proven": false
+    },
+    {
+      "id": "not_exact",
+      "bucket": "D",
+      "title": "They never meant to settle exactly",
+      "claim": "The group, couple or family doesn't plan to square up, because it evens out over time or doesn't matter to them.",
+      "wrong_if": "Couples and close friends say open balances bother them.",
+      "ask": "Is there anyone you share costs with and never settle exactly? Why?",
+      "fits": "yes",
+      "fits_note": "The best answer may be to leave these expenses out of the goal.",
+      "decision": "",
+      "decided_by": "",
+      "observed": [],
+      "associated": [
+        {
+          "id": "as_splitwise_7d61c8c1fc",
+          "quote": "the money owed by wife will never be settled to husband"
+        }
+      ],
+      "against": [],
+      "level": "inferred",
+      "threads": 0,
+      "sources": [],
+      "proven": false
+    }
+  ]
+}

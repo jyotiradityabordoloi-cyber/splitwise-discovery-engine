@@ -16,7 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (CLEAN, CONFIG, OUT, compute_blockers, field_map, load_codebook, log_evidence, md_table, pct,  # noqa: E402
-                    primary_tags_path, read_csv, read_json, read_jsonl, setup, write_csv, write_json)
+                    primary_tags_path, rank_checks, read_csv, read_json, read_jsonl, setup, write_csv, write_json)
 
 MIN_SOURCE_N = 10  # a platform needs at least this many relevant posts to count in the bias-adjusted share
 
@@ -112,20 +112,25 @@ def main():
                       pct(b["share_in_non_complaints"], 1) if b["share_in_non_complaints"] != "" else "-",
                       b["top_group"], b["bucket"]] for b in blocker_rows if b["posts"]]), "",
            f"Bias-adjusted share = average of each platform's share (each app, YouTube, Reddit...), so one loud "
-           f"platform can't dominate. Platforms counted: {sorted(big_sources) or 'none yet'} "
-           f"(need {MIN_SOURCE_N}+ relevant posts each). When only one platform counts, it equals the plain share.", ""]
+           f"platform can't dominate. Sources with fewer than {MIN_SOURCE_N} posts are pooled into one group. Groups counted: {sorted(big_sources) or 'none yet'} "
+           "When only one group counts, it equals the plain share.", ""]
 
     # 5. Opportunity scorecard -------------------------------------------------------
     write_csv(out_dir / "opportunity_scores.csv", score_rows,
-              ["blocker", "score_0_100", "posts", "bias_adjusted_share", "avg_pain", "influence", "allowed", "bucket",
+              ["blocker", "evidence", "late_posts", "score_0_100", "posts", "bias_adjusted_share", "avg_pain", "influence", "allowed", "bucket",
                "small_sample"])
     md += ["## 5. Opportunity scorecard", "",
+           "Proof of late payment comes first, because the goal is settling within 7 days. linked = 3+ late posts from 2+ sources, "
+           "hint = 1 or more late posts, unproven = none. The score only orders blockers within a level.", "",
            "Score = bias-adjusted share x (pain / 3) x product influence x fit with constraints, scaled so the top = 100. "
            "Influence and fit are our judgement from Part 2 (config/opportunity_map.json).", "",
-           md_table(["rank", "blocker", "score", "posts", "bias-adj share", "pain", "influence", "fit", "bucket", "note"],
-                    [[i + 1, s["blocker"], s["score_0_100"], s["posts"], pct(s["bias_adjusted_share"], 1), s["avg_pain"],
+           md_table(["rank", "blocker", "late payment", "late posts", "score", "posts", "bias-adj share", "pain", "influence", "fit", "bucket", "note"],
+                    [[i + 1, s["blocker"], s["evidence"], s["late_posts"], s["score_0_100"], s["posts"], pct(s["bias_adjusted_share"], 1), s["avg_pain"],
                       s["influence"], s["allowed"], s["bucket"], "small sample" if s["small_sample"] else ""]
                      for i, s in enumerate(score_rows) if s["posts"]]), ""]
+
+    md += ["### Does the ranking hold up?", "", md_table(["assumption", "first", "second", "third"],
+           [[c["check"]] + (c["top"] + ["-"] * 3)[:3] for c in rank_checks(rel, list(fm["blockers"]["values"]), omap, MIN_SOURCE_N)]), ""]
 
     # 6. Patterns by group ------------------------------------------------------------
     def section(title, field, multi=False, base=rel):

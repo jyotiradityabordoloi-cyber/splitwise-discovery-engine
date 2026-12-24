@@ -21,12 +21,14 @@ collect  ->  clean  ->  AI tags each post  ->  find new themes  ->  count + scor
 | 2 | `engine/02_collect_youtube.py` | Comments on Indian trip, flatmate and money videos | YouTube key |
 | - | `data/raw/manual/*.csv` | Reddit threads, blogs and other posts you copy in by hand (template provided) | your time |
 | 3 | `engine/03_clean.py` | Merges sources, removes phone numbers, UPI IDs, emails, links and @names, drops duplicates, keyword pre-filter | nothing |
+| 3b | `engine/03b_screen.py` | A quick AI check of every post the keyword filter dropped, so none is lost for lacking a keyword | Gemini key |
 | 4 | `engine/04_tag.py` | The AI tags every post with the list in `config/codebook.json` (structured JSON output) | Gemini key |
 | 5 | `engine/05_discover_themes.py` | The AI suggests themes the tag list misses; you decide what to add | Gemini key |
 | 6 | `engine/06_analyze.py` | Tables, comparisons, opportunity scores and verified quotes in `outputs/` | nothing |
 | 7 | `engine/07_make_check_set.py` | Picks 100 posts for you to tag by hand | nothing |
 | 8 | `engine/08_validate.py` | Compares the AI with you (and with a second AI): agreement and kappa | your hand tags |
 | 9 | `engine/09_export_dashboard.py` | Packages everything into `dashboard/public/data/` for the website | nothing |
+| 11 | `engine/11_causes.py` | Tests each possible cause for and against with two AIs. Run it before the export step | Gemini key |
 
 ## Run it (Windows PowerShell, from the `discovery-engine` folder)
 
@@ -51,11 +53,19 @@ collect  ->  clean  ->  AI tags each post  ->  find new themes  ->  count + scor
 - **Complaint bias.** App reviews are mostly complaints. The engine separates "about settling" from loud
   other topics (paywall, bugs), compares complaints against non-complaint posts, and reports a
   bias-adjusted share: the average of each source's share, so one loud source can't dominate.
+  Sources with fewer than 10 posts are pooled into one group, so small ones such as Reddit still count.
 - **Quiet settlers.** People who settle fast rarely post. The engine tags settle speed and compares what fast
   and slow settlers do differently, and flags this as a lead to test in interviews (Part 3), not a conclusion.
 - **Beyond summaries.** Every blocker gets a frequency, pain level, group breakdown and an opportunity score:
   bias-adjusted share x pain x how much the product can influence it x how well it fits the constraints.
   The last two are our judgement and live in `config/opportunity_map.json`, so mentors can see and challenge them.
+- **Proof of late payment first.** The goal is settling within 7 days, so blockers are ranked by proof before score:
+  *linked* (3 or more late posts from 2 or more sources), *hint* (at least 1 late post) or *not proven* (none).
+  Step 6 also prints the top three under other assumptions. If they change, no blocker is treated as the winner.
+- **The brief's nine questions.** `config/brief_questions.json` holds a written answer to each one and names the tags that support it.
+  Step 9 counts the posts and works out the strength: good (30+ posts, 3+ sources, two AIs), some (10+ posts) or weak.
+- **Themes the list missed.** `config/theme_review.json` records what to do with each suggested theme. The current decisions are
+  proposals by Claude until the researcher confirms them, and so are the statuses in `config/hypotheses.json`.
 - **Quality checks.**
   - Every quote is checked word for word against the original post.
   - A 5% sample of posts the keyword filter dropped is still tagged, to measure what the filter misses.
@@ -70,12 +80,11 @@ collect  ->  clean  ->  AI tags each post  ->  find new themes  ->  count + scor
 A static website in `dashboard/` (React, TypeScript, Vite, Tailwind). It reads two files that step 9 writes,
 `meta.json` and `posts.json`, and computes nothing new: no server, no database, nothing to wake up, so it opens at once.
 
-- **Six pages.** Overview, the 14 questions, the opportunity scorecard (with weights you can change), groups and sources,
-  every tagged post with filters, and the method page (pipeline counts, accuracy checks, the tag list, decisions, the evidence log).
-- **Every number opens its posts.** Select a bar, a bucket or a score to read the posts behind it, each with its source link,
+- **Four pages.** What we found, the brief's nine questions, every tagged post with filters, and how it works
+  (steps, risks, and closed sections for the ranking, themes, accuracy checks, tag list, decisions and evidence log).
+- **Bars open their posts.** Select a bar or a problem to read the posts behind it, each with its source link,
   its date and the AI's quote checked word for word.
-- **Three evidence layers.** A solid square marks a source post, an outlined square marks an AI reading,
-  and a dashed outline marks a hypothesis written before the data.
+- **Guesses are labelled.** Anything written by us, not found in a post, says so.
 - **Honest before tagging.** Until real tags exist, each page shows the collected data and says the AI has not run yet.
   It never shows estimated numbers.
 - **No fake data shipped.** Step 9 refuses mock tags (`--allow-fake` is only for a local layout check and puts a FAKE banner on
@@ -106,7 +115,7 @@ After new tags: run steps 6 to 9 again, `npm run build`, and upload `dist` again
 
 ## Folders
 
-`config/` settings, the tag list, the 14 questions, the hypotheses and plain labels · `prompts/` AI instructions ·
+`config/` settings, the tag list, the nine questions, the theme review, the hypotheses and plain labels · `prompts/` AI instructions ·
 `engine/` scripts · `data/` raw, clean, tagged and human data · `outputs/` results · `evidence/` the AI Evidence Log ·
 `dashboard/` the website
 

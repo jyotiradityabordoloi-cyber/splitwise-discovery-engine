@@ -24,6 +24,10 @@
   --color-good: #178a70;
   --color-mid: #a9b1b7;
   --color-bad: #c8503c;
+  --color-star5: #0f6b56;
+  --color-star4: #3fa585;
+  --color-star3: #a5cf9f;
+  --color-star2: #e8963e;
 
   --font-display: "Montserrat", system-ui, sans-serif;
   --font-sans: "Lato", system-ui, sans-serif;

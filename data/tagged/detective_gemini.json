@@ -780,6 +780,701 @@
       "step": "pay",
       "money": "not_paid",
       "quote": "one dude paid his share back to me, rest didn’t"
+    },
+    "as_splitwise_c030be61af": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "messing up payments and amounts owed"
+    },
+    "as_splitwise_f3f7857c51": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "It wouldn’t split the amount properly"
+    },
+    "as_splitwise_c834cceb9e": {
+      "step": "mark_paid",
+      "money": "not_said",
+      "quote": "anyone can settle the fund"
+    },
+    "as_splitwise_53efc2dd53": {
+      "step": "add",
+      "money": "not_said",
+      "quote": "Unable to change amount after adding"
+    },
+    "as_splitwise_ffe7f9381c": {
+      "step": "mark_paid",
+      "money": "not_said",
+      "quote": "there should be confirmation from owed"
+    },
+    "as_splitwise_c38cec8db3": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "settlement is done outside the app"
+    },
+    "as_splitwise_427067b263": {
+      "step": "add",
+      "money": "not_said",
+      "quote": "When an expense is added, it is not getting updated properly"
+    },
+    "as_splitwise_89da80c206": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "as_splitwise_3eecbe97d1": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "as_splitwise_02f7c9b863": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "confusing how to split it"
+    },
+    "as_memogo_7826c53a02": {
+      "step": "add",
+      "money": "not_said",
+      "quote": "reducing every expense equally from their balance"
+    },
+    "as_settle_up_cd83cce7da": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "Gives wrong bifurcation and wrong expenses"
+    },
+    "as_tricount_8617789788": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "Tricount dont knows how to spli bills"
+    },
+    "yt_1fc08a247c": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "Khane ka divide krlo"
+    },
+    "yt_67df8c02fd": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "Pehle split kara liya karo"
+    },
+    "as_splitwise_5e0d75e767": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "it’s painful to calculate the exact share"
+    },
+    "as_splitwise_5ea567b903": {
+      "step": "who_to_pay",
+      "money": "not_said",
+      "quote": "people who didn’t pay single penny in expense got the money back"
+    },
+    "as_splitwise_648954d620": {
+      "step": "who_to_pay",
+      "money": "not_said",
+      "quote": "how do I know how much my friends owes other friends"
+    },
+    "as_splitwise_96dfe56f54": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "missing is direct payment"
+    },
+    "as_splitwise_3ec420b1e3": {
+      "step": "ask",
+      "money": "not_paid",
+      "quote": "reminder notification option on phone, to make/ receive pending payments"
+    },
+    "as_splitwise_04aabdccce": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "Part payment to an individual should be allowed"
+    },
+    "as_splitwise_06f9460a02": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "Include payment option here and link to bank"
+    },
+    "as_splitwise_1710dca25c": {
+      "step": "who_to_pay",
+      "money": "not_said",
+      "quote": "settle each one"
+    },
+    "as_splitwise_34b803e8b7": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "integrate Paytm and Google Pay into the modes of payment"
+    },
+    "as_splitwise_fa98399765": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "Add payment address option."
+    },
+    "as_splitwise_158b88295a": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "see the group totals as other members group member as to see how much did the group member spent"
+    },
+    "as_splitwise_a45d86cf07": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "global view within a group of member wise spent and get back"
+    },
+    "as_splitwise_ae4b822edc": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "disagreement in the balances"
+    },
+    "as_splid_00cd040336": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "Worst calculations."
+    },
+    "as_tricount_7ca9998bbd": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "calculated amount isn’t correct"
+    },
+    "yt_75c5e99d40": {
+      "step": "split",
+      "money": "not_paid",
+      "quote": "I split the entire bill equally except for the drinks"
+    },
+    "yt_506fa75f77": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "bill split krna padta hai"
+    },
+    "as_splitwise_400fcc5fdb": {
+      "step": "ask",
+      "money": "not_said",
+      "quote": "How to notify friends to pay their debts?"
+    },
+    "as_splitwise_5b30b4b358": {
+      "step": "add",
+      "money": "not_said",
+      "quote": "add expenses at end of week"
+    },
+    "as_splitwise_76e3e92edc": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "interface with any funds transfer application to settle the funds"
+    },
+    "as_splitwise_3c80168ed5": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "Payment portal also welcome to make sure amount is settled"
+    },
+    "as_splitwise_c4b5471e1b": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "Add UPI or PAYTM payment options in your app"
+    },
+    "as_splid_805ba905a1": {
+      "step": "none",
+      "money": "paid_recorded",
+      "quote": ""
+    },
+    "as_splid_a7049385f1": {
+      "step": "who_to_pay",
+      "money": "not_said",
+      "quote": "understand the calculation of suggested payments, who owes to whom."
+    },
+    "as_splid_8e13c19c04": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "as_tricount_7bce49e3b9": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "doesn’t show u properly who owes u wat n all"
+    },
+    "as_tricount_147ef93763": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "app every time split bill equally in two people whereas the figure is different"
+    },
+    "as_tricount_6073fa0e9b": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "Option should be available to pay the expenses in between"
+    },
+    "yt_92004c23fe": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "The rent should be split 25%, 37.5%, and 37.5%"
+    },
+    "yt_cfd54b24f7": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "Why split the bill?"
+    },
+    "as_splitwise_fe185a8fee": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "friends who don’t pay you back"
+    },
+    "as_splitwise_bf0e31cbba": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "Link UPI payment methods to the app so that it becomes easy"
+    },
+    "as_splitwise_9c81b92082": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "An option for direct payment through app would be helpful"
+    },
+    "as_splitwise_4c333053d9": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "we can you splitwise to pay"
+    },
+    "as_splitwise_a24600cc9c": {
+      "step": "ask",
+      "money": "not_said",
+      "quote": "Plz include reminder via push notifications to friends."
+    },
+    "as_splitwise_c664d9e936": {
+      "step": "ask",
+      "money": "not_paid",
+      "quote": "There should be reminder if someone hasn’t settled up"
+    },
+    "as_splitwise_9b34a19a97": {
+      "step": "mark_paid",
+      "money": "not_said",
+      "quote": "if I accidentally press the settle up button everything is gone"
+    },
+    "as_splitwise_5f1c0bfea9": {
+      "step": "none",
+      "money": "paid_recorded",
+      "quote": ""
+    },
+    "as_splitwise_d4c16004b5": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "Should sync with Paytm."
+    },
+    "as_splid_fbdd518047": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "as_splid_ff76ed8ea9": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "Calculation mistakes"
+    },
+    "as_tricount_bb64ed8aa6": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "got our expenses wrong."
+    },
+    "as_tricount_e000916db1": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "Wrong balance sheets."
+    },
+    "as_tricount_920ab867dd": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "Please add More payments Options"
+    },
+    "yt_e1db0e76c4": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "the non drinker not to split equally."
+    },
+    "yt_01b7dcec06": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "tbh bill spilliting tabhi karo jab khana spilliting ho"
+    },
+    "yt_06db6b11b6": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "veg and non veg ka bhi break up karke calculation"
+    },
+    "yt_079926ba08": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_5ae44b8dda": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "पैसा ही नहीं दे रहा है"
+    },
+    "yt_673fafb4f4": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "maine party ni ki thi new year ki par maine pay Kiya"
+    },
+    "yt_76119058f6": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "5 rupay dene sai mana kar raha"
+    },
+    "yt_7d31d2d747": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "jissne sharaab nahi oe hai usse paisa kyun"
+    },
+    "yt_8799a200f2": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "she didn't eat any food just drank water"
+    },
+    "yt_949c6cc1a2": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "every single penny should be and must be divided"
+    },
+    "yt_9df6415632": {
+      "step": "ask",
+      "money": "not_said",
+      "quote": "Main bolna chahata hun par bol nahi pata"
+    },
+    "yt_a138563558": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "She eats the most , packs for her family too with our money"
+    },
+    "yt_ba0e04a4c2": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "notification से dost pese denge gaali dene पर toh dete nhi hai"
+    },
+    "yt_d1d3f2af43": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "same with the ppl who eat veg non veg"
+    },
+    "yt_d9a2329028": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "Dosto ko dene ka hota to wo pehle hi de dete"
+    },
+    "yt_f9899475a3": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "Tumlog ke non veg starters aur daaru ka main kyun paisa bharu"
+    },
+    "yt_01fd9567c7": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "koi kuch bhi nahi pee tho fir main bilkul bhi paise nahi dunga"
+    },
+    "yt_03fec7d90b": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_05528f9f5d": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_18f97538ca": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_1aa6308d55": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_31a6b24d96": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "payment complete nahi hua"
+    },
+    "yt_33901e979b": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_419dec2bda": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "divide the bill into four equal parts"
+    },
+    "yt_4b050e9cfd": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_940897736a": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "paise nhi bharungi"
+    },
+    "yt_ab776edd48": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_b1dd300ecb": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_ba13452c8c": {
+      "step": "split",
+      "money": "not_paid",
+      "quote": "mjhe 1700 rs pay krne pde"
+    },
+    "yt_c170c7e03d": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "pay from a single bill for the entire food"
+    },
+    "yt_d902515d9b": {
+      "step": "ask",
+      "money": "not_said",
+      "quote": "how do you say that"
+    },
+    "yt_e32aeed521": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "can’t afford to pay for their food"
+    },
+    "yt_e7c4bead2f": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "voh zyaada hi bharega light bill"
+    },
+    "yt_eaf4a9380a": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_ec47045035": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_efc04b316b": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "how Indian Couples Actually Split Money"
+    },
+    "yt_2f8c579669": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "alag se daaru ka bill banta h"
+    },
+    "yt_33d565c6d0": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_374502e8aa": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "equally contribute"
+    },
+    "yt_3ea08785d0": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "ask for a separate bill for my food entirely"
+    },
+    "yt_4775f74624": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "Pay for what u order"
+    },
+    "yt_48836088de": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "Agar usne sirf Pani piya hai toh Pani ka hi paisa degi na"
+    },
+    "yt_509aed814b": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "only people who drink should pay. Why impose your bill on others?"
+    },
+    "yt_5b3d2bff7c": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_6c02bb40cd": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_80ddfa6f17": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "veg is cheaper than non veg"
+    },
+    "yt_8644e98fb6": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_942b0a775a": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_b02bcfc901": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_c4bf0ebbad": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_d0bfe42b2c": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "daru ka bill nai jodne ka total bill me"
+    },
+    "yt_d6c3e40681": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_dce6b4beeb": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "jisne jitna khaya usko Bina bolo he paise dedene chahiye"
+    },
+    "yt_ef842a6d99": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_f9025d82c5": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_9eb620ebb4": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "Why do I need to pay for their nonsense!"
+    },
+    "yt_9f5a958681": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "I am also non drinker and I don't pay actually"
+    },
+    "yt_a0c6c778fa": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "ड्रिंक्स का तो आपका अलग से होना ना"
+    },
+    "mn_a7986569ba": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "tallying it all up at the end"
+    },
+    "mn_6911912284": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "avoid the situation"
+    },
+    "yt_0295f8bbf7": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "They never pay.."
+    },
+    "yt_77a76071c4": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_30070e09c7": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "bill bhi split kerlete"
+    },
+    "yt_aacdf65d17": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "nakhre karte h paise dene me"
+    },
+    "yt_3f7939a4cb": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "splitwise లో అది తీసేయండి"
+    },
+    "yt_e5af236cda": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "restaurant bill split karna sabse difficult task!"
+    },
+    "yt_1d03eb6c70": {
+      "step": "add",
+      "money": "not_said",
+      "quote": "ब्राऊझर रिफ्रेश झालं की परत सुरुवाती पासून करावं लागेल"
+    },
+    "yt_e39b75aa38": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "paise usko hi dene padte Hain"
+    },
+    "yt_248cf3ed31": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "equally half krte hai"
+    },
+    "yt_aeda8a3249": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "yt_baf8d0de4e": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "300rs ka bill diya nahi ja raha hai"
+    },
+    "yt_943b957195": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "100 100 pay kar lete"
+    },
+    "yt_368327592e": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "dono mein se kisi ne nhi kiya"
+    },
+    "yt_09acd095a8": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "dene mai pishe"
+    },
+    "yt_6e1c599d6f": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "aadhe aadhe pese de देते"
+    },
+    "yt_8f3397e61d": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "200 pe larai kr rhe hain"
+    },
+    "yt_84732a5257": {
+      "step": "pay",
+      "money": "not_said",
+      "quote": "mein pay karunga karunga ladthe he"
+    },
+    "yt_9ea742e1a7": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "Mai kyu du"
+    },
+    "yt_22d47d12e5": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "Splitting Restaurant Bills Evenly"
+    },
+    "yt_ef6f2e6b0c": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "khat barobar kasa divide karaycha"
     }
   },
   "likes": {
@@ -4541,6 +5236,707 @@
       "against": []
     },
     "mn_05b8bd0edc": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_c030be61af": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "app has been messing up payments and amounts owed within groups"
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_f3f7857c51": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "It was showing the wrong calculations when simply debts was turned on."
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_c834cceb9e": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_53efc2dd53": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_ffe7f9381c": {
+      "backs": [
+        {
+          "belief": "unrecorded",
+          "quote": "sometime we don’t know who did the make the payment"
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_c38cec8db3": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_427067b263": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "Found some discrepancy in the app. Erroneous settlement."
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_89da80c206": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_3eecbe97d1": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_02f7c9b863": {
+      "backs": [],
+      "against": []
+    },
+    "as_memogo_7826c53a02": {
+      "backs": [],
+      "against": []
+    },
+    "as_settle_up_cd83cce7da": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "Gives wrong bifurcation and wrong expenses!"
+        }
+      ],
+      "against": []
+    },
+    "as_tricount_8617789788": {
+      "backs": [],
+      "against": []
+    },
+    "yt_1fc08a247c": {
+      "backs": [],
+      "against": []
+    },
+    "yt_67df8c02fd": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_5e0d75e767": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_5ea567b903": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "When we enabled simplify debt in a group, people who didn’t pay single penny in expense got the money back"
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_648954d620": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_96dfe56f54": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_3ec420b1e3": {
+      "backs": [
+        {
+          "belief": "forget",
+          "quote": "Need “reminder” notification option on phone, to make/ receive pending payments."
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_04aabdccce": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_06f9460a02": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_1710dca25c": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_34b803e8b7": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_fa98399765": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_158b88295a": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_a45d86cf07": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_ae4b822edc": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "disagreement in the balances"
+        }
+      ],
+      "against": []
+    },
+    "as_splid_00cd040336": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "Worst calculations"
+        }
+      ],
+      "against": []
+    },
+    "as_tricount_7ca9998bbd": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "The calculations aren’t correct!"
+        }
+      ],
+      "against": []
+    },
+    "yt_75c5e99d40": {
+      "backs": [
+        {
+          "belief": "awkward",
+          "quote": "finally I won't have to feel the restlessness of not saying what I felt"
+        }
+      ],
+      "against": []
+    },
+    "yt_506fa75f77": {
+      "backs": [
+        {
+          "belief": "awkward",
+          "quote": "me bol bhi nhi paati"
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_400fcc5fdb": {
+      "backs": [
+        {
+          "belief": "forget",
+          "quote": "How to notify friends to pay their debts?"
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_5b30b4b358": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_76e3e92edc": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_3c80168ed5": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_c4b5471e1b": {
+      "backs": [],
+      "against": []
+    },
+    "as_splid_805ba905a1": {
+      "backs": [],
+      "against": []
+    },
+    "as_splid_a7049385f1": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "Confusing suggested payments"
+        }
+      ],
+      "against": []
+    },
+    "as_splid_8e13c19c04": {
+      "backs": [],
+      "against": []
+    },
+    "as_tricount_7bce49e3b9": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "it doesn’t show u properly who owes u wat n all"
+        }
+      ],
+      "against": []
+    },
+    "as_tricount_147ef93763": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "app every time split bill equally in two people whereas the figure is different."
+        }
+      ],
+      "against": []
+    },
+    "as_tricount_6073fa0e9b": {
+      "backs": [
+        {
+          "belief": "one_bill",
+          "quote": "Option should be available to pay the expenses in between and the same reflected in the total amount"
+        }
+      ],
+      "against": []
+    },
+    "yt_92004c23fe": {
+      "backs": [],
+      "against": []
+    },
+    "yt_cfd54b24f7": {
+      "backs": [
+        {
+          "belief": "awkward",
+          "quote": "you can't say that without upsetting them or causing resentment."
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_fe185a8fee": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_bf0e31cbba": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_9c81b92082": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_4c333053d9": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_a24600cc9c": {
+      "backs": [
+        {
+          "belief": "forget",
+          "quote": "Plz include reminder via push notifications to friends."
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_c664d9e936": {
+      "backs": [
+        {
+          "belief": "forget",
+          "quote": "There should be reminder if someone hasn’t settled up the expenses."
+        }
+      ],
+      "against": []
+    },
+    "as_splitwise_9b34a19a97": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_5f1c0bfea9": {
+      "backs": [],
+      "against": []
+    },
+    "as_splitwise_d4c16004b5": {
+      "backs": [],
+      "against": []
+    },
+    "as_splid_fbdd518047": {
+      "backs": [],
+      "against": []
+    },
+    "as_splid_ff76ed8ea9": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "Calculation mistakes"
+        }
+      ],
+      "against": []
+    },
+    "as_tricount_bb64ed8aa6": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "Tricount confused the heck out of us and got our expenses wrong."
+        }
+      ],
+      "against": []
+    },
+    "as_tricount_e000916db1": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "the balances in my phone were different than that of my friends"
+        }
+      ],
+      "against": []
+    },
+    "as_tricount_920ab867dd": {
+      "backs": [],
+      "against": []
+    },
+    "yt_e1db0e76c4": {
+      "backs": [],
+      "against": []
+    },
+    "yt_01b7dcec06": {
+      "backs": [],
+      "against": []
+    },
+    "yt_06db6b11b6": {
+      "backs": [],
+      "against": []
+    },
+    "yt_079926ba08": {
+      "backs": [],
+      "against": []
+    },
+    "yt_5ae44b8dda": {
+      "backs": [],
+      "against": []
+    },
+    "yt_673fafb4f4": {
+      "backs": [],
+      "against": []
+    },
+    "yt_76119058f6": {
+      "backs": [],
+      "against": []
+    },
+    "yt_7d31d2d747": {
+      "backs": [],
+      "against": []
+    },
+    "yt_8799a200f2": {
+      "backs": [],
+      "against": []
+    },
+    "yt_949c6cc1a2": {
+      "backs": [],
+      "against": []
+    },
+    "yt_9df6415632": {
+      "backs": [
+        {
+          "belief": "awkward",
+          "quote": "Main bolna chahata hun par bol nahi pata"
+        }
+      ],
+      "against": []
+    },
+    "yt_a138563558": {
+      "backs": [],
+      "against": []
+    },
+    "yt_ba0e04a4c2": {
+      "backs": [
+        {
+          "belief": "forget",
+          "quote": "notification se dost pese denge"
+        }
+      ],
+      "against": []
+    },
+    "yt_d1d3f2af43": {
+      "backs": [],
+      "against": []
+    },
+    "yt_d9a2329028": {
+      "backs": [],
+      "against": []
+    },
+    "yt_f9899475a3": {
+      "backs": [],
+      "against": []
+    },
+    "yt_01fd9567c7": {
+      "backs": [],
+      "against": []
+    },
+    "yt_03fec7d90b": {
+      "backs": [],
+      "against": []
+    },
+    "yt_05528f9f5d": {
+      "backs": [],
+      "against": []
+    },
+    "yt_18f97538ca": {
+      "backs": [],
+      "against": []
+    },
+    "yt_1aa6308d55": {
+      "backs": [],
+      "against": []
+    },
+    "yt_31a6b24d96": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "payment complete nahi hua show aur paisa vapas lena"
+        }
+      ],
+      "against": []
+    },
+    "yt_33901e979b": {
+      "backs": [],
+      "against": []
+    },
+    "yt_419dec2bda": {
+      "backs": [],
+      "against": []
+    },
+    "yt_4b050e9cfd": {
+      "backs": [],
+      "against": []
+    },
+    "yt_940897736a": {
+      "backs": [],
+      "against": []
+    },
+    "yt_ab776edd48": {
+      "backs": [],
+      "against": []
+    },
+    "yt_b1dd300ecb": {
+      "backs": [],
+      "against": []
+    },
+    "yt_ba13452c8c": {
+      "backs": [],
+      "against": []
+    },
+    "yt_c170c7e03d": {
+      "backs": [
+        {
+          "belief": "one_bill",
+          "quote": "have to pay from a single bill for the entire food"
+        }
+      ],
+      "against": []
+    },
+    "yt_d902515d9b": {
+      "backs": [
+        {
+          "belief": "awkward",
+          "quote": "how do you say that?"
+        }
+      ],
+      "against": []
+    },
+    "yt_e32aeed521": {
+      "backs": [],
+      "against": []
+    },
+    "yt_e7c4bead2f": {
+      "backs": [],
+      "against": []
+    },
+    "yt_eaf4a9380a": {
+      "backs": [],
+      "against": []
+    },
+    "yt_ec47045035": {
+      "backs": [],
+      "against": []
+    },
+    "yt_efc04b316b": {
+      "backs": [],
+      "against": []
+    },
+    "yt_2f8c579669": {
+      "backs": [],
+      "against": []
+    },
+    "yt_33d565c6d0": {
+      "backs": [],
+      "against": []
+    },
+    "yt_374502e8aa": {
+      "backs": [],
+      "against": []
+    },
+    "yt_3ea08785d0": {
+      "backs": [],
+      "against": []
+    },
+    "yt_4775f74624": {
+      "backs": [],
+      "against": []
+    },
+    "yt_48836088de": {
+      "backs": [],
+      "against": []
+    },
+    "yt_509aed814b": {
+      "backs": [],
+      "against": []
+    },
+    "yt_5b3d2bff7c": {
+      "backs": [],
+      "against": []
+    },
+    "yt_6c02bb40cd": {
+      "backs": [],
+      "against": []
+    },
+    "yt_80ddfa6f17": {
+      "backs": [],
+      "against": []
+    },
+    "yt_8644e98fb6": {
+      "backs": [],
+      "against": []
+    },
+    "yt_942b0a775a": {
+      "backs": [],
+      "against": []
+    },
+    "yt_b02bcfc901": {
+      "backs": [],
+      "against": []
+    },
+    "yt_c4bf0ebbad": {
+      "backs": [],
+      "against": []
+    },
+    "yt_d0bfe42b2c": {
+      "backs": [],
+      "against": []
+    },
+    "yt_d6c3e40681": {
+      "backs": [],
+      "against": []
+    },
+    "yt_dce6b4beeb": {
+      "backs": [],
+      "against": []
+    },
+    "yt_ef842a6d99": {
+      "backs": [],
+      "against": []
+    },
+    "yt_f9025d82c5": {
+      "backs": [],
+      "against": []
+    },
+    "yt_9eb620ebb4": {
+      "backs": [],
+      "against": []
+    },
+    "yt_9f5a958681": {
+      "backs": [],
+      "against": []
+    },
+    "yt_a0c6c778fa": {
+      "backs": [],
+      "against": []
+    },
+    "mn_a7986569ba": {
+      "backs": [
+        {
+          "belief": "forget",
+          "quote": "someone forgetting to pay"
+        }
+      ],
+      "against": []
+    },
+    "mn_6911912284": {
+      "backs": [],
+      "against": []
+    },
+    "yt_0295f8bbf7": {
+      "backs": [],
+      "against": []
+    },
+    "yt_77a76071c4": {
+      "backs": [],
+      "against": []
+    },
+    "yt_30070e09c7": {
+      "backs": [],
+      "against": []
+    },
+    "yt_aacdf65d17": {
+      "backs": [],
+      "against": []
+    },
+    "yt_3f7939a4cb": {
+      "backs": [],
+      "against": []
+    },
+    "yt_e5af236cda": {
+      "backs": [],
+      "against": []
+    },
+    "yt_1d03eb6c70": {
+      "backs": [],
+      "against": []
+    },
+    "yt_e39b75aa38": {
+      "backs": [],
+      "against": []
+    },
+    "yt_248cf3ed31": {
+      "backs": [],
+      "against": []
+    },
+    "yt_aeda8a3249": {
+      "backs": [],
+      "against": []
+    },
+    "yt_baf8d0de4e": {
+      "backs": [],
+      "against": []
+    },
+    "yt_943b957195": {
+      "backs": [],
+      "against": []
+    },
+    "yt_368327592e": {
+      "backs": [],
+      "against": []
+    },
+    "yt_09acd095a8": {
+      "backs": [],
+      "against": []
+    },
+    "yt_6e1c599d6f": {
+      "backs": [],
+      "against": []
+    },
+    "yt_8f3397e61d": {
+      "backs": [],
+      "against": []
+    },
+    "yt_84732a5257": {
+      "backs": [],
+      "against": []
+    },
+    "yt_9ea742e1a7": {
+      "backs": [],
+      "against": []
+    },
+    "yt_22d47d12e5": {
+      "backs": [],
+      "against": []
+    },
+    "yt_ef6f2e6b0c": {
       "backs": [],
       "against": []
     }

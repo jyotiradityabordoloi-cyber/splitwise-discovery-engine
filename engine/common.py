@@ -115,6 +115,11 @@ def now() -> str:
     return datetime.datetime.now().isoformat(timespec="seconds")
 
 
+def screened_maybe() -> set:
+    """Dropped posts that the quick AI check (engine/03b_screen.py) thinks deserve a full read."""
+    return {r["item_id"] for f in CLEAN.glob("screened_*.jsonl") for r in read_jsonl(f) if r["maybe"]}
+
+
 def in_recall_sample(item_id: str, rate: float) -> bool:
     """Picks a fixed share of filtered-out posts by hash, so the sample stays the same when new data is added."""
     return int(short_hash("recall:" + item_id, 8), 16) / 0xFFFFFFFF < rate
@@ -452,7 +457,26 @@ def quote_found(quote: str, text: str):
 
 # ---------------------------------------------------------------- opportunity scoring (one formula for report and dashboard)
 
-def compute_blockers(rel, codes, omap, min_n=10):
+LATE = ("slow_over_week", "never_or_still_open")
+LINKED_POSTS, LINKED_SOURCES = 3, 2  # late posts and separate sources needed before a blocker counts as linked to late payment
+
+
+def pooled_sources(by_platform, min_n):
+    """Platforms with min_n+ relevant posts stand alone. Smaller ones are pooled into one group, so they still count."""
+    groups = {p: v for p, v in by_platform.items() if len(v) >= min_n}
+    small = [r for p, v in by_platform.items() if len(v) < min_n for r in v]
+    if len(small) >= min_n or (small and not groups):
+        groups["small sources"] = small
+    return groups
+
+
+def late_evidence(late_posts, late_sources):
+    if late_posts >= LINKED_POSTS and late_sources >= LINKED_SOURCES:
+        return "linked"
+    return "hint" if late_posts else "unproven"
+
+
+def compute_blockers(rel, codes, omap, min_n=10, pool=True, judgement=True):
     """rel: relevant rows, each {"item_id", "tags", "c": {"platform"}}. Returns blocker rows (sorted by posts),
     score rows (sorted by score), the platforms counted in the bias adjustment, and the post ids per blocker."""
     import collections as _c
@@ -460,7 +484,7 @@ def compute_blockers(rel, codes, omap, min_n=10):
     by_platform = _c.defaultdict(list)
     for r in rel:
         by_platform[r["c"]["platform"]].append(r)
-    big = {s: v for s, v in by_platform.items() if len(v) >= min_n}
+    big = pooled_sources(by_platform, min_n) if pool else {s: v for s, v in by_platform.items() if len(v) >= min_n}
     complaints = [r for r in rel if r["tags"]["post_type"] == "complaint"]
     others = [r for r in rel if r["tags"]["post_type"] != "complaint"]
     blocker_rows, score_rows, ids = [], [], {}
@@ -476,6 +500,9 @@ def compute_blockers(rel, codes, omap, min_n=10):
         in_c = sum(code in r["tags"]["blockers"] for r in complaints)
         in_o = sum(code in r["tags"]["blockers"] for r in others)
         m = omap.get(code, {"bucket": "?", "influence": 0.5, "allowed": 0.5})
+        weight = m["influence"] * m["allowed"] if judgement else 1
+        late = [r for r in hits if r["tags"]["settle_speed"] in LATE]
+        late_src = sorted({r["c"]["platform"] for r in late})
         blocker_rows.append({"blocker": code, "posts": n, "share": round(n / R, 3) if R else 0,
                              "bias_adjusted_share": round(adj, 3), "avg_pain": round(avg_pain, 2),
                              "share_in_complaints": round(in_c / len(complaints), 3) if complaints else "",
@@ -483,14 +510,31 @@ def compute_blockers(rel, codes, omap, min_n=10):
                              "top_group": gt.most_common(1)[0][0] if gt else "", "bucket": m["bucket"]})
         score_rows.append({"blocker": code, "posts": n, "bias_adjusted_share": round(adj, 3),
                            "avg_pain": round(avg_pain, 2), "influence": m["influence"], "allowed": m["allowed"],
-                           "bucket": m["bucket"], "raw": adj * (avg_pain / 3) * m["influence"] * m["allowed"],
-                           "small_sample": n < 10})
+                           "bucket": m["bucket"], "raw": adj * (avg_pain / 3) * weight,
+                           "small_sample": n < 10, "sources": len({r["c"]["platform"] for r in hits}),
+                           "late_posts": len(late), "late_sources": late_src,
+                           "late_ids": [r["item_id"] for r in late],
+                           "evidence": late_evidence(len(late), len(late_src))})
     blocker_rows.sort(key=lambda x: -x["posts"])
     top = max((s["raw"] for s in score_rows), default=0) or 1
     for s in score_rows:
         s["score_0_100"] = round(100 * s["raw"] / top)
-    score_rows.sort(key=lambda x: -x["raw"])
+    # The goal is settling within 7 days, so proof of late payment comes first and the score only orders within each level.
+    level = {"linked": 0, "hint": 1, "unproven": 2}
+    score_rows.sort(key=lambda x: (level[x["evidence"]], -x["raw"]))
     return blocker_rows, score_rows, sorted(big), ids
+
+
+def rank_checks(rel, codes, omap, min_n=10):
+    """The top three blockers under different assumptions. If they change, the ranking is not settled."""
+    def top(**kw):
+        rows = sorted(compute_blockers(rel, codes, omap, min_n, **kw)[1], key=lambda s: -s["raw"])
+        return [s["blocker"] for s in rows if s["raw"] > 0][:3]
+    gated = [s["blocker"] for s in compute_blockers(rel, codes, omap, min_n)[1] if s["posts"]][:3]
+    return [{"check": "Proof of late payment first (used here)", "top": gated},
+            {"check": "Score only, small sources pooled", "top": top()},
+            {"check": "Score only, small sources ignored (the old way)", "top": top(pool=False)},
+            {"check": "Score only, without our own judgement weights", "top": top(judgement=False)}]
 
 
 # ---------------------------------------------------------------- small table helper

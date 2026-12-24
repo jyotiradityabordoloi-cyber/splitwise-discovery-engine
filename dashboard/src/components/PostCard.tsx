@@ -1,11 +1,18 @@
 import { BadgeCheck, CircleAlert, ExternalLink } from 'lucide-react';
+import { LevelTag } from './Facts';
 import { asList, fmtDate, SILENT, useIndex, type Post } from '../data';
 
 const PLATFORM: Record<string, string> = {
-  splitwise: 'Splitwise review', splitwise_android: 'Splitwise review, Android', splitkaro: 'SplitKaro review', google_pay: 'Google Pay review', phonepe: 'PhonePe review',
-  paytm: 'Paytm review', youtube: 'YouTube comment', reddit: 'Reddit post', blog: 'Blog',
+  splitwise: 'Splitwise review, App Store', splitwise_android: 'Splitwise review, Play Store', splitkaro: 'SplitKaro review, App Store',
+  other_split_apps: 'Other split app review, App Store',
+  google_pay: 'Google Pay review, App Store', phonepe: 'PhonePe review, App Store', paytm: 'Paytm review, App Store', youtube: 'YouTube comment', reddit: 'Reddit post', blog: 'Blog',
 };
 export const platformName = (p: string) => PLATFORM[p] ?? p;
+/** For lists, the store comes first: "Splitwise review, Play Store" becomes "Play Store: Splitwise reviews". */
+export const platformPlural = (p: string) => {
+  const [what, store] = platformName(p).split(', ');
+  return store ? `${store}: ${what}s` : `${what}s`;
+};
 
 const norm = (s: string) => s.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
 
@@ -30,11 +37,12 @@ export function PostCard({ post, compact = false }: { post: Post; compact?: bool
   const t = post.tags;
   const quote = String(t.evidence_quote ?? '');
   const chips = SHOW.flatMap((f) => asList(t[f]).filter((v) => !SILENT.has(v)).map((v) => ({ f, v })));
+  const claims = ix.claims.get(post.id) ?? [];
   return (
     <article className="card p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <span className="layer layer--evidence">{platformName(post.platform)}</span>
-        <span className="text-[13px] text-muted">{fmtDate(post.date)}</span>
+        <span className="text-[13px] text-muted">{fmtDate(post.date) || 'Date not known'}</span>
         {post.rating != null && <span className="num text-[13px] text-muted">{post.rating}★</span>}
         {post.url && (
           <a className="link ml-auto inline-flex items-center gap-1 text-[14px]" href={post.url} target="_blank" rel="noreferrer">
@@ -54,6 +62,15 @@ export function PostCard({ post, compact = false }: { post: Post; compact?: bool
           ) : (
             <><CircleAlert size={15} aria-hidden /> The AI’s quote doesn’t match the post exactly: “{quote}”</>
           )}
+        </div>
+      )}
+      {!compact && claims.length > 0 && (
+        <div className="mt-4 border-t border-line pt-4">
+          <span className="layer layer--ai">What two AIs read in this post</span>
+          <ul className="mt-3 space-y-3">{claims.map((c) => (
+            <li key={c.cause} className="flex flex-wrap items-center gap-x-3 gap-y-1.5"><LevelTag level={c.level} /><span className="text-[15px] font-bold">{c.cause}</span>
+              <span className="basis-full text-[15px] text-ink-2">“{c.quote}”</span></li>
+          ))}</ul>
         </div>
       )}
       {!compact && chips.length > 0 && (
