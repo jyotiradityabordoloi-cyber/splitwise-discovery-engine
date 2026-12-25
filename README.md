@@ -1,5 +1,7 @@
 # Why do shared expenses in India stay unpaid?
 
+**[Open the live site](https://jyotiradityabordoloi-cyber.github.io/splitwise-discovery-engine/)**. A short guide shows you around on your first visit.
+
 An AI discovery engine for Splitwise. It collects public reviews and comments, finds what gets in the way of paying a friend back, and shows how strong the evidence is for each problem.
 
 ![Dashboard: why do friends pay each other back late?](docs/images/summary.jpg)
