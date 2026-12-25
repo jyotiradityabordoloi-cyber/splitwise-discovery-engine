@@ -11,7 +11,7 @@ export default function Questions() {
       <p className="lead mt-5 max-w-[60ch] text-ink-2">
         Each answer shows how strong the evidence is and what we still don’t know. Select any bar to read the posts behind it.
       </p>
-      <ol className="mt-10 space-y-5">
+      <ol data-guide="questions" className="mt-10 space-y-5">
         {meta.brief.map((q, i) => {
           const most = Math.max(...q.facts.map((f) => f.ids.length));
           return (

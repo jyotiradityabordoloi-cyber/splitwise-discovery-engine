@@ -45,7 +45,7 @@ function MainProblem({ o }: { o: Compare }) {
   const rival = o.areas.find((a) => a.id === p.runner_up)!;
   const crowd = o.areas.find((a) => a.id === 'split')!;
   return (
-    <section className="mt-16">
+    <section data-guide="answer" className="mt-16">
       <h2 className="display h2">Our answer</h2>
       <div className="card mt-6 p-6 sm:p-10">
         <p className="display h3 max-w-[36ch] sm:text-[28px]">{p.statement}</p>
@@ -75,7 +75,7 @@ function Complaints({ areas }: { areas: Area[] }) {
   const top = Math.max(...list.flatMap((a) => [share(a.in_complaints), share(a.in_others)]));
   const [trust] = list;
   return (
-    <section className="mt-16">
+    <section data-guide="bias" className="mt-16">
       <h2 className="display h2">Do only unhappy people say it?</h2>
       <p className="mt-3 max-w-[70ch] text-[17px] text-ink-2">
         Unhappy people post more. So we compared the {trust.in_complaints[1]} complaints with the {trust.in_others[1]} other posts about paying back.
@@ -168,7 +168,7 @@ export default function Opportunities() {
         The goal is more expenses fully settled within 7 days. We found {o.areas.length} problems that could get in the way, and compared them. This page looks at problems only, not solutions.
       </p>
 
-      <section className="mt-12">
+      <section data-guide="problems" className="mt-12">
         <h2 className="display h2">The {o.areas.length} problems, side by side</h2>
         <p className="mt-3 max-w-[72ch] text-[17px] text-ink-2">Select a problem to see its evidence. The percentage gives every source an equal say, so one loud source can’t win.</p>
         <div className={`mt-6 hidden gap-x-5 px-5 pb-2 text-[14px] text-muted lg:grid ${GRID}`} aria-hidden>

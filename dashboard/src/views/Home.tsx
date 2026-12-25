@@ -2,6 +2,7 @@ import { ArrowRight, Frown, Meh, Smile } from 'lucide-react';
 import { fmt, useIndex, useSelect, type Post, type ScoreRow } from '../data';
 import { NotTagged } from '../components/Bits';
 import { Fact } from '../components/Facts';
+import { startGuide } from '../components/Guide';
 import { Unsettled } from '../components/Unsettled';
 
 // The plain-language front page. Every number is counted from the posts, and opens them.
@@ -118,7 +119,7 @@ function MainProblem() {
         <p className="mt-5 max-w-[68ch] text-[17px] text-ink-2">
           <button type="button" className="link" onClick={() => select({ title: 'The problem that matters most', note: 'Overdue or refused money, where a friend doesn’t pay or it’s hard to ask.', ids: p.overdue_ids })}>{p.overdue_ids.length} of the {meta.compare!.overdue} overdue posts</button> are about this. In <button type="button" className="link" onClick={() => select({ title: 'Already asked, still not paid', note: 'Overdue posts where the writer had already raised the money. Read by one AI.', ids: p.asked_ids })}>{p.asked_ids.length} of them</button>, the person had already asked and still wasn’t paid. {p.unknown}
         </p>
-        <a href="#/opportunities" className="btn btn--primary mt-6">See why we chose it <ArrowRight size={18} aria-hidden /></a>
+        <a href="#/opportunities" className="btn btn--secondary mt-6">See why we chose it <ArrowRight size={18} aria-hidden /></a>
         <p className="mt-5 text-[14px] text-muted">Drafted by AI from the evidence. {p.decided_by === 'researcher' ? 'The researcher read it and approved it.' : 'The researcher still needs to approve it.'}</p>
       </div>
     </section>
@@ -175,7 +176,11 @@ export default function Home() {
           Most posts about unsettled money describe a friend who hasn’t paid, or someone who finds it awkward to ask. Many people also say the amount looks wrong,
           but we haven’t shown that this alone makes anyone pay late.
         </p>
-        <dl className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-3">
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <button type="button" data-guide="replay" className="btn btn--primary" onClick={startGuide}>Show me around</button>
+          <a href="#/tour/1" className="btn btn--secondary">Read the story in 8 steps <ArrowRight size={18} aria-hidden /></a>
+        </div>
+        <dl data-guide="numbers" className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-3">
           {facts.map((f) => (
             <div key={f.text} className="flex flex-col-reverse justify-end">
               <dt className="mt-1 text-[16px] text-ink-2">{f.text}</dt>

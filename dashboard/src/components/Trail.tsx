@@ -23,7 +23,7 @@ export function Trail() {
     ['The insight', 'For the researcher to approve', <p key="i"><b>People often doubt the amount, but no post shows it makes them pay late.</b> So it is a question for interviews, not a proven cause.</p>],
   ];
   return (
-    <section className="mt-16">
+    <section data-guide="trail" className="mt-16">
       <h2 className="display h2">Follow one post to an insight</h2>
       <p className="mt-3 max-w-[70ch] text-[17px] text-ink-2">Every number on this site is made the same way. This is a real post.</p>
       <ol className="mt-6 border-l-2 border-line-strong">
@@ -73,7 +73,7 @@ export function Quality() {
     ['Does a person agree on the other labels?', human ? `A person labelled ${m.validation!.posts} posts.` : `0 of 100 posts and ${m.quote_check?.human_done ?? 0} of ${m.quote_check?.sample ?? 50} quotes checked by a person.`, 'Until then, we know the AIs are consistent on these, not that they are right.', human ? 'pass' : 'open'],
   ];
   return (
-    <section className="mt-16">
+    <section data-guide="quality" className="mt-16">
       <h2 className="display h2">How we checked the quality</h2>
       <ul className="mt-6 space-y-2">
         {rows.map(([q, what, so, r]) => (
