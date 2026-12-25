@@ -116,7 +116,7 @@ function MainProblem() {
         <h2 className="text-[17px] font-bold text-accent">The problem that matters most</h2>
         <p className="display h3 mt-3 max-w-[34ch] sm:text-[30px]">{p.statement}</p>
         <p className="mt-5 max-w-[68ch] text-[17px] text-ink-2">
-          <button type="button" className="link" onClick={() => select({ title: 'The problem that matters most', note: 'Overdue or refused money, where a friend doesn’t pay or it’s hard to ask.', ids: p.overdue_ids })}>{p.overdue_ids.length} of the {meta.compare!.overdue} overdue posts</button> are about this. {p.unknown}
+          <button type="button" className="link" onClick={() => select({ title: 'The problem that matters most', note: 'Overdue or refused money, where a friend doesn’t pay or it’s hard to ask.', ids: p.overdue_ids })}>{p.overdue_ids.length} of the {meta.compare!.overdue} overdue posts</button> are about this. In <button type="button" className="link" onClick={() => select({ title: 'Already asked, still not paid', note: 'Overdue posts where the writer had already raised the money. Read by one AI.', ids: p.asked_ids })}>{p.asked_ids.length} of them</button>, the person had already asked and still wasn’t paid. {p.unknown}
         </p>
         <a href="#/opportunities" className="btn btn--primary mt-6">See why we chose it <ArrowRight size={18} aria-hidden /></a>
         <p className="mt-5 text-[14px] text-muted">Drafted by AI from the evidence. {p.decided_by === 'researcher' ? 'The researcher read it and approved it.' : 'The researcher still needs to approve it.'}</p>

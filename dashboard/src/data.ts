@@ -58,7 +58,7 @@ export interface Area {
 /** engine/14_opportunities.py: each area measured four ways, never blended into one score. */
 export interface Compare {
   posts: number; overdue: number; bars: Record<string, number>; areas: Area[]; lenses: { name: string; top: string[] }[]; first_share: Record<string, number>;
-  problem: { statement: string; unknown: string; guess: string; change_mind: string; areas: string[]; runner_up: string; decided_by: string; overdue_ids: string[]; ids: string[] };
+  problem: { statement: string; asked_ids: string[]; unknown: string; guess: string; change_mind: string; areas: string[]; runner_up: string; decided_by: string; overdue_ids: string[]; ids: string[] };
   trace: { id: string; rejected: string; rejected_why: string; blockers: string[]; quote: string; model: string; need: string; level: Level; overdue: boolean; area_title: string; stands: Stands };
   funnel: { first_ai: number; both: number; dropped_ids: string[] };
 }

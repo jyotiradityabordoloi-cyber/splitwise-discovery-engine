@@ -14,7 +14,7 @@ Splitwise records who owes what. The goal is for more shared expenses to be **fu
 
 - **Why this one:** 13 of the 14 overdue posts are about a friend not paying, or about finding it awkward to ask. This is partly by definition, so it shows the problem matters for the goal, not why it happens.
 - **Why not the loudest one:** "see how the amount was worked out" is more common, but none of its 42 posts mention overdue money, and 37 of them are complaints.
-- **What is still unknown:** why the other person waits. The guess is that some aren't sure the amount is right. Interviews need to test that.
+- **What is still unknown:** why the other person waits. In 5 of the 14 posts, the person had already asked and still wasn't paid, so asking isn't the whole story. The guess is that some aren't sure the amount is right. Interviews need to test that.
 
 Claude drafted this statement from the evidence, and the researcher approved it on 25 December 2026.
 

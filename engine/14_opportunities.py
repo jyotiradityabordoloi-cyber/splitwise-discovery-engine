@@ -145,6 +145,7 @@ def main():
     # The problem that matters most: a judgement, shown with the overdue posts it covers. Covering them is partly by definition.
     chosen = [o for o in out if o["id"] in cfg["problem"]["areas"]]
     problem = {**cfg["problem"], "overdue_ids": sorted({i for o in chosen for i in o["overdue_ids"]}), "ids": sorted({i for o in chosen for i in o["ids"]})}
+    assert set(problem["asked_ids"]) <= set(problem["overdue_ids"]), "an 'already asked' post is not one of the overdue posts"
     write_json(OUT / "opportunities.json", {"problem": problem, "trace": trace, "funnel": funnel, "version": cfg["version"], "bars": bars, "posts": len(rel), "overdue": len(overdue), "areas": out, "lenses": lenses, "first_share": firsts})
     log_evidence("opportunities", "python", cfg["version"], len(rel), len(out), "each area measured on how common, link to overdue money and pain; no blended score")
     for o in out:

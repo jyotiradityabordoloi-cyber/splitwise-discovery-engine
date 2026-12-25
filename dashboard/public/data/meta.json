@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T02:54:02",
+  "generated_at": "2026-12-25T14:40:06",
   "fake": false,
   "status": "tagged",
   "tagging": {
@@ -2913,6 +2913,14 @@
       "statement": "When friends share a cost, the person who paid can be left waiting, and may find it hard to ask for the money.",
       "unknown": "We don’t know why the other person waits.",
       "guess": "Some of them may not be sure the amount is right, so they leave it for later. No post shows this yet.",
+      "asked_ids": [
+        "mn_3ec6165e9f",
+        "mn_9c82f10335",
+        "mn_6911912284",
+        "mn_05b8bd0edc",
+        "mn_359e516a35"
+      ],
+      "asked_by": "Claude read the 14 overdue posts on 2026-12-25. Counts a post when the writer had already raised the money with the other person.",
       "change_mind": "If people who owe money say they had simply forgotten, didn’t have the money or didn’t want to pay, our guess is wrong.",
       "areas": [
         "avoid",
@@ -8086,6 +8094,15 @@
       "input_count": "281",
       "output_count": "11",
       "details": "each area measured on how common, link to overdue money and pain; no blended score"
+    },
+    {
+      "timestamp": "2026-12-25T14:40:04",
+      "step": "opportunities",
+      "tool_or_model": "python",
+      "prompt_version": "o2",
+      "input_count": "281",
+      "output_count": "11",
+      "details": "each area measured on how common, link to overdue money and pain; no blended score"
     }
   ],
   "decisions": [
@@ -8472,6 +8489,12 @@
       "decision": "Put the analysis back on the home page",
       "why": "The shorter version had cut ratings, likes and complaints, the step-by-step view and the reasons, which the researcher wanted to keep. Only the wording about solutions stays out. No counts changed",
       "evidence": "dashboard/src/views/Home.tsx"
+    },
+    {
+      "date": "2026-12-25",
+      "decision": "Kept the main problem sentence, and added that 5 of the 14 people had already asked",
+      "why": "The researcher checked the claim against the posts and chose to keep the sentence. The 5 posts were counted by Claude, one AI reading. None of the 14 posts says the amount was in doubt, so that guess stays a question for interviews",
+      "evidence": "config/opportunities.json"
     }
   ],
   "limitations": [
