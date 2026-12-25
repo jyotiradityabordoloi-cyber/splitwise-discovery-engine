@@ -69,8 +69,8 @@ def main():
     rel = {r["item_id"]: r for r in rows if r["tags"]["relevance"] == "settling_or_sharing"}
     causes = {c["id"]: c for c in read_json(OUT / "causes.json")["causes"]}
     steps = read_json(OUT / "detective.json")["steps"]
-    # Same set the site shows as overdue or refused: inside the posts about unsettled money, and confirmed by the stricter reading.
-    overdue = {i for i, r in rel.items() if r.get("overdue") and r["tags"]["settle_speed"] in ("slow_over_week", "never_or_still_open")}
+    # Same set the site shows as overdue or refused: both AIs said so in the stricter reading.
+    overdue = {i for i, r in rel.items() if r.get("overdue")}
     by_platform = collections.defaultdict(list)
     for i in rel:
         by_platform[corpus[i]["platform"]].append(i)

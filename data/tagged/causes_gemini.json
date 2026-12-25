@@ -1442,6 +1442,30 @@
         "level": "mentions",
         "quote": "darucha kharch barobar kasa divide karaycha"
       }
+    ],
+    "mn_2e342da223": [],
+    "mn_2e5e739e15": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Ideally, everyone should contribute equally."
+      }
+    ],
+    "mn_dd2bd0c10e": [],
+    "mn_751ebebf08": [],
+    "mn_bfa254762b": [
+      {
+        "cause": "awkward",
+        "level": "mentions",
+        "quote": "the awkward silence comes at the billing counter"
+      }
+    ],
+    "mn_ec6a2f0724": [
+      {
+        "cause": "avoids",
+        "level": "mentions",
+        "quote": "She pays for nothing. WiFi, Electricity, Groceries."
+      }
     ]
   }
 }

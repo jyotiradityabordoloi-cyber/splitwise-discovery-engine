@@ -196,7 +196,7 @@ export default function Opportunities() {
           </table>
         </div>
         <p className="mt-4 max-w-[75ch] text-[17px] text-ink-2">
-          {often.filter((x) => x.n === often[0].n).map((x) => `“${x.a.title}”`).join(' and ')} reach the top three most often, in {often[0].n} of {o.lenses.length} views each.
+          Most often in the top three: {often.filter((x) => x.n === often[0].n).map((x) => `“${x.a.title}”`).join(' and ')}, in {often[0].n} of {o.lenses.length} views.
           Counting posts alone would have picked “{o.lenses[0].top[0]}”, but {split.ids.length} posts there come from only {split.threads} places.
         </p>
         <p className="mt-4 max-w-[75ch] text-[17px] text-ink-2">

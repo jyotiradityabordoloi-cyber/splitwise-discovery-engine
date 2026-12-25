@@ -1,0 +1,24 @@
+[
+ {
+  "item_id": "mn_ec6a2f0724",
+  "relevance": "settling_or_sharing",
+  "blockers": [],
+  "group_type": "flatmates",
+  "settle_speed": "never_or_still_open",
+  "metric_bucket": "C_stuck",
+  "settle_methods": [
+   "not_settled"
+  ]
+ },
+ {
+  "item_id": "mn_bfa254762b",
+  "relevance": "settling_or_sharing",
+  "blockers": [],
+  "group_type": "multiple",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "settle_methods": [
+   "unknown"
+  ]
+ }
+]

@@ -31,8 +31,8 @@
   ],
   "answered": 28,
   "posts": 28,
-  "main_done": 21,
-  "main": 21,
+  "main_done": 23,
+  "main": 23,
   "questions": {
     "shared": {
       "same": 23,
@@ -50,9 +50,9 @@
       "unsure": 5
     }
   },
-  "late_ai": 14,
-  "late_seen": 14,
-  "late_agreed": 12,
+  "late_ai": 16,
+  "late_seen": 16,
+  "late_agreed": 14,
   "off_topic_seen": 3,
   "off_topic_caught": 0,
   "differences": [

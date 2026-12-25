@@ -3,7 +3,7 @@
 Run:  python engine/15_check_unsettled.py                     makes data/human/check_unsettled.html
       python engine/15_check_unsettled.py --read answers.csv  compares your answers with the AI's
 
-The page holds the 21 unsettled posts plus 7 others, mixed together, because someone who knows every post is "unsettled" tends
+The page holds the unsettled posts plus 5 others, mixed together, because someone who knows every post is "unsettled" tends
 to agree. It never shows or stores the AI's answers. Comparing only reports where you differ. It never changes a label by itself.
 """
 import argparse
@@ -33,15 +33,18 @@ MARK = "data/human/unsettled_answers.csv"
 def picks():
     """The posts in the check and what the AIs said about each."""
     late, compare = read_json(ROOT / "dashboard/public/data/meta.json")["late"], read_json(OUT / "opportunities.json")
-    state = {**{i: "late" for i in late["overdue_ids"] + late["overdue_outside_ids"]}, **{i: "app" for i in late["app_ids"]}, **{i: "open" for i in late["unclear_ids"]}}
+    state = {**{i: "late" for i in late["overdue_ids"]}, **{i: "app" for i in late["app_ids"]}, **{i: "open" for i in late["unclear_ids"]}}
     rnd = random.Random(21)
     ai = {i: {"shared": "yes", "state": s, "over_7": "yes" if i in late["over_7_ids"] else "no"} for i, s in state.items()}
     ai |= {i: {"shared": "yes", "state": "none", "over_7": "no"} for i in rnd.sample(sorted(late["fast_ids"]), 2)}
     dropped = sorted(set(compare["funnel"]["dropped_ids"]) - {compare["trace"]["rejected"]})  # that one is explained on the site
     ai |= {i: {"shared": "no", "state": "", "over_7": ""} for i in rnd.sample(dropped, 3)}
+    if (ROOT / MARK).exists():  # the check is done: keep comparing the same posts, even if the data has grown since
+        ai = {r["item_id"]: ai.get(r["item_id"]) or ({"shared": "yes", "state": "none", "over_7": "no"} if r["item_id"] in late["fast_ids"] else {"shared": "no", "state": "", "over_7": ""})
+              for r in read_csv(ROOT / MARK)}
     order = sorted(ai)
     rnd.shuffle(order)
-    return order, ai, set(late["ids"])
+    return order, ai, set(late["ids"]) & set(ai)
 
 
 def make():

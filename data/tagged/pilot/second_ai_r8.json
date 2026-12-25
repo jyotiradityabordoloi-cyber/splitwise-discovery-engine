@@ -1,0 +1,73 @@
+[
+ {
+  "item_id": "mn_2e5e739e15",
+  "relevance": "settling_or_sharing",
+  "blockers": [
+   "split_disagreement",
+   "unwilling_to_pay"
+  ],
+  "group_type": "friends_general",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "settle_methods": [
+   "unknown"
+  ]
+ },
+ {
+  "item_id": "mn_751ebebf08",
+  "relevance": "settling_or_sharing",
+  "blockers": [],
+  "group_type": "couple",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "settle_methods": [
+   "unknown"
+  ]
+ },
+ {
+  "item_id": "mn_2e342da223",
+  "relevance": "settling_or_sharing",
+  "blockers": [
+   "turn_taking_evens_out"
+  ],
+  "group_type": "friends_general",
+  "settle_speed": "unclear",
+  "metric_bucket": "D_not_meant_to_settle",
+  "settle_methods": [
+   "offset_by_other_expenses"
+  ]
+ },
+ {
+  "item_id": "mn_d25c117178",
+  "relevance": "sharing_app_other",
+  "blockers": [],
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "settle_methods": [
+   "unknown"
+  ]
+ },
+ {
+  "item_id": "mn_dd2bd0c10e",
+  "relevance": "settling_or_sharing",
+  "blockers": [],
+  "group_type": "trip",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "settle_methods": [
+   "offset_by_other_expenses"
+  ]
+ },
+ {
+  "item_id": "mn_0db1597fce",
+  "relevance": "not_relevant",
+  "blockers": [],
+  "group_type": "unknown",
+  "settle_speed": "unclear",
+  "metric_bucket": "not_applicable",
+  "settle_methods": [
+   "unknown"
+  ]
+ }
+]

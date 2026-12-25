@@ -16,7 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (CLEAN, CONFIG, OUT, compute_blockers, field_map, load_codebook, log_evidence, md_table, pct,  # noqa: E402
-                    primary_tags_path, rank_checks, read_csv, read_json, read_jsonl, setup, write_csv, write_json)
+                    primary_tags_path, rank_checks, read_csv, read_json, read_jsonl, setup, unsettled, write_csv, write_json)
 
 MIN_SOURCE_N = 10  # a platform needs at least this many relevant posts to count in the bias-adjusted share
 
@@ -170,7 +170,7 @@ def main():
 
     # 7. Quiet settlers vs slow settlers --------------------------------------------------
     fast = [r for r in rel if r["tags"]["settle_speed"] == "fast_within_week" or r["tags"]["metric_bucket"] == "settled_fast"]
-    slow = [r for r in rel if r["tags"]["settle_speed"] in ("slow_over_week", "never_or_still_open")]
+    slow = [r for r in rel if unsettled(r)]
     comp = []
     for field, multi in (("settle_methods", True), ("trust_signals", True), ("off_app_talk", True), ("group_type", False)):
         df, ds = dist(fast, field, multi), dist(slow, field, multi)

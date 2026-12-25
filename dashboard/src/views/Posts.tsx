@@ -86,7 +86,7 @@ export default function Posts({ query }: { query: URLSearchParams }) {
         <ul className="mt-2 list-disc space-y-1 pl-5">
           {([
             [collection.left_out.dropped, 'show nothing about sharing money, by keyword and by a quick AI check'],
-            [collection.left_out.not_india, 'are on videos or posts from outside India'],
+            [collection.left_out.not_india, 'come from a source outside India, such as a foreign video. A post doesn’t have to say “India” to count'],
             [collection.left_out.too_short, 'have fewer than four words'],
             [collection.collected - collection.after_cleaning, 'are repeats or empty'],
           ] as const).map(([n, why]) => <li key={why}><b className="text-ink">{fmt(n)}</b> {why}</li>)}

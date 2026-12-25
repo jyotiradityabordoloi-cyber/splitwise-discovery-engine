@@ -1,5 +1,7 @@
 # Data audit, 25 December 2026
 
+> Counts are from the day of the audit. Later the same day, 11 hand-copied social posts and articles were recorded and 6 of them counted, so the site now shows 287 posts, not 281. The main count was also raised from 21 to 24, and overdue from 14 to 17 ([why](../evidence/decisions.md)).
+
 **Question:** are the filters hiding the posts that explain late payment?
 
 **Answer:** mostly not. The sources rarely contain those stories. The data can show which problems people have with splitting apps. It is too thin to explain why people take more than 7 days to pay.

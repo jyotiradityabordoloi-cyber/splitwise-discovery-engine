@@ -1475,6 +1475,36 @@
       "step": "split",
       "money": "not_said",
       "quote": "khat barobar kasa divide karaycha"
+    },
+    "mn_2e342da223": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "mn_2e5e739e15": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "they expect me to pay"
+    },
+    "mn_dd2bd0c10e": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "mn_751ebebf08": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "mn_bfa254762b": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "Splitting the bill!"
+    },
+    "mn_ec6a2f0724": {
+      "step": "pay",
+      "money": "not_paid",
+      "quote": "She pays for nothing."
     }
   },
   "likes": {
@@ -5937,6 +5967,35 @@
       "against": []
     },
     "yt_ef6f2e6b0c": {
+      "backs": [],
+      "against": []
+    },
+    "mn_2e342da223": {
+      "backs": [],
+      "against": []
+    },
+    "mn_2e5e739e15": {
+      "backs": [],
+      "against": []
+    },
+    "mn_dd2bd0c10e": {
+      "backs": [],
+      "against": []
+    },
+    "mn_751ebebf08": {
+      "backs": [],
+      "against": []
+    },
+    "mn_bfa254762b": {
+      "backs": [
+        {
+          "belief": "awkward",
+          "quote": "the awkward silence comes at the billing counter"
+        }
+      ],
+      "against": []
+    },
+    "mn_ec6a2f0724": {
       "backs": [],
       "against": []
     }

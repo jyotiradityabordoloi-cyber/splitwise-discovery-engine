@@ -10,7 +10,7 @@
       "mn_05b8bd0edc",
       "mn_359e516a35"
     ],
-    "asked_by": "Claude read the 14 overdue posts on 2026-12-25. Counts a post when the writer had already raised the money with the other person.",
+    "asked_by": "Claude read the 17 overdue posts on 2026-12-25. Counts a post when the writer had already raised the money with the other person.",
     "change_mind": "If people who owe money say they had simply forgotten, didn’t have the money or didn’t want to pay, our guess is wrong.",
     "areas": [
       "avoid",
@@ -26,6 +26,7 @@
       "mn_359e516a35",
       "mn_37eab2b98c",
       "mn_3ec6165e9f",
+      "mn_4ca6fdbde1",
       "mn_518f39f109",
       "mn_6911912284",
       "mn_9c82f10335",
@@ -40,6 +41,7 @@
       "mn_01a4b12e72",
       "mn_05b8bd0edc",
       "mn_146fcf22ed",
+      "mn_2e5e739e15",
       "mn_359e516a35",
       "mn_37eab2b98c",
       "mn_3ec6165e9f",
@@ -81,8 +83,8 @@
     "stands": "common"
   },
   "funnel": {
-    "first_ai": 476,
-    "both": 281,
+    "first_ai": 483,
+    "both": 287,
     "dropped_ids": [
       "as_google_pay_2b2b24f19e",
       "as_paytm_bc38ce09db",
@@ -150,6 +152,7 @@
       "mn_c14637ca6e",
       "mn_c22573ad45",
       "mn_d0c6168833",
+      "mn_d25c117178",
       "mn_da74954801",
       "mn_e10e27fb8f",
       "mn_ec0e07fd53",
@@ -290,8 +293,8 @@
     "common_places": 10,
     "some_posts": 10
   },
-  "posts": 281,
-  "overdue": 14,
+  "posts": 287,
+  "overdue": 17,
   "areas": [
     {
       "id": "avoid",
@@ -315,6 +318,7 @@
         "yt_c18e53368f",
         "mn_01a4b12e72",
         "mn_146fcf22ed",
+        "mn_2e5e739e15",
         "mn_a7986569ba",
         "yt_3649826583",
         "yt_ba0e04a4c2",
@@ -334,15 +338,16 @@
         "yt_76119058f6",
         "yt_c18e53368f"
       ],
-      "share": 0.064,
-      "equal_share": 0.168,
+      "share": 0.066,
+      "equal_share": 0.151,
       "sources": [
         "reddit",
+        "social",
         "splitwise",
         "splitwise_android",
         "youtube"
       ],
-      "threads": 15,
+      "threads": 16,
       "pain": 2.11,
       "against_ids": [
         "as_splitwise_56bd243aea"
@@ -353,12 +358,12 @@
       "decision": "test",
       "stands": "linked",
       "range": [
-        0.124,
-        0.219
+        0.11,
+        0.197
       ],
       "ai_agree": [
-        15,
-        25
+        16,
+        27
       ],
       "link_without": {
         "splitwise": "linked",
@@ -380,18 +385,18 @@
         "yt_bfc77be430"
       ],
       "groups": {
-        "friends_general": 7,
+        "friends_general": 8,
         "unknown": 4,
         "flatmates": 4,
         "trip": 3
       },
       "in_complaints": [
         9,
-        105
+        106
       ],
       "in_others": [
-        9,
-        176
+        10,
+        181
       ],
       "by_ower": 0,
       "top_place": 3
@@ -406,8 +411,8 @@
         "mn_05b8bd0edc",
         "mn_359e516a35",
         "mn_37eab2b98c",
-        "mn_518f39f109",
         "mn_4ca6fdbde1",
+        "mn_518f39f109",
         "mn_dbdb8f2a1e",
         "yt_506fa75f77",
         "yt_75c5e99d40",
@@ -418,10 +423,11 @@
         "mn_05b8bd0edc",
         "mn_359e516a35",
         "mn_37eab2b98c",
+        "mn_4ca6fdbde1",
         "mn_518f39f109"
       ],
-      "share": 0.036,
-      "equal_share": 0.118,
+      "share": 0.035,
+      "equal_share": 0.098,
       "sources": [
         "reddit",
         "youtube"
@@ -438,12 +444,12 @@
       "decision": "",
       "stands": "lead",
       "range": [
-        0.064,
-        0.164
+        0.055,
+        0.139
       ],
       "ai_agree": [
         9,
-        11
+        12
       ],
       "link_without": {
         "reddit": "none"
@@ -461,11 +467,11 @@
       },
       "in_complaints": [
         1,
-        105
+        106
       ],
       "in_others": [
         9,
-        176
+        181
       ],
       "by_ower": 1,
       "top_place": 3
@@ -521,8 +527,8 @@
         "mn_fb45d94094"
       ],
       "overdue_ids": [],
-      "share": 0.149,
-      "equal_share": 0.198,
+      "share": 0.146,
+      "equal_share": 0.176,
       "sources": [
         "other_split_apps",
         "splitkaro",
@@ -663,8 +669,8 @@
       "decision": "",
       "stands": "common",
       "range": [
-        0.151,
-        0.244
+        0.134,
+        0.22
       ],
       "ai_agree": [
         35,
@@ -682,11 +688,11 @@
       },
       "in_complaints": [
         37,
-        105
+        106
       ],
       "in_others": [
         5,
-        176
+        181
       ],
       "by_ower": 3,
       "top_place": 1
@@ -699,6 +705,7 @@
       "proof": "People describe a payment that waited because the group disagreed on shares.",
       "caution": "Most of these are comments on two comedy videos. They give opinions on fairness, not stories of a late payment.",
       "ids": [
+        "mn_2e5e739e15",
         "mn_9f92dab71c",
         "yt_01b7dcec06",
         "yt_01fd9567c7",
@@ -753,13 +760,14 @@
       ],
       "overdue_ids": [],
       "share": 0.181,
-      "equal_share": 0.109,
+      "equal_share": 0.102,
       "sources": [
+        "social",
         "splitwise_android",
         "youtube"
       ],
-      "threads": 8,
-      "pain": 0.94,
+      "threads": 9,
+      "pain": 0.96,
       "against_ids": [],
       "app_need_ids": [
         "mn_7450426754",
@@ -803,8 +811,8 @@
       "decision": "",
       "stands": "narrow",
       "range": [
-        0.051,
-        0.129
+        0.055,
+        0.128
       ],
       "ai_agree": [
         18,
@@ -813,7 +821,7 @@
       "link_without": {},
       "say_delay": [],
       "groups": {
-        "friends_general": 38,
+        "friends_general": 39,
         "flatmates": 8,
         "unknown": 2,
         "event": 1,
@@ -822,11 +830,11 @@
       },
       "in_complaints": [
         15,
-        105
+        106
       ],
       "in_others": [
-        36,
-        176
+        37,
+        181
       ],
       "by_ower": 8,
       "top_place": 21
@@ -857,8 +865,8 @@
         "yt_1bf8be541b"
       ],
       "overdue_ids": [],
-      "share": 0.06,
-      "equal_share": 0.052,
+      "share": 0.059,
+      "equal_share": 0.043,
       "sources": [
         "other_split_apps",
         "splitwise",
@@ -884,8 +892,8 @@
       "decision": "",
       "stands": "small",
       "range": [
-        0.029,
-        0.08
+        0.025,
+        0.067
       ],
       "ai_agree": [
         13,
@@ -903,11 +911,11 @@
       },
       "in_complaints": [
         6,
-        105
+        106
       ],
       "in_others": [
         11,
-        176
+        181
       ],
       "by_ower": 2,
       "top_place": 1
@@ -932,8 +940,8 @@
         "mn_f98fd8c6bf"
       ],
       "overdue_ids": [],
-      "share": 0.039,
-      "equal_share": 0.027,
+      "share": 0.038,
+      "equal_share": 0.033,
       "sources": [
         "phonepe",
         "splitwise",
@@ -1047,8 +1055,8 @@
       "decision": "",
       "stands": "small",
       "range": [
-        0.014,
-        0.041
+        0.015,
+        0.057
       ],
       "ai_agree": null,
       "link_without": {},
@@ -1060,11 +1068,78 @@
       },
       "in_complaints": [
         4,
-        105
+        106
       ],
       "in_others": [
         7,
-        176
+        181
+      ],
+      "by_ower": 0,
+      "top_place": 1
+    },
+    {
+      "id": "app",
+      "title": "The app breaks or loses data",
+      "need": "People need the app to open and keep their records.",
+      "path": "A crash can stop someone from settling that day. Nothing shows it causes long delays.",
+      "proof": "People say a fault made them pay more than a week late.",
+      "caution": "These are app faults, not proof that anyone paid late. Half are about SplitKaro, not Splitwise.",
+      "ids": [
+        "as_splitkaro_057120385c",
+        "as_splitkaro_693604bfcb",
+        "as_splitkaro_7d4c5c3ae0",
+        "as_splitkaro_c714ea8fd5",
+        "as_splitwise_ee65f07528",
+        "as_tricount_e000916db1",
+        "mn_840948c07f",
+        "mn_fb49f02f1d"
+      ],
+      "overdue_ids": [],
+      "share": 0.028,
+      "equal_share": 0.061,
+      "sources": [
+        "other_split_apps",
+        "splitkaro",
+        "splitwise",
+        "splitwise_android"
+      ],
+      "threads": 8,
+      "pain": 2.88,
+      "against_ids": [],
+      "app_need_ids": [],
+      "app_like_ids": [],
+      "link": "none",
+      "decision": "",
+      "stands": "few",
+      "range": [
+        0.028,
+        0.099
+      ],
+      "ai_agree": [
+        7,
+        15
+      ],
+      "link_without": {},
+      "say_delay": [
+        "as_splitkaro_057120385c",
+        "as_splitkaro_693604bfcb",
+        "as_splitkaro_7d4c5c3ae0",
+        "as_splitkaro_c714ea8fd5",
+        "as_splitwise_ee65f07528",
+        "mn_fb49f02f1d"
+      ],
+      "groups": {
+        "unknown": 6,
+        "friends_general": 1,
+        "trip": 1
+      },
+      "in_complaints": [
+        8,
+        106
+      ],
+      "in_others": [
+        0,
+        181
       ],
       "by_ower": 0,
       "top_place": 1
@@ -1087,8 +1162,8 @@
         "mn_70e7c4a5d4"
       ],
       "overdue_ids": [],
-      "share": 0.032,
-      "equal_share": 0.041,
+      "share": 0.031,
+      "equal_share": 0.045,
       "sources": [
         "other_split_apps",
         "splitkaro",
@@ -1133,8 +1208,8 @@
       "decision": "",
       "stands": "few",
       "range": [
-        0.015,
-        0.073
+        0.019,
+        0.076
       ],
       "ai_agree": [
         9,
@@ -1150,11 +1225,11 @@
       },
       "in_complaints": [
         7,
-        105
+        106
       ],
       "in_others": [
         2,
-        176
+        181
       ],
       "by_ower": 0,
       "top_place": 1
@@ -1177,8 +1252,8 @@
         "yt_f0d41d951c"
       ],
       "overdue_ids": [],
-      "share": 0.032,
-      "equal_share": 0.033,
+      "share": 0.031,
+      "equal_share": 0.028,
       "sources": [
         "other_split_apps",
         "splitwise",
@@ -1219,8 +1294,8 @@
       "decision": "",
       "stands": "few",
       "range": [
-        0.013,
-        0.059
+        0.011,
+        0.05
       ],
       "ai_agree": [
         9,
@@ -1235,11 +1310,11 @@
       },
       "in_complaints": [
         6,
-        105
+        106
       ],
       "in_others": [
         3,
-        176
+        181
       ],
       "by_ower": 0,
       "top_place": 1
@@ -1256,8 +1331,8 @@
         "yt_f9025d82c5"
       ],
       "overdue_ids": [],
-      "share": 0.011,
-      "equal_share": 0.023,
+      "share": 0.01,
+      "equal_share": 0.019,
       "sources": [
         "reddit",
         "splitwise_android",
@@ -1273,7 +1348,7 @@
       "stands": "few",
       "range": [
         0.001,
-        0.059
+        0.047
       ],
       "ai_agree": [
         2,
@@ -1286,78 +1361,11 @@
       },
       "in_complaints": [
         0,
-        105
+        106
       ],
       "in_others": [
         3,
-        176
-      ],
-      "by_ower": 0,
-      "top_place": 1
-    },
-    {
-      "id": "app",
-      "title": "The app breaks or loses data",
-      "need": "People need the app to open and keep their records.",
-      "path": "A crash can stop someone from settling that day. Nothing shows it causes long delays.",
-      "proof": "People say a fault made them pay more than a week late.",
-      "caution": "These are app faults, not proof that anyone paid late. Half are about SplitKaro, not Splitwise.",
-      "ids": [
-        "as_splitkaro_057120385c",
-        "as_splitkaro_693604bfcb",
-        "as_splitkaro_7d4c5c3ae0",
-        "as_splitkaro_c714ea8fd5",
-        "as_splitwise_ee65f07528",
-        "as_tricount_e000916db1",
-        "mn_840948c07f",
-        "mn_fb49f02f1d"
-      ],
-      "overdue_ids": [],
-      "share": 0.028,
-      "equal_share": 0.02,
-      "sources": [
-        "other_split_apps",
-        "splitkaro",
-        "splitwise",
-        "splitwise_android"
-      ],
-      "threads": 8,
-      "pain": 2.88,
-      "against_ids": [],
-      "app_need_ids": [],
-      "app_like_ids": [],
-      "link": "none",
-      "decision": "",
-      "stands": "few",
-      "range": [
-        0.002,
-        0.045
-      ],
-      "ai_agree": [
-        7,
-        15
-      ],
-      "link_without": {},
-      "say_delay": [
-        "as_splitkaro_057120385c",
-        "as_splitkaro_693604bfcb",
-        "as_splitkaro_7d4c5c3ae0",
-        "as_splitkaro_c714ea8fd5",
-        "as_splitwise_ee65f07528",
-        "mn_fb49f02f1d"
-      ],
-      "groups": {
-        "unknown": 6,
-        "friends_general": 1,
-        "trip": 1
-      },
-      "in_complaints": [
-        8,
-        105
-      ],
-      "in_others": [
-        0,
-        176
+        181
       ],
       "by_ower": 0,
       "top_place": 1
@@ -1379,8 +1387,8 @@
       "overdue_ids": [
         "as_splitwise_5a0298051c"
       ],
-      "share": 0.018,
-      "equal_share": 0.013,
+      "share": 0.017,
+      "equal_share": 0.011,
       "sources": [
         "splitwise",
         "splitwise_android"
@@ -1394,8 +1402,8 @@
       "decision": "",
       "stands": "few",
       "range": [
-        0.005,
-        0.023
+        0.004,
+        0.019
       ],
       "ai_agree": null,
       "link_without": {},
@@ -1407,11 +1415,11 @@
       },
       "in_complaints": [
         4,
-        105
+        106
       ],
       "in_others": [
         1,
-        176
+        181
       ],
       "by_ower": 0,
       "top_place": 1
@@ -1439,7 +1447,7 @@
       "top": [
         "The amount looks wrong",
         "A friend doesn’t pay back",
-        "Asking for the money feels awkward"
+        "People disagree on the split"
       ]
     },
     {
@@ -1459,8 +1467,9 @@
     }
   ],
   "first_share": {
-    "trust": 0.723,
-    "avoid": 0.264,
-    "ask": 0.014
+    "trust": 0.699,
+    "avoid": 0.293,
+    "ask": 0.007,
+    "split": 0.001
   }
 }

@@ -225,3 +225,40 @@
 2026-12-25T02:39:31,opportunities,python,o1,281,11,"each area measured on how common, link to overdue money, pain and room to act; no blended score"
 2026-12-25T02:49:20,opportunities,python,o2,281,11,"each area measured on how common, link to overdue money and pain; no blended score"
 2026-12-25T14:40:04,opportunities,python,o2,281,11,"each area measured on how common, link to overdue money and pain; no blended score"
+2026-12-25T15:06:34,clean_and_prefilter,"python (keyword filter, privacy scrub)",,14565,13200,"duplicates=1365; pii_removed={'USER': 896, 'LINK': 153, 'EMAIL': 8, 'PHONE': 15, 'NAME': 9}; to_ai=2487; recall_check=299 (5% of dropped); by_prefilter={'dropped': 5837, 'too_short': 1860, 'keyword_match': 505, 'always': 1982, 'not_india': 3016}"
+2026-12-25T15:06:59,ai_tagging,gemini:gemini-3.5-flash-lite (json_schema),v2-87f0ad26,6,6,batches=1; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=0; output=tags_gemini.jsonl
+2026-12-25T15:07:29,clean_and_prefilter,"python (keyword filter, privacy scrub)",,14565,13200,"duplicates=1365; pii_removed={'USER': 896, 'LINK': 153, 'EMAIL': 8, 'PHONE': 15, 'NAME': 9}; to_ai=2487; recall_check=299 (5% of dropped); by_prefilter={'dropped': 5837, 'too_short': 1860, 'keyword_match': 505, 'always': 1982, 'not_india': 3016}"
+2026-12-25T15:07:34,ai_tagging,gemini:gemini-3.5-flash-lite (json_schema),v2-87f0ad26,1,1,batches=1; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=0; output=tags_gemini.jsonl
+2026-12-25T15:08:22,confirm_with_second_ai,"Claude (second reader, blind)",,5,4,removed=1; a reason counts only if both AIs gave it; not checked by a person
+2026-12-25T15:08:32,recheck_late,Gemini,r1,4,4,part 1 of 1
+2026-12-25T15:08:37,recheck_app,Gemini,r1,1,1,part 1 of 1
+2026-12-25T15:08:46,recheck_build,both AIs must agree,r1,2251,466,"{""read"": 1966, ""first_ai"": 973, ""both"": 450, ""kinds"": {""need"": 327, ""benefit"": 123}, ""turned_down_checked"": 101, ""turned_down_wrong"": 0, ""late_before"": 21, ""late_after"": 16, ""overdue_in_unsettled"": 14, ""over_7"": 4}"
+2026-12-25T15:08:51,translate,Gemini,,4,41,English translations for reading only; labels and quotes use the original words
+2026-12-25T15:08:55,causes,Gemini,c1,285,299,"each possible cause of late settling, for and against"
+2026-12-25T15:08:59,detective,Gemini,d1,701,715,"stuck step, likes, beliefs challenged"
+2026-12-25T15:09:00,detective_confirm,Claude (second reader),d1,701,,only answers both AIs gave are counted; not checked by a person
+2026-12-25T15:09:00,causes_confirm,Claude (second reader),c1,285,137,only what both AIs found is kept; not checked by a person
+2026-12-25T15:09:01,analysis,python,['v2-87f0ad26'],3485,285,"reasons most tied to overdue money: ['unwilling_to_pay', 'awkward_to_ask', 'forgot_or_procrastinated']; quotes verified 806/835"
+2026-12-25T15:09:02,opportunities,python,o2,285,11,"each area measured on how common, link to overdue money and pain; no blended score"
+2026-12-25T15:09:05,check_quotes,"script, exact match",,408,408,0 of 50 checked by a person
+2026-12-25T15:10:01,check_quotes,"script, exact match",,408,408,0 of 50 checked by a person
+2026-12-25T15:29:18,clean_and_prefilter,"python (keyword filter, privacy scrub)",,14565,13200,"duplicates=1365; pii_removed={'USER': 896, 'LINK': 153, 'EMAIL': 8, 'PHONE': 15, 'NAME': 9}; to_ai=2489; recall_check=299 (5% of dropped); by_prefilter={'dropped': 5841, 'too_short': 1861, 'keyword_match': 505, 'always': 1984, 'not_india': 3009}"
+2026-12-25T15:29:32,screen_dropped_posts,gemini (broad yes/no check),,4,2,part 1 of 1; failed_batches=0
+2026-12-25T15:29:38,ai_tagging,gemini:gemini-3.5-flash-lite (json_schema),v2-87f0ad26,4,4,batches=1; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=0; output=tags_gemini.jsonl
+2026-12-25T15:29:51,recheck_late,Gemini,r1,0,0,part 1 of 1
+2026-12-25T15:29:51,recheck_app,Gemini,r1,0,0,part 1 of 1
+2026-12-25T15:31:11,clean_and_prefilter,"python (keyword filter, privacy scrub)",,14565,13200,"duplicates=1365; pii_removed={'USER': 896, 'LINK': 153, 'EMAIL': 8, 'PHONE': 15, 'NAME': 9}; to_ai=2489; recall_check=299 (5% of dropped); by_prefilter={'dropped': 5841, 'too_short': 1861, 'keyword_match': 505, 'always': 1984, 'not_india': 3009}"
+2026-12-25T15:31:12,confirm_with_second_ai,"Claude (second reader, blind)",,2,2,removed=0; a reason counts only if both AIs gave it; not checked by a person
+2026-12-25T15:31:15,recheck_late,Gemini,r1,2,2,part 1 of 1
+2026-12-25T15:31:25,recheck_app,Gemini,r1,2,2,part 1 of 1
+2026-12-25T15:31:27,recheck_build,both AIs must agree,r1,2255,467,"{""read"": 1968, ""first_ai"": 975, ""both"": 450, ""kinds"": {""need"": 327, ""benefit"": 123}, ""turned_down_checked"": 101, ""turned_down_wrong"": 0, ""late_before"": 22, ""late_after"": 17, ""overdue_in_unsettled"": 15, ""over_7"": 5}"
+2026-12-25T15:31:35,detective,Gemini,d1,703,717,"stuck step, likes, beliefs challenged"
+2026-12-25T15:31:36,detective_confirm,Claude (second reader),d1,703,,only answers both AIs gave are counted; not checked by a person
+2026-12-25T15:31:48,causes,Gemini,c1,287,301,"each possible cause of late settling, for and against"
+2026-12-25T15:31:49,causes_confirm,Claude (second reader),c1,287,137,only what both AIs found is kept; not checked by a person
+2026-12-25T15:31:52,translate,Gemini,,2,41,English translations for reading only; labels and quotes use the original words
+2026-12-25T15:32:08,analysis,python,['v2-87f0ad26'],3489,287,"reasons most tied to overdue money: ['unwilling_to_pay', 'awkward_to_ask', 'forgot_or_procrastinated']; quotes verified 810/839"
+2026-12-25T15:32:11,opportunities,python,o2,287,11,"each area measured on how common, link to overdue money and pain; no blended score"
+2026-12-25T15:32:15,human_check,"a person, without seeing the AI's answers",,28,21,differences listed for the researcher; no label changed
+2026-12-25T15:32:20,check_quotes,"script, exact match",,410,410,0 of 50 checked by a person
+2026-12-25T15:32:57,check_quotes,"script, exact match",,410,410,0 of 50 checked by a person

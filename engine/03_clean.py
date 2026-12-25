@@ -10,7 +10,8 @@ Pre-filter (free, no AI) decides what is worth sending to the AI:
   dropped        - no keyword; a fixed 5% sample (recall_check = 1) still goes to the AI to measure what the filter misses
   too_short      - fewer than 4 words
   not_india      - comment on a video from outside India (channel country, or listed in config/sources.json), or a
-                   Play Store review naming a foreign payment service or currency; never sent to the AI
+                   review or post that names a foreign payment service or currency; never sent to the AI. A post does not
+                   need to mention India: the source decides, not the words
 """
 import collections
 import json
@@ -54,13 +55,14 @@ def main():
                         "always": r["app"] in always_apps})
     videos = RAW / "youtube" / "videos.csv"
     country = {v["video_id"]: v.get("channel_country", "") for v in read_csv(videos)} if videos.exists() else {}
-    not_india = set(cfg["youtube"].get("not_india_videos", []))
+    # India is judged by the source, never by looking for the word "India" in a comment.
+    not_india, indian = set(cfg["youtube"].get("not_india_videos", [])), set(cfg["youtube"].get("indian_videos", []))
     for r in read_jsonl(RAW / "youtube" / "comments.jsonl"):
         raw.append({"item_id": f"yt_{short_hash(r['comment_id'])}", "source": "youtube", "platform": "youtube",
                     "url": f"https://www.youtube.com/watch?v={r['video_id']}", "date": r.get("date", ""),
                     "rating": "", "context": f"Video title: {r.get('video_title', '')}", "text": r.get("text", ""),
                     "always": False,
-                    "not_india": country.get(r["video_id"], "") not in ("", "IN") or r["video_id"] in not_india})
+                    "not_india": r["video_id"] not in indian and (country.get(r["video_id"], "") not in ("", "IN") or r["video_id"] in not_india)})
     for f in sorted((RAW / "manual").glob("*.csv")):
         if "TEMPLATE" in f.name.upper():
             continue
@@ -72,7 +74,7 @@ def main():
                         "url": r.get("url", ""), "date": r.get("date", ""), "rating": r.get("rating") or "",
                         "not_india": r.get("not_india") == "1",
                         "context": (f"Thread or article title: {r['title']}" if r.get("title") else ""),
-                        "text": r["text"], "always": src in ("reddit", "blog", "play_store")})
+                        "text": r["text"], "always": src in ("reddit", "blog", "play_store", "linkedin", "x", "blind")})
 
     corpus, seen, dupes = [], set(), 0
     pii_total = collections.Counter()

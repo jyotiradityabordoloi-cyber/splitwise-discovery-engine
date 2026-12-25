@@ -1,15 +1,15 @@
 {
   "version": "c1",
-  "posts": 281,
+  "posts": 287,
   "bar": {
     "posts": 10,
     "sources": 3
   },
   "agreement": {
-    "either": 229,
-    "kept": 136,
-    "same_level": 126,
-    "one_ai_only": 90,
+    "either": 234,
+    "kept": 137,
+    "same_level": 127,
+    "one_ai_only": 94,
     "opposite": 3
   },
   "causes": [
@@ -524,6 +524,10 @@
         {
           "id": "yt_e5af236cda",
           "quote": "restaurant bill split karna sabse difficult task"
+        },
+        {
+          "id": "mn_2e5e739e15",
+          "quote": "Ideally, everyone should contribute equally."
         }
       ],
       "against": [],

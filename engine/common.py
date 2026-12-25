@@ -466,6 +466,13 @@ def quote_found(quote: str, text: str):
 # ---------------------------------------------------------------- opportunity scoring (one formula for report and dashboard)
 
 LATE = ("slow_over_week", "never_or_still_open")
+
+
+def unsettled(r):
+    """Money not settled yet: both AIs said so in the first reading, or both said "overdue" in the stricter one (step 4c)."""
+    return r["tags"]["settle_speed"] in LATE or bool(r.get("overdue"))
+
+
 LINKED_POSTS, LINKED_SOURCES, HINT_POSTS = 3, 2, 2  # overdue posts and separate sources needed before a blocker counts as linked to overdue money
 
 
@@ -508,7 +515,7 @@ def compute_blockers(rel, codes, omap, min_n=10, pool=True):
         in_c = sum(code in r["tags"]["blockers"] for r in complaints)
         in_o = sum(code in r["tags"]["blockers"] for r in others)
         m = omap.get(code, {"bucket": "?"})
-        late = [r for r in hits if r["tags"]["settle_speed"] in LATE]
+        late = [r for r in hits if unsettled(r)]
         overdue = [r for r in late if r.get("overdue")]  # step 4c: someone hasn't paid or won't. An app fault alone is not proof of late payment
         late_src = sorted({r["c"]["platform"] for r in overdue})
         blocker_rows.append({"blocker": code, "posts": n, "share": round(n / R, 3) if R else 0,

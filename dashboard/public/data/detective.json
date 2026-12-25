@@ -1,10 +1,10 @@
 {
   "version": "d1",
-  "settling": 281,
+  "settling": 287,
   "happy": 416,
   "agree": {
-    "step": 0.705,
-    "money": 0.904
+    "step": 0.707,
+    "money": 0.902
   },
   "steps": {
     "add": [
@@ -44,7 +44,8 @@
       "yt_ba13452c8c",
       "yt_e32aeed521",
       "yt_80ddfa6f17",
-      "yt_e5af236cda"
+      "yt_e5af236cda",
+      "mn_bfa254762b"
     ],
     "check_amount": [
       "as_splitwise_4037a3abc3",
@@ -151,7 +152,8 @@
       "yt_31a6b24d96",
       "mn_6911912284",
       "yt_0295f8bbf7",
-      "yt_aacdf65d17"
+      "yt_aacdf65d17",
+      "mn_ec6a2f0724"
     ],
     "mark_paid": [
       "yt_f0d41d951c",
@@ -219,7 +221,10 @@
       "yt_b02bcfc901",
       "yt_c4bf0ebbad",
       "yt_f9025d82c5",
-      "yt_77a76071c4"
+      "yt_77a76071c4",
+      "mn_2e342da223",
+      "mn_dd2bd0c10e",
+      "mn_751ebebf08"
     ]
   },
   "money": {
@@ -240,7 +245,8 @@
       "yt_76119058f6",
       "yt_31a6b24d96",
       "mn_6911912284",
-      "yt_0295f8bbf7"
+      "yt_0295f8bbf7",
+      "mn_ec6a2f0724"
     ],
     "paid_recorded": [],
     "paid_not_recorded": [
@@ -482,7 +488,11 @@
       "yt_248cf3ed31",
       "yt_6e1c599d6f",
       "yt_84732a5257",
-      "yt_22d47d12e5"
+      "yt_22d47d12e5",
+      "mn_2e342da223",
+      "mn_dd2bd0c10e",
+      "mn_751ebebf08",
+      "mn_bfa254762b"
     ]
   },
   "likes": {
@@ -1101,7 +1111,7 @@
       "id": "awkward",
       "belief": "People don't ask for their money back because asking feels awkward.",
       "question": "Asking for money feels awkward",
-      "but": "These writers are owed money and don’t like asking for it. This is the clearest link to late payment.",
+      "but": "These writers are owed money and don’t like asking for it. It is only a hint, because the overdue posts all come from Reddit.",
       "ask": "When a friend owes you money, what do you do?",
       "late_ids": [
         "mn_518f39f109",
@@ -1116,7 +1126,7 @@
       ],
       "ask_people": "Do you avoid asking for money back because it feels awkward, or is there another reason?",
       "proposed": {
-        "support": 14,
+        "support": 15,
         "against": 1
       },
       "support": [

@@ -1,8 +1,17 @@
 {
   "fake": false,
-  "tagged": 3479,
-  "relevant": 281,
+  "tagged": 3489,
+  "relevant": 287,
   "funnel": [
+    [
+      "blog",
+      2,
+      2,
+      2,
+      1,
+      0,
+      1
+    ],
     [
       "google_pay",
       454,
@@ -49,6 +58,15 @@
       0
     ],
     [
+      "social",
+      9,
+      6,
+      6,
+      5,
+      1,
+      0
+    ],
+    [
       "splitkaro",
       121,
       118,
@@ -79,9 +97,9 @@
       "youtube",
       9825,
       753,
-      1447,
+      1449,
       94,
-      159,
+      161,
       1194
     ]
   ],
@@ -89,10 +107,10 @@
     {
       "blocker": "doubt_numbers",
       "posts": 35,
-      "share": 0.125,
-      "bias_adjusted_share": 0.159,
+      "share": 0.122,
+      "bias_adjusted_share": 0.144,
       "avg_pain": 2.06,
-      "share_in_complaints": 0.305,
+      "share_in_complaints": 0.302,
       "share_in_non_complaints": 0.017,
       "top_group": "trip",
       "bucket": "C"
@@ -100,43 +118,43 @@
     {
       "blocker": "split_disagreement",
       "posts": 18,
-      "share": 0.064,
-      "bias_adjusted_share": 0.038,
+      "share": 0.063,
+      "bias_adjusted_share": 0.032,
       "avg_pain": 1.39,
-      "share_in_complaints": 0.095,
-      "share_in_non_complaints": 0.045,
+      "share_in_complaints": 0.094,
+      "share_in_non_complaints": 0.044,
       "top_group": "friends_general",
       "bucket": "C"
     },
     {
       "blocker": "unwilling_to_pay",
-      "posts": 14,
-      "share": 0.05,
-      "bias_adjusted_share": 0.11,
-      "avg_pain": 2.36,
-      "share_in_complaints": 0.076,
-      "share_in_non_complaints": 0.034,
+      "posts": 15,
+      "share": 0.052,
+      "bias_adjusted_share": 0.103,
+      "avg_pain": 2.33,
+      "share_in_complaints": 0.075,
+      "share_in_non_complaints": 0.039,
       "top_group": "friends_general",
       "bucket": "C"
     },
     {
       "blocker": "cannot_settle_one_bill",
       "posts": 11,
-      "share": 0.039,
-      "bias_adjusted_share": 0.027,
+      "share": 0.038,
+      "bias_adjusted_share": 0.022,
       "avg_pain": 1.36,
-      "share_in_complaints": 0.048,
-      "share_in_non_complaints": 0.034,
+      "share_in_complaints": 0.047,
+      "share_in_non_complaints": 0.033,
       "top_group": "flatmates",
       "bucket": "A"
     },
     {
       "blocker": "who_pays_whom_confusion",
       "posts": 9,
-      "share": 0.032,
-      "bias_adjusted_share": 0.041,
+      "share": 0.031,
+      "bias_adjusted_share": 0.045,
       "avg_pain": 1.78,
-      "share_in_complaints": 0.067,
+      "share_in_complaints": 0.066,
       "share_in_non_complaints": 0.011,
       "top_group": "event",
       "bucket": "C"
@@ -144,19 +162,19 @@
     {
       "blocker": "awkward_to_ask",
       "posts": 9,
-      "share": 0.032,
-      "bias_adjusted_share": 0.115,
+      "share": 0.031,
+      "bias_adjusted_share": 0.096,
       "avg_pain": 1.78,
-      "share_in_complaints": 0.01,
-      "share_in_non_complaints": 0.045,
+      "share_in_complaints": 0.009,
+      "share_in_non_complaints": 0.044,
       "top_group": "friends_general",
       "bucket": "C"
     },
     {
       "blocker": "payment_friction",
       "posts": 9,
-      "share": 0.032,
-      "bias_adjusted_share": 0.033,
+      "share": 0.031,
+      "bias_adjusted_share": 0.028,
       "avg_pain": 1.67,
       "share_in_complaints": 0.057,
       "share_in_non_complaints": 0.017,
@@ -166,10 +184,10 @@
     {
       "blocker": "app_unreliable",
       "posts": 7,
-      "share": 0.025,
-      "bias_adjusted_share": 0.018,
+      "share": 0.024,
+      "bias_adjusted_share": 0.059,
       "avg_pain": 3.0,
-      "share_in_complaints": 0.067,
+      "share_in_complaints": 0.066,
       "share_in_non_complaints": 0.0,
       "top_group": "friends_general",
       "bucket": "C"
@@ -178,7 +196,7 @@
       "blocker": "bill_not_final",
       "posts": 2,
       "share": 0.007,
-      "bias_adjusted_share": 0.02,
+      "bias_adjusted_share": 0.017,
       "avg_pain": 0.5,
       "share_in_complaints": 0.0,
       "share_in_non_complaints": 0.011,
@@ -189,9 +207,9 @@
       "blocker": "forgot_or_procrastinated",
       "posts": 2,
       "share": 0.007,
-      "bias_adjusted_share": 0.021,
+      "bias_adjusted_share": 0.018,
       "avg_pain": 2.0,
-      "share_in_complaints": 0.01,
+      "share_in_complaints": 0.009,
       "share_in_non_complaints": 0.006,
       "top_group": "friends_general",
       "bucket": "C"
@@ -199,7 +217,7 @@
     {
       "blocker": "paid_not_recorded",
       "posts": 1,
-      "share": 0.004,
+      "share": 0.003,
       "bias_adjusted_share": 0.002,
       "avg_pain": 1.0,
       "share_in_complaints": 0.0,
@@ -210,7 +228,7 @@
     {
       "blocker": "recording_effort_or_limits",
       "posts": 1,
-      "share": 0.004,
+      "share": 0.003,
       "bias_adjusted_share": 0.002,
       "avg_pain": 1.0,
       "share_in_complaints": 0.0,
@@ -277,12 +295,12 @@
   "opportunities": [
     {
       "blocker": "unwilling_to_pay",
-      "posts": 14,
-      "bias_adjusted_share": 0.11,
-      "avg_pain": 2.36,
+      "posts": 15,
+      "bias_adjusted_share": 0.103,
+      "avg_pain": 2.33,
       "bucket": "C",
       "small_sample": false,
-      "sources": 3,
+      "sources": 4,
       "late_posts": 12,
       "late_sources": [
         "reddit",
@@ -319,23 +337,25 @@
     {
       "blocker": "awkward_to_ask",
       "posts": 9,
-      "bias_adjusted_share": 0.115,
+      "bias_adjusted_share": 0.096,
       "avg_pain": 1.78,
       "bucket": "C",
       "small_sample": true,
       "sources": 2,
-      "late_posts": 4,
+      "late_posts": 5,
       "late_sources": [
         "reddit"
       ],
       "late_ids": [
         "mn_518f39f109",
+        "mn_4ca6fdbde1",
         "mn_37eab2b98c",
         "mn_359e516a35",
         "mn_05b8bd0edc"
       ],
       "overdue_ids": [
         "mn_518f39f109",
+        "mn_4ca6fdbde1",
         "mn_37eab2b98c",
         "mn_359e516a35",
         "mn_05b8bd0edc"
@@ -345,7 +365,7 @@
     {
       "blocker": "forgot_or_procrastinated",
       "posts": 2,
-      "bias_adjusted_share": 0.021,
+      "bias_adjusted_share": 0.018,
       "avg_pain": 2.0,
       "bucket": "C",
       "small_sample": true,
@@ -368,7 +388,7 @@
     {
       "blocker": "doubt_numbers",
       "posts": 35,
-      "bias_adjusted_share": 0.159,
+      "bias_adjusted_share": 0.144,
       "avg_pain": 2.06,
       "bucket": "C",
       "small_sample": false,
@@ -380,37 +400,9 @@
       "evidence": "unproven"
     },
     {
-      "blocker": "who_pays_whom_confusion",
-      "posts": 9,
-      "bias_adjusted_share": 0.041,
-      "avg_pain": 1.78,
-      "bucket": "C",
-      "small_sample": true,
-      "sources": 4,
-      "late_posts": 0,
-      "late_sources": [],
-      "late_ids": [],
-      "overdue_ids": [],
-      "evidence": "unproven"
-    },
-    {
-      "blocker": "payment_friction",
-      "posts": 9,
-      "bias_adjusted_share": 0.033,
-      "avg_pain": 1.67,
-      "bucket": "C",
-      "small_sample": true,
-      "sources": 4,
-      "late_posts": 0,
-      "late_sources": [],
-      "late_ids": [],
-      "overdue_ids": [],
-      "evidence": "unproven"
-    },
-    {
       "blocker": "app_unreliable",
       "posts": 7,
-      "bias_adjusted_share": 0.018,
+      "bias_adjusted_share": 0.059,
       "avg_pain": 3.0,
       "bucket": "C",
       "small_sample": true,
@@ -427,9 +419,37 @@
       "evidence": "unproven"
     },
     {
+      "blocker": "who_pays_whom_confusion",
+      "posts": 9,
+      "bias_adjusted_share": 0.045,
+      "avg_pain": 1.78,
+      "bucket": "C",
+      "small_sample": true,
+      "sources": 4,
+      "late_posts": 0,
+      "late_sources": [],
+      "late_ids": [],
+      "overdue_ids": [],
+      "evidence": "unproven"
+    },
+    {
+      "blocker": "payment_friction",
+      "posts": 9,
+      "bias_adjusted_share": 0.028,
+      "avg_pain": 1.67,
+      "bucket": "C",
+      "small_sample": true,
+      "sources": 4,
+      "late_posts": 0,
+      "late_sources": [],
+      "late_ids": [],
+      "overdue_ids": [],
+      "evidence": "unproven"
+    },
+    {
       "blocker": "split_disagreement",
       "posts": 18,
-      "bias_adjusted_share": 0.038,
+      "bias_adjusted_share": 0.032,
       "avg_pain": 1.39,
       "bucket": "C",
       "small_sample": false,
@@ -443,7 +463,7 @@
     {
       "blocker": "cannot_settle_one_bill",
       "posts": 11,
-      "bias_adjusted_share": 0.027,
+      "bias_adjusted_share": 0.022,
       "avg_pain": 1.36,
       "bucket": "A",
       "small_sample": false,
@@ -457,7 +477,7 @@
     {
       "blocker": "bill_not_final",
       "posts": 2,
-      "bias_adjusted_share": 0.02,
+      "bias_adjusted_share": 0.017,
       "avg_pain": 0.5,
       "bucket": "B",
       "small_sample": true,
@@ -568,28 +588,28 @@
     }
   ],
   "metric_bucket": {
-    "C_stuck": 26,
-    "not_applicable": 242,
+    "C_stuck": 27,
+    "not_applicable": 247,
     "settled_fast": 4,
     "D_not_meant_to_settle": 4,
     "B_not_due_yet": 4,
     "A_paid_not_recorded": 1
   },
   "group_type": {
-    "friends_general": 89,
+    "friends_general": 91,
     "unknown": 123,
-    "flatmates": 25,
-    "trip": 25,
+    "flatmates": 26,
+    "trip": 26,
     "event": 2,
-    "multiple": 7,
-    "couple": 8,
+    "multiple": 8,
+    "couple": 9,
     "colleagues": 2
   },
   "settle_methods": {
-    "not_settled": 19,
-    "unknown": 254,
+    "not_settled": 20,
+    "unknown": 258,
     "recorded_in_app": 5,
-    "offset_by_other_expenses": 1,
+    "offset_by_other_expenses": 2,
     "cash": 1,
     "upi_outside_app": 1
   },
@@ -605,10 +625,10 @@
   "recall_check": {
     "checked": 299,
     "relevant": 0,
-    "dropped_total": 5837
+    "dropped_total": 5841
   },
   "quote_check": {
-    "found": 801,
+    "found": 810,
     "not_found": 29
   }
 }

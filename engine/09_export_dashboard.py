@@ -10,11 +10,12 @@ Fake (mock) tags are refused; --allow-fake exports them for a layout preview wit
 """
 import argparse
 import collections
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import (close_calls, quote_found, TAGGED, CLEAN, CONFIG, EVIDENCE, LATE, OUT, RAW, ROOT, compute_blockers, rank_checks, load_codebook, now, screened_maybe,  # noqa: E402
+from common import (close_calls, quote_found, TAGGED, CLEAN, CONFIG, EVIDENCE, unsettled, OUT, RAW, ROOT, compute_blockers, rank_checks, load_codebook, now, screened_maybe,  # noqa: E402
                     primary_tags_path, prompt_version, read_csv, read_json, read_jsonl, setup, write_json)
 
 MAX_TEXT = 700
@@ -29,7 +30,8 @@ SOURCE_INFO = {
     "paytm": ("Paytm", "App Store, India", "Apple's public reviews feed, most recent reviews"),
     "youtube": ("YouTube comments", "YouTube", "YouTube Data API, public comments, no names kept"),
     "reddit": ("Reddit", "Reddit", "Public threads copied by hand"),
-    "blog": ("Blogs", "Web", "Public articles copied by hand"),
+    "social": ("Social posts", "LinkedIn, X and Blind", "Public posts picked and copied by hand, no names kept"),
+    "blog": ("Articles", "Web", "Short extracts from public articles, copied by hand"),
 }
 
 
@@ -162,7 +164,7 @@ def main():
         b["label"] = label_for(labels, "blockers", b["blocker"])
 
     checks = [{"check": c["check"], "top": [label_for(labels, "blockers", b) for b in c["top"]]} for c in rank_checks(rel, codes, omap, MIN_SOURCE_N)]
-    late = [r for r in rel if r["tags"]["settle_speed"] in LATE]
+    late = [r for r in rel if unsettled(r)]
     # The unsettled posts, split by what they show. Labels are not changed here.
     first_read = {x["id"]: x for f in sorted(TAGGED.glob("recheck_late_*.jsonl")) for x in read_jsonl(f)}
     second_read = {x["id"]: x for x in read_json(TAGGED / "recheck_second_late.json")} if (TAGGED / "recheck_second_late.json").exists() else {}
@@ -171,7 +173,7 @@ def main():
                or all(x.get(r["item_id"], {}).get("money") == "paid_unrecorded" for x in (first_read, second_read)))]
     over_7_ids = [r["item_id"] for r in late if r.get("over_7_days")]
     said = {r["item_id"]: [x.get(r["item_id"], {}).get("quote", "") for x in (first_read, second_read)] + [r["tags"]["evidence_quote"]] for r in late}
-    over_7_quotes = {i: max((q for q in said[i] if q and quote_found(q, cmap[i]["text"]) is True), key=len) for i in over_7_ids}
+    over_7_quotes = {i: max((q for q in said[i] if q and quote_found(q, cmap[i]["text"]) is True), key=lambda q: (bool(re.search(r"month|year|week|day|saal|mahin", q, re.I)), len(q))) for i in over_7_ids}
     steps = read_json(OUT / "detective.json")["steps"] if (OUT / "detective.json").exists() else {}
     brief = brief_answers(read_json(CONFIG / "brief_questions.json")["questions"], rel, labels, steps)
 
@@ -231,15 +233,19 @@ def main():
         if tags_path.name == "tags_confirmed.jsonl":
             both = sum("first_ai" in t for t in tag_rows)
             limitations.append(f"The first AI counted too many posts as being about settling, so a second AI read all {both} of them. Only the {len(rel)} posts both agreed on are counted, and a reason counts only if both gave it. The agreement table compares the two before this step.")
-        limitations.append(f"A person has checked only 28 posts, including the 21 unsettled ones. A second AI ({validation['rater_name']}) tagged {validation['posts']} posts without seeing the first AI's answers. Two AIs can make the same mistake, so this shows consistency, not accuracy.")
+        person = read_json(OUT / "human_check.json") if (OUT / "human_check.json").exists() else {"answered": 0, "ids": []}
+        limitations.append(f"A person has checked only {person['answered']} posts, including {sum(r['item_id'] in person['ids'] for r in late)} of the {len(late)} unsettled ones. A second AI ({validation['rater_name']}) tagged {validation['posts']} posts without seeing the first AI's answers. Two AIs can make the same mistake, so this shows consistency, not accuracy.")
     helpful = sum(r.get("feed") == "mosthelpful" for r in corpus)
     if helpful:
         limitations.append(f"{helpful} Splitwise reviews come from Apple's \u201cmost helpful\u201d list, which goes back to 2017. Some problems in them may be fixed by now, and they are left out of the happy and unhappy percentages.")
     if pay_apps:
         limitations.append(f"Payment-app reviews almost never mention splitting: {pay_kw} of {pay_all} matched a splitting keyword.")
     abroad = sum(r["prefilter"] == "not_india" and r["source"] == "youtube" for r in corpus)
+    picked = sum(r["platform"] in ("social", "blog") for r in corpus)
+    if picked:
+        limitations.append(f"{picked} social posts and articles were picked and copied by hand, so they add other voices but can\u2019t show how common a problem is.")
     if abroad:
-        limitations.append(f"{abroad:,} YouTube comments were set aside because the video is from outside India. YouTube does not show where a commenter lives, so some who remain may not be in India.")
+        limitations.append(f"{abroad:,} YouTube comments were set aside because the video is from outside India. A post never has to mention India: we judge by its source. YouTube does not show where a commenter lives, so some who remain may not be in India.")
     per_video = collections.Counter(cmap[r["item_id"]]["url"] for r in rel if cmap[r["item_id"]]["platform"] == "youtube")
     top2 = sum(n for _, n in per_video.most_common(2))
     if per_video and top2 / sum(per_video.values()) >= 0.5:
@@ -287,9 +293,11 @@ def main():
                         for s in ("add", "split", "check", "who", "pay", "record", "na")} for k in ("need", "benefit")},
         "late": {"over_7_ids": over_7_ids, "over_7_quotes": over_7_quotes, "overdue_ids": overdue_ids, "app_ids": app_ids,
                  "unclear_ids": [r["item_id"] for r in late if r["item_id"] not in overdue_ids + app_ids],
-                 "overdue_outside_ids": [r["item_id"] for r in rel if r.get("overdue") and r not in late], "ids": [r["item_id"] for r in late], "written_by_ower": sum(r["tags"]["speaker_role"] == "owes" for r in late),
+                 "ids": [r["item_id"] for r in late], "written_by_ower": sum(r["tags"]["speaker_role"] == "owes" for r in late),
                  "fast_ids": [r["item_id"] for r in rel if r["tags"]["settle_speed"] == "fast_within_week"],
-                 "no_speed": sum(r["tags"]["settle_speed"] == "unclear" for r in rel)},
+                 "no_speed": sum(r["tags"]["settle_speed"] == "unclear" for r in rel),
+                 # Lending to a friend is not a shared expense, so it is shown but not counted. Only the first AI read these.
+                 "loan_ids": [r["item_id"] for r in rows if r["tags"]["relevance"] == "not_relevant" and r["tags"]["other_topic"] == "personal_loan"]},
         "close_calls": {**({k: v for k, v in read_json(TAGGED / "close_calls_third.json").items() if k != "posts"} if (TAGGED / "close_calls_third.json").exists() else {}),
                         "posts": list(close_calls().values())},
         "interviews": [r for r in (read_csv(ROOT / "research" / "interviews.csv") if (ROOT / "research" / "interviews.csv").exists() else [])

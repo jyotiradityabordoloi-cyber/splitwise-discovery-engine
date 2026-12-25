@@ -1836,6 +1836,30 @@
   "yt_ef6f2e6b0c": {
    "step": "split",
    "money": "not_said"
+  },
+  "mn_2e5e739e15": {
+   "step": "split",
+   "money": "not_said"
+  },
+  "mn_dd2bd0c10e": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "mn_751ebebf08": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "mn_2e342da223": {
+   "step": "none",
+   "money": "not_said"
+  },
+  "mn_bfa254762b": {
+   "step": "split",
+   "money": "not_said"
+  },
+  "mn_ec6a2f0724": {
+   "step": "pay",
+   "money": "not_paid"
   }
  },
  "beliefs": {

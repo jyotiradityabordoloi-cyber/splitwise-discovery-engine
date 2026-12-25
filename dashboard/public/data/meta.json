@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T14:40:06",
+  "generated_at": "2026-12-25T15:32:54",
   "fake": false,
   "status": "tagged",
   "tagging": {
@@ -12,11 +12,11 @@
     ],
     "current_prompt_version": "v2-87f0ad26",
     "codebook_version": "v2",
-    "tagged": 3479,
-    "relevant": 281,
-    "app_other_topic": 1965,
-    "not_relevant": 1233,
-    "to_tag": 3479
+    "tagged": 3489,
+    "relevant": 287,
+    "app_other_topic": 1968,
+    "not_relevant": 1234,
+    "to_tag": 3489
   },
   "collection": {
     "sources": [
@@ -28,10 +28,10 @@
         "collected": 10987,
         "after_cleaning": 9825,
         "keyword_match": 497,
-        "sent_to_ai": 1447,
-        "tagged": 1447,
+        "sent_to_ai": 1449,
+        "tagged": 1449,
         "about_settling": 94,
-        "app_other_topic": 159,
+        "app_other_topic": 161,
         "not_relevant": 1194,
         "date_from": "2014-04-25",
         "date_to": "2026-12-23",
@@ -172,15 +172,49 @@
         "date_from": "",
         "date_to": "",
         "url": ""
+      },
+      {
+        "platform": "social",
+        "name": "Social posts",
+        "where": "LinkedIn, X and Blind",
+        "access": "Public posts picked and copied by hand, no names kept",
+        "collected": 9,
+        "after_cleaning": 9,
+        "keyword_match": 6,
+        "sent_to_ai": 6,
+        "tagged": 6,
+        "about_settling": 5,
+        "app_other_topic": 1,
+        "not_relevant": 0,
+        "date_from": "",
+        "date_to": "",
+        "url": ""
+      },
+      {
+        "platform": "blog",
+        "name": "Articles",
+        "where": "Web",
+        "access": "Short extracts from public articles, copied by hand",
+        "collected": 2,
+        "after_cleaning": 2,
+        "keyword_match": 2,
+        "sent_to_ai": 2,
+        "tagged": 2,
+        "about_settling": 1,
+        "app_other_topic": 0,
+        "not_relevant": 1,
+        "date_from": "",
+        "date_to": "",
+        "url": ""
       }
     ],
-    "collected": 14554,
-    "after_cleaning": 13189,
-    "sent_to_ai": 3479,
+    "collected": 14565,
+    "after_cleaning": 13200,
+    "sent_to_ai": 3489,
     "left_out": {
-      "not_india": 3011,
-      "too_short": 1860,
-      "dropped": 4839
+      "not_india": 3009,
+      "too_short": 1861,
+      "dropped": 4841
     },
     "dates": [
       "2013-02-23",
@@ -189,17 +223,17 @@
   },
   "checks": {
     "screened": {
-      "read": 5837,
-      "maybe": 726,
+      "read": 5841,
+      "maybe": 728,
       "found": 61
     },
     "recall": {
       "checked": 299,
       "relevant": 0,
-      "dropped_total": 5837
+      "dropped_total": 5841
     },
     "quotes": {
-      "found": 801,
+      "found": 810,
       "not_found": 29
     },
     "low_confidence": 1
@@ -208,12 +242,12 @@
     "scores": [
       {
         "blocker": "unwilling_to_pay",
-        "posts": 14,
-        "bias_adjusted_share": 0.11,
-        "avg_pain": 2.36,
+        "posts": 15,
+        "bias_adjusted_share": 0.103,
+        "avg_pain": 2.33,
         "bucket": "C",
         "small_sample": false,
-        "sources": 3,
+        "sources": 4,
         "late_posts": 12,
         "late_sources": [
           "reddit",
@@ -262,29 +296,32 @@
           "yt_76119058f6",
           "yt_ba0e04a4c2",
           "mn_6911912284",
-          "yt_0295f8bbf7"
+          "yt_0295f8bbf7",
+          "mn_2e5e739e15"
         ]
       },
       {
         "blocker": "awkward_to_ask",
         "posts": 9,
-        "bias_adjusted_share": 0.115,
+        "bias_adjusted_share": 0.096,
         "avg_pain": 1.78,
         "bucket": "C",
         "small_sample": true,
         "sources": 2,
-        "late_posts": 4,
+        "late_posts": 5,
         "late_sources": [
           "reddit"
         ],
         "late_ids": [
           "mn_518f39f109",
+          "mn_4ca6fdbde1",
           "mn_37eab2b98c",
           "mn_359e516a35",
           "mn_05b8bd0edc"
         ],
         "overdue_ids": [
           "mn_518f39f109",
+          "mn_4ca6fdbde1",
           "mn_37eab2b98c",
           "mn_359e516a35",
           "mn_05b8bd0edc"
@@ -307,7 +344,7 @@
       {
         "blocker": "forgot_or_procrastinated",
         "posts": 2,
-        "bias_adjusted_share": 0.021,
+        "bias_adjusted_share": 0.018,
         "avg_pain": 2.0,
         "bucket": "C",
         "small_sample": true,
@@ -336,7 +373,7 @@
       {
         "blocker": "doubt_numbers",
         "posts": 35,
-        "bias_adjusted_share": 0.159,
+        "bias_adjusted_share": 0.144,
         "avg_pain": 2.06,
         "bucket": "C",
         "small_sample": false,
@@ -387,63 +424,9 @@
         ]
       },
       {
-        "blocker": "who_pays_whom_confusion",
-        "posts": 9,
-        "bias_adjusted_share": 0.041,
-        "avg_pain": 1.78,
-        "bucket": "C",
-        "small_sample": true,
-        "sources": 4,
-        "late_posts": 0,
-        "late_sources": [],
-        "late_ids": [],
-        "overdue_ids": [],
-        "evidence": "unproven",
-        "label": "Unclear who pays whom",
-        "why": "Clearer settle-up routes are a product fix.",
-        "ids": [
-          "mn_4a4a69d6aa",
-          "as_splitwise_86bee7bd5b",
-          "mn_70e7c4a5d4",
-          "as_splitkaro_9dab554fdd",
-          "mn_659b2900f1",
-          "as_tricount_8617789788",
-          "as_splitwise_5ea567b903",
-          "as_splitwise_648954d620",
-          "as_splid_a7049385f1"
-        ]
-      },
-      {
-        "blocker": "payment_friction",
-        "posts": 9,
-        "bias_adjusted_share": 0.033,
-        "avg_pain": 1.67,
-        "bucket": "C",
-        "small_sample": true,
-        "sources": 4,
-        "late_posts": 0,
-        "late_sources": [],
-        "late_ids": [],
-        "overdue_ids": [],
-        "evidence": "unproven",
-        "label": "Paying is hard",
-        "why": "Payments and UPI cannot be changed; the brief says paying is easy.",
-        "ids": [
-          "as_splitwise_61d45597b2",
-          "yt_f0d41d951c",
-          "mn_840948c07f",
-          "mn_ec148d90c4",
-          "as_splitwise_d8be939e7d",
-          "mn_dfb2367249",
-          "mn_4f2697479d",
-          "as_splitwise_d4c16004b5",
-          "as_tricount_920ab867dd"
-        ]
-      },
-      {
         "blocker": "app_unreliable",
         "posts": 7,
-        "bias_adjusted_share": 0.018,
+        "bias_adjusted_share": 0.059,
         "avg_pain": 3.0,
         "bucket": "C",
         "small_sample": true,
@@ -471,9 +454,63 @@
         ]
       },
       {
+        "blocker": "who_pays_whom_confusion",
+        "posts": 9,
+        "bias_adjusted_share": 0.045,
+        "avg_pain": 1.78,
+        "bucket": "C",
+        "small_sample": true,
+        "sources": 4,
+        "late_posts": 0,
+        "late_sources": [],
+        "late_ids": [],
+        "overdue_ids": [],
+        "evidence": "unproven",
+        "label": "Unclear who pays whom",
+        "why": "Clearer settle-up routes are a product fix.",
+        "ids": [
+          "mn_4a4a69d6aa",
+          "as_splitwise_86bee7bd5b",
+          "mn_70e7c4a5d4",
+          "as_splitkaro_9dab554fdd",
+          "mn_659b2900f1",
+          "as_tricount_8617789788",
+          "as_splitwise_5ea567b903",
+          "as_splitwise_648954d620",
+          "as_splid_a7049385f1"
+        ]
+      },
+      {
+        "blocker": "payment_friction",
+        "posts": 9,
+        "bias_adjusted_share": 0.028,
+        "avg_pain": 1.67,
+        "bucket": "C",
+        "small_sample": true,
+        "sources": 4,
+        "late_posts": 0,
+        "late_sources": [],
+        "late_ids": [],
+        "overdue_ids": [],
+        "evidence": "unproven",
+        "label": "Paying is hard",
+        "why": "Payments and UPI cannot be changed; the brief says paying is easy.",
+        "ids": [
+          "as_splitwise_61d45597b2",
+          "yt_f0d41d951c",
+          "mn_840948c07f",
+          "mn_ec148d90c4",
+          "as_splitwise_d8be939e7d",
+          "mn_dfb2367249",
+          "mn_4f2697479d",
+          "as_splitwise_d4c16004b5",
+          "as_tricount_920ab867dd"
+        ]
+      },
+      {
         "blocker": "split_disagreement",
         "posts": 18,
-        "bias_adjusted_share": 0.038,
+        "bias_adjusted_share": 0.032,
         "avg_pain": 1.39,
         "bucket": "C",
         "small_sample": false,
@@ -509,7 +546,7 @@
       {
         "blocker": "cannot_settle_one_bill",
         "posts": 11,
-        "bias_adjusted_share": 0.027,
+        "bias_adjusted_share": 0.022,
         "avg_pain": 1.36,
         "bucket": "A",
         "small_sample": false,
@@ -538,7 +575,7 @@
       {
         "blocker": "bill_not_final",
         "posts": 2,
-        "bias_adjusted_share": 0.02,
+        "bias_adjusted_share": 0.017,
         "avg_pain": 0.5,
         "bucket": "B",
         "small_sample": true,
@@ -683,10 +720,10 @@
       {
         "blocker": "doubt_numbers",
         "posts": 35,
-        "share": 0.125,
-        "bias_adjusted_share": 0.159,
+        "share": 0.122,
+        "bias_adjusted_share": 0.144,
         "avg_pain": 2.06,
-        "share_in_complaints": 0.305,
+        "share_in_complaints": 0.302,
         "share_in_non_complaints": 0.017,
         "top_group": "trip",
         "bucket": "C",
@@ -695,23 +732,23 @@
       {
         "blocker": "split_disagreement",
         "posts": 18,
-        "share": 0.064,
-        "bias_adjusted_share": 0.038,
+        "share": 0.063,
+        "bias_adjusted_share": 0.032,
         "avg_pain": 1.39,
-        "share_in_complaints": 0.095,
-        "share_in_non_complaints": 0.045,
+        "share_in_complaints": 0.094,
+        "share_in_non_complaints": 0.044,
         "top_group": "friends_general",
         "bucket": "C",
         "label": "Disagrees on the split"
       },
       {
         "blocker": "unwilling_to_pay",
-        "posts": 14,
-        "share": 0.05,
-        "bias_adjusted_share": 0.11,
-        "avg_pain": 2.36,
-        "share_in_complaints": 0.076,
-        "share_in_non_complaints": 0.034,
+        "posts": 15,
+        "share": 0.052,
+        "bias_adjusted_share": 0.103,
+        "avg_pain": 2.33,
+        "share_in_complaints": 0.075,
+        "share_in_non_complaints": 0.039,
         "top_group": "friends_general",
         "bucket": "C",
         "label": "Avoids or refuses paying"
@@ -719,11 +756,11 @@
       {
         "blocker": "cannot_settle_one_bill",
         "posts": 11,
-        "share": 0.039,
-        "bias_adjusted_share": 0.027,
+        "share": 0.038,
+        "bias_adjusted_share": 0.022,
         "avg_pain": 1.36,
-        "share_in_complaints": 0.048,
-        "share_in_non_complaints": 0.034,
+        "share_in_complaints": 0.047,
+        "share_in_non_complaints": 0.033,
         "top_group": "flatmates",
         "bucket": "A",
         "label": "Can't mark one bill as paid"
@@ -731,10 +768,10 @@
       {
         "blocker": "who_pays_whom_confusion",
         "posts": 9,
-        "share": 0.032,
-        "bias_adjusted_share": 0.041,
+        "share": 0.031,
+        "bias_adjusted_share": 0.045,
         "avg_pain": 1.78,
-        "share_in_complaints": 0.067,
+        "share_in_complaints": 0.066,
         "share_in_non_complaints": 0.011,
         "top_group": "event",
         "bucket": "C",
@@ -743,11 +780,11 @@
       {
         "blocker": "awkward_to_ask",
         "posts": 9,
-        "share": 0.032,
-        "bias_adjusted_share": 0.115,
+        "share": 0.031,
+        "bias_adjusted_share": 0.096,
         "avg_pain": 1.78,
-        "share_in_complaints": 0.01,
-        "share_in_non_complaints": 0.045,
+        "share_in_complaints": 0.009,
+        "share_in_non_complaints": 0.044,
         "top_group": "friends_general",
         "bucket": "C",
         "label": "Awkward to ask"
@@ -755,8 +792,8 @@
       {
         "blocker": "payment_friction",
         "posts": 9,
-        "share": 0.032,
-        "bias_adjusted_share": 0.033,
+        "share": 0.031,
+        "bias_adjusted_share": 0.028,
         "avg_pain": 1.67,
         "share_in_complaints": 0.057,
         "share_in_non_complaints": 0.017,
@@ -767,10 +804,10 @@
       {
         "blocker": "app_unreliable",
         "posts": 7,
-        "share": 0.025,
-        "bias_adjusted_share": 0.018,
+        "share": 0.024,
+        "bias_adjusted_share": 0.059,
         "avg_pain": 3.0,
-        "share_in_complaints": 0.067,
+        "share_in_complaints": 0.066,
         "share_in_non_complaints": 0.0,
         "top_group": "friends_general",
         "bucket": "C",
@@ -780,7 +817,7 @@
         "blocker": "bill_not_final",
         "posts": 2,
         "share": 0.007,
-        "bias_adjusted_share": 0.02,
+        "bias_adjusted_share": 0.017,
         "avg_pain": 0.5,
         "share_in_complaints": 0.0,
         "share_in_non_complaints": 0.011,
@@ -792,9 +829,9 @@
         "blocker": "forgot_or_procrastinated",
         "posts": 2,
         "share": 0.007,
-        "bias_adjusted_share": 0.021,
+        "bias_adjusted_share": 0.018,
         "avg_pain": 2.0,
-        "share_in_complaints": 0.01,
+        "share_in_complaints": 0.009,
         "share_in_non_complaints": 0.006,
         "top_group": "friends_general",
         "bucket": "C",
@@ -803,7 +840,7 @@
       {
         "blocker": "paid_not_recorded",
         "posts": 1,
-        "share": 0.004,
+        "share": 0.003,
         "bias_adjusted_share": 0.002,
         "avg_pain": 1.0,
         "share_in_complaints": 0.0,
@@ -815,7 +852,7 @@
       {
         "blocker": "recording_effort_or_limits",
         "posts": 1,
-        "share": 0.004,
+        "share": 0.003,
         "bias_adjusted_share": 0.002,
         "avg_pain": 1.0,
         "share_in_complaints": 0.0,
@@ -888,6 +925,7 @@
     "platforms_counted": [
       "other_split_apps",
       "reddit",
+      "small sources",
       "splitwise",
       "splitwise_android",
       "youtube"
@@ -907,7 +945,7 @@
         "top": [
           "Doubts the numbers",
           "Avoids or refuses paying",
-          "Awkward to ask"
+          "App fails or loses data"
         ]
       },
       {
@@ -1756,7 +1794,9 @@
             "yt_f9025d82c5",
             "mn_a7986569ba",
             "yt_0295f8bbf7",
-            "yt_aacdf65d17"
+            "yt_aacdf65d17",
+            "mn_dd2bd0c10e",
+            "mn_bfa254762b"
           ]
         },
         {
@@ -1854,7 +1894,8 @@
             "yt_e5af236cda",
             "yt_248cf3ed31",
             "yt_6e1c599d6f",
-            "yt_22d47d12e5"
+            "yt_22d47d12e5",
+            "mn_751ebebf08"
           ]
         },
         {
@@ -1903,7 +1944,10 @@
             "yt_ba13452c8c",
             "yt_c170c7e03d",
             "yt_f9025d82c5",
-            "mn_6911912284"
+            "mn_6911912284",
+            "mn_2e5e739e15",
+            "mn_dd2bd0c10e",
+            "mn_ec6a2f0724"
           ]
         },
         {
@@ -1939,7 +1983,8 @@
             "as_splitwise_ae4b822edc",
             "as_splitwise_5b30b4b358",
             "as_tricount_7bce49e3b9",
-            "as_tricount_6073fa0e9b"
+            "as_tricount_6073fa0e9b",
+            "mn_bfa254762b"
           ]
         },
         {
@@ -1978,12 +2023,15 @@
             "yt_33d565c6d0",
             "yt_5b3d2bff7c",
             "yt_6c02bb40cd",
-            "mn_6911912284"
+            "mn_6911912284",
+            "mn_751ebebf08",
+            "mn_bfa254762b",
+            "mn_ec6a2f0724"
           ]
         }
       ],
-      "basis_posts": 189,
-      "basis_sources": 7,
+      "basis_posts": 194,
+      "basis_sources": 9,
       "two_ais": false,
       "strength": "some"
     },
@@ -2042,7 +2090,8 @@
             "yt_31a6b24d96",
             "mn_6911912284",
             "yt_0295f8bbf7",
-            "yt_aacdf65d17"
+            "yt_aacdf65d17",
+            "mn_ec6a2f0724"
           ]
         },
         {
@@ -2137,7 +2186,8 @@
             "yt_ba13452c8c",
             "yt_e32aeed521",
             "yt_80ddfa6f17",
-            "yt_e5af236cda"
+            "yt_e5af236cda",
+            "mn_bfa254762b"
           ]
         },
         {
@@ -2159,8 +2209,8 @@
           ]
         }
       ],
-      "basis_posts": 140,
-      "basis_sources": 7,
+      "basis_posts": 142,
+      "basis_sources": 8,
       "two_ais": true,
       "strength": "good"
     },
@@ -2193,7 +2243,8 @@
             "yt_76119058f6",
             "yt_31a6b24d96",
             "mn_6911912284",
-            "yt_0295f8bbf7"
+            "yt_0295f8bbf7",
+            "mn_ec6a2f0724"
           ]
         },
         {
@@ -2243,7 +2294,8 @@
         {
           "label": "Offset by other expenses",
           "ids": [
-            "mn_1e1119c321"
+            "mn_1e1119c321",
+            "mn_dd2bd0c10e"
           ]
         },
         {
@@ -2285,8 +2337,8 @@
           ]
         }
       ],
-      "basis_posts": 8,
-      "basis_sources": 3,
+      "basis_posts": 9,
+      "basis_sources": 4,
       "two_ais": true,
       "strength": "weak"
     },
@@ -2344,7 +2396,9 @@
             "yt_3ea08785d0",
             "mn_6911912284",
             "yt_0295f8bbf7",
-            "yt_aacdf65d17"
+            "yt_aacdf65d17",
+            "mn_2e5e739e15",
+            "mn_ec6a2f0724"
           ]
         },
         {
@@ -2393,8 +2447,8 @@
           ]
         }
       ],
-      "basis_posts": 81,
-      "basis_sources": 7,
+      "basis_posts": 83,
+      "basis_sources": 8,
       "two_ais": false,
       "strength": "some"
     },
@@ -2483,7 +2537,9 @@
             "as_splitwise_acd4cb4d71",
             "mn_72fda435a8",
             "mn_8f642865d2",
-            "as_splitwise_5f1c0bfea9"
+            "as_splitwise_5f1c0bfea9",
+            "mn_dd2bd0c10e",
+            "mn_751ebebf08"
           ]
         },
         {
@@ -2498,8 +2554,8 @@
           ]
         }
       ],
-      "basis_posts": 76,
-      "basis_sources": 5,
+      "basis_posts": 78,
+      "basis_sources": 7,
       "two_ais": false,
       "strength": "some"
     },
@@ -2642,7 +2698,9 @@
             "yt_e5af236cda",
             "yt_248cf3ed31",
             "yt_84732a5257",
-            "yt_22d47d12e5"
+            "yt_22d47d12e5",
+            "mn_2e342da223",
+            "mn_2e5e739e15"
           ]
         },
         {
@@ -2672,7 +2730,8 @@
             "yt_ec47045035",
             "yt_33d565c6d0",
             "yt_6c02bb40cd",
-            "mn_6911912284"
+            "mn_6911912284",
+            "mn_ec6a2f0724"
           ]
         },
         {
@@ -2702,7 +2761,8 @@
             "yt_d902515d9b",
             "yt_f9025d82c5",
             "mn_a7986569ba",
-            "yt_aacdf65d17"
+            "yt_aacdf65d17",
+            "mn_dd2bd0c10e"
           ]
         },
         {
@@ -2715,7 +2775,8 @@
             "mn_955ce108f7",
             "mn_9c0af37039",
             "yt_efc04b316b",
-            "yt_5b3d2bff7c"
+            "yt_5b3d2bff7c",
+            "mn_751ebebf08"
           ]
         },
         {
@@ -2726,8 +2787,8 @@
           ]
         }
       ],
-      "basis_posts": 17,
-      "basis_sources": 6,
+      "basis_posts": 18,
+      "basis_sources": 7,
       "two_ais": true,
       "strength": "weak"
     },
@@ -2920,7 +2981,7 @@
         "mn_05b8bd0edc",
         "mn_359e516a35"
       ],
-      "asked_by": "Claude read the 14 overdue posts on 2026-12-25. Counts a post when the writer had already raised the money with the other person.",
+      "asked_by": "Claude read the 17 overdue posts on 2026-12-25. Counts a post when the writer had already raised the money with the other person.",
       "change_mind": "If people who owe money say they had simply forgotten, didn’t have the money or didn’t want to pay, our guess is wrong.",
       "areas": [
         "avoid",
@@ -2936,6 +2997,7 @@
         "mn_359e516a35",
         "mn_37eab2b98c",
         "mn_3ec6165e9f",
+        "mn_4ca6fdbde1",
         "mn_518f39f109",
         "mn_6911912284",
         "mn_9c82f10335",
@@ -2950,6 +3012,7 @@
         "mn_01a4b12e72",
         "mn_05b8bd0edc",
         "mn_146fcf22ed",
+        "mn_2e5e739e15",
         "mn_359e516a35",
         "mn_37eab2b98c",
         "mn_3ec6165e9f",
@@ -2991,8 +3054,8 @@
       "stands": "common"
     },
     "funnel": {
-      "first_ai": 476,
-      "both": 281,
+      "first_ai": 483,
+      "both": 287,
       "dropped_ids": [
         "as_google_pay_2b2b24f19e",
         "as_paytm_bc38ce09db",
@@ -3060,6 +3123,7 @@
         "mn_c14637ca6e",
         "mn_c22573ad45",
         "mn_d0c6168833",
+        "mn_d25c117178",
         "mn_da74954801",
         "mn_e10e27fb8f",
         "mn_ec0e07fd53",
@@ -3200,8 +3264,8 @@
       "common_places": 10,
       "some_posts": 10
     },
-    "posts": 281,
-    "overdue": 14,
+    "posts": 287,
+    "overdue": 17,
     "areas": [
       {
         "id": "avoid",
@@ -3225,6 +3289,7 @@
           "yt_c18e53368f",
           "mn_01a4b12e72",
           "mn_146fcf22ed",
+          "mn_2e5e739e15",
           "mn_a7986569ba",
           "yt_3649826583",
           "yt_ba0e04a4c2",
@@ -3244,15 +3309,16 @@
           "yt_76119058f6",
           "yt_c18e53368f"
         ],
-        "share": 0.064,
-        "equal_share": 0.168,
+        "share": 0.066,
+        "equal_share": 0.151,
         "sources": [
           "reddit",
+          "social",
           "splitwise",
           "splitwise_android",
           "youtube"
         ],
-        "threads": 15,
+        "threads": 16,
         "pain": 2.11,
         "against_ids": [
           "as_splitwise_56bd243aea"
@@ -3263,12 +3329,12 @@
         "decision": "test",
         "stands": "linked",
         "range": [
-          0.124,
-          0.219
+          0.11,
+          0.197
         ],
         "ai_agree": [
-          15,
-          25
+          16,
+          27
         ],
         "link_without": {
           "splitwise": "linked",
@@ -3290,18 +3356,18 @@
           "yt_bfc77be430"
         ],
         "groups": {
-          "friends_general": 7,
+          "friends_general": 8,
           "unknown": 4,
           "flatmates": 4,
           "trip": 3
         },
         "in_complaints": [
           9,
-          105
+          106
         ],
         "in_others": [
-          9,
-          176
+          10,
+          181
         ],
         "by_ower": 0,
         "top_place": 3
@@ -3316,8 +3382,8 @@
           "mn_05b8bd0edc",
           "mn_359e516a35",
           "mn_37eab2b98c",
-          "mn_518f39f109",
           "mn_4ca6fdbde1",
+          "mn_518f39f109",
           "mn_dbdb8f2a1e",
           "yt_506fa75f77",
           "yt_75c5e99d40",
@@ -3328,10 +3394,11 @@
           "mn_05b8bd0edc",
           "mn_359e516a35",
           "mn_37eab2b98c",
+          "mn_4ca6fdbde1",
           "mn_518f39f109"
         ],
-        "share": 0.036,
-        "equal_share": 0.118,
+        "share": 0.035,
+        "equal_share": 0.098,
         "sources": [
           "reddit",
           "youtube"
@@ -3348,12 +3415,12 @@
         "decision": "",
         "stands": "lead",
         "range": [
-          0.064,
-          0.164
+          0.055,
+          0.139
         ],
         "ai_agree": [
           9,
-          11
+          12
         ],
         "link_without": {
           "reddit": "none"
@@ -3371,11 +3438,11 @@
         },
         "in_complaints": [
           1,
-          105
+          106
         ],
         "in_others": [
           9,
-          176
+          181
         ],
         "by_ower": 1,
         "top_place": 3
@@ -3431,8 +3498,8 @@
           "mn_fb45d94094"
         ],
         "overdue_ids": [],
-        "share": 0.149,
-        "equal_share": 0.198,
+        "share": 0.146,
+        "equal_share": 0.176,
         "sources": [
           "other_split_apps",
           "splitkaro",
@@ -3573,8 +3640,8 @@
         "decision": "",
         "stands": "common",
         "range": [
-          0.151,
-          0.244
+          0.134,
+          0.22
         ],
         "ai_agree": [
           35,
@@ -3592,11 +3659,11 @@
         },
         "in_complaints": [
           37,
-          105
+          106
         ],
         "in_others": [
           5,
-          176
+          181
         ],
         "by_ower": 3,
         "top_place": 1
@@ -3609,6 +3676,7 @@
         "proof": "People describe a payment that waited because the group disagreed on shares.",
         "caution": "Most of these are comments on two comedy videos. They give opinions on fairness, not stories of a late payment.",
         "ids": [
+          "mn_2e5e739e15",
           "mn_9f92dab71c",
           "yt_01b7dcec06",
           "yt_01fd9567c7",
@@ -3663,13 +3731,14 @@
         ],
         "overdue_ids": [],
         "share": 0.181,
-        "equal_share": 0.109,
+        "equal_share": 0.102,
         "sources": [
+          "social",
           "splitwise_android",
           "youtube"
         ],
-        "threads": 8,
-        "pain": 0.94,
+        "threads": 9,
+        "pain": 0.96,
         "against_ids": [],
         "app_need_ids": [
           "mn_7450426754",
@@ -3713,8 +3782,8 @@
         "decision": "",
         "stands": "narrow",
         "range": [
-          0.051,
-          0.129
+          0.055,
+          0.128
         ],
         "ai_agree": [
           18,
@@ -3723,7 +3792,7 @@
         "link_without": {},
         "say_delay": [],
         "groups": {
-          "friends_general": 38,
+          "friends_general": 39,
           "flatmates": 8,
           "unknown": 2,
           "event": 1,
@@ -3732,11 +3801,11 @@
         },
         "in_complaints": [
           15,
-          105
+          106
         ],
         "in_others": [
-          36,
-          176
+          37,
+          181
         ],
         "by_ower": 8,
         "top_place": 21
@@ -3767,8 +3836,8 @@
           "yt_1bf8be541b"
         ],
         "overdue_ids": [],
-        "share": 0.06,
-        "equal_share": 0.052,
+        "share": 0.059,
+        "equal_share": 0.043,
         "sources": [
           "other_split_apps",
           "splitwise",
@@ -3794,8 +3863,8 @@
         "decision": "",
         "stands": "small",
         "range": [
-          0.029,
-          0.08
+          0.025,
+          0.067
         ],
         "ai_agree": [
           13,
@@ -3813,11 +3882,11 @@
         },
         "in_complaints": [
           6,
-          105
+          106
         ],
         "in_others": [
           11,
-          176
+          181
         ],
         "by_ower": 2,
         "top_place": 1
@@ -3842,8 +3911,8 @@
           "mn_f98fd8c6bf"
         ],
         "overdue_ids": [],
-        "share": 0.039,
-        "equal_share": 0.027,
+        "share": 0.038,
+        "equal_share": 0.033,
         "sources": [
           "phonepe",
           "splitwise",
@@ -3957,8 +4026,8 @@
         "decision": "",
         "stands": "small",
         "range": [
-          0.014,
-          0.041
+          0.015,
+          0.057
         ],
         "ai_agree": null,
         "link_without": {},
@@ -3970,11 +4039,78 @@
         },
         "in_complaints": [
           4,
-          105
+          106
         ],
         "in_others": [
           7,
-          176
+          181
+        ],
+        "by_ower": 0,
+        "top_place": 1
+      },
+      {
+        "id": "app",
+        "title": "The app breaks or loses data",
+        "need": "People need the app to open and keep their records.",
+        "path": "A crash can stop someone from settling that day. Nothing shows it causes long delays.",
+        "proof": "People say a fault made them pay more than a week late.",
+        "caution": "These are app faults, not proof that anyone paid late. Half are about SplitKaro, not Splitwise.",
+        "ids": [
+          "as_splitkaro_057120385c",
+          "as_splitkaro_693604bfcb",
+          "as_splitkaro_7d4c5c3ae0",
+          "as_splitkaro_c714ea8fd5",
+          "as_splitwise_ee65f07528",
+          "as_tricount_e000916db1",
+          "mn_840948c07f",
+          "mn_fb49f02f1d"
+        ],
+        "overdue_ids": [],
+        "share": 0.028,
+        "equal_share": 0.061,
+        "sources": [
+          "other_split_apps",
+          "splitkaro",
+          "splitwise",
+          "splitwise_android"
+        ],
+        "threads": 8,
+        "pain": 2.88,
+        "against_ids": [],
+        "app_need_ids": [],
+        "app_like_ids": [],
+        "link": "none",
+        "decision": "",
+        "stands": "few",
+        "range": [
+          0.028,
+          0.099
+        ],
+        "ai_agree": [
+          7,
+          15
+        ],
+        "link_without": {},
+        "say_delay": [
+          "as_splitkaro_057120385c",
+          "as_splitkaro_693604bfcb",
+          "as_splitkaro_7d4c5c3ae0",
+          "as_splitkaro_c714ea8fd5",
+          "as_splitwise_ee65f07528",
+          "mn_fb49f02f1d"
+        ],
+        "groups": {
+          "unknown": 6,
+          "friends_general": 1,
+          "trip": 1
+        },
+        "in_complaints": [
+          8,
+          106
+        ],
+        "in_others": [
+          0,
+          181
         ],
         "by_ower": 0,
         "top_place": 1
@@ -3997,8 +4133,8 @@
           "mn_70e7c4a5d4"
         ],
         "overdue_ids": [],
-        "share": 0.032,
-        "equal_share": 0.041,
+        "share": 0.031,
+        "equal_share": 0.045,
         "sources": [
           "other_split_apps",
           "splitkaro",
@@ -4043,8 +4179,8 @@
         "decision": "",
         "stands": "few",
         "range": [
-          0.015,
-          0.073
+          0.019,
+          0.076
         ],
         "ai_agree": [
           9,
@@ -4060,11 +4196,11 @@
         },
         "in_complaints": [
           7,
-          105
+          106
         ],
         "in_others": [
           2,
-          176
+          181
         ],
         "by_ower": 0,
         "top_place": 1
@@ -4087,8 +4223,8 @@
           "yt_f0d41d951c"
         ],
         "overdue_ids": [],
-        "share": 0.032,
-        "equal_share": 0.033,
+        "share": 0.031,
+        "equal_share": 0.028,
         "sources": [
           "other_split_apps",
           "splitwise",
@@ -4129,8 +4265,8 @@
         "decision": "",
         "stands": "few",
         "range": [
-          0.013,
-          0.059
+          0.011,
+          0.05
         ],
         "ai_agree": [
           9,
@@ -4145,11 +4281,11 @@
         },
         "in_complaints": [
           6,
-          105
+          106
         ],
         "in_others": [
           3,
-          176
+          181
         ],
         "by_ower": 0,
         "top_place": 1
@@ -4166,8 +4302,8 @@
           "yt_f9025d82c5"
         ],
         "overdue_ids": [],
-        "share": 0.011,
-        "equal_share": 0.023,
+        "share": 0.01,
+        "equal_share": 0.019,
         "sources": [
           "reddit",
           "splitwise_android",
@@ -4183,7 +4319,7 @@
         "stands": "few",
         "range": [
           0.001,
-          0.059
+          0.047
         ],
         "ai_agree": [
           2,
@@ -4196,78 +4332,11 @@
         },
         "in_complaints": [
           0,
-          105
+          106
         ],
         "in_others": [
           3,
-          176
-        ],
-        "by_ower": 0,
-        "top_place": 1
-      },
-      {
-        "id": "app",
-        "title": "The app breaks or loses data",
-        "need": "People need the app to open and keep their records.",
-        "path": "A crash can stop someone from settling that day. Nothing shows it causes long delays.",
-        "proof": "People say a fault made them pay more than a week late.",
-        "caution": "These are app faults, not proof that anyone paid late. Half are about SplitKaro, not Splitwise.",
-        "ids": [
-          "as_splitkaro_057120385c",
-          "as_splitkaro_693604bfcb",
-          "as_splitkaro_7d4c5c3ae0",
-          "as_splitkaro_c714ea8fd5",
-          "as_splitwise_ee65f07528",
-          "as_tricount_e000916db1",
-          "mn_840948c07f",
-          "mn_fb49f02f1d"
-        ],
-        "overdue_ids": [],
-        "share": 0.028,
-        "equal_share": 0.02,
-        "sources": [
-          "other_split_apps",
-          "splitkaro",
-          "splitwise",
-          "splitwise_android"
-        ],
-        "threads": 8,
-        "pain": 2.88,
-        "against_ids": [],
-        "app_need_ids": [],
-        "app_like_ids": [],
-        "link": "none",
-        "decision": "",
-        "stands": "few",
-        "range": [
-          0.002,
-          0.045
-        ],
-        "ai_agree": [
-          7,
-          15
-        ],
-        "link_without": {},
-        "say_delay": [
-          "as_splitkaro_057120385c",
-          "as_splitkaro_693604bfcb",
-          "as_splitkaro_7d4c5c3ae0",
-          "as_splitkaro_c714ea8fd5",
-          "as_splitwise_ee65f07528",
-          "mn_fb49f02f1d"
-        ],
-        "groups": {
-          "unknown": 6,
-          "friends_general": 1,
-          "trip": 1
-        },
-        "in_complaints": [
-          8,
-          105
-        ],
-        "in_others": [
-          0,
-          176
+          181
         ],
         "by_ower": 0,
         "top_place": 1
@@ -4289,8 +4358,8 @@
         "overdue_ids": [
           "as_splitwise_5a0298051c"
         ],
-        "share": 0.018,
-        "equal_share": 0.013,
+        "share": 0.017,
+        "equal_share": 0.011,
         "sources": [
           "splitwise",
           "splitwise_android"
@@ -4304,8 +4373,8 @@
         "decision": "",
         "stands": "few",
         "range": [
-          0.005,
-          0.023
+          0.004,
+          0.019
         ],
         "ai_agree": null,
         "link_without": {},
@@ -4317,11 +4386,11 @@
         },
         "in_complaints": [
           4,
-          105
+          106
         ],
         "in_others": [
           1,
-          176
+          181
         ],
         "by_ower": 0,
         "top_place": 1
@@ -4349,7 +4418,7 @@
         "top": [
           "The amount looks wrong",
           "A friend doesn’t pay back",
-          "Asking for the money feels awkward"
+          "People disagree on the split"
         ]
       },
       {
@@ -4369,9 +4438,10 @@
       }
     ],
     "first_share": {
-      "trust": 0.723,
-      "avoid": 0.264,
-      "ask": 0.014
+      "trust": 0.699,
+      "avoid": 0.293,
+      "ask": 0.007,
+      "split": 0.001
     }
   },
   "human_check": {
@@ -4407,8 +4477,8 @@
     ],
     "answered": 28,
     "posts": 28,
-    "main_done": 21,
-    "main": 21,
+    "main_done": 23,
+    "main": 23,
     "questions": {
       "shared": {
         "same": 23,
@@ -4426,9 +4496,9 @@
         "unsure": 5
       }
     },
-    "late_ai": 14,
-    "late_seen": 14,
-    "late_agreed": 12,
+    "late_ai": 16,
+    "late_seen": 16,
+    "late_agreed": 14,
     "off_topic_seen": 3,
     "off_topic_caught": 0,
     "differences": [
@@ -4582,19 +4652,19 @@
     ]
   },
   "recheck": {
-    "read": 1965,
-    "first_ai": 973,
+    "read": 1968,
+    "first_ai": 975,
     "both": 450,
     "kinds": {
       "need": 327,
       "benefit": 123
     },
-    "turned_down_checked": 100,
+    "turned_down_checked": 101,
     "turned_down_wrong": 0,
-    "late_before": 21,
-    "late_after": 16,
-    "overdue_in_unsettled": 14,
-    "over_7": 4
+    "late_before": 22,
+    "late_after": 17,
+    "overdue_in_unsettled": 15,
+    "over_7": 5
   },
   "app_use": {
     "need": {
@@ -5084,13 +5154,15 @@
       "as_splitwise_5a0298051c",
       "mn_9c82f10335",
       "mn_6911912284",
-      "yt_0295f8bbf7"
+      "yt_0295f8bbf7",
+      "mn_ec6a2f0724"
     ],
     "over_7_quotes": {
       "as_splitwise_5a0298051c": "no way to mark a transaction as \"archived\" for friends who haven't returned me money in a year",
       "mn_9c82f10335": "But then there are a few who havent paid me back in a while (>1 year).",
       "mn_6911912284": "For the last 3 months, I have added expenses worth of 60k",
-      "yt_0295f8bbf7": "aise hi 3 saal gujar gaye, they owe me lotta money"
+      "yt_0295f8bbf7": "aise hi 3 saal gujar gaye, they owe me lotta money",
+      "mn_ec6a2f0724": "Friend has been staying with me for two months now."
     },
     "overdue_ids": [
       "as_splitwise_5a0298051c",
@@ -5099,6 +5171,7 @@
       "mn_3ec6165e9f",
       "mn_518f39f109",
       "mn_9c82f10335",
+      "mn_4ca6fdbde1",
       "mn_37eab2b98c",
       "mn_359e516a35",
       "mn_05b8bd0edc",
@@ -5106,7 +5179,9 @@
       "yt_5ae44b8dda",
       "yt_76119058f6",
       "mn_6911912284",
-      "yt_0295f8bbf7"
+      "yt_0295f8bbf7",
+      "yt_aacdf65d17",
+      "mn_ec6a2f0724"
     ],
     "app_ids": [
       "as_splitkaro_057120385c",
@@ -5119,10 +5194,6 @@
       "mn_01a4b12e72",
       "yt_3649826583"
     ],
-    "overdue_outside_ids": [
-      "mn_4ca6fdbde1",
-      "yt_aacdf65d17"
-    ],
     "ids": [
       "as_splitkaro_057120385c",
       "as_splitwise_5a0298051c",
@@ -5134,6 +5205,7 @@
       "as_splitkaro_693604bfcb",
       "yt_3649826583",
       "mn_9c82f10335",
+      "mn_4ca6fdbde1",
       "mn_37eab2b98c",
       "as_splitkaro_7d4c5c3ae0",
       "as_splitwise_ee65f07528",
@@ -5144,7 +5216,9 @@
       "yt_76119058f6",
       "yt_31a6b24d96",
       "mn_6911912284",
-      "yt_0295f8bbf7"
+      "yt_0295f8bbf7",
+      "yt_aacdf65d17",
+      "mn_ec6a2f0724"
     ],
     "written_by_ower": 1,
     "fast_ids": [
@@ -5154,7 +5228,499 @@
       "mn_1e1119c321",
       "as_splid_805ba905a1"
     ],
-    "no_speed": 255
+    "no_speed": 260,
+    "loan_ids": [
+      "yt_c98bb6a7a5",
+      "yt_8858da855c",
+      "yt_6a7076e4c2",
+      "yt_bd9080de1f",
+      "yt_e648336d9b",
+      "yt_df9f02975e",
+      "yt_fdc6eff7f0",
+      "yt_ac8adb93a6",
+      "yt_6e2ae2acbb",
+      "yt_1573aef566",
+      "yt_96c47f0c32",
+      "yt_0c158ba1ac",
+      "yt_5a5b28131a",
+      "yt_528e0d4bde",
+      "yt_53c99d2e28",
+      "yt_efdc21265a",
+      "yt_4fc366d66f",
+      "yt_e0a7bd851f",
+      "yt_a0e9365c19",
+      "yt_399e78f1e8",
+      "yt_e1e77fd3a5",
+      "yt_3176d52ee8",
+      "as_paytm_81db5a6ecb",
+      "yt_2c297bc545",
+      "yt_e3428925e5",
+      "yt_376037bc83",
+      "yt_6415235a47",
+      "yt_f1bb49a031",
+      "yt_013e1f9729",
+      "yt_8ed0c13eda",
+      "yt_8c0fc929fe",
+      "yt_81e80d5588",
+      "yt_379f97269a",
+      "yt_a2e55763d7",
+      "yt_f0bf6df807",
+      "yt_dbed00a89b",
+      "yt_40dd12dcf5",
+      "yt_a5c7e5880e",
+      "yt_6b65112c6f",
+      "yt_8938ef730b",
+      "yt_ec77272807",
+      "yt_3b983bc0b9",
+      "yt_e145d30f34",
+      "yt_fbe91ee3a6",
+      "yt_c717a36f7d",
+      "yt_1972a012bb",
+      "yt_6cb04e84b7",
+      "yt_a4ae89a96e",
+      "yt_2e51df8026",
+      "yt_527282e3a6",
+      "yt_066744bff4",
+      "yt_4d251937b3",
+      "yt_6ac0b40b25",
+      "yt_a86350d8ef",
+      "yt_cc45566053",
+      "yt_7458c060ce",
+      "yt_e62e5d80fa",
+      "yt_9997ee3089",
+      "yt_2528b5e846",
+      "yt_de30713ebf",
+      "yt_538efa897b",
+      "yt_746ce08f06",
+      "yt_006875005e",
+      "yt_05f5080309",
+      "yt_073ac20e5c",
+      "yt_092233ce25",
+      "yt_0a58074747",
+      "yt_0bd5bdb607",
+      "yt_1103815d91",
+      "yt_15cc76a645",
+      "yt_16065dee3e",
+      "yt_34a1dd3cea",
+      "yt_36aa17719a",
+      "yt_38e318df86",
+      "yt_3ab66c1613",
+      "yt_3bd2e853e6",
+      "yt_402cf3a131",
+      "yt_46f0cf320d",
+      "yt_47854c2ae8",
+      "yt_48c1030e8a",
+      "yt_49e17bb8dd",
+      "yt_4c3c05b070",
+      "yt_4d7b2fc025",
+      "yt_4edb921c07",
+      "yt_4f94bf6376",
+      "yt_50f697719f",
+      "yt_524ffac158",
+      "yt_54ac4db7ee",
+      "yt_59e985675c",
+      "yt_5b80251882",
+      "yt_5de687be16",
+      "yt_5f65c55b44",
+      "yt_626cc9fc9b",
+      "yt_6305810430",
+      "yt_64c07b6511",
+      "yt_6c0d5c3d7e",
+      "yt_6eda8ddf14",
+      "yt_714a7eb537",
+      "yt_72c9095614",
+      "yt_782d9604a9",
+      "yt_7c66ceb88f",
+      "yt_812d489054",
+      "yt_85ee5b5479",
+      "yt_8a4035ba1c",
+      "yt_8c5350649e",
+      "yt_8dd4ae4b5f",
+      "yt_8eebc05ad8",
+      "yt_8f7d009ce3",
+      "yt_918dee43b1",
+      "yt_95cd1e155e",
+      "yt_972b8fa99b",
+      "yt_9844fb3572",
+      "yt_9af8e9f5f1",
+      "yt_9c5b161192",
+      "yt_9d5dedaae3",
+      "yt_9eb716ee13",
+      "yt_9f72137a07",
+      "yt_a39eb7991c",
+      "yt_ad71d09a09",
+      "yt_b0fec032ff",
+      "yt_b246eb87d1",
+      "yt_b3373114fc",
+      "yt_b43430c0e5",
+      "yt_b4a5b99011",
+      "yt_b54d66dbb1",
+      "yt_b5f97767a9",
+      "yt_b7d4748d8a",
+      "yt_bb394a592e",
+      "yt_bcd7dbdc47",
+      "yt_bda42d90e9",
+      "yt_bf16a8e7db",
+      "yt_c1e0a45899",
+      "yt_c5bec52b49",
+      "yt_c6dd2d98e1",
+      "yt_c741cd81c8",
+      "yt_c8def37b11",
+      "yt_ca48fc1d83",
+      "yt_cb6ef01d08",
+      "yt_cc081eb320",
+      "yt_cccc5b2b79",
+      "yt_ced48cded5",
+      "yt_cf59d2b450",
+      "yt_cfb8611bde",
+      "yt_d48d3dbfa1",
+      "yt_d57f93f279",
+      "yt_d5e16c2902",
+      "yt_d6f805a9e8",
+      "yt_d7ee4b74d6",
+      "yt_d8dd0f7e95",
+      "yt_dcf41113c3",
+      "yt_e265731875",
+      "yt_e575408a5a",
+      "yt_e614616f36",
+      "yt_e871660fc4",
+      "yt_e97d271925",
+      "yt_eab296bf14",
+      "yt_ebe29f6b1a",
+      "yt_ee6018bcd2",
+      "yt_eef7328699",
+      "yt_f15f65913b",
+      "yt_f33b8a3737",
+      "yt_f631912c5e",
+      "yt_f7bf76b94c",
+      "yt_f8276ebbde",
+      "yt_fae7716675",
+      "yt_fd988998cb",
+      "yt_ff7b971ba4",
+      "yt_fff51daa31",
+      "yt_18e36971dd",
+      "yt_1a03d04b15",
+      "yt_1c55c92cfa",
+      "yt_1dde8f9385",
+      "yt_1fdd6e91d0",
+      "yt_214abe64e7",
+      "yt_24847c2025",
+      "yt_28ce3ce230",
+      "yt_2f9c9d3343",
+      "yt_30c2264591",
+      "yt_32858a29c8",
+      "yt_32f2053ab8",
+      "yt_00a39de382",
+      "yt_069d772e86",
+      "yt_0750f5ccfb",
+      "yt_09ad00f0a8",
+      "yt_0a8f083191",
+      "yt_0c2ea2274a",
+      "yt_0f29bd3aba",
+      "yt_11e02aacee",
+      "yt_1458e08a2d",
+      "yt_1639e36c88",
+      "yt_16fa622272",
+      "yt_1991eee0c2",
+      "yt_1e2e768abc",
+      "yt_204f137802",
+      "yt_290bdb8c0c",
+      "yt_2dc26be79e",
+      "yt_2f7c531964",
+      "yt_306775874a",
+      "yt_3437f77a15",
+      "yt_3664ea9d6f",
+      "yt_36c80b15d8",
+      "yt_3ab698e0c0",
+      "yt_3e917adac3",
+      "yt_40bab25d04",
+      "yt_48149bf42b",
+      "yt_4db828cb7d",
+      "yt_50bd0c15a5",
+      "yt_521f3b7aa1",
+      "yt_53599085b9",
+      "yt_54e5863b8d",
+      "yt_5625ff4b07",
+      "yt_584eb81d1d",
+      "yt_5a3355d58d",
+      "yt_5e2f6d39c9",
+      "yt_5f9053f34e",
+      "yt_6072baa6ab",
+      "yt_64a857182d",
+      "yt_64cb243e3f",
+      "yt_6a4463ad79",
+      "yt_7104ce6db0",
+      "yt_733dcfcea1",
+      "yt_741712476e",
+      "yt_768d4aa029",
+      "yt_784bb4a977",
+      "yt_7b1f936752",
+      "yt_7cef64ce8d",
+      "yt_7d33581494",
+      "yt_81c0ed8e2e",
+      "yt_82fc1beaa7",
+      "yt_841e819af3",
+      "yt_84e9e00cb5",
+      "yt_85f6d52f9e",
+      "yt_8aa74cce29",
+      "yt_8c91c4b61b",
+      "yt_8dea6a54db",
+      "yt_8ef15b40ff",
+      "yt_9076af7da3",
+      "yt_92926b8979",
+      "yt_94d44c0441",
+      "yt_96787baa0e",
+      "yt_98802fd43a",
+      "yt_992a5c1cd0",
+      "yt_99f59fd109",
+      "yt_9b491d0316",
+      "yt_9cd7b57164",
+      "yt_9d6080fabd",
+      "yt_9eb7b881db",
+      "yt_9fa7dc9ed6",
+      "yt_a13fc5d631",
+      "yt_a23c821a4c",
+      "yt_a70557226e",
+      "yt_aee5d3b668",
+      "yt_afbc67850d",
+      "yt_b2569b2c0f",
+      "yt_b4632b2789",
+      "yt_b6eadd72cc",
+      "yt_b7d9ba131e",
+      "yt_b9b6b480e2",
+      "yt_bd479f21c6",
+      "yt_be1891dd9b",
+      "yt_c263f14105",
+      "yt_c42efeee37",
+      "yt_c79baed474",
+      "yt_caac32e4e5",
+      "yt_cb78b58948",
+      "yt_ce75406f0b",
+      "yt_cf06e6f6a5",
+      "yt_d029d80912",
+      "yt_d27af3cf42",
+      "yt_d49e66fb92",
+      "yt_d58818b111",
+      "yt_d6115c3213",
+      "yt_d7857aa875",
+      "yt_dada09f777",
+      "yt_dcd519b50c",
+      "yt_dcfb1e2865",
+      "yt_e058f03832",
+      "yt_e269d8636b",
+      "yt_e581abb41f",
+      "yt_e65b6f4355",
+      "yt_e8759f42b1",
+      "yt_ee749f63dc",
+      "yt_ef4d8d0ea3",
+      "yt_f34a08cb07",
+      "yt_f531c63a0c",
+      "yt_faa8784c97",
+      "yt_ffb6084522",
+      "yt_0027b7f11f",
+      "yt_035e2ec9a7",
+      "yt_0495efa040",
+      "yt_067fb77b7a",
+      "yt_06aaa33848",
+      "yt_072c5e331d",
+      "yt_0786780705",
+      "yt_0913c78dcf",
+      "yt_0a2866a544",
+      "yt_0ab8260659",
+      "yt_0cc1dfe697",
+      "yt_0fafe63a91",
+      "yt_15ff6c3540",
+      "yt_1722052324",
+      "yt_1851133140",
+      "yt_19edf7650f",
+      "yt_1dc2681fbf",
+      "yt_1f3f2b2470",
+      "yt_20c4655644",
+      "yt_24081781de",
+      "yt_257451639a",
+      "yt_28a40e4576",
+      "yt_2aa6b0d47f",
+      "yt_30bbb8b1c6",
+      "yt_3267b87607",
+      "yt_32cfa3cf46",
+      "yt_3a6b7d1f58",
+      "yt_3b89398a88",
+      "yt_4316695c0e",
+      "yt_4681f657b3",
+      "yt_49782c7edb",
+      "yt_4bb7d67c86",
+      "yt_4ce85173af",
+      "yt_4f2684118d",
+      "yt_54a1fcd623",
+      "yt_56ce5d817d",
+      "yt_59b28b6146",
+      "yt_5aa5b37fef",
+      "yt_5db8b08804",
+      "yt_5edc2d716c",
+      "yt_62ad7340d2",
+      "yt_65f4d0550a",
+      "yt_69ba4491ce",
+      "yt_6e75c89b24",
+      "yt_6efcc67160",
+      "yt_7372a12df9",
+      "yt_77b37055c5",
+      "yt_7bd81fbc2f",
+      "yt_7d036cecdc",
+      "yt_7eb7dc8bf6",
+      "yt_823e94b00c",
+      "yt_83831218b7",
+      "yt_84668f84b2",
+      "yt_8d788c0add",
+      "yt_8e592e0c29",
+      "yt_95a05e95a0",
+      "yt_9681ea6146",
+      "yt_b2a256107a",
+      "yt_b3e6415e3e",
+      "yt_b49eb81648",
+      "yt_b5297c6f37",
+      "yt_b672928d75",
+      "yt_b78caf5688",
+      "yt_b82831d8ca",
+      "yt_bae9a50d40",
+      "yt_bcbfed71ac",
+      "yt_bd53afbb69",
+      "yt_bec6fd3fa4",
+      "yt_c0d7017f1d",
+      "yt_c1d7c8de62",
+      "yt_c65edf11bb",
+      "yt_c715250559",
+      "yt_c7ba21015d",
+      "yt_cafe5f573c",
+      "yt_cbc932ffec",
+      "yt_cc55b16159",
+      "yt_d4e826dbf6",
+      "yt_d5cb2d5f3e",
+      "yt_d7946a73a1",
+      "yt_d838bf9e45",
+      "yt_d94f38896c",
+      "yt_d9f3eb1693",
+      "yt_dbd354027b",
+      "yt_dcfd8575df",
+      "yt_dfc86e4335",
+      "yt_e0a0af7141",
+      "yt_e23c84a4c8",
+      "yt_e2ca5759c4",
+      "yt_e35cd9ac5f",
+      "yt_e513f2f760",
+      "yt_e60b2780a4",
+      "yt_e6c4eef726",
+      "yt_e818beba87",
+      "yt_e9261a24d7",
+      "yt_ed34d00bde",
+      "yt_f089586d66",
+      "yt_f31873350b",
+      "yt_f47b9be4e7",
+      "yt_f572cf3aa3",
+      "yt_f78492ad9b",
+      "yt_fac28fabbe",
+      "yt_fd704eb947",
+      "yt_fef16ba17c",
+      "yt_ffd67d664c",
+      "yt_97f743e3b7",
+      "yt_98c966e93f",
+      "yt_9bce2edfe1",
+      "yt_a197ee2871",
+      "yt_a4f41fb1ba",
+      "yt_a61fefa5f5",
+      "yt_af8731f310",
+      "yt_a69e48d4a6",
+      "yt_20d5b0f956",
+      "yt_12739f9687",
+      "yt_33c314273a",
+      "yt_d7f1d026ab",
+      "yt_335d38e360",
+      "yt_57415c30f3",
+      "yt_80622c2ec3",
+      "yt_15dd8b61ec",
+      "yt_2a7fad4d33",
+      "yt_c48568763a",
+      "yt_16b3cad581",
+      "yt_5e910103a2",
+      "yt_592e580b12",
+      "yt_d95460cea0",
+      "yt_1c65f9d7a2",
+      "yt_91a9686756",
+      "yt_d03841f8a2",
+      "yt_dabeefe664",
+      "yt_ba415ef1e3",
+      "yt_471489f003",
+      "yt_74c740a847",
+      "yt_564382234f",
+      "yt_d792ed7aae",
+      "yt_d6fb652d15",
+      "yt_bf40c7b56a",
+      "yt_f234c81836",
+      "yt_d73e7361b7",
+      "yt_8ef1646df3",
+      "yt_2ca0e0854f",
+      "yt_b1c04883b9",
+      "yt_f34cf62a80",
+      "yt_f4ebb41056",
+      "yt_0c95877c91",
+      "yt_cd60ef8055",
+      "yt_52e3db321e",
+      "yt_56e9635d44",
+      "yt_a4084d5bbc",
+      "yt_131ad6e90b",
+      "yt_d985a71ea3",
+      "yt_d0f3fb30fd",
+      "yt_9b8d00665c",
+      "yt_f098764839",
+      "yt_a5ec32598d",
+      "yt_fbc7a81322",
+      "yt_aa34d17f63",
+      "yt_152a0fb8c8",
+      "yt_47e21bbca7",
+      "yt_969a3153b7",
+      "yt_6d5c2c0b04",
+      "yt_d6f0c00f7b",
+      "yt_afcd337b9d",
+      "yt_05ca7eeacb",
+      "yt_7f95a0da3c",
+      "yt_2d5feea0d5",
+      "yt_d4a69b4558",
+      "yt_ee369231e4",
+      "yt_34ed2b3ca7",
+      "yt_17c13db374",
+      "yt_30573b4706",
+      "yt_cc545062f9",
+      "yt_bf7c24b3ab",
+      "yt_0bdcca52fe",
+      "yt_283bad9684",
+      "yt_a02da1237c",
+      "yt_2750c93070",
+      "yt_94d3503c51",
+      "yt_9125ae6c74",
+      "yt_a471dbacd4",
+      "yt_374160439d",
+      "yt_5b29ffed05",
+      "yt_f30e903285",
+      "yt_de41d2f739",
+      "yt_eb99100833",
+      "yt_261922d7ad",
+      "yt_b779be4e61",
+      "yt_b79aea7b48",
+      "yt_480c8174b0",
+      "yt_11c2ddb50c",
+      "yt_0cb9b7e3b2",
+      "yt_1a489ff044",
+      "yt_5903d40e7e",
+      "yt_b0988cca9f",
+      "yt_dd13fdb951",
+      "yt_9a6a3689ad",
+      "yt_5d3106a632",
+      "yt_bcc0ebc713",
+      "yt_2527d2ad68",
+      "yt_a85b85560c",
+      "yt_b86eb06e74",
+      "yt_fa458109a8",
+      "mn_0db1597fce"
+    ]
   },
   "close_calls": {
     "disagreed": 181,
@@ -5164,8 +5730,8 @@
   },
   "interviews": [],
   "quote_check": {
-    "shown": 403,
-    "found": 403,
+    "shown": 410,
+    "found": 410,
     "sample": 50,
     "human_done": 0,
     "human_right": 0
@@ -5187,7 +5753,7 @@
             "Paid but not recorded"
           ],
           "posts": 1,
-          "base": 281,
+          "base": 287,
           "base_name": "posts about settling",
           "ids": [
             "yt_1bf8be541b"
@@ -5202,7 +5768,7 @@
             "No"
           ],
           "posts": 15,
-          "base": 281,
+          "base": 287,
           "base_name": "posts about settling",
           "ids": [
             "mn_8d1c6c7d6e",
@@ -5231,7 +5797,7 @@
             "A: paid but not recorded"
           ],
           "posts": 1,
-          "base": 281,
+          "base": 287,
           "base_name": "posts about settling",
           "ids": [
             "yt_1bf8be541b"
@@ -5261,7 +5827,7 @@
             "Group stopped replying"
           ],
           "posts": 2,
-          "base": 281,
+          "base": 287,
           "base_name": "posts about settling",
           "ids": [
             "yt_f9025d82c5",
@@ -5277,7 +5843,7 @@
             "B: not due yet"
           ],
           "posts": 4,
-          "base": 281,
+          "base": 287,
           "base_name": "posts about settling",
           "ids": [
             "as_splitwise_66cac7f2d4",
@@ -5310,7 +5876,7 @@
             "Unclear who pays whom"
           ],
           "posts": 43,
-          "base": 281,
+          "base": 287,
           "base_name": "posts about settling",
           "ids": [
             "as_splitwise_4037a3abc3",
@@ -5367,7 +5933,7 @@
             "Doubts the balance"
           ],
           "posts": 63,
-          "base": 281,
+          "base": 287,
           "base_name": "posts about settling",
           "ids": [
             "as_splitwise_4037a3abc3",
@@ -5457,7 +6023,7 @@
             "Recording is hard or limited"
           ],
           "posts": 1,
-          "base": 281,
+          "base": 287,
           "base_name": "posts about settling",
           "ids": [
             "mn_e866bfcb99"
@@ -5487,7 +6053,7 @@
             "Too small to bother"
           ],
           "posts": 9,
-          "base": 281,
+          "base": 287,
           "base_name": "posts about settling",
           "ids": [
             "mn_518f39f109",
@@ -5510,7 +6076,7 @@
             "Avoids talking"
           ],
           "posts": 2,
-          "base": 281,
+          "base": 287,
           "base_name": "posts about settling",
           "ids": [
             "mn_dbdb8f2a1e",
@@ -5539,7 +6105,7 @@
             "Paywall and pricing"
           ],
           "posts": 443,
-          "base": 3479,
+          "base": 3489,
           "base_name": "all tagged posts",
           "ids": [
             "as_splitwise_fe45b727a9",
@@ -8103,6 +8669,330 @@
       "input_count": "281",
       "output_count": "11",
       "details": "each area measured on how common, link to overdue money and pain; no blended score"
+    },
+    {
+      "timestamp": "2026-12-25T15:06:34",
+      "step": "clean_and_prefilter",
+      "tool_or_model": "python (keyword filter, privacy scrub)",
+      "prompt_version": "",
+      "input_count": "14565",
+      "output_count": "13200",
+      "details": "duplicates=1365; pii_removed={'USER': 896, 'LINK': 153, 'EMAIL': 8, 'PHONE': 15, 'NAME': 9}; to_ai=2487; recall_check=299 (5% of dropped); by_prefilter={'dropped': 5837, 'too_short': 1860, 'keyword_match': 505, 'always': 1982, 'not_india': 3016}"
+    },
+    {
+      "timestamp": "2026-12-25T15:06:59",
+      "step": "ai_tagging",
+      "tool_or_model": "gemini:gemini-3.5-flash-lite (json_schema)",
+      "prompt_version": "v2-87f0ad26",
+      "input_count": "6",
+      "output_count": "6",
+      "details": "batches=1; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=0; output=tags_gemini.jsonl"
+    },
+    {
+      "timestamp": "2026-12-25T15:07:29",
+      "step": "clean_and_prefilter",
+      "tool_or_model": "python (keyword filter, privacy scrub)",
+      "prompt_version": "",
+      "input_count": "14565",
+      "output_count": "13200",
+      "details": "duplicates=1365; pii_removed={'USER': 896, 'LINK': 153, 'EMAIL': 8, 'PHONE': 15, 'NAME': 9}; to_ai=2487; recall_check=299 (5% of dropped); by_prefilter={'dropped': 5837, 'too_short': 1860, 'keyword_match': 505, 'always': 1982, 'not_india': 3016}"
+    },
+    {
+      "timestamp": "2026-12-25T15:07:34",
+      "step": "ai_tagging",
+      "tool_or_model": "gemini:gemini-3.5-flash-lite (json_schema)",
+      "prompt_version": "v2-87f0ad26",
+      "input_count": "1",
+      "output_count": "1",
+      "details": "batches=1; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=0; output=tags_gemini.jsonl"
+    },
+    {
+      "timestamp": "2026-12-25T15:08:22",
+      "step": "confirm_with_second_ai",
+      "tool_or_model": "Claude (second reader, blind)",
+      "prompt_version": "",
+      "input_count": "5",
+      "output_count": "4",
+      "details": "removed=1; a reason counts only if both AIs gave it; not checked by a person"
+    },
+    {
+      "timestamp": "2026-12-25T15:08:32",
+      "step": "recheck_late",
+      "tool_or_model": "Gemini",
+      "prompt_version": "r1",
+      "input_count": "4",
+      "output_count": "4",
+      "details": "part 1 of 1"
+    },
+    {
+      "timestamp": "2026-12-25T15:08:37",
+      "step": "recheck_app",
+      "tool_or_model": "Gemini",
+      "prompt_version": "r1",
+      "input_count": "1",
+      "output_count": "1",
+      "details": "part 1 of 1"
+    },
+    {
+      "timestamp": "2026-12-25T15:08:46",
+      "step": "recheck_build",
+      "tool_or_model": "both AIs must agree",
+      "prompt_version": "r1",
+      "input_count": "2251",
+      "output_count": "466",
+      "details": "{\"read\": 1966, \"first_ai\": 973, \"both\": 450, \"kinds\": {\"need\": 327, \"benefit\": 123}, \"turned_down_checked\": 101, \"turned_down_wrong\": 0, \"late_before\": 21, \"late_after\": 16, \"overdue_in_unsettled\": 14, \"over_7\": 4}"
+    },
+    {
+      "timestamp": "2026-12-25T15:08:51",
+      "step": "translate",
+      "tool_or_model": "Gemini",
+      "prompt_version": "",
+      "input_count": "4",
+      "output_count": "41",
+      "details": "English translations for reading only; labels and quotes use the original words"
+    },
+    {
+      "timestamp": "2026-12-25T15:08:55",
+      "step": "causes",
+      "tool_or_model": "Gemini",
+      "prompt_version": "c1",
+      "input_count": "285",
+      "output_count": "299",
+      "details": "each possible cause of late settling, for and against"
+    },
+    {
+      "timestamp": "2026-12-25T15:08:59",
+      "step": "detective",
+      "tool_or_model": "Gemini",
+      "prompt_version": "d1",
+      "input_count": "701",
+      "output_count": "715",
+      "details": "stuck step, likes, beliefs challenged"
+    },
+    {
+      "timestamp": "2026-12-25T15:09:00",
+      "step": "detective_confirm",
+      "tool_or_model": "Claude (second reader)",
+      "prompt_version": "d1",
+      "input_count": "701",
+      "output_count": "",
+      "details": "only answers both AIs gave are counted; not checked by a person"
+    },
+    {
+      "timestamp": "2026-12-25T15:09:00",
+      "step": "causes_confirm",
+      "tool_or_model": "Claude (second reader)",
+      "prompt_version": "c1",
+      "input_count": "285",
+      "output_count": "137",
+      "details": "only what both AIs found is kept; not checked by a person"
+    },
+    {
+      "timestamp": "2026-12-25T15:09:01",
+      "step": "analysis",
+      "tool_or_model": "python",
+      "prompt_version": "['v2-87f0ad26']",
+      "input_count": "3485",
+      "output_count": "285",
+      "details": "reasons most tied to overdue money: ['unwilling_to_pay', 'awkward_to_ask', 'forgot_or_procrastinated']; quotes verified 806/835"
+    },
+    {
+      "timestamp": "2026-12-25T15:09:02",
+      "step": "opportunities",
+      "tool_or_model": "python",
+      "prompt_version": "o2",
+      "input_count": "285",
+      "output_count": "11",
+      "details": "each area measured on how common, link to overdue money and pain; no blended score"
+    },
+    {
+      "timestamp": "2026-12-25T15:09:05",
+      "step": "check_quotes",
+      "tool_or_model": "script, exact match",
+      "prompt_version": "",
+      "input_count": "408",
+      "output_count": "408",
+      "details": "0 of 50 checked by a person"
+    },
+    {
+      "timestamp": "2026-12-25T15:10:01",
+      "step": "check_quotes",
+      "tool_or_model": "script, exact match",
+      "prompt_version": "",
+      "input_count": "408",
+      "output_count": "408",
+      "details": "0 of 50 checked by a person"
+    },
+    {
+      "timestamp": "2026-12-25T15:29:18",
+      "step": "clean_and_prefilter",
+      "tool_or_model": "python (keyword filter, privacy scrub)",
+      "prompt_version": "",
+      "input_count": "14565",
+      "output_count": "13200",
+      "details": "duplicates=1365; pii_removed={'USER': 896, 'LINK': 153, 'EMAIL': 8, 'PHONE': 15, 'NAME': 9}; to_ai=2489; recall_check=299 (5% of dropped); by_prefilter={'dropped': 5841, 'too_short': 1861, 'keyword_match': 505, 'always': 1984, 'not_india': 3009}"
+    },
+    {
+      "timestamp": "2026-12-25T15:29:32",
+      "step": "screen_dropped_posts",
+      "tool_or_model": "gemini (broad yes/no check)",
+      "prompt_version": "",
+      "input_count": "4",
+      "output_count": "2",
+      "details": "part 1 of 1; failed_batches=0"
+    },
+    {
+      "timestamp": "2026-12-25T15:29:38",
+      "step": "ai_tagging",
+      "tool_or_model": "gemini:gemini-3.5-flash-lite (json_schema)",
+      "prompt_version": "v2-87f0ad26",
+      "input_count": "4",
+      "output_count": "4",
+      "details": "batches=1; failed_batches=0; batch_size=20; posts_with_field_problems=0; quotes_not_found=0; output=tags_gemini.jsonl"
+    },
+    {
+      "timestamp": "2026-12-25T15:29:51",
+      "step": "recheck_late",
+      "tool_or_model": "Gemini",
+      "prompt_version": "r1",
+      "input_count": "0",
+      "output_count": "0",
+      "details": "part 1 of 1"
+    },
+    {
+      "timestamp": "2026-12-25T15:29:51",
+      "step": "recheck_app",
+      "tool_or_model": "Gemini",
+      "prompt_version": "r1",
+      "input_count": "0",
+      "output_count": "0",
+      "details": "part 1 of 1"
+    },
+    {
+      "timestamp": "2026-12-25T15:31:11",
+      "step": "clean_and_prefilter",
+      "tool_or_model": "python (keyword filter, privacy scrub)",
+      "prompt_version": "",
+      "input_count": "14565",
+      "output_count": "13200",
+      "details": "duplicates=1365; pii_removed={'USER': 896, 'LINK': 153, 'EMAIL': 8, 'PHONE': 15, 'NAME': 9}; to_ai=2489; recall_check=299 (5% of dropped); by_prefilter={'dropped': 5841, 'too_short': 1861, 'keyword_match': 505, 'always': 1984, 'not_india': 3009}"
+    },
+    {
+      "timestamp": "2026-12-25T15:31:12",
+      "step": "confirm_with_second_ai",
+      "tool_or_model": "Claude (second reader, blind)",
+      "prompt_version": "",
+      "input_count": "2",
+      "output_count": "2",
+      "details": "removed=0; a reason counts only if both AIs gave it; not checked by a person"
+    },
+    {
+      "timestamp": "2026-12-25T15:31:15",
+      "step": "recheck_late",
+      "tool_or_model": "Gemini",
+      "prompt_version": "r1",
+      "input_count": "2",
+      "output_count": "2",
+      "details": "part 1 of 1"
+    },
+    {
+      "timestamp": "2026-12-25T15:31:25",
+      "step": "recheck_app",
+      "tool_or_model": "Gemini",
+      "prompt_version": "r1",
+      "input_count": "2",
+      "output_count": "2",
+      "details": "part 1 of 1"
+    },
+    {
+      "timestamp": "2026-12-25T15:31:27",
+      "step": "recheck_build",
+      "tool_or_model": "both AIs must agree",
+      "prompt_version": "r1",
+      "input_count": "2255",
+      "output_count": "467",
+      "details": "{\"read\": 1968, \"first_ai\": 975, \"both\": 450, \"kinds\": {\"need\": 327, \"benefit\": 123}, \"turned_down_checked\": 101, \"turned_down_wrong\": 0, \"late_before\": 22, \"late_after\": 17, \"overdue_in_unsettled\": 15, \"over_7\": 5}"
+    },
+    {
+      "timestamp": "2026-12-25T15:31:35",
+      "step": "detective",
+      "tool_or_model": "Gemini",
+      "prompt_version": "d1",
+      "input_count": "703",
+      "output_count": "717",
+      "details": "stuck step, likes, beliefs challenged"
+    },
+    {
+      "timestamp": "2026-12-25T15:31:36",
+      "step": "detective_confirm",
+      "tool_or_model": "Claude (second reader)",
+      "prompt_version": "d1",
+      "input_count": "703",
+      "output_count": "",
+      "details": "only answers both AIs gave are counted; not checked by a person"
+    },
+    {
+      "timestamp": "2026-12-25T15:31:48",
+      "step": "causes",
+      "tool_or_model": "Gemini",
+      "prompt_version": "c1",
+      "input_count": "287",
+      "output_count": "301",
+      "details": "each possible cause of late settling, for and against"
+    },
+    {
+      "timestamp": "2026-12-25T15:31:49",
+      "step": "causes_confirm",
+      "tool_or_model": "Claude (second reader)",
+      "prompt_version": "c1",
+      "input_count": "287",
+      "output_count": "137",
+      "details": "only what both AIs found is kept; not checked by a person"
+    },
+    {
+      "timestamp": "2026-12-25T15:31:52",
+      "step": "translate",
+      "tool_or_model": "Gemini",
+      "prompt_version": "",
+      "input_count": "2",
+      "output_count": "41",
+      "details": "English translations for reading only; labels and quotes use the original words"
+    },
+    {
+      "timestamp": "2026-12-25T15:32:08",
+      "step": "analysis",
+      "tool_or_model": "python",
+      "prompt_version": "['v2-87f0ad26']",
+      "input_count": "3489",
+      "output_count": "287",
+      "details": "reasons most tied to overdue money: ['unwilling_to_pay', 'awkward_to_ask', 'forgot_or_procrastinated']; quotes verified 810/839"
+    },
+    {
+      "timestamp": "2026-12-25T15:32:11",
+      "step": "opportunities",
+      "tool_or_model": "python",
+      "prompt_version": "o2",
+      "input_count": "287",
+      "output_count": "11",
+      "details": "each area measured on how common, link to overdue money and pain; no blended score"
+    },
+    {
+      "timestamp": "2026-12-25T15:32:15",
+      "step": "human_check",
+      "tool_or_model": "a person, without seeing the AI's answers",
+      "prompt_version": "",
+      "input_count": "28",
+      "output_count": "21",
+      "details": "differences listed for the researcher; no label changed"
+    },
+    {
+      "timestamp": "2026-12-25T15:32:20",
+      "step": "check_quotes",
+      "tool_or_model": "script, exact match",
+      "prompt_version": "",
+      "input_count": "410",
+      "output_count": "410",
+      "details": "0 of 50 checked by a person"
     }
   ],
   "decisions": [
@@ -8495,17 +9385,42 @@
       "decision": "Kept the main problem sentence, and added that 5 of the 14 people had already asked",
       "why": "The researcher checked the claim against the posts and chose to keep the sentence. The 5 posts were counted by Claude, one AI reading. None of the 14 posts says the amount was in doubt, so that guess stays a question for interviews",
       "evidence": "config/opportunities.json"
+    },
+    {
+      "date": "2026-12-25",
+      "decision": "Added social posts and articles copied by hand by the researcher: 11 recorded, 6 read by both AIs, 4 counted",
+      "why": "5 of the 11 use dollars or show no sign of India, so they are set aside. The second AI turned down a joke about a made-up Splitwise bill, which the first AI had read as unpaid money. Both turned down a personal loan. News on prices, repeats of one story, an advice article and an unrelated story were not added. The posts were picked by hand, so they widen the sources but can't show how common a problem is. None of the 4 is about overdue money, so the 21 and 14 don't change. With every source given an equal say, 'People disagree on the split' passed 'Asking feels awkward' for third place, so that order is fragile",
+      "evidence": "data/clean/corpus.csv, data/tagged/pilot/second_ai_r8.json"
+    },
+    {
+      "date": "2026-12-25",
+      "decision": "Raised the unsettled count from 21 to 24, and overdue from 14 to 17",
+      "why": "The researcher thought 21 was too low. 2 posts that both AIs had called overdue were shown as a note but left out of the main count. The researcher had also marked both as late in their own blind check. The third is a copied post let back in by the India fix below. No earlier label changed",
+      "evidence": "engine/common.py, data/human/unsettled_answers.csv"
+    },
+    {
+      "date": "2026-12-25",
+      "decision": "India is judged by the source, never by the word \"India\"",
+      "why": "The researcher pointed out that a post need not say India. The keyword was never required, but 7 items had been set aside too strictly: 5 comments under a Google Pay video with a Hindi-speaking audience, and 2 copied posts that named no country. Both AIs read the 4 that were about sharing or payment apps, and 2 count. Two of the copied posts left out use dollars, and one gives a salary that reads as US pay. Foreign videos stay out",
+      "evidence": "config/sources.json, data/tagged/pilot/second_ai_r9.json"
+    },
+    {
+      "date": "2026-12-25",
+      "decision": "Show the 490 personal-loan comments beside the count, but do not add them",
+      "why": "Many people say a friend won't return money they lent. The goal is about shared expenses, so counting loans would inflate the result. One AI sorted these",
+      "evidence": "dashboard/src/components/Unsettled.tsx"
     }
   ],
   "limitations": [
     "475 Play Store reviews were copied by hand, a set from each star rating, so they do not show the real mix of ratings. The Play Store does not say where a reviewer lives, so some may not be in India.",
     "Public posts lean towards complaints and towards people who are owed money. People who settle fast rarely post.",
     "Every tag is an AI reading of a post. Each one links to its post so it can be checked.",
-    "The first AI counted too many posts as being about settling, so a second AI read all 476 of them. Only the 281 posts both agreed on are counted, and a reason counts only if both gave it. The agreement table compares the two before this step.",
-    "A person has checked only 28 posts, including the 21 unsettled ones. A second AI (Claude) tagged 100 posts without seeing the first AI's answers. Two AIs can make the same mistake, so this shows consistency, not accuracy.",
+    "The first AI counted too many posts as being about settling, so a second AI read all 483 of them. Only the 287 posts both agreed on are counted, and a reason counts only if both gave it. The agreement table compares the two before this step.",
+    "A person has checked only 28 posts, including 23 of the 24 unsettled ones. A second AI (Claude) tagged 100 posts without seeing the first AI's answers. Two AIs can make the same mistake, so this shows consistency, not accuracy.",
     "371 Splitwise reviews come from Apple's “most helpful” list, which goes back to 2017. Some problems in them may be fixed by now, and they are left out of the happy and unhappy percentages.",
     "Payment-app reviews almost never mention splitting: 8 of 1287 matched a splitting keyword.",
-    "2,954 YouTube comments were set aside because the video is from outside India. YouTube does not show where a commenter lives, so some who remain may not be in India.",
+    "11 social posts and articles were picked and copied by hand, so they add other voices but can’t show how common a problem is.",
+    "2,949 YouTube comments were set aside because the video is from outside India. A post never has to mention India: we judge by its source. YouTube does not show where a commenter lives, so some who remain may not be in India.",
     "57 of the 94 YouTube comments about paying back come from two comedy videos. Most are opinions on splitting a bill, not stories of late payment.",
     "“Disagrees on the split” rests on one video: 9 of its 18 posts are comments on it, so treat it as weak evidence."
   ]

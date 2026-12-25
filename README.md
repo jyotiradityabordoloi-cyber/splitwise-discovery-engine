@@ -12,32 +12,34 @@ Splitwise records who owes what. The goal is for more shared expenses to be **fu
 
 > **When friends share a cost, the person who paid can be left waiting, and may find it hard to ask for the money.**
 
-- **Why this one:** 13 of the 14 overdue posts are about a friend not paying, or about finding it awkward to ask. This is partly by definition, so it shows the problem matters for the goal, not why it happens.
+- **Why this one:** 14 of the 17 overdue posts are about a friend not paying, or about finding it awkward to ask. This is partly by definition, so it shows the problem matters for the goal, not why it happens.
 - **Why not the loudest one:** "see how the amount was worked out" is more common, but none of its 42 posts mention overdue money, and 37 of them are complaints.
-- **What is still unknown:** why the other person waits. In 5 of the 14 posts, the person had already asked and still wasn't paid, so asking isn't the whole story. The guess is that some aren't sure the amount is right. Interviews need to test that.
+- **What is still unknown:** why the other person waits. In 5 of the 17 posts, the person had already asked and still wasn't paid, so asking isn't the whole story. The guess is that some aren't sure the amount is right. Interviews need to test that.
 
 Claude drafted this statement from the evidence, and the researcher approved it on 25 December 2026.
 
 ## The evidence
 
-**The most common complaints are not the ones linked to overdue money.** Of 281 posts about paying back, 21 describe money that isn't settled yet:
+**The most common complaints are not the ones linked to overdue money.** Of 287 posts about paying back, 24 describe money that isn't settled yet:
 
-| What the 21 posts show | Posts |
+| What the 24 posts show | Posts |
 |---|---|
-| Overdue or refused: someone hasn't paid their share, or won't | 14 (4 of them passed 7 days) |
+| Overdue or refused: someone hasn't paid their share, or won't | 17 (5 of them passed 7 days) |
 | App or record problem: not proof that anyone paid late | 5 |
 | Not clear | 2 |
+
+Another 490 comments are about **personal loans**, often money lent to a friend who hasn't given it back. The goal is about shared expenses, so they are shown separately and not counted.
 
 The evidence is grouped into 11 problems, and each one is compared with the 7-day goal. Four to know about:
 
 | Problem | Posts | Share, every source equal | About overdue money | Where it stands |
 |---|---|---|---|---|
-| A friend doesn't pay back | 18 | 17% | 12 | Linked to overdue money |
-| Asking for the money feels awkward | 10 | 12% | 4 | Only a hint, and it disappears without Reddit |
-| The amount looks wrong | 42 | 20% | 0 | Common, link not shown |
-| People disagree on the split | 51 | 11% | 0 | Many comments, but from only 8 places |
+| A friend doesn't pay back | 19 | 15% | 12 | Linked to overdue money |
+| Asking for the money feels awkward | 10 | 10% | 5 | Only a hint, and it disappears without Reddit |
+| The amount looks wrong | 42 | 18% | 0 | Common, link not shown |
+| People disagree on the split | 52 | 10% | 0 | Many comments, but from only 9 places |
 
-**The biggest gap:** only 1 of the 21 posts was written by someone who owes money, so the other side is missing.
+**The biggest gap:** only 1 of the 24 posts was written by someone who owes money, so the other side is missing.
 
 ![The problems compared](docs/images/opportunities.jpg)
 
@@ -61,14 +63,15 @@ This part of the project finds and compares problems. It doesn't propose a solut
 
 ```mermaid
 flowchart LR
-  A["Collect<br/>14,554 posts"] --> B["Clean<br/>13,189 left"]
-  B --> C["AI tags<br/>3,479 posts"]
-  C --> D["Second AI confirms<br/>281 about paying back"]
-  D --> E["Check for money<br/>not settled yet: 21<br/>(14 overdue or refused)"]
+  A["Collect<br/>14,565 posts"] --> B["Clean<br/>13,200 left"]
+  B --> C["AI tags<br/>3,489 posts"]
+  C --> D["Second AI confirms<br/>287 about paying back"]
+  D --> E["Check for money<br/>not settled yet: 24<br/>(17 overdue or refused)"]
   E --> F["Dashboard"]
 ```
 
-- **Sources:** App Store, Play Store, YouTube and Reddit, including competitor and payment apps.
+- **Sources:** App Store, Play Store, YouTube and Reddit, plus a few posts from LinkedIn, X and Blind and two articles. Competitor and payment apps are included.
+- **India:** judged by the source, not by the word "India". App Store reviews come from India's store. Videos from abroad, and posts that name foreign money or payment services, are left out.
 - **Nine questions:** each one gets a plain answer, a strength rating and a note on what is still unknown.
 - **Bias control:** each source gets an equal say, small sources are pooled so they still count, and each problem is compared in complaints and in other posts.
 - **Quotes checked:** every quote on the site matches its post word for word, and 50 are set aside for a person to check.
@@ -80,11 +83,11 @@ flowchart LR
 
 ## How far to trust it
 
-- **A person has checked only 28 posts.** The researcher read the 21 unsettled posts plus 7 others without seeing the AI's answers. They agreed on 12 of the 14 overdue posts, but also counted all 3 posts the AIs had rejected, and rarely agreed on which posts passed 7 days (5 of 18).
+- **A person has checked only 28 posts.** The researcher read 23 of the 24 unsettled posts plus 5 others without seeing the AI's answers. They agreed on 14 of the 16 overdue posts they saw, but also counted all 3 posts the AIs had rejected, and rarely agreed on which posts passed 7 days (5 of 18).
 - **The rest is checked only by AI.** A second AI (Claude) re-tagged 100 posts without seeing the first AI's answers. They agreed on the topic 77% of the time (kappa 0.65), just under the 80% target.
 - **Some tags were weak.** Agreement on one status tag was only 44%, so the paying-back findings count only posts where both AIs agreed.
-- **Quotes were checked.** 97% of the AI's 830 quotes matched the original post word for word.
-- **The samples are small.** Of the 281 posts about paying back, 255 don't say how long it took and only 5 describe paying quickly. 57 of them are comments on two comedy videos. These are leads for interviews, not proof.
+- **Quotes were checked.** 97% of the AI's 839 quotes matched the original post word for word.
+- **The samples are small.** Of the 287 posts about paying back, 260 don't say how long it took and only 5 describe paying quickly. 57 of them are comments on two comedy videos. These are leads for interviews, not proof.
 - **Some decisions are proposals.** Claude proposed the hypothesis results and the theme decisions. The researcher has not confirmed them yet.
 
 See the [AI evidence log](evidence/AI_EVIDENCE_LOG.md), the [validation report](outputs/validation_report.md) and the [decision log](evidence/decisions.md).

@@ -1467,6 +1467,29 @@
     "level": "mentions",
     "quote": "दारू vale ani non दारू walacha kay"
    }
-  ]
+  ],
+  "mn_2e5e739e15": [
+   {
+    "cause": "avoids",
+    "level": "mentions",
+    "quote": "Even if they earn here in India, they expect me to pay."
+   },
+   {
+    "cause": "split",
+    "level": "mentions",
+    "quote": "Ideally, everyone should contribute equally."
+   }
+  ],
+  "mn_dd2bd0c10e": [],
+  "mn_751ebebf08": [],
+  "mn_2e342da223": [
+   {
+    "cause": "not_exact",
+    "level": "mentions",
+    "quote": "one person just picks up the bill and next time someone else pays"
+   }
+  ],
+  "mn_bfa254762b": [],
+  "mn_ec6a2f0724": []
  }
 }

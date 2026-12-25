@@ -28,7 +28,7 @@ export function Unsettled() {
           ))}
         </div>
         <h3 className="display h3 mt-12">The {late.over_7_ids.length} posts that passed 7 days</h3>
-        <p className="mt-2 max-w-[68ch] text-[17px] text-ink-2">These are part of the {late.overdue_ids.length} overdue posts. The other {late.overdue_ids.length - late.over_7_ids.length} give no clear time, or the two AIs disagreed on it. In the flatmate post, the time comes from how long the unpaid expenses kept building up.</p>
+        <p className="mt-2 max-w-[68ch] text-[17px] text-ink-2">These are part of the {late.overdue_ids.length} overdue posts. The other {late.overdue_ids.length - late.over_7_ids.length} give no clear time, or the two AIs disagreed on it. In two of the posts the time is indirect: how long the unpaid expenses kept building up, and how long a friend has stayed without paying anything.</p>
         <ul className="mt-5 grid gap-4 md:grid-cols-2">
           {late.over_7_ids.map((id) => {
             const p = ix.byId.get(id);
@@ -48,11 +48,13 @@ export function Unsettled() {
             );
           })}
         </ul>
-        {late.overdue_outside_ids.length > 0 && <p className="mt-6 max-w-[80ch] text-[15px] text-muted">
-          The stricter reading also found{' '}
-          <button type="button" className="link" onClick={() => select({ title: 'Overdue, but not in the main count', note: 'Found by the stricter reading. Both AIs agreed.', ids: late.overdue_outside_ids })}>{late.overdue_outside_ids.length} more overdue posts</button>{' '}
-          that the first reading missed. They are not in the {late.ids.length}.
-        </p>}
+        {late.loan_ids.length > 0 && <div className="card mt-10 p-5 sm:p-8">
+          <h3 className="display h3">Why only {late.ids.length}, when so many people say a friend won’t pay?</h3>
+          <p className="mt-2 max-w-[72ch] text-[17px] text-ink-2">
+            Another <button type="button" className="link" onClick={() => select({ title: 'Comments about personal loans', note: 'Money lent to someone, not a shared cost. Sorted by one AI and not in the main count.', ids: late.loan_ids })}>{late.loan_ids.length} comments</button> are
+            about personal loans, often money lent to a friend who hasn’t given it back. That is a real problem, but our goal is about shared expenses such as trips, rent and dinners, so we keep them apart. One AI sorted these comments.
+          </p>
+        </div>}
       </div>
     </section>
   );

@@ -30,6 +30,8 @@
     "videos_per_query": 8,
     "not_india_note": "Videos from channels registered outside India are set aside. These have no country listed and neither the title nor the comments show a link to India (checked by reading, 2026-12-22).",
     "not_india_videos": ["_8MKlCtn2gg", "1kENRLJ1s20", "F1-_Ot66Qms", "tVFvnHa6eYU", "fAA3BQrs6d8", "gSnSwPPLT38", "t38dy2EmQno", "legbEsCW1H4"],
+    "indian_videos_note": "The channel is listed abroad, but its audience comments in Hindi, so it is kept.",
+    "indian_videos": ["CT2WMEOfTs0"],
     "extra_videos_note": "Added 2026-12-24 from 24 more searches: Indian or unlisted videos whose title is about splitting a bill, settling up or trip accounts. Videos on personal loans, dating, tax and app referral offers were left out.",
     "extra_videos": [
       "v9n9ejhJ288", "_W7agvVQ67o", "ZbhCyF3OXZo", "5gwoLdMy9gM", "PT20wsxYWyU", "v8h8aXfNDb8", "5TQhxUjqfqA", "-8G61MmqK98",

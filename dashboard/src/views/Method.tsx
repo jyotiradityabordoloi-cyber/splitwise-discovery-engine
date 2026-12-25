@@ -119,7 +119,7 @@ export default function Method() {
   const select = useSelect();
   const o = m.opportunities;
   const steps = [
-    ['Collect', `${fmt(m.collection.collected)} public posts from app stores, YouTube and Reddit.`],
+    ['Collect', `${fmt(m.collection.collected)} public posts from app stores, YouTube, Reddit, social media and articles.`],
     ['Clean', `Remove repeats and personal details. ${fmt(m.collection.after_cleaning)} are left.`],
     ['Sort with AI', `Gemini reads the ${fmt(m.tagging.tagged)} most relevant posts and labels each one.`],
     ['Check', `A second AI reads every post marked as about paying back. We keep the ${m.tagging.relevant} both agree on.`],

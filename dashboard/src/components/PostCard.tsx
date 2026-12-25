@@ -5,7 +5,7 @@ import { asList, fmtDate, SILENT, useIndex, type Post } from '../data';
 const PLATFORM: Record<string, string> = {
   splitwise: 'Splitwise review, App Store', splitwise_android: 'Splitwise review, Play Store', splitkaro: 'SplitKaro review, App Store',
   other_split_apps: 'Other split app review, App Store',
-  google_pay: 'Google Pay review, App Store', phonepe: 'PhonePe review, App Store', paytm: 'Paytm review, App Store', youtube: 'YouTube comment', reddit: 'Reddit post', blog: 'Blog',
+  google_pay: 'Google Pay review, App Store', phonepe: 'PhonePe review, App Store', paytm: 'Paytm review, App Store', youtube: 'YouTube comment', reddit: 'Reddit post', social: 'Social post', blog: 'Article',
 };
 export const platformName = (p: string) => PLATFORM[p] ?? p;
 /** For lists, the store comes first: "Splitwise review, Play Store" becomes "Play Store: Splitwise reviews". */

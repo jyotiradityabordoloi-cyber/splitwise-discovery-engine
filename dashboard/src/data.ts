@@ -88,7 +88,7 @@ export interface Meta {
   human_check?: { ids: string[]; main_done: number; main: number; late_ai: number; late_seen: number; late_agreed: number; answered: number; off_topic_seen: number; off_topic_caught: number;
     questions: Record<'shared' | 'state' | 'over_7', { same: number; answered: number; unsure: number }> } | null;
   app_use: Record<'need' | 'benefit', Record<string, string[]>>;
-  late: { ids: string[]; over_7_ids: string[]; over_7_quotes: Record<string, string>; overdue_ids: string[]; app_ids: string[]; unclear_ids: string[]; overdue_outside_ids: string[]; fast_ids: string[]; written_by_ower: number; no_speed: number };
+  late: { ids: string[]; over_7_ids: string[]; over_7_quotes: Record<string, string>; overdue_ids: string[]; app_ids: string[]; unclear_ids: string[]; loan_ids: string[]; fast_ids: string[]; written_by_ower: number; no_speed: number };
   hypotheses: Hypothesis[];
   validation: null | { rater: 'human' | 'second_ai'; rater_name: string; posts: number; targets: { agreement: number; kappa: number }; results: ValidationResult[]; disagreements: number };
   evidence_log: Record<string, string>[];
