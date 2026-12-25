@@ -195,7 +195,7 @@ export default function Home() {
       <MainProblem />
       <Unsettled />
 
-      {steps.length > 0 && <section className="border-t border-line bg-surface py-14 sm:py-20">
+      {steps.length > 0 && <section id="steps" className="border-t border-line bg-surface py-14 sm:py-20">
         <div className="wrap">
           <h2 className="display h2 max-w-[26ch]">Where does it go wrong?</h2>
           <p className="lead mt-3 max-w-[62ch] text-ink-2">
@@ -231,7 +231,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap py-14 sm:py-20">
+      <section id="ask-next" className="wrap py-14 sm:py-20">
         <h2 className="display h2 max-w-[26ch]">What we need to ask people next</h2>
         <p className="lead mt-3 max-w-[62ch] text-ink-2">
           {late.written_by_ower === 0 ? 'None' : `Only ${late.written_by_ower}`} of the {late.ids.length} posts about unsettled money {late.written_by_ower > 1 ? 'were' : 'was'} written by the person who owes the money.{' '}We need their side to know why people wait.
@@ -251,7 +251,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-surface py-14 sm:py-20">
+      <section id="likes" className="border-y border-line bg-surface py-14 sm:py-20">
         <div className="wrap">
           <h2 className="display h2">What people say about Splitwise overall</h2>
           <p className="lead mt-3 max-w-[60ch] text-ink-2">

@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "functions": { "api/ask.ts": { "includeFiles": "public/data/*.json", "maxDuration": 25 } }
+}

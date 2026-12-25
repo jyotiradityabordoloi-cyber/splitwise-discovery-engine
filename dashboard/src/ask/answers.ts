@@ -1,0 +1,304 @@
+import type { Area, Detective, Meta, Post } from '../data';
+
+// The analyses the question box can show. Every chart and table is counted from the exported data, so the AI never supplies a number.
+// Runs in the browser and on the server, so it must not import React. It covers problems only, never solutions.
+
+export const KINDS = ['main', 'rank', 'compare', 'area', 'why', 'pmtest', 'rice', 'whys', 'needs', 'metric', 'steps', 'brief', 'bias', 'quality', 'data', 'gaps', 'likes', 'solution', 'posts', 'none'] as const;
+export type Kind = (typeof KINDS)[number];
+export interface Req { kind: Kind; areas?: string[]; q?: string }
+export interface Row { label: string; n: number; red?: number; ids?: string[]; show?: string }
+export interface Answer {
+  title: string; text: string[]; unknown?: string;
+  chart?: { title: string; rows: Row[]; red?: string };
+  table?: { head: string[]; rows: string[][] };
+  link?: { route: string; at: string; label: string };
+  next: { label: string; req: Req }[];
+}
+
+const pct = ([n, of]: [number, number]) => `${Math.round((100 * n) / Math.max(1, of))}%`;
+const LINK = { linked: 'Yes, linked', hint: 'Only a hint', none: 'Not shown' };
+const ASK: Record<string, { label: string; req: Req }> = {
+  main: { label: 'What is the main problem?', req: { kind: 'main' } },
+  rank: { label: 'How many problems are there?', req: { kind: 'rank' } },
+  compare: { label: 'Compare the top problems', req: { kind: 'compare', areas: ['avoid', 'trust', 'ask'] } },
+  why: { label: 'Why work on this problem?', req: { kind: 'why' } },
+  pmtest: { label: 'Which problems are urgent and widespread?', req: { kind: 'pmtest' } },
+  whys: { label: 'Ask “why” until the evidence stops', req: { kind: 'whys' } },
+  needs: { label: 'What do people need?', req: { kind: 'needs' } },
+  metric: { label: 'Why the 7-day goal?', req: { kind: 'metric' } },
+  steps: { label: 'Where do people get stuck?', req: { kind: 'steps' } },
+  bias: { label: 'Are complaints misleading us?', req: { kind: 'bias' } },
+  quality: { label: 'Can I trust this?', req: { kind: 'quality' } },
+  gaps: { label: 'What don’t we know yet?', req: { kind: 'gaps' } },
+};
+export const STARTERS = ['main', 'compare', 'why', 'pmtest', 'quality'].map((k) => ASK[k]);
+const next = (...k: string[]) => k.map((x) => ASK[x]);
+
+const STEPS: Record<string, string> = {
+  add: 'Adding the expense', split: 'Agreeing on the split', check_amount: 'Checking the amount', who_to_pay: 'Knowing who to pay', ask: 'Asking for the money', pay: 'Sending the money', mark_paid: 'Marking it as paid',
+};
+const LIKES: Record<string, string> = {
+  tracks: 'Keeps track of who owes what', easy: 'Easy to use', trips: 'Great for trips', does_maths: 'Does the maths for you', home: 'Good for flatmates and couples', settles: 'Helps people settle up', less_awkward: 'Avoids awkward money talks',
+};
+
+const areaRow = (a: Area): Row => ({ label: a.title, n: a.ids.length, red: a.overdue_ids.length, ids: a.ids });
+const RED = 'Red: posts about overdue money';
+
+export function build(m: Meta, d: Detective | null, req: Req): Answer {
+  const o = m.compare!;
+  const p = o.problem;
+  const by = (id: string) => o.areas.find((a) => a.id === id);
+  const picked = [...new Set(req.areas ?? [])].map(by).filter(Boolean) as Area[];
+  const total = m.tagging.relevant;
+
+  switch (req.kind) {
+    case 'main': return {
+      title: 'The main problem',
+      text: [p.statement, `${p.overdue_ids.length} of the ${o.overdue} posts about overdue money are about this.`],
+      chart: { title: 'Posts about overdue money, by problem', rows: o.areas.filter((a) => a.overdue_ids.length).map((a) => ({ label: a.title, n: a.overdue_ids.length, ids: a.overdue_ids })) },
+      unknown: p.unknown, link: { route: 'opportunities', at: '[data-guide="answer"]', label: 'Show me our full answer' }, next: next('why', 'whys', 'compare'),
+    };
+    case 'rank': {
+      const list = [...o.areas].sort((a, b) => b.ids.length - a.ids.length);
+      const late = [...o.areas].sort((a, b) => b.overdue_ids.length - a.overdue_ids.length)[0];
+      return {
+        title: `The ${list.length} problems we found`,
+        text: [`“${list[0].title}” has the most posts, with ${list[0].ids.length}. But “${late.title}” has the most about overdue money, with ${late.overdue_ids.length}. Our goal is about late money, so that matters more.`],
+        chart: { title: `Posts about each problem, out of ${total}`, rows: list.map(areaRow), red: RED },
+        link: { route: 'opportunities', at: '[data-guide="problems"]', label: 'Show me all the problems' }, next: next('pmtest', 'compare', 'bias'),
+      };
+    }
+    case 'compare': {
+      const list = (picked.length > 1 ? picked : [...new Set([...picked, by('avoid')!, by('trust')!, by('ask')!])]).slice(0, 4);
+      const most = [...list].sort((a, b) => b.ids.length - a.ids.length)[0];
+      const late = [...list].sort((a, b) => b.overdue_ids.length - a.overdue_ids.length)[0];
+      const first = most.id === late.id
+        ? `“${most.title}” has the most posts, with ${most.ids.length}${late.overdue_ids.length ? `, and the most about overdue money, with ${late.overdue_ids.length}` : ''}.`
+        : `“${most.title}” has more posts, with ${most.ids.length}. But “${late.title}” matters more for our goal: ${late.overdue_ids.length} of its ${late.ids.length} posts are about overdue money.`;
+      const careful = list.filter((a) => a.caution);
+      return {
+        title: 'Side by side',
+        text: [first, ...(late.overdue_ids.length ? [] : ['None of these problems has a post about overdue money, so we can’t say which one makes people pay late.'])],
+        chart: { title: 'Posts about each problem', rows: list.map(areaRow), red: RED },
+        table: { head: ['', ...list.map((a) => a.title)], rows: [
+          ['Linked to overdue money', ...list.map((a) => LINK[a.link])],
+          ['Complaints that mention it', ...list.map((a) => pct(a.in_complaints))],
+          ['Other posts that mention it', ...list.map((a) => pct(a.in_others))],
+          ['Separate places', ...list.map((a) => String(a.threads))],
+          ['Pain, 0 to 3', ...list.map((a) => a.pain.toFixed(1))],
+        ] },
+        unknown: careful.length ? `Read “${careful[0].title}” with care. ${careful[0].caution}` : undefined,
+        link: { route: 'opportunities', at: '[data-guide="problems"]', label: 'Show me the full comparison' }, next: next('why', 'pmtest', 'bias'),
+      };
+    }
+    case 'area': {
+      const a = picked[0] ?? by('avoid')!;
+      return {
+        title: a.title,
+        text: [a.need, `${a.ids.length} of the ${total} posts about paying back mention this. ${a.overdue_ids.length ? `${a.overdue_ids.length} of them are about overdue money.` : 'None of them is about overdue money.'} The pain score is ${a.pain.toFixed(1)} out of 3, judged by one AI.`],
+        chart: { title: 'Does it come up only in complaints?', rows: [
+          { label: 'Complaints that mention it', n: Math.round((100 * a.in_complaints[0]) / a.in_complaints[1]), show: pct(a.in_complaints) },
+          { label: 'Other posts that mention it', n: Math.round((100 * a.in_others[0]) / a.in_others[1]), show: pct(a.in_others) }] },
+        unknown: a.caution, link: { route: 'opportunities', at: `#area-${a.id}`, label: 'Show me the evidence' },
+        next: [{ label: 'Compare it with others', req: { kind: 'compare', areas: [a.id, ...['avoid', 'trust', 'ask'].filter((x) => x !== a.id)].slice(0, 3) } }, ...next('rank', 'gaps')],
+      };
+    }
+    case 'why': {
+      const [avoid, trust] = [by('avoid')!, by('trust')!];
+      return {
+        title: 'Why this problem?',
+        text: [`Because it is the one most tied to our goal, getting expenses settled within 7 days. ${p.overdue_ids.length} of the ${o.overdue} posts about overdue money are about it.`,
+          `“${trust.title}” has more posts, but ${trust.overdue_ids.length || 'none'} of its ${trust.ids.length} are about overdue money.`],
+        table: { head: ['A PM would ask', 'What we found'], rows: [
+          ['Is it tied to the goal?', `Yes. The link between “${avoid.title}” and overdue money holds whichever source we remove.`],
+          ['Is it widespread?', `Partly. It comes up in ${p.ids.length} of ${total} posts. We can’t say how many users that is.`],
+          ['Is it painful?', `“${avoid.title}” scores ${avoid.pain.toFixed(1)} out of 3. One AI judged this.`],
+          ['Do we know the cause?', `No. ${p.unknown}`],
+        ] },
+        unknown: `What would change our mind: ${p.change_mind}`,
+        link: { route: 'opportunities', at: '[data-guide="answer"]', label: 'Show me the full reasoning' }, next: next('whys', 'compare', 'gaps'),
+      };
+    }
+    case 'pmtest': {
+      const list = picked.length ? picked.slice(0, 5) : ['avoid', 'ask', 'trust', 'split', 'close'].map((x) => by(x)!);
+      return {
+        title: 'Urgent, widespread, worth paying for?',
+        text: ['Product managers often test a problem with these three questions. Our posts can help with the first two.',
+          `${(() => { const l = list.filter((a) => a.link === 'linked').map((a) => `“${a.title}”`); return l.length ? `Only ${l.join(' and ')} ${l.length > 1 ? 'are' : 'is'} clearly linked to overdue money.` : 'None of these is clearly linked to overdue money.'; })()} No post tells us if anyone would pay to have a problem solved.`],
+        table: { head: ['Problem', 'Urgent for the goal?', 'Widespread?', 'Would people pay?'], rows: list.map((a) => [a.title, LINK[a.link], `${a.ids.length} posts, ${a.threads} ${a.threads === 1 ? 'place' : 'places'}`, 'Not known']) },
+        unknown: 'If people would pay. We need to ask them.', link: { route: 'opportunities', at: '[data-guide="problems"]', label: 'Show me the problems' }, next: next('why', 'needs', 'gaps'),
+      };
+    }
+    case 'rice': return {
+      title: 'Can we give each problem a RICE score?',
+      text: ['Not honestly. RICE combines reach, impact, confidence and effort, and our posts can’t give us most of those numbers. So we compare the problems on what we can count.'],
+      table: { head: ['RICE needs', 'What we have'], rows: [
+        ['Reach: how many users', 'Posts, not users. Only Splitwise’s own data can show this.'],
+        ['Impact: how much it moves the goal', 'Not known. We can only see which problems come up with overdue money.'],
+        ['Confidence: how sure we are', 'Yes, partly. We show how strong the evidence is for each problem.'],
+        ['Effort: how hard it is to build', 'Not yet. It needs a solution first, and this part stops at problems.'],
+      ] },
+      link: { route: 'opportunities', at: '[data-guide="problems"]', label: 'Show me how we compare them' }, next: next('pmtest', 'compare', 'rank'),
+    };
+    case 'whys': {
+      const [avoid, ask] = [by('avoid')!, by('ask')!];
+      return {
+        title: 'Asking “why” until the evidence stops',
+        text: ['Product managers keep asking “why” to reach the root cause. Our posts take us through the first two steps.'],
+        table: { head: ['Why?', 'What the posts say'], rows: [
+          ['1. Why is the expense still open?', `Mostly because a friend hasn’t paid. That’s in ${avoid.overdue_ids.length} of the ${o.overdue} posts about overdue money.`],
+          ['2. Why hasn’t it been sorted out?', `Asking can feel awkward, which comes up in ${ask.overdue_ids.length} of them. But in ${p.asked_ids.length}, the person had already asked and still wasn’t paid.`],
+          ['3. Why does the other person wait?', `We don’t know. Only ${m.late.written_by_ower} of the ${m.late.ids.length} posts about unsettled money ${m.late.written_by_ower === 1 ? 'was' : 'were'} written by someone who owes.`],
+        ] },
+        unknown: `Our guess, with no post to show it yet: ${p.guess}`, link: { route: 'opportunities', at: '[data-guide="answer"]', label: 'Show me our full answer' }, next: next('gaps', 'why', 'steps'),
+      };
+    }
+    case 'needs': {
+      const list = picked.length ? picked.slice(0, 5) : ['avoid', 'ask', 'trust', 'split', 'close'].map((x) => by(x)!);
+      return {
+        title: 'What people need',
+        text: ['These are the needs behind the biggest problems. AI wrote them from the posts.'],
+        table: { head: ['Problem', 'The need behind it'], rows: list.map((a) => [a.title, a.need]) },
+        unknown: 'Whether meeting any of these needs would make people pay sooner.', link: { route: 'questions', at: '#b9', label: 'Show me the needs people mention' }, next: next('pmtest', 'steps', 'gaps'),
+      };
+    }
+    case 'metric': return {
+      title: 'The 7-day goal',
+      text: ['The brief sets the goal: more shared expenses fully settled within 7 days of being added. An expense counts only when everyone has paid.',
+        `Posts can show what gets in the way, but not the percentage itself. Only Splitwise’s own data can.`],
+      chart: { title: `What the ${total} posts about paying back say`, rows: [
+        { label: 'Money isn’t settled yet', n: m.late.ids.length, ids: m.late.ids }, { label: 'Money is overdue or refused', n: m.late.overdue_ids.length, ids: m.late.overdue_ids },
+        { label: 'Clearly past 7 days', n: m.late.over_7_ids.length, ids: m.late.over_7_ids }, { label: 'Paid within about a week', n: m.late.fast_ids.length, ids: m.late.fast_ids }] },
+      unknown: 'What share of expenses is settled within 7 days today.', link: { route: 'tour/1', at: 'h1', label: 'Show me the goal' }, next: next('main', 'why', 'gaps'),
+    };
+    case 'steps': {
+      const rows = Object.entries(STEPS).map(([k, label]) => ({ label, n: d?.steps[k]?.length ?? 0, ids: d?.steps[k] ?? [] })).sort((a, b) => b.n - a.n);
+      return {
+        title: 'Where people get stuck',
+        text: [`Most posts are about “${rows[0].label.toLowerCase()}”, with ${rows[0].n}. Next is “${rows[1].label.toLowerCase()}”, with ${rows[1].n}.`],
+        chart: { title: 'Posts about each step', rows }, unknown: 'How long each step takes. Posts rarely give dates.',
+        link: { route: 'home', at: '#steps', label: 'Show me each step' }, next: next('whys', 'rank', 'needs'),
+      };
+    }
+    case 'brief': {
+      const q = m.brief.find((x) => x.id === req.q) ?? m.brief[0];
+      return {
+        title: q.question, text: [q.answer, `We have ${q.strength} evidence for this.`],
+        chart: { title: 'Posts that mention it', rows: q.facts.map((f) => ({ label: f.label, n: f.ids.length, ids: f.ids })) },
+        unknown: q.unknown, link: { route: 'questions', at: `#${q.id}`, label: 'Show me this question' }, next: next('main', 'gaps', 'quality'),
+      };
+    }
+    case 'bias': {
+      const list = ['trust', 'avoid', 'ask', 'split'].map((x) => by(x)!);
+      const t = list[0];
+      return {
+        title: 'Are complaints misleading us?',
+        text: [`They could, so we checked. “${t.title}” comes up in ${pct(t.in_complaints)} of complaints but only ${pct(t.in_others)} of other posts. It may look bigger online than it is.`,
+          `People who settle quietly are mostly missing. Only ${m.late.fast_ids.length} posts describe paying within about a week.`],
+        table: { head: ['Problem', 'In complaints', 'In other posts'], rows: list.map((a) => [a.title, pct(a.in_complaints), pct(a.in_others)]) },
+        link: { route: 'opportunities', at: '[data-guide="bias"]', label: 'Show me this check' }, next: next('quality', 'gaps', 'main'),
+      };
+    }
+    case 'quality': {
+      const v = m.validation?.results.find((r) => r.field === 'relevance');
+      const h = m.human_check;
+      const q = m.checks.quotes;
+      return {
+        title: 'Can you trust it?',
+        text: ['Trust the main direction, not the exact counts. The posts are real, but there are few about overdue money, and people have checked only some of the labels.'],
+        table: { head: ['Check', 'Result'], rows: [
+          ...(v ? [['Two AIs agree on the topic', `${Math.round(100 * v.agreement)}% of ${v.n} posts. The target was ${Math.round(100 * m.validation!.targets.agreement)}%, so we count a post only when both agree.`]] : []),
+          ['Quotes match the post', `${pct([q.found, q.found + q.not_found])}. We hide the rest.`],
+          ...(h ? [['A person agrees money is overdue', `${h.late_agreed} of the ${h.late_seen} posts they read.`], ['A person spots posts the AIs rejected', `${h.off_topic_caught} of ${h.off_topic_seen}. They would have counted ${h.off_topic_caught === 0 ? 'all of them' : 'the others'}.`]] : []),
+        ] },
+        unknown: 'If other people would label the posts the same way. Only one person has checked so far.',
+        link: { route: 'method', at: '[data-guide="quality"]', label: 'Show me every check' }, next: next('bias', 'gaps', 'main'),
+      };
+    }
+    case 'data': return {
+      title: 'What we read',
+      text: [`We collected ${m.collection.collected.toLocaleString('en-IN')} public posts. AI read ${m.tagging.tagged.toLocaleString('en-IN')} of them, and ${total} are about sharing costs or paying back.`],
+      chart: { title: 'Posts about paying back, by source', rows: m.collection.sources.filter((s) => s.about_settling).map((s) => ({ label: s.platform === 'splitwise' ? `${s.name} on iPhone` : s.name, n: s.about_settling })).sort((a, b) => b.n - a.n) },
+      table: { head: ['Source', 'All posts collected'], rows: [...m.collection.sources].sort((a, b) => b.collected - a.collected).map((s) => [s.platform === 'splitwise' ? `${s.name} on iPhone` : s.name, s.collected.toLocaleString('en-IN')]) },
+      unknown: 'Where every writer lives. We choose sources from India, but some sites don’t say.', link: { route: 'tour/2', at: 'h1', label: 'Show me the sources' }, next: next('quality', 'bias', 'main'),
+    };
+    case 'gaps': return {
+      title: 'What we don’t know yet',
+      text: ['These are the gaps that matter most. Public posts can’t fill them, so the next step is to talk to people.'],
+      table: { head: ['We don’t know', 'Why not'], rows: [
+        ['Why the person who owes waits', `Only ${m.late.written_by_ower} of the ${m.late.ids.length} posts about unsettled money ${m.late.written_by_ower === 1 ? 'was' : 'were'} written by them.`],
+        ['What groups who settle fast do differently', `Only ${m.late.fast_ids.length} posts describe it.`],
+        ['How often expenses pass 7 days', 'Only Splitwise’s own data can show this.'],
+        ['If trips, flatmates and colleagues differ', 'Very few posts say both the group and how long it took.'],
+      ] },
+      link: { route: 'home', at: '#ask-next', label: 'Show me what we would ask' }, next: next('whys', 'quality', 'main'),
+    };
+    case 'likes': {
+      const rows = Object.entries(LIKES).map(([k, label]) => ({ label, n: d?.likes[k]?.length ?? 0, ids: d?.likes[k] ?? [] })).sort((a, b) => b.n - a.n);
+      return {
+        title: 'What people like about Splitwise', text: [`Happy reviews mostly say it “${rows[0].label.toLowerCase()}”, with ${rows[0].n} posts. Only ${rows.find((r) => r.label === LIKES.settles)!.n} say it helps people settle up.`],
+        chart: { title: 'What happy reviews mention', rows }, link: { route: 'home', at: '#likes', label: 'Show me what people say' }, next: next('steps', 'needs', 'main'),
+      };
+    }
+    case 'solution': return {
+      title: 'We stop at the problem here',
+      text: ['This part of the project finds and compares problems. It doesn’t suggest what to build, because we don’t yet know why the other person waits.', `The problem to work on is: ${p.statement}`],
+      unknown: p.unknown, next: next('why', 'gaps', 'needs'),
+    };
+    case 'posts': return { title: 'What people say', text: ['These posts are the closest to your question. We haven’t counted this topic.'], next: next('main', 'rank', 'needs') };
+    default: return { title: 'I don’t have an answer for that', text: ['I can only answer from this project: posts about sharing costs and paying friends back in India. Try one of these.'], next: next('main', 'rank', 'compare', 'quality') };
+  }
+}
+
+// ---------------------------------------------------------------- finding the right analysis without AI
+
+const AREA_WORDS: [string, RegExp][] = [
+  ['avoid', /(not|n[’']?t|never|refus\w*|avoid\w*|without) (pay|paying|paid)|friends? (who )?(avoid|refuse)|unpaid|pay(ing)? (me )?back/],
+  ['ask', /awkward|asking|embarrass|shy|hard to ask|\brude\b/], ['trust', /(amount|balance|number|total|sum|calculation|maths?)s?\b.*(wrong|incorrect|doubt|trust|off)|(wrong|incorrect|doubt\w*) (amount|balance|number|total|sum|calculation)/],
+  ['split', /disagree|unfair|\bsplit(ting)?\b(?!wise)|equal(ly)?\b/], ['close', /mark\w* .*paid|clos\w+ (a |the )?bill|one bill/], ['add', /(adding|add|edit|fixing) (an? |the )?(expense|entry|bill)/],
+  ['app', /crash|bug|breaks?\b|los\w+ data|slow app/], ['who', /who (should )?pays? (whom|who)|who owes whom/], ['pay', /sending (the )?money|\bupi\b|hassle/], ['final', /all the bills|end of (the )?trip|last bill/], ['price', /price|pricing|paywall|premium|\bads?\b|daily limit/],
+];
+const RULES: [Kind, RegExp][] = [
+  ['solution', /solution|solve|what (should|can|could|would) (we|you|i|splitwise) (build|add|make|do|launch)|how (do|can|should|would) (we|you|i|splitwise) (fix|solve|improve)|feature (idea|should)|reminder|cashback|reward/],
+  ['whys', /five whys|5 whys|root cause|why (do|does|are|don[’']?t|aren[’']?t|is|isn[’']?t|would) .*(late|wait|open|unpaid|settle|pay)/],
+  ['rice', /\brice\b|\bice score|\bscor(e|es|ing)\b/],
+  ['pmtest', /urgent|pervasive|widespread|willing(ness)? to pay|framework|prioriti[sz]/],
+  ['why', /why (should|did|this|work|choose|chose|pick|focus)|(worth|reason).*(problem|working)|business case/],
+  ['gaps', /don[’']?t (we |you )?know|unknown|gap|missing|next step|research next|interview|limitation/],
+  ['bias', /bias|complain|loud|quiet|silent/], ['quality', /trust (you|your|this|it|the (data|result|analysis|finding))|accura|reliab|valid|quality|how sure|confiden|check(ed)?\b/],
+  ['likes', /\blikes?\b|love|happy|positive|good about/], ['metric', /metric|7[- ]?days?|seven days?|\bgoal\b|\bkpi\b|percentage/],
+  ['steps', /stuck|\bsteps?\b|journey|where .*(wrong|fail)/], ['needs', /needs?\b|jobs? to be done|\bjtbd\b|want/],
+  ['data', /source|where .*(data|posts?|reviews?)|how many (posts|reviews|comments)|collect|reddit|youtube|play store|app store/],
+  ['main', /main|biggest|most important|matters? (the )?most|key problem|top problem|core problem/], ['rank', /how many|\blist\b|all (the )?problems|rank|which problems|what problems|problems/],
+];
+const STOP = new Set('a an and are about as at be by can could did do does for from give has have how i in is it me my of on or our say says should show tell than that the their them there these they this to us was we what when where which who whom why will with would you your people person problem problems post posts splitwise app money'.split(' '));
+export const words = (s: string) => (s.toLowerCase().match(/[a-z0-9\u0900-\u097f]+/g) ?? []).filter((w) => w.length > 2 && !STOP.has(w)).map((w) => (w.length > 4 ? w.replace(/(ing|ed|es|s)$/, '') : w));
+
+export function match(question: string, m: Meta): Req {
+  const q = question.toLowerCase();
+  // One of the brief's own nine questions, nearly word for word.
+  const mine = new Set(words(question));
+  const best = m.brief.map((b) => { const w = new Set(words(b.question)); return { id: b.id, hit: [...w].filter((x) => mine.has(x)).length / w.size }; }).sort((a, b) => b.hit - a.hit)[0];
+  if (best && best.hit >= 0.6) return { kind: 'brief', q: best.id };
+  const areas = AREA_WORDS.filter(([, r]) => r.test(q)).map(([id]) => id);
+  const versus = /compar|versus|\bvs\b|bigger|worse|difference|more (common|important)|better|\bor\b/.test(q);
+  if (areas.length > 1 || versus) return { kind: 'compare', areas };
+  if (/trip|flatmate|couple|colleague|famil/.test(q)) return { kind: 'brief', q: 'b8' };
+  const rule = RULES.find(([, r]) => r.test(q));
+  if (rule && !(areas.length && ['rank', 'needs', 'steps', 'main', 'quality', 'whys'].includes(rule[0]))) return { kind: rule[0] };
+  if (areas.length) return { kind: 'area', areas };
+  return { kind: 'none' };
+}
+
+/** The posts closest to a question, by shared words. Rare words count more. */
+export function search(posts: Post[], question: string, limit = 10): Post[] {
+  const q = [...new Set(words(question))];
+  if (!q.length) return [];
+  const docs = posts.filter((p) => p.tags.relevance !== 'not_relevant' && p.text.length > 40).map((p) => ({ p, w: new Set(words(`${p.english ?? ''} ${p.text}`)) }));
+  const weight = new Map(q.map((w) => [w, Math.log(1 + docs.length / (1 + docs.filter((x) => x.w.has(w)).length))]));
+  return docs.map(({ p, w }) => ({ p, s: q.reduce((n, x) => n + (w.has(x) ? weight.get(x)! : 0), 0) * (p.tags.relevance === 'settling_or_sharing' ? 1.3 : 1) / (1 + p.text.length / 2500) }))
+    .filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, limit).map((x) => x.p);
+}
+
+/** An answer as plain text, for the AI to read and for checking its numbers. */
+export const asText = (a: Answer) => [a.title, ...a.text, ...(a.chart?.rows.map((r) => `${r.label}: ${r.show ?? r.n}${r.red ? `, ${r.red} overdue` : ''}`) ?? []), ...(a.table?.rows.map((r) => r.map((c, i) => (a.table!.head[i] ? `${a.table!.head[i]}: ${c}` : c)).join('; ')) ?? []), a.unknown ? `Not known: ${a.unknown}` : ''].filter(Boolean).join('\n');

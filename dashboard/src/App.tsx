@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type ReactElement } from 'react';
 import { DataContext, Index, loadData, SelectionContext, type Data, type Selection } from './data';
 import { Drawer, Footer, Nav, useRoute } from './components/Shell';
+import { AskBox } from './ask/AskBox';
 import { Guide } from './components/Guide';
 import { FakeBanner } from './components/Bits';
 import Home from './views/Home';
@@ -41,6 +42,7 @@ export default function App() {
           </main>
           <Footer />
         </div>
+        <AskBox view={route.view} />
         <Guide view={route.view} />
         <Drawer sel={sel} onClose={close} />
       </SelectionContext.Provider>

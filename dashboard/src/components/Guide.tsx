@@ -9,7 +9,7 @@ const seen = () => { try { return localStorage.getItem(SEEN) === '1'; } catch { 
 const markSeen = () => { try { localStorage.setItem(SEEN, '1'); } catch { /* private window: the guide shows again next time */ } };
 export const startGuide = () => window.dispatchEvent(new Event('start-guide'));
 
-interface Stop { route: string; at?: string; asks?: string; title: string; text: (m: Meta) => string; next?: string; touch?: boolean }
+interface Stop { route: string; at?: string; asks?: string; title: string; text: (m: Meta) => string; next?: string; touch?: boolean; pinned?: boolean }
 const STOPS: Stop[] = [
   { route: 'home', title: 'Welcome! Let us show you around', next: 'Start',
     text: () => 'Splitwise wants more shared expenses fully settled within 7 days. We built an AI engine to find out what gets in the way. This takes about a minute.' },
@@ -29,6 +29,8 @@ const STOPS: Stop[] = [
     text: () => 'Unhappy people post more. So we check whether each problem also comes up in posts that aren’t complaints.' },
   { route: 'method', at: 'quality', asks: 'How quality was checked', title: 'Can you trust it?',
     text: () => 'Every check is listed here, including the ones we didn’t pass and the ones not done yet.' },
+  { route: 'home', at: 'ask', pinned: true, title: 'Short on time? Just ask',
+    text: () => 'Type a question on any page. You’ll get a chart or a comparison, and a link to that part of the site.' },
   { route: 'home', at: 'replay', title: 'That’s it. Now explore', next: 'Finish',
     text: () => 'Select any number to read the real posts behind it. To see this guide again, use this button.' },
 ];
@@ -75,7 +77,7 @@ export function Guide({ view }: { view: string }) {
         if (!placed && performance.now() - began > (moved ? 120 : 0)) { // after a page change, let the router reset the scroll first
           placed = true;
           const calm = moved || matchMedia('(prefers-reduced-motion: reduce)').matches;
-          window.scrollTo({ top: Math.max(0, scrollY + r.top - nav - 24), behavior: calm ? 'auto' : 'smooth' });
+          if (!stop.pinned) window.scrollTo({ top: Math.max(0, scrollY + r.top - nav - 24), behavior: calm ? 'auto' : 'smooth' });
         }
         const top = Math.max(nav + 4, r.top - PAD), left = Math.max(4, r.left - PAD);
         const b = { top, left, width: Math.min(innerWidth - 4, r.right + PAD) - left, height: Math.max(0, Math.min(innerHeight - 4, r.bottom + PAD) - top) };

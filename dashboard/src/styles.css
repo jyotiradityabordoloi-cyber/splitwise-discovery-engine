@@ -133,6 +133,10 @@ body {
   *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
 }
 
+/* The part of a page that an answer points to. */
+.lit { outline: 3px solid var(--color-accent); outline-offset: 6px; border-radius: var(--radius-lg); }
+.btn:disabled { opacity: .45; cursor: default; }
+.enter-ask { animation: enter 220ms var(--ease-enter) both; }
 .enter { animation: enter 700ms var(--ease-enter) both; }
 .enter-2 { animation: enter 700ms 120ms var(--ease-enter) both; }
 .enter-3 { animation: enter 700ms 240ms var(--ease-enter) both; }

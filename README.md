@@ -94,9 +94,19 @@ flowchart LR
 
 See the [AI evidence log](evidence/AI_EVIDENCE_LOG.md), the [validation report](outputs/validation_report.md) and the [decision log](evidence/decisions.md).
 
+## Ask a question
+
+The site has a question box on every page. It answers with a chart or a comparison from the saved analysis, says what isn't known, and links to that part of the site. It covers problems only, not solutions.
+
+- **The numbers are ours.** Charts and tables are counted from the exported data. Gemini picks the analysis and explains it in a few sentences.
+- **Its numbers are checked.** If Gemini uses a number that isn't in that analysis, its text is dropped and a ready answer is shown. It can still word something badly.
+- **It works without Gemini.** If Gemini is busy or not set up, visitors get the closest ready answer.
+
+The code is in `dashboard/src/ask/`. Gemini runs only on the server (`dashboard/api/ask.ts`, made for Vercel), so the key never reaches the browser. To set it up, import this repository in Vercel, choose `dashboard` as the root directory and add `GEMINI_API_KEY` in the project settings.
+
 ## Run the dashboard
 
-You need Node.js. No API keys are required.
+You need Node.js. No API keys are required. With a Gemini key in `.env`, typed questions are answered by Gemini.
 
 ```
 cd dashboard
