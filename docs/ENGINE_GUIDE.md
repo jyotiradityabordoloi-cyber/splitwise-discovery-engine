@@ -69,8 +69,8 @@ collect  ->  clean  ->  AI tags each post  ->  find new themes  ->  count + comp
   Step 6 also prints the top three under other assumptions. If they change, no blocker is treated as the winner.
 - **The brief's nine questions.** `config/brief_questions.json` holds a written answer to each one and names the tags that support it.
   Step 9 counts the posts and works out the strength: good (30+ posts, 3+ sources, two AIs), some (10+ posts) or weak.
-- **Themes the list missed.** `config/theme_review.json` records what to do with each suggested theme. The current decisions are
-  proposals by Claude until the researcher confirms them, and so are the statuses in `config/hypotheses.json`.
+- **Themes the list missed.** `config/theme_review.json` records what to do with each suggested theme. Claude proposed the
+  current decisions and the researcher approved them. The statuses in `config/hypotheses.json` are still proposals by Claude.
 - **Quality checks.**
   - Every quote is checked word for word against the original post.
   - A 5% sample of posts the keyword filter dropped is still tagged, to measure what the filter misses.

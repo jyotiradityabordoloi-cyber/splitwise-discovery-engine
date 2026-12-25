@@ -179,7 +179,7 @@ export default function Method() {
             <li key={t.name} className="max-w-[80ch]"><p className="font-bold">{t.name}</p><p className="text-ink-2"><b className="text-ink">{t.decision}.</b> {t.why}</p>
               <p className="text-[14px] text-muted">Found by {t.found_by}. {t.ids.length > 0 && <button type="button" className="link" onClick={() => select({ title: t.name, note: t.why, ids: t.ids })}>Read {t.ids.length} posts</button>}</p></li>
           ))}</ul>
-          <p className="mt-5 text-[14px] text-muted">These decisions are proposals until the researcher approves them.</p>
+          <p className="mt-5 text-[14px] text-muted">AI proposed these decisions. {m.themes.every((t) => t.decided_by === 'researcher') ? 'The researcher read and approved them.' : 'The researcher still needs to approve them.'}</p>
         </More>
         <More title="Accuracy checks" note="How often two AIs agree, what the filter missed, and whether quotes are real"><Accuracy /></More>
         <More title="Sources" note="Where the posts came from, and how many were useful">

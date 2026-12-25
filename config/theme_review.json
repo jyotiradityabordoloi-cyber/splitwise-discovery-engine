@@ -1,13 +1,13 @@
 {
-  "notes": "Themes the tag list missed. 'decision' is a proposal by Claude until the researcher confirms it: set decided_by to 'researcher' and change the decision if you disagree. Nothing here changes the tags until config/codebook.json is edited and the posts are tagged again.",
+  "notes": "Themes the tag list missed. Claude proposed each 'decision', and the researcher approved all three on 2026-12-26. A new theme starts as \"Claude (proposed)\" until the researcher confirms it. Nothing here changes the tags until config/codebook.json is edited and the posts are tagged again.",
   "themes": [
     {"name": "Avoiding payment or staying quiet because of social pressure", "found_by": "Gemini, engine/05_discover_themes.py", "decision": "Not added",
-     "why": "It repeats two tags we already have: awkward to ask, and avoids or refuses paying.", "decided_by": "Claude (proposed)",
+     "why": "It repeats two tags we already have: awkward to ask, and avoids or refuses paying.", "decided_by": "researcher",
      "ids": ["mn_dbdb8f2a1e", "mn_359e516a35", "mn_05b8bd0edc"]},
     {"name": "Split app failures from confusing sums", "found_by": "Gemini, engine/05_discover_themes.py", "decision": "Already done",
-     "why": "The tag list already separates an app that fails from numbers people doubt.", "decided_by": "Claude (proposed)", "ids": []},
+     "why": "The tag list already separates an app that fails from numbers people doubt.", "decided_by": "researcher", "ids": []},
     {"name": "The person who gets the money should confirm it", "found_by": "Claude, reading the posts after the automatic step", "decision": "Worth adding",
-     "why": "Several people say anyone can mark a debt as settled. No current tag covers this. We don't know if it delays payment.", "decided_by": "Claude (proposed)",
+     "why": "Several people say anyone can mark a debt as settled. No current tag covers this. We don't know if it delays payment.", "decided_by": "researcher",
      "ids": ["mn_483753432b", "mn_579b02e275", "mn_182e99baba", "mn_0492e92174"]}
   ]
 }

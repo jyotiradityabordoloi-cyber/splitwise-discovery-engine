@@ -88,7 +88,7 @@ flowchart LR
 - **Some tags were weak.** Agreement on one status tag was only 44%, so the paying-back findings count only posts where both AIs agreed.
 - **Quotes were checked.** 97% of the AI's 839 quotes matched the original post word for word.
 - **The samples are small.** Of the 287 posts about paying back, 260 don't say how long it took and only 5 describe paying quickly. 57 of them are comments on two comedy videos. These are leads for interviews, not proof.
-- **Some decisions are proposals.** Claude proposed the hypothesis results and the theme decisions. The researcher has not confirmed them yet.
+- **Some decisions are proposals.** Claude proposed the hypothesis results, and the researcher has not confirmed them yet. Claude also proposed the theme decisions, and the researcher approved those.
 
 See the [AI evidence log](evidence/AI_EVIDENCE_LOG.md), the [validation report](outputs/validation_report.md) and the [decision log](evidence/decisions.md).
 

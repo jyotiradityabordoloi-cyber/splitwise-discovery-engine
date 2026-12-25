@@ -149,7 +149,7 @@ function Themes() {
         <h2 className="display h3">How the themes were found</h2>
         <p className="mt-2 text-[16px] text-ink-2">We started with a list of possible reasons, such as “awkward to ask”. Then the AI looked for themes the list had missed. It suggested {ix.meta.themes.length}:</p>
         <ul className="mt-4 space-y-4">{ix.meta.themes.map((x) => <li key={x.name} className="border-t border-line pt-3"><p className="text-[16px] font-bold leading-snug">{x.name}</p><p className="mt-1 text-[15px] text-ink-2">{x.decision}. {x.why}</p></li>)}</ul>
-        {ix.meta.themes.some((x) => x.decided_by.includes('proposed')) && <p className="mt-4 text-[14px] text-muted">AI proposed these three decisions. The researcher still needs to approve them.</p>}
+        <p className="mt-4 text-[14px] text-muted">AI proposed these decisions. {ix.meta.themes.every((x) => x.decided_by === 'researcher') ? 'The researcher read and approved them.' : 'The researcher still needs to approve them.'}</p>
       </div>
     </div>
   );
