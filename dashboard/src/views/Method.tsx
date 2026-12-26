@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { fmt, useIndex, useSelect } from '../data';
+import { PageTop } from '../components/Shell';
 import { platformPlural } from '../components/PostCard';
 import { Quality, Trail } from '../components/Trail';
 
@@ -127,9 +128,12 @@ export default function Method() {
     ['Compare the problems', `Group the evidence into ${m.compare?.areas.length ?? ''} problems and measure each one against the 7-day goal. A person makes the final choice.`],
   ];
   return (
-    <div className="wrap pb-10 pt-10 sm:pt-16">
+    <>
+    <PageTop>
       <h1 className="display h1 max-w-[22ch]">How it works</h1>
-      <p className="lead mt-5 max-w-[60ch] text-ink-2">An AI discovery engine turns thousands of public posts into a short list of problems worth testing. It runs on free tools.</p>
+      <p className="lead mt-4 max-w-[60ch]">An AI discovery engine turns thousands of public posts into a short list of problems worth testing. It runs on free tools.</p>
+    </PageTop>
+    <div className="wrap pb-10">
       <ol className="mt-10 border-t border-line">
         {steps.map(([t, d], i) => (
           <li key={t} className="grid gap-x-6 gap-y-1 border-b border-line py-4 sm:grid-cols-[40px_180px_minmax(0,1fr)] sm:items-baseline">
@@ -270,5 +274,6 @@ python engine/09_export_dashboard.py     # the files this site reads`}
         </More>
       </div>
     </div>
+    </>
   );
 }

@@ -75,12 +75,12 @@ export function Quality() {
   return (
     <section data-guide="quality" className="mt-16">
       <h2 className="display h2">How we checked the quality</h2>
-      <ul className="mt-6 space-y-2">
+      <ul className="rows mt-6">
         {rows.map(([q, what, so, r]) => (
-          <li key={q} className="card grid items-center gap-x-6 gap-y-2 p-4 sm:p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_140px]">
+          <li key={q} className="grid items-center gap-x-6 gap-y-2 p-4 sm:p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_140px]">
             <h3 className="text-[17px] font-bold leading-snug">{q}</h3>
             <p className="text-[16px] text-ink-2">{what} <span className="text-ink">{so}</span></p>
-            <span className="md:text-right"><span className={`inline-flex h-7 items-center rounded-full px-3 text-[14px] font-bold ${RESULT[r][1]}`}>{RESULT[r][0]}</span></span>
+            <span className="md:text-right"><span className={`inline-flex h-7 items-center rounded-md px-2.5 text-[14px] font-bold ${RESULT[r][1]}`}>{RESULT[r][0]}</span></span>
           </li>
         ))}
       </ul>

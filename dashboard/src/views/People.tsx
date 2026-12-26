@@ -1,4 +1,5 @@
 import { useIndex, useSelect, type Post } from '../data';
+import { PageTop } from '../components/Shell';
 import { NotTagged } from '../components/Bits';
 import { platformName } from '../components/PostCard';
 
@@ -40,7 +41,7 @@ function Compare({ title, note, field, rows }: { title: string; note: string; fi
               {r.ids.length < LOW ? <span className="mt-1 block text-[14px] text-muted">Too few posts to compare</span> : (
                 <span className="mt-2 block h-2.5 rounded-full bg-surface" aria-hidden>
                   <span className="flex h-2.5 overflow-hidden rounded-full bg-line-strong" style={{ width: `${(100 * r.ids.length) / max}%` }}>
-                    <span className="block h-2.5 bg-bad" style={{ width: `${(100 * r.late) / r.ids.length}%` }} />
+                    <span className="block h-2.5 bg-owe" style={{ width: `${(100 * r.late) / r.ids.length}%` }} />
                   </span>
                 </span>
               )}
@@ -62,11 +63,14 @@ export default function People() {
   const cc = m.close_calls;
   const owes = cc.posts.filter((p) => p.side === 'owes').length;
   return (
-    <div className="wrap pb-10 pt-10 sm:pt-16">
+    <>
+    <PageTop>
       <h1 className="display h1 max-w-[22ch]">Whose side are we hearing?</h1>
-      <p className="lead mt-5 max-w-[62ch] text-ink-2">
+      <p className="lead mt-4 max-w-[62ch]">
         Mostly people talking about others, and people who are owed money. {m.late.written_by_ower === 0 ? 'None' : `Only ${m.late.written_by_ower}`} of the {m.late.ids.length} posts about unsettled money {m.late.written_by_ower > 1 ? 'were' : 'was'} written by someone who owes.
       </p>
+    </PageTop>
+    <div className="wrap pb-10">
 
       <section className="mt-10 grid gap-5 lg:grid-cols-2">
         <Compare title="Who is writing" field="speaker_role" rows={VOICES}
@@ -75,7 +79,7 @@ export default function People() {
           note={`From the same ${total} posts. ${count('group_type', ['unknown'])} don’t say, or the two AIs disagreed.`} />
       </section>
       <p className="mt-4 max-w-[80ch] text-[15px] text-muted">
-        The red part of each bar is overdue or refused money. App faults are not counted in it. These posts were not picked at random, so a longer red part doesn’t prove that a group pays later.
+        The orange part of each bar is overdue or refused money. App faults are not counted in it. These posts were not picked at random, so a longer orange part doesn’t prove that a group pays later.
         Too few posts mention the amount, the size of the group or how people paid, so we don’t compare those.
       </p>
 
@@ -132,5 +136,6 @@ export default function People() {
         )}
       </section>
     </div>
+    </>
   );
 }

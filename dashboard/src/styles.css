@@ -1,14 +1,23 @@
 @import "tailwindcss";
 
-/* Colours and fonts take after splitwise.com as measured (Montserrat, Lato, charcoal, teal). The teal is darker so text on it is readable. */
+/* The look takes after Splitwise: green bar, charcoal, expense lists, orange for money still owed, green for fine. White on the bright green or orange is too faint to read, so text on green is charcoal, and small text uses the darker green and orange. */
 @theme {
   --color-bg: #ffffff;
-  --color-surface: #f3f6f6;
+  --color-surface: #f2f5f5;
+  --color-brand: #5bc5a7;
+  --color-brand-deep: #3fae8f;
+  --color-mint: #d9f1ea;
+  --color-owe: #ff652f;
+  --color-tile-grey: #e6eaec;
+  --color-tile-lime: #e1f2c8;
+  --color-tile-blue: #cfeaf6;
+  --color-tile-lilac: #e4def5;
+  --color-tile-peach: #ffdccd;
   --color-card: #ffffff;
   --color-ink: #24282c;
   --color-ink-2: #43494f;
   --color-muted: #5c646b;
-  --color-accent: #0f7a64;
+  --color-accent: #0c7360;
   --color-accent-ink: #ffffff;
   --color-line: rgb(36 40 44 / 0.13);
   --color-line-strong: rgb(36 40 44 / 0.28);
@@ -21,24 +30,26 @@
   --color-bar-3: #a3a8b0;
   --color-bar-4: #c9cdd3;
 
-  --color-good: #178a70;
+  --color-good: #128066;
   --color-mid: #a9b1b7;
-  --color-bad: #c8503c;
+  --color-bad: #c5420f;
+  --color-star1: #cf3a2e;
   --color-star5: #0f6b56;
   --color-star4: #3fa585;
   --color-star3: #a5cf9f;
-  --color-star2: #e8963e;
+  --color-star2: #f5b13d;
 
   --font-display: "Montserrat", system-ui, sans-serif;
   --font-sans: "Lato", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  --radius-sm: 5px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 7px;
 
-  --ease-ui: cubic-bezier(.2, .8, .2, 1);
-  --ease-enter: cubic-bezier(.22, 1, .36, 1);
+  --ease-ui: cubic-bezier(.23, 1, .32, 1);
+  --ease-enter: cubic-bezier(.23, 1, .32, 1);
+  --ease-drawer: cubic-bezier(.32, .72, 0, 1);
 }
 
 :root {
@@ -47,7 +58,7 @@
   color-scheme: light;
 }
 @media (max-width: 639px) {
-  :root { --nav: 56px; --gut: 20px; }
+  :root { --nav: 60px; --gut: 20px; }
 }
 
 * { box-sizing: border-box; }
@@ -77,27 +88,34 @@ body {
   pre.num { font-family: var(--font-mono); }
   .measure { max-width: 62ch; }
 
-  /* One button family, pill shaped. */
+  /* One button family: small corners and bold text, like Settle up and Balances. */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    height: 44px; padding: 0 24px; border-radius: 999px; font-size: 16px; font-weight: 500; line-height: 1;
+    height: 44px; padding: 0 22px; border-radius: var(--radius-md); font-size: 16px; font-weight: 700; line-height: 1;
     border: 1px solid transparent; cursor: pointer; text-decoration: none; white-space: nowrap;
     transition: transform 150ms var(--ease-ui), background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui);
   }
   .btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
-  .btn--secondary { background: transparent; color: var(--color-ink); border-color: var(--color-line-strong); }
+  .btn--secondary { background: var(--color-bg); color: var(--color-accent); border-color: var(--color-brand-deep); }
+  .btn--orange { background: var(--color-bad); color: #fff; box-shadow: 0 2px 8px rgb(36 40 44 / .28); }
+  .btn--brand { background: var(--color-brand); color: var(--color-ink); }
+  .btn--dark { border-color: rgb(255 255 255 / .55); color: #fff; }
+  .btn--bar { color: var(--color-ink); }
   .btn--small { height: 36px; padding: 0 16px; font-size: 15px; }
   @media (hover: hover) and (pointer: fine) {
-    .btn:hover { transform: translateY(-1px); }
     .btn--primary:hover { background: color-mix(in oklab, var(--color-accent) 86%, var(--color-ink)); }
-    .btn--secondary:hover { background: rgb(36 40 44 / 0.05); border-color: var(--color-ink); }
+    .btn--secondary:hover { background: color-mix(in oklab, var(--color-mint) 55%, white); border-color: var(--color-accent); }
+    .btn--orange:hover { background: color-mix(in oklab, var(--color-bad) 88%, var(--color-ink)); }
+    .btn--brand:hover { background: color-mix(in oklab, var(--color-brand) 80%, white); }
+    .btn--dark:hover { background: rgb(255 255 255 / .12); }
+    .btn--bar:hover { background: rgb(36 40 44 / .1); }
   }
-  .btn:active { transform: translateY(1px) scale(.985); transition-duration: 90ms; }
+  .btn:active { transform: scale(.97); transition-duration: 100ms; }
 
   /* One link look: a faint hairline at rest, an ink line drawn on hover. */
   .link {
     color: var(--color-accent); text-decoration: none; cursor: pointer;
-    background-image: linear-gradient(currentColor, currentColor), linear-gradient(rgb(15 122 100 / .25), rgb(15 122 100 / .25));
+    background-image: linear-gradient(currentColor, currentColor), linear-gradient(rgb(12 115 96 / .3), rgb(12 115 96 / .3));
     background-size: 0% 1px, 100% 1px; background-position: 0 100%, 0 100%; background-repeat: no-repeat;
     transition: background-size 150ms var(--ease-ui);
   }
@@ -108,6 +126,23 @@ body {
   .card--link { cursor: pointer; text-align: left; transition: transform 180ms var(--ease-ui), border-color 180ms var(--ease-ui), box-shadow 180ms var(--ease-ui); }
   @media (hover: hover) and (pointer: fine) {
     .card--link:hover { transform: translateY(-2px); border-color: var(--color-line-strong); box-shadow: 0 8px 24px rgb(36 40 44 / .08); }
+  }
+
+  /* A list like the expense list: one white sheet, thin lines between rows, and a grey strip on top. */
+  .rows { background: var(--color-card); border: 1px solid var(--color-line); border-radius: var(--radius-lg); overflow: hidden; }
+  .rows > li + li { border-top: 1px solid var(--color-line); }
+  .rows .row { border: 0; border-radius: 0; }
+  .rows .lit { outline-offset: -3px; }
+  .rows :focus-visible { outline-offset: -3px; }
+  @media (hover: hover) and (pointer: fine) {
+    .rows .row:hover { background: color-mix(in oklab, var(--color-surface) 60%, white); }
+  }
+  .strip { background: var(--color-tile-grey); color: var(--color-ink-2); font-size: 14px; font-weight: 700; padding: 6px 20px; }
+
+  /* The coloured panels that meet behind the title. Only the dark ones sit under text. */
+  .facets { background: conic-gradient(from -32deg at 78% 46%, #ace4d6 0 96deg, #52595f 96.3deg 150deg, #1cc29f 150.3deg 236deg, var(--color-inv) 236.3deg); }
+  @media (max-width: 1023px) {
+    .facets { background: conic-gradient(from 62deg at 78% 72%, #ace4d6 0 62deg, #1cc29f 62.3deg 190deg, var(--color-inv) 190.3deg); }
   }
 
   /* Evidence layers: a source post, an AI reading, our hypothesis. */
@@ -129,15 +164,20 @@ body {
 
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
-}
 
 /* The part of a page that an answer points to. */
 .lit { outline: 3px solid var(--color-accent); outline-offset: 6px; border-radius: var(--radius-lg); }
 .btn:disabled { opacity: .45; cursor: default; }
-.enter-ask { animation: enter 220ms var(--ease-enter) both; }
-.enter { animation: enter 700ms var(--ease-enter) both; }
-.enter-2 { animation: enter 700ms 120ms var(--ease-enter) both; }
-.enter-3 { animation: enter 700ms 240ms var(--ease-enter) both; }
+/* Side panels slide in from the edge they are fixed to. */
+.panel { transition: transform 280ms var(--ease-drawer); }
+@starting-style { .panel { transform: translateX(100%); } }
+.shade { transition: opacity 200ms ease; }
+@starting-style { .shade { opacity: 0; } }
+.enter { animation: enter 280ms var(--ease-enter) both; }
 @keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+  .panel { transition: opacity 160ms ease !important; }
+  @starting-style { .panel { transform: none; opacity: 0; } }
+}

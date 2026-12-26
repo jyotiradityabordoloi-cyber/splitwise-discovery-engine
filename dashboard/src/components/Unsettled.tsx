@@ -14,7 +14,7 @@ export function Unsettled() {
     { ids: late.unclear_ids, title: 'Not clear', look: 'text-ink', text: 'The post is too short or vague, or the two AIs disagreed about whether money was overdue.' },
   ];
   return (
-    <section className="border-t border-line py-14 sm:py-20">
+    <section className="py-14 sm:py-20">
       <div className="wrap">
         <h2 className="display h2 max-w-[26ch]">What the {late.ids.length} posts really show</h2>
         <p className="lead mt-3 max-w-[62ch] text-ink-2">Each one mentions a shared cost that isn’t settled, or doesn’t show as settled. The reasons differ, so we keep them apart.</p>

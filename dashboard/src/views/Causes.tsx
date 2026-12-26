@@ -1,4 +1,5 @@
 import { fmt, useIndex, useSelect, type Cause, type Level } from '../data';
+import { PageTop } from '../components/Shell';
 import { NotTagged } from '../components/Bits';
 import { LEVELS, LevelTag } from '../components/Facts';
 import { platformName } from '../components/PostCard';
@@ -54,12 +55,15 @@ export default function Causes() {
   const proven = data.causes.filter((c) => c.proven).length;
   const a = data.agreement;
   return (
-    <div className="wrap pb-10 pt-10 sm:pt-16">
-      <a href="#/opportunities" className="link mb-6 inline-block text-[16px]">Back to the opportunities</a>
+    <>
+    <PageTop>
+      <a href="#/opportunities" className="mb-5 inline-block text-[16px] font-bold underline underline-offset-4">Back to the opportunities</a>
       <h1 className="display h1 max-w-[22ch]">What could be holding up payment?</h1>
-      <p className="lead mt-5 max-w-[62ch] text-ink-2">
+      <p className="lead mt-4 max-w-[62ch]">
         Here are {data.causes.length} possible causes. Two AIs read all {fmt(data.posts)} posts about paying back and looked for evidence for and against each one.
       </p>
+    </PageTop>
+    <div className="wrap pb-10">
       <p className="card mt-8 max-w-[75ch] p-5 text-[17px]">
         <b>{proven === 0 ? 'None of them is proven yet.' : `${proven} of them ${proven === 1 ? 'passes' : 'pass'} our bar.`}</b> A cause needs at least {data.bar.posts} separate reviews, threads or videos
         saying it kept money unsettled, from {data.bar.sources} or more sources.
@@ -75,5 +79,6 @@ export default function Causes() {
         isn’t clear, we use the weaker label. “Unsettled” includes app faults that stop someone from settling, so it doesn’t mean a friend paid late. Most posts don’t say if it passed 7 days. No person has checked these causes yet.
       </p>
     </div>
+    </>
   );
 }

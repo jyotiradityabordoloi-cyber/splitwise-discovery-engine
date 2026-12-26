@@ -1,4 +1,5 @@
 import { useIndex } from '../data';
+import { PageTop } from '../components/Shell';
 import { NotTagged } from '../components/Bits';
 import { Fact, StrengthTag } from '../components/Facts';
 
@@ -6,11 +7,14 @@ export default function Questions() {
   const { meta } = useIndex();
   if (meta.status !== 'tagged') return <div className="wrap py-16"><h1 className="display h2 mb-8">The nine questions</h1><NotTagged what="Answering the questions" /></div>;
   return (
-    <div className="wrap pb-10 pt-10 sm:pt-16">
+    <>
+    <PageTop>
       <h1 className="display h1 max-w-[22ch]">The nine questions, answered simply</h1>
-      <p className="lead mt-5 max-w-[60ch] text-ink-2">
+      <p className="lead mt-4 max-w-[60ch]">
         Each answer shows how strong the evidence is and what we still don’t know. Select any bar to read the posts behind it.
       </p>
+    </PageTop>
+    <div className="wrap pb-10">
       <ol data-guide="questions" className="mt-10 space-y-5">
         {meta.brief.map((q, i) => {
           const most = Math.max(...q.facts.map((f) => f.ids.length));
@@ -42,5 +46,6 @@ export default function Questions() {
         don’t compare the groups. One post can count in several bars. A person has checked only a few of these labels.
       </p>
     </div>
+    </>
   );
 }

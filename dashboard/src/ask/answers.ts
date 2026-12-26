@@ -42,7 +42,7 @@ const LIKES: Record<string, string> = {
 };
 
 const areaRow = (a: Area): Row => ({ label: a.title, n: a.ids.length, red: a.overdue_ids.length, ids: a.ids });
-const RED = 'Red: posts about overdue money';
+const RED = 'Orange: posts about overdue money';
 
 export function build(m: Meta, d: Detective | null, req: Req): Answer {
   const o = m.compare!;

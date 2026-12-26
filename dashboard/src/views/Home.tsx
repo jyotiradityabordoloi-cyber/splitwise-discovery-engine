@@ -3,6 +3,7 @@ import { fmt, useIndex, useSelect, type Post, type ScoreRow } from '../data';
 import { NotTagged } from '../components/Bits';
 import { Fact } from '../components/Facts';
 import { startGuide } from '../components/Guide';
+import { Tile } from '../components/Tile';
 import { Unsettled } from '../components/Unsettled';
 
 // The plain-language front page. Every number is counted from the posts, and opens them.
@@ -38,7 +39,7 @@ const STEPS: { key: string; title: string; says: string }[] = [
   { key: 'mark_paid', title: 'Marking it as paid', says: 'People can\u2019t mark one bill as paid, or worry that anyone can mark it.' },
 ];
 
-const STAR_FILL: Record<number, string> = { 5: 'bg-star5', 4: 'bg-star4', 3: 'bg-star3', 2: 'bg-star2', 1: 'bg-bad' };
+const STAR_FILL: Record<number, string> = { 5: 'bg-star5', 4: 'bg-star4', 3: 'bg-star3', 2: 'bg-star2', 1: 'bg-star1' };
 
 const APP_STEPS: [string, string][] = [
   ['check', 'Seeing or trusting the amount'], ['add', 'Adding or editing an expense'], ['pay', 'Sending the money'], ['split', 'Choosing how to divide it'],
@@ -63,17 +64,19 @@ function Step({ i, step, list, late, most }: { i: number; step: (typeof STEPS)[n
   const select = useSelect();
   return (
     <li>
-      <button type="button" className="card card--link grid w-full items-center gap-x-6 gap-y-3 p-4 sm:p-5 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"
+      <button type="button" className="row grid w-full cursor-pointer grid-cols-[40px_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 p-4 text-left sm:gap-x-5 sm:px-5 md:grid-cols-[40px_minmax(0,1.4fr)_minmax(0,1fr)_96px]"
         onClick={() => select({ title: step.title, note: 'Posts about this step. Both AIs agreed.', ids: list })}>
+        <Tile of={step.key} />
         <span>
           <span className="block text-[18px] font-bold leading-snug">{i}. {step.title}</span>
           <span className="mt-1 block text-[15px] text-ink-2">{step.says}</span>
         </span>
-        <span>
-          <span className="block text-[15px] text-ink-2"><b className="text-ink">{list.length}</b> posts{late > 0 && `, ${late} overdue or refused`}</span>
-          <span className="mt-1.5 block h-3 rounded-full bg-surface" aria-hidden>
-            <span className="block h-3 rounded-full bg-accent" style={{ width: `${(100 * list.length) / most}%` }} />
-          </span>
+        <span className="text-right md:order-last">
+          <span className="block text-[20px] font-bold leading-tight text-accent">{list.length}<span className="sr-only"> posts</span></span>
+          {late > 0 && <span className="block text-[14px] text-bad">{late} overdue</span>}
+        </span>
+        <span className="col-span-full block h-3 rounded-full bg-surface md:col-span-1" aria-hidden>
+          <span className="block h-3 rounded-full bg-brand" style={{ width: `${(100 * list.length) / most}%` }} />
         </span>
       </button>
     </li>
@@ -88,18 +91,19 @@ function Reason({ r, most }: { r: ScoreRow; most: number }) {
   const title = REASONS[r.blocker] ?? r.label;
   return (
     <li>
-      <button type="button" className="card card--link grid w-full items-center gap-x-6 gap-y-3 p-4 sm:p-5 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_230px]"
+      <button type="button" className="row grid w-full cursor-pointer grid-cols-[40px_minmax(0,1fr)] items-center gap-x-4 gap-y-3 p-4 text-left sm:gap-x-5 sm:px-5 md:grid-cols-[40px_minmax(0,1.1fr)_minmax(0,1fr)_210px]"
         onClick={() => select({ title, note: `${r.posts} posts mention this. ${overdue} describe overdue or refused money${other ? `, ${other} more are unsettled for another or unclear reason` : ''}.`, ids: [...r.overdue_ids, ...r.late_ids.filter((i) => !r.overdue_ids.includes(i)), ...r.ids.filter((i) => !r.late_ids.includes(i))] })}>
+        <Tile of={r.blocker} />
         <span className="text-[18px] font-bold leading-snug">{title}</span>
-        <span>
-          <span className="block text-[15px] text-ink-2"><b className="text-ink">{overdue}</b> of {r.posts} posts describe overdue or refused money{other > 0 && `, ${other} unsettled for another or unclear reason`}</span>
+        <span className="col-span-full md:col-span-1">
+          <span className="block text-[15px] text-ink-2"><b className={overdue ? 'text-bad' : 'text-ink'}>{overdue}</b> of {r.posts} posts describe overdue or refused money{other > 0 && `, ${other} unsettled for another or unclear reason`}</span>
           <span className="mt-1.5 flex h-3 rounded-full" aria-hidden>
-            <span className="h-3 bg-bad first:rounded-l-full" style={{ width: `${(100 * overdue) / most}%` }} />
+            <span className="h-3 bg-owe first:rounded-l-full" style={{ width: `${(100 * overdue) / most}%` }} />
             <span className={`h-3 bg-star2 ${overdue ? '' : 'rounded-l-full'}`} style={{ width: `${(100 * other) / most}%` }} />
             <span className={`h-3 rounded-r-full bg-mid ${r.late_posts ? '' : 'rounded-l-full'}`} style={{ width: `${(100 * (r.posts - r.late_posts)) / most}%` }} />
           </span>
         </span>
-        <span className="md:text-right"><span className={`inline-flex h-7 items-center rounded-full px-3 text-[14px] font-bold ${look}`}>{text}</span></span>
+        <span className="col-span-full md:col-span-1 md:text-right"><span className={`inline-flex h-7 items-center rounded-md px-2.5 text-[14px] font-bold ${look}`}>{text}</span></span>
       </button>
     </li>
   );
@@ -112,15 +116,15 @@ function MainProblem() {
   const p = meta.compare?.problem;
   if (!p) return null;
   return (
-    <section className="wrap pb-14 sm:pb-20">
-      <div className="card p-6 sm:p-10">
+    <section className="wrap pt-10 sm:pt-14">
+      <div className="rounded-lg bg-mint p-6 sm:p-10">
         <h2 className="text-[17px] font-bold text-accent">The problem that matters most</h2>
         <p className="display h3 mt-3 max-w-[34ch] sm:text-[30px]">{p.statement}</p>
         <p className="mt-5 max-w-[68ch] text-[17px] text-ink-2">
           <button type="button" className="link" onClick={() => select({ title: 'The problem that matters most', note: 'Overdue or refused money, where a friend doesn’t pay or it’s hard to ask.', ids: p.overdue_ids })}>{p.overdue_ids.length} of the {meta.compare!.overdue} overdue posts</button> are about this. In <button type="button" className="link" onClick={() => select({ title: 'Already asked, still not paid', note: 'Overdue posts where the writer had already raised the money. Read by one AI.', ids: p.asked_ids })}>{p.asked_ids.length} of them</button>, the person had already asked and still wasn’t paid. {p.unknown}
         </p>
         <a href="#/opportunities" className="btn btn--secondary mt-6">See why we chose it <ArrowRight size={18} aria-hidden /></a>
-        <p className="mt-5 text-[14px] text-muted">Drafted by AI from the evidence. {p.decided_by === 'researcher' ? 'The researcher read it and approved it.' : 'The researcher still needs to approve it.'}</p>
+        <p className="mt-5 text-[14px] text-ink-2">Drafted by AI from the evidence. {p.decided_by === 'researcher' ? 'The researcher read it and approved it.' : 'The researcher still needs to approve it.'}</p>
       </div>
     </section>
   );
@@ -138,9 +142,9 @@ export default function Home() {
   const android = ours.filter((p) => p.platform === 'splitwise_android' && p.rating != null);
   const byStar = [5, 4, 3, 2, 1].map((n) => ({ n, fill: STAR_FILL[n], list: android.filter((p) => p.rating === n) }));
   const moods = [
-    { name: 'Unhappy', stars: '1 or 2 stars', Icon: Frown, fill: 'bg-bad', ink: 'text-bad', list: iphone.filter((p) => p.rating! <= 2) },
+    { name: 'Unhappy', stars: '1 or 2 stars', Icon: Frown, fill: 'bg-owe', ink: 'text-bad', list: iphone.filter((p) => p.rating! <= 2) },
     { name: 'Mixed', stars: '3 stars', Icon: Meh, fill: 'bg-mid', ink: 'text-muted', list: iphone.filter((p) => p.rating === 3) },
-    { name: 'Happy', stars: '4 or 5 stars', Icon: Smile, fill: 'bg-good', ink: 'text-good', list: iphone.filter((p) => p.rating! >= 4) },
+    { name: 'Happy', stars: '4 or 5 stars', Icon: Smile, fill: 'bg-brand', ink: 'text-good', list: iphone.filter((p) => p.rating! >= 4) },
   ];
   const share = (n: number, of: number) => (of ? Math.round((100 * n) / of) : 0);
   const low = ours.filter((p) => p.rating != null && p.rating <= 2);
@@ -163,33 +167,42 @@ export default function Home() {
   const appNeeds = APP_STEPS.map(([key, label]) => ({ label, ids: need[key] ?? [] })).filter((x) => x.ids.length);
   const appTotal = appNeeds.reduce((n, x) => n + x.ids.length, 0);
   const facts = [
-    { n: tagging.tagged, text: 'reviews and comments read by AI' },
-    { n: tagging.relevant, text: 'are about paying each other back' },
-    { n: late.ids.length, text: 'describe money that is not settled yet', open: () => select({ title: 'Posts about unsettled money', note: 'Both AIs agreed on each one', ids: late.ids }) },
+    { pic: 'post', look: 'text-ink', n: tagging.tagged, text: 'reviews and comments read by AI' },
+    { pic: 'pay', look: 'text-accent', n: tagging.relevant, text: 'are about paying each other back' },
+    { pic: 'avoid', look: 'text-bad', n: late.ids.length, text: 'describe money that is not settled yet', open: () => select({ title: 'Posts about unsettled money', note: 'Both AIs agreed on each one', ids: late.ids }) },
   ];
 
   return (
     <>
-      <section className="wrap pb-14 pt-10 sm:pb-20 sm:pt-16">
-        <h1 className="display h1 max-w-[20ch]">Why do friends pay each other back late?</h1>
-        <p className="lead mt-5 max-w-[60ch] text-ink-2">
-          Most posts about unsettled money describe a friend who hasn’t paid, or someone who finds it awkward to ask. Many people also say the amount looks wrong,
-          but we haven’t shown that this alone makes anyone pay late.
-        </p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <button type="button" data-guide="replay" className="btn btn--primary" onClick={startGuide}>Show me around</button>
-          <a href="#/tour/1" className="btn btn--secondary">Read the story in 8 steps <ArrowRight size={18} aria-hidden /></a>
-        </div>
-        <dl data-guide="numbers" className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-3">
-          {facts.map((f) => (
-            <div key={f.text} className="flex flex-col-reverse justify-end">
-              <dt className="mt-1 text-[16px] text-ink-2">{f.text}</dt>
-              <dd className="text-[36px] font-bold leading-none sm:text-[44px]">
-                {f.open ? <button type="button" className="link text-accent" onClick={f.open} aria-label={`${f.n} posts ${f.text}. Read them.`}>{fmt(f.n)}</button> : fmt(f.n)}
-              </dd>
+      <section className="facets">
+        <div className="wrap grid items-center gap-x-16 gap-y-10 py-10 sm:py-14 lg:min-h-[540px] lg:grid-cols-[minmax(0,1fr)_440px]">
+          <div className="text-white">
+            <h1 className="display h1 max-w-[16ch]">Why do friends pay each other back late?</h1>
+            <p className="lead mt-5 max-w-[50ch]">
+              Most posts about unsettled money describe a friend who hasn’t paid, or someone who finds it awkward to ask. Many people also say the amount looks wrong,
+              but we haven’t shown that this alone makes anyone pay late.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <button type="button" data-guide="replay" className="btn btn--brand" onClick={startGuide}>Show me around</button>
+              <a href="#/tour/1" className="btn btn--dark">Read the story in 8 steps <ArrowRight size={18} aria-hidden /></a>
             </div>
-          ))}
-        </dl>
+            <p className="mt-6 text-[15px] text-inv-muted">A student research project. Not made by Splitwise.</p>
+          </div>
+          <div data-guide="numbers" className="overflow-hidden rounded-lg bg-bg shadow-2xl">
+            <h2 className="bg-brand px-5 py-4 font-display text-[18px] font-bold">What the AI read</h2>
+            <dl className="divide-y divide-line">
+              {facts.map((f) => (
+                <div key={f.text} className="flex items-center gap-4 px-5 py-5">
+                  <Tile of={f.pic} />
+                  <dt className="flex-1 text-[16px] leading-snug">{f.text}</dt>
+                  <dd className={`text-[28px] font-bold leading-none ${f.look}`}>
+                    {f.open ? <button type="button" className="cursor-pointer underline decoration-2 underline-offset-4" onClick={f.open} aria-label={`${f.n} posts ${f.text}. Read them.`}>{fmt(f.n)}</button> : fmt(f.n)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
       </section>
 
       <MainProblem />
@@ -201,7 +214,8 @@ export default function Home() {
           <p className="lead mt-3 max-w-[62ch] text-ink-2">
             These are the steps from adding an expense to closing it. {withStep} of the {tagging.relevant} posts have a problem or a request at one of them. Select a step to read the posts.
           </p>
-          <ol className="mt-8 space-y-2">{steps.map((x, i) => <Step key={x.step.key} i={i + 1} {...x} most={Math.max(...steps.map((y) => y.list.length))} />)}</ol>
+          <div className="strip mt-8 flex justify-between rounded-t-lg"><span>Step</span><span>Posts</span></div>
+          <ol className="rows rounded-t-none">{steps.map((x, i) => <Step key={x.step.key} i={i + 1} {...x} most={Math.max(...steps.map((y) => y.list.length))} />)}</ol>
           <p className="mt-4 max-w-[80ch] text-[15px] text-muted">
             The other {tagging.relevant - withStep} posts don’t point to one step, or the two AIs disagreed. A long bar means many posts, not that the step makes people pay late.
           </p>
@@ -220,9 +234,9 @@ export default function Home() {
         <div className="wrap">
           <h2 className="display h2 max-w-[26ch]">Which problems come with overdue money?</h2>
           <p className="lead mt-3 max-w-[62ch] text-ink-2">
-            The goal is to settle expenses within 7 days, so this checks which problems come with overdue money. Only {withReason} posts name one of these problems. Red is overdue or refused money. Orange is money that isn’t settled for another or unclear reason, such as an app fault.
+            The goal is to settle expenses within 7 days, so this checks which problems come with overdue money. Only {withReason} posts name one of these problems. Orange is overdue or refused money. Yellow is money that isn’t settled for another or unclear reason, such as an app fault.
           </p>
-          <ol className="mt-8 space-y-2">{reasons.map((r) => <Reason key={r.blocker} r={r} most={mostPosts} />)}</ol>
+          <ol className="rows mt-8">{reasons.map((r) => <Reason key={r.blocker} r={r} most={mostPosts} />)}</ol>
           <p className="mt-4 max-w-[80ch] text-[15px] text-muted">
             “A friend avoids paying” describes what happened. It doesn’t tell us why, so we still need to ask. One post can give several reasons. Reasons with fewer than five posts are left out. “Linked” means at least three posts about overdue or refused money from two or more sources. It shows the two
             appear together, not that one causes the other. The opportunities page groups similar reasons, so its counts can be a little higher.
@@ -291,7 +305,7 @@ export default function Home() {
             <div className="card p-5 sm:p-6">
               <h3 className="display h3 flex items-center gap-2.5"><Smile className="text-good" aria-hidden /> What people like</h3>
               <div className="mt-4 space-y-3">
-                {likes.map((x) => <Row key={x.key} title={LIKES[x.key]} n={x.list.length} of={named} fill="bg-good" unit="reviews"
+                {likes.map((x) => <Row key={x.key} title={LIKES[x.key]} n={x.list.length} of={named} fill="bg-brand" unit="reviews"
                   onClick={() => select({ title: LIKES[x.key], note: '4 and 5 star Splitwise reviews', ids: x.list })} />)}
               </div>
               <p className="mt-4 px-2 text-[14px] text-muted">From {fmt(named)} happy reviews that say what they like. One review can name several things.</p>
@@ -299,7 +313,7 @@ export default function Home() {
             <div className="card p-5 sm:p-6">
               <h3 className="display h3 flex items-center gap-2.5"><Frown className="text-bad" aria-hidden /> What goes wrong</h3>
               <div className="mt-4 space-y-3">
-                {problems.map((x) => <Row key={x.key} title={x.title} n={x.list.length} of={low.length} fill="bg-bad" unit="reviews"
+                {problems.map((x) => <Row key={x.key} title={x.title} n={x.list.length} of={low.length} fill="bg-owe" unit="reviews"
                   onClick={() => select({ title: x.title, note: '1 and 2 star Splitwise reviews', ids: ids(x.list) })} />)}
               </div>
               <p className="mt-4 px-2 text-[14px] text-muted">From {fmt(low.length)} reviews with 1 or 2 stars. Rare topics are left out.</p>

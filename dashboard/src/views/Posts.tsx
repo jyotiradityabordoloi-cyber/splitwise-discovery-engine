@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { asList, fmt, SILENT, useIndex, type Post } from '../data';
+import { PageTop } from '../components/Shell';
 import { NotTagged } from '../components/Bits';
 import { PostCard, platformPlural } from '../components/PostCard';
 
@@ -75,11 +76,14 @@ export default function Posts({ query }: { query: URLSearchParams }) {
   const clear = () => { setRel('settling_or_sharing'); setPlatform(''); setField(''); setValue(''); setText(''); setVerified(false); };
 
   return (
-    <div className="wrap pb-10 pt-12">
+    <>
+    <PageTop>
       <h1 className="display h1 max-w-[24ch]">Read the reviews</h1>
-      <p className="lead mt-5 max-w-[64ch] text-ink-2">
+      <p className="lead mt-4 max-w-[64ch]">
         These are the real posts, in people’s own words. Search for a word, or pick a topic. The labels under each post were added by an AI.
       </p>
+    </PageTop>
+    <div className="wrap pb-10">
       <details className="mt-5 max-w-[64ch] text-[16px] text-ink-2">
         <summary className="cursor-pointer py-2 font-bold text-ink">Why {fmt(tagging.tagged)} posts, when we collected {fmt(collection.collected)}?</summary>
         <p className="mt-2">The rest were left out before the full read:</p>
@@ -160,5 +164,6 @@ export default function Posts({ query }: { query: URLSearchParams }) {
         </section>
       </div>
     </div>
+    </>
   );
 }

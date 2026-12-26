@@ -134,14 +134,14 @@ export function Guide({ view }: { view: string }) {
           <div className={cover} style={{ top: shown.top, height: shown.height, left: shown.left + shown.width, right: 0 }} />
         </>
       ) : <div className={cover} style={{ inset: 0 }} />}
-      {shown ? <div aria-hidden className="pointer-events-none fixed z-50 rounded-lg outline outline-3 outline-accent" style={{ ...shown, boxShadow: '0 0 0 9999px rgb(20 24 28 / 0.62)' }} />
+      {shown ? <div aria-hidden className="pointer-events-none fixed z-50 rounded-lg outline outline-3 outline-brand" style={{ ...shown, boxShadow: '0 0 0 9999px rgb(20 24 28 / 0.62)' }} />
         : <div aria-hidden className="pointer-events-none fixed inset-0 z-50" style={{ background: 'rgb(20 24 28 / 0.62)' }} />}
       <div ref={box} role="dialog" aria-modal={!stop.touch} aria-labelledby="guide-title" aria-describedby="guide-text"
-        className="fixed z-50 rounded-lg bg-bg p-5" style={{ top, left, width: phone ? vw - 24 : 380, visibility: stop.at && !hole ? 'hidden' : undefined }}>
+        className="fixed z-50 rounded-lg bg-bg p-5 shadow-2xl" style={{ top, left, width: phone ? vw - 24 : 380, visibility: stop.at && !hole ? 'hidden' : undefined }}>
         {stop.asks && <p className="text-[14px] font-bold text-accent">The brief asks: {stop.asks.charAt(0).toLowerCase() + stop.asks.slice(1)}</p>}
         <h2 id="guide-title" className="display mt-1 text-[20px]">{stop.title}</h2>
         <p id="guide-text" className="mt-2 text-[16px] leading-normal text-ink-2">{stop.text(meta)}</p>
-        <div className="mt-3 flex gap-1.5" aria-hidden>{STOPS.map((s, i) => <span key={s.title} className={`h-1.5 flex-1 rounded-full ${i <= n ? 'bg-accent' : 'bg-line'}`} />)}</div>
+        <div className="mt-3 flex gap-1.5" aria-hidden>{STOPS.map((s, i) => <span key={s.title} className={`h-1.5 flex-1 rounded-full ${i <= n ? 'bg-brand' : 'bg-line'}`} />)}</div>
         <div className="mt-4 flex items-center gap-2">
           {n < STOPS.length - 1 && <button type="button" className="btn btn--small -ml-3 px-3 text-muted" onClick={close}>Skip</button>}
           <span className="sr-only">Step {n + 1} of {STOPS.length}</span>

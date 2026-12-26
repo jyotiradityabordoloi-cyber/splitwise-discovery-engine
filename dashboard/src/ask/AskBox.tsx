@@ -39,7 +39,7 @@ function Chart({ chart }: { chart: NonNullable<Answer['chart']> }) {
             <>
               <span className="flex items-baseline justify-between gap-3 text-[15px]"><span>{r.label}</span><span className="shrink-0"><b>{r.show ?? r.n}</b>{r.red ? <span className="text-ink-2">, {r.red} overdue</span> : null}</span></span>
               <span className="mt-1 block h-2.5 rounded-full bg-surface" aria-hidden>
-                <span className={`flex h-2.5 overflow-hidden rounded-full ${chart.red ? 'bg-line-strong' : 'bg-accent'}`} style={{ width: `${(100 * r.n) / most}%` }}>{r.red ? <span className="block h-2.5 bg-bad" style={{ width: `${(100 * r.red) / r.n}%` }} /> : null}</span>
+                <span className={`flex h-2.5 overflow-hidden rounded-full ${chart.red ? 'bg-line-strong' : 'bg-brand'}`} style={{ width: `${(100 * r.n) / most}%` }}>{r.red ? <span className="block h-2.5 bg-owe" style={{ width: `${(100 * r.red) / r.n}%` }} /> : null}</span>
               </span>
             </>
           );
@@ -81,7 +81,7 @@ function Reading({ turn, onAsk, onGo }: { turn: Turn; onAsk: (label: string, req
       {a.unknown && <p className="mt-4 rounded-lg bg-surface p-3 text-[15px]"><b>Keep in mind:</b> {a.unknown}</p>}
       {a.link && <button type="button" className="btn btn--primary btn--small mt-4" onClick={() => { onGo(); showOnPage(a.link!.route, a.link!.at); }}>{a.link.label} <ArrowRight size={16} aria-hidden /></button>}
       <p className="mt-3 text-[14px] text-muted">{turn.note ?? (turn.answer ? 'Gemini wrote the explanation. The numbers in charts and tables come from our saved analysis.' : 'A ready answer from our saved analysis.')}</p>
-      <div className="mt-3 flex flex-wrap gap-2">{a.next.map((n) => <button key={n.label} type="button" className="min-h-9 rounded-full border border-line-strong px-3.5 py-1.5 text-left text-[15px] leading-snug transition-colors hover:bg-surface" onClick={() => onAsk(n.label, n.req)}>{n.label}</button>)}</div>
+      <div className="mt-3 flex flex-wrap gap-2">{a.next.map((n) => <button key={n.label} type="button" className="min-h-9 rounded-md border border-brand-deep px-3 py-1.5 text-left text-[15px] font-bold leading-snug text-accent transition-colors hover:bg-mint" onClick={() => onAsk(n.label, n.req)}>{n.label}</button>)}</div>
     </div>
   );
 }
@@ -126,27 +126,27 @@ export function AskBox({ view }: { view: string }) {
   return (
     <>
       <button ref={opener} type="button" data-guide="ask" aria-expanded={open} onClick={() => setOpen(true)}
-        className={`btn fixed right-4 z-20 bg-ink text-white sm:right-6 ${view === 'tour' ? 'bottom-24' : 'bottom-5'} ${open ? 'invisible' : ''}`}>
-        <MessageCircleQuestion size={20} aria-hidden /> Ask a question
+        className={`btn btn--orange fixed right-4 z-20 h-14 w-14 rounded-full px-0 sm:h-12 sm:w-auto sm:px-5 sm:right-6 ${view === 'tour' ? 'bottom-24' : 'bottom-5'} ${open ? 'invisible' : ''}`}>
+        <MessageCircleQuestion size={24} aria-hidden /> <span className="sr-only sm:not-sr-only">Ask a question</span>
       </button>
       {open && (
         <section role="dialog" aria-labelledby="ask-title" onKeyDown={(e) => { if (e.key === 'Escape') close(); }}
-          className="enter-ask fixed inset-0 z-30 flex flex-col border-line bg-bg sm:left-auto sm:w-[520px] sm:border-l">
-          <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3">
+          className="panel fixed inset-0 z-30 flex flex-col bg-bg shadow-2xl sm:left-auto sm:w-[520px]">
+          <div className="flex items-center justify-between gap-4 bg-brand px-5 py-3">
             <h2 id="ask-title" className="display text-[20px]">Ask about the analysis</h2>
-            <button type="button" className="btn btn--secondary btn--small w-11 px-0" aria-label="Close" onClick={close}><X size={18} /></button>
+            <button type="button" className="btn btn--bar btn--small w-11 px-0" aria-label="Close" onClick={close}><X size={18} /></button>
           </div>
           <div className="flex-1 overflow-y-auto px-5 py-5">
             {turns.length === 0 && (
               <>
                 <p className="text-[17px]">Ask in your own words, or start with one of these. You’ll get a chart or a comparison, and a link to that part of the site.</p>
-                <ul className="mt-4 space-y-2">{STARTERS.map((s) => <li key={s.label}><button type="button" className="card card--link flex min-h-12 w-full items-center justify-between gap-3 px-4 py-2.5 text-[16px] font-bold" onClick={() => show(s.label, s.req)}>{s.label} <ArrowRight size={18} className="shrink-0" aria-hidden /></button></li>)}</ul>
+                <ul className="rows mt-4">{STARTERS.map((s) => <li key={s.label}><button type="button" className="row flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-left text-[16px] font-bold" onClick={() => show(s.label, s.req)}>{s.label} <ArrowRight size={18} className="shrink-0" aria-hidden /></button></li>)}</ul>
               </>
             )}
             <ol aria-live="polite" className="space-y-9">
               {turns.map((t, i) => (
                 <li key={t.id} ref={i === turns.length - 1 ? last : undefined} className="scroll-mt-2">
-                  <p className="ml-auto w-fit max-w-[85%] rounded-lg bg-surface px-4 py-2 text-[16px] [overflow-wrap:anywhere]"><span className="sr-only">You asked: </span>{t.question}</p>
+                  <p className="ml-auto w-fit max-w-[85%] rounded-lg bg-mint px-4 py-2 text-[16px] [overflow-wrap:anywhere]"><span className="sr-only">You asked: </span>{t.question}</p>
                   <Reading turn={t} onAsk={show} onGo={() => setOpen(false)} />
                 </li>
               ))}
@@ -155,7 +155,7 @@ export function AskBox({ view }: { view: string }) {
           <form className="border-t border-line px-5 py-3" onSubmit={(e) => { e.preventDefault(); void send(); }}>
             <div className="flex gap-2">
               <input ref={input} value={text} onChange={(e) => setText(e.target.value)} maxLength={300} aria-label="Your question" placeholder="Which problem is bigger?" autoComplete="off"
-                className="h-11 min-w-0 flex-1 rounded-full border border-line-strong bg-bg px-4 text-[16px]" />
+                className="h-11 min-w-0 flex-1 rounded-md border border-line-strong bg-bg px-4 text-[16px]" />
               <button type="submit" className="btn btn--primary w-11 px-0" aria-label="Send" disabled={busy || !text.trim()}><Send size={18} /></button>
             </div>
             {URL && <p className="mt-2 text-[14px] text-muted">Typed questions go to Google’s Gemini. Please don’t include personal details.</p>}

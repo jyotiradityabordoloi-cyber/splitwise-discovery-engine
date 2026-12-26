@@ -1,5 +1,7 @@
 import { ChevronDown } from 'lucide-react';
 import { useIndex, useSelect, type Area, type Compare, type Stands } from '../data';
+import { PageTop } from '../components/Shell';
+import { Tile } from '../components/Tile';
 import { platformName } from '../components/PostCard';
 
 // The core of the project: every opportunity area against the 7-day goal, measured three ways. It compares problems and never proposes a solution. No single score. The main problem is a stated judgement, shown with its reasons and what would change it.
@@ -47,7 +49,7 @@ function MainProblem({ o }: { o: Compare }) {
   return (
     <section data-guide="answer" className="mt-16">
       <h2 className="display h2">Our answer</h2>
-      <div className="card mt-6 p-6 sm:p-10">
+      <div className="mt-6 rounded-lg bg-mint p-6 sm:p-10">
         <p className="display h3 max-w-[36ch] sm:text-[28px]">{p.statement}</p>
         <div className="mt-8 grid gap-x-12 gap-y-7 text-[17px] text-ink-2 md:grid-cols-2">
           <div><h3 className="font-bold text-ink">Why this one</h3>
@@ -57,7 +59,7 @@ function MainProblem({ o }: { o: Compare }) {
           <div><h3 className="font-bold text-ink">What we don’t know</h3><p className="mt-1">{p.unknown} In <button type="button" className="link" onClick={() => select({ title: 'Already asked, still not paid', note: 'Overdue posts where the writer had already raised the money. Read by one AI.', ids: p.asked_ids })}>{p.asked_ids.length} of the {o.overdue} posts</button>, the person had already asked and still wasn’t paid, so asking isn’t the whole story. Our guess: {p.guess.charAt(0).toLowerCase() + p.guess.slice(1)}</p></div>
           <div><h3 className="font-bold text-ink">What would change our mind</h3><p className="mt-1">{p.change_mind}</p></div>
         </div>
-        <p className="mt-7 border-t border-line pt-4 text-[15px] text-muted">
+        <p className="mt-7 border-t border-line-strong pt-4 text-[15px] text-ink-2">
           Overdue posts are partly about this by definition, so the count shows it matters for our goal, not why it happens.
           {p.decided_by === 'researcher' ? ' AI drafted this from the evidence, and the researcher approved it.' : ' This was proposed by AI, and the researcher still needs to approve it.'}
         </p>
@@ -86,7 +88,7 @@ function Complaints({ areas }: { areas: Area[] }) {
           <li key={a.id} className="grid gap-x-8 gap-y-3 py-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:items-center">
             <h3 className="text-[17px] font-bold leading-snug">{a.title}</h3>
             <dl className="space-y-2 text-[15px]">
-              {([['Complaints', a.in_complaints, 'bg-star2'], ['Other posts', a.in_others, 'bg-accent']] as const).map(([name, v, fill]) => (
+              {([['Complaints', a.in_complaints, 'bg-star2'], ['Other posts', a.in_others, 'bg-brand']] as const).map(([name, v, fill]) => (
                 <div key={name} className="grid grid-cols-[92px_minmax(0,1fr)_92px] items-center gap-3">
                   <dt>{name}</dt>
                   <dd className="contents"><span className="h-3 rounded-full bg-surface" aria-hidden><span className={`block h-3 rounded-full ${fill}`} style={{ width: `${(100 * share([v[0], v[1]])) / top}%` }} /></span>
@@ -108,15 +110,15 @@ function AreaRow({ a, most }: { a: Area; most: number }) {
   const open = (ids: string[], note: string) => () => select({ title: a.title, note, ids });
   return (
     <li>
-      <details id={`area-${a.id}`} className="card group/area">
+      <details id={`area-${a.id}`} className="row group/area">
         <summary className={`grid cursor-pointer list-none grid-cols-2 items-center gap-x-5 gap-y-3 p-4 sm:p-5 [&::-webkit-details-marker]:hidden ${GRID}`}>
-          <span className="col-span-2 text-[18px] font-bold leading-snug lg:col-span-1">{a.title}</span>
+          <span className="col-span-2 flex items-center gap-4 text-[18px] font-bold leading-snug lg:col-span-1"><Tile of={a.id} />{a.title}</span>
           <Cell label="How common"><b>{a.ids.length}</b> posts, {pct(a.equal_share)}
-            <span className="mt-1.5 block h-2 rounded-full bg-surface" aria-hidden><span className="block h-2 rounded-full bg-accent" style={{ width: `${(100 * a.equal_share) / most}%` }} /></span>
+            <span className="mt-1.5 block h-2 rounded-full bg-surface" aria-hidden><span className="block h-2 rounded-full bg-brand" style={{ width: `${(100 * a.equal_share) / most}%` }} /></span>
           </Cell>
-          <Cell label="Overdue money">{a.overdue_ids.length ? <><b>{a.overdue_ids.length}</b> of {a.ids.length}. </> : null}{LINK[a.link]}</Cell>
+          <Cell label="Overdue money">{a.overdue_ids.length ? <><b className="text-bad">{a.overdue_ids.length}</b> of {a.ids.length}. </> : null}{LINK[a.link]}</Cell>
           <Cell label="Pain, 0 to 3">{a.pain.toFixed(1)}</Cell>
-          <span><span className={`inline-flex min-h-7 items-center rounded-full px-3 py-0.5 text-[14px] font-bold leading-snug lg:whitespace-nowrap ${look}`}>{text}</span></span>
+          <span><span className={`inline-flex min-h-7 items-center rounded-md px-2.5 py-0.5 text-[14px] font-bold leading-snug lg:whitespace-nowrap ${look}`}>{text}</span></span>
           <ChevronDown size={20} className="justify-self-end transition-transform group-open/area:rotate-180" aria-hidden />
         </summary>
         <div className="border-t border-line p-4 sm:p-6">
@@ -162,19 +164,22 @@ export default function Opportunities() {
   const wins = (a: Area) => o.lenses.filter((l) => l.top.includes(a.title)).length;
   const often = [...o.areas].map((a) => ({ a, n: wins(a) })).filter((x) => x.n).sort((x, y) => y.n - x.n);
   return (
-    <div className="wrap pb-10 pt-10 sm:pt-16">
+    <>
+    <PageTop>
       <h1 className="display h1 max-w-[22ch]">Which problem matters most?</h1>
-      <p className="lead mt-5 max-w-[64ch] text-ink-2">
+      <p className="lead mt-4 max-w-[64ch]">
         The goal is more expenses fully settled within 7 days. We found {o.areas.length} problems that could get in the way, and compared them. This page looks at problems only, not solutions.
       </p>
+    </PageTop>
+    <div className="wrap pb-10">
 
       <section data-guide="problems" className="mt-12">
         <h2 className="display h2">The {o.areas.length} problems, side by side</h2>
         <p className="mt-3 max-w-[72ch] text-[17px] text-ink-2">Select a problem to see its evidence. The percentage gives every source an equal say, so one loud source can’t win.</p>
-        <div className={`mt-6 hidden gap-x-5 px-5 pb-2 text-[14px] text-muted lg:grid ${GRID}`} aria-hidden>
+        <div className={`strip mt-6 hidden gap-x-5 rounded-t-lg lg:grid ${GRID}`} aria-hidden>
           <span>Problem</span><span>How common</span><span>Overdue money</span><span>Pain, 0–3</span><span>Where it stands</span><span />
         </div>
-        <ol className="mt-4 space-y-2 lg:mt-0">{o.areas.map((a) => <AreaRow key={a.id} a={a} most={most} />)}</ol>
+        <ol className="rows mt-4 lg:mt-0 lg:rounded-t-none">{o.areas.map((a) => <AreaRow key={a.id} a={a} most={most} />)}</ol>
         <p className="mt-4 max-w-[85ch] text-[15px] text-muted">
           “Linked” needs {o.bars.linked_posts} posts about overdue money from {o.bars.linked_sources} sources, and “a hint” needs {o.bars.hint_posts}. “Not shown” means no pattern in these posts. It doesn’t mean there is no link.
           One post can count for several problems. The first AI judged the pain.
@@ -210,5 +215,6 @@ export default function Opportunities() {
         {' '}<a href="#/causes" className="link">See the evidence for each possible cause</a>.
       </p>
     </div>
+    </>
   );
 }

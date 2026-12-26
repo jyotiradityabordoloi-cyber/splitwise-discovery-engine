@@ -5,7 +5,7 @@ const STRENGTH: Record<Strength, [string, string]> = {
 };
 export function StrengthTag({ level }: { level: Strength }) {
   const [text, look] = STRENGTH[level];
-  return <span className={`inline-flex h-7 shrink-0 items-center rounded-full px-3 text-[14px] font-bold ${look}`}>{text}</span>;
+  return <span className={`inline-flex h-7 shrink-0 items-center rounded-md px-2.5 text-[14px] font-bold ${look}`}>{text}</span>;
 }
 
 export const LEVELS: Record<Level, { name: string; means: string; look: string }> = {
@@ -15,11 +15,11 @@ export const LEVELS: Record<Level, { name: string; means: string; look: string }
   against: { name: 'Against', means: 'The post suggests this didn\u2019t hold up paying.', look: 'bg-bad text-white' },
 };
 export function LevelTag({ level }: { level: Level }) {
-  return <span title={LEVELS[level].means} className={`inline-flex h-7 shrink-0 items-center rounded-full px-3 text-[14px] font-bold ${LEVELS[level].look}`}>{LEVELS[level].name}</span>;
+  return <span title={LEVELS[level].means} className={`inline-flex h-7 shrink-0 items-center rounded-md px-2.5 text-[14px] font-bold ${LEVELS[level].look}`}>{LEVELS[level].name}</span>;
 }
 
 /** One counted bar. Selecting it opens the posts it counts. */
-export function Fact({ label, ids, of, note, fill = 'bg-accent' }: { label: string; ids: string[]; of: number; note: string; fill?: string }) {
+export function Fact({ label, ids, of, note, fill = 'bg-brand' }: { label: string; ids: string[]; of: number; note: string; fill?: string }) {
   const select = useSelect();
   return (
     <button type="button" onClick={() => select({ title: label, note, ids })} className="block min-h-11 w-full rounded-md p-2 text-left transition-colors hover:bg-surface">

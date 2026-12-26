@@ -17,7 +17,7 @@ const JUDGE: { id: string; call: Call; first: string; second: string; so: string
 ];
 const pct = (n: number, d: number) => Math.round((100 * n) / Math.max(1, d));
 
-function Bar({ label, value, width, fill = 'bg-accent' }: { label: string; value: string; width: number; fill?: string }) {
+function Bar({ label, value, width, fill = 'bg-brand' }: { label: string; value: string; width: number; fill?: string }) {
   return (
     <div>
       <div className="flex items-baseline justify-between gap-4 text-[16px]"><span>{label}</span><b className="shrink-0">{value}</b></div>
@@ -51,7 +51,7 @@ function Gather() {
           <Bar label="Left after cleaning" value={fmt(c.after_cleaning)} width={pct(c.after_cleaning, all)} />
           <Bar label="Read by AI" value={fmt(m.tagging.tagged)} width={pct(m.tagging.tagged, all)} />
           <Bar label="About sharing costs or paying back" value={fmt(m.tagging.relevant)} width={pct(m.tagging.relevant, all)} />
-          <Bar label="Money not settled yet" value={fmt(m.late.ids.length)} width={0} fill="bg-bad" />
+          <Bar label="Money not settled yet" value={fmt(m.late.ids.length)} width={0} fill="bg-owe" />
         </div>
         <p className="mt-5 text-[16px] text-ink-2">We removed repeats and personal details, and set aside posts from outside India. A post never has to say “India”. We judge by its source.</p>
       </div>
@@ -211,7 +211,7 @@ function Missing() {
         <p className="mt-2 text-[16px] text-ink-2">Here is what the {m.tagging.relevant} posts about paying back say about timing.</p>
         <div className="mt-6 space-y-5">
           <Bar label="Don’t say how long it took" value={fmt(rest)} width={pct(rest, m.tagging.relevant)} fill="bg-line-strong" />
-          <Bar label="Money isn’t settled yet" value={fmt(m.late.ids.length)} width={pct(m.late.ids.length, m.tagging.relevant)} fill="bg-bad" />
+          <Bar label="Money isn’t settled yet" value={fmt(m.late.ids.length)} width={pct(m.late.ids.length, m.tagging.relevant)} fill="bg-owe" />
           <Bar label="Paid within about a week" value={fmt(m.late.fast_ids.length)} width={pct(m.late.fast_ids.length, m.tagging.relevant)} />
         </div>
         <p className="mt-6 text-[16px]">Only <button type="button" className="link" onClick={() => select({ title: 'Paid within about a week', note: 'Both AIs agreed.', ids: m.late.fast_ids })}>{m.late.fast_ids.length} posts</button> describe paying quickly. That doesn’t mean it’s rare. People don’t post when it goes well.</p>
@@ -231,7 +231,7 @@ function Problems() {
   const linked = [...areas].sort((a, b) => b.overdue_ids.length - a.overdue_ids.length)[0];
   return (
     <>
-      <p className="lead max-w-[66ch] text-ink-2">We found {areas.length} problems. Sort them both ways, and the top one changes. The red part is posts about overdue money.</p>
+      <p className="lead max-w-[66ch] text-ink-2">We found {areas.length} problems. Sort them both ways, and the top one changes. The orange part is posts about overdue money.</p>
       <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Sort the problems">
         {([['posts', 'Most posts'], ['late', 'Most about overdue money']] as const).map(([k, text]) => <button key={k} type="button" aria-pressed={by === k} onClick={() => setBy(k)} className={`btn ${by === k ? 'btn--primary' : 'btn--secondary'}`}>{text}</button>)}
       </div>
@@ -240,7 +240,7 @@ function Problems() {
           <li key={a.id}>
             <button type="button" onClick={() => select({ title: a.title, note: 'Posts about paying back. Both AIs agreed. Overdue posts come first.', ids: a.ids })} className="block min-h-11 w-full rounded-md p-2 text-left transition-colors hover:bg-surface">
               <span className="flex items-baseline justify-between gap-4"><span className="text-[17px] font-bold leading-snug">{i + 1}. {a.title}</span><span className="shrink-0 text-[15px] text-ink-2">{a.ids.length} {a.ids.length === 1 ? 'post' : 'posts'}{a.overdue_ids.length > 0 && <b className="text-ink">, {a.overdue_ids.length} overdue</b>}</span></span>
-              <span className="mt-1.5 block h-3 rounded-full bg-surface" aria-hidden><span className="flex h-3 overflow-hidden rounded-full bg-line-strong" style={{ width: `${(100 * a.ids.length) / most}%` }}><span className="block h-3 bg-bad" style={{ width: `${(100 * a.overdue_ids.length) / a.ids.length}%` }} /></span></span>
+              <span className="mt-1.5 block h-3 rounded-full bg-surface" aria-hidden><span className="flex h-3 overflow-hidden rounded-full bg-line-strong" style={{ width: `${(100 * a.ids.length) / most}%` }}><span className="block h-3 bg-owe" style={{ width: `${(100 * a.overdue_ids.length) / a.ids.length}%` }} /></span></span>
             </button>
           </li>
         ))}
@@ -261,7 +261,7 @@ function Answer() {
   const { quotes } = m.checks;
   return (
     <>
-      <div className="card p-6 sm:p-10">
+      <div className="rounded-lg bg-mint p-6 sm:p-10">
         <p className="display max-w-[34ch] text-[24px] leading-tight sm:text-[32px]">{p.statement}</p>
         <p className="mt-4 max-w-[70ch] text-[17px] text-ink-2"><button type="button" className="link" onClick={() => select({ title: 'The problem that matters most', note: 'Overdue or refused money, where a friend doesn’t pay or it’s hard to ask.', ids: p.overdue_ids })}>{p.overdue_ids.length} of the {o.overdue} overdue posts</button> are about this. {p.decided_by === 'researcher' ? 'AI drafted this statement, and the researcher approved it.' : 'AI proposed this statement.'}</p>
       </div>
@@ -319,7 +319,7 @@ export default function Tour({ param }: { param: string }) {
           {STEPS.map((x, i) => (
             <li key={x.short} className="flex-1">
               <a href={`#/tour/${i + 1}`} aria-label={`Step ${i + 1}: ${x.short}`} aria-current={i + 1 === n ? 'step' : undefined} className="block py-2">
-                <span className={`block h-1.5 rounded-full ${i < n ? 'bg-accent' : 'bg-line'}`} />
+                <span className={`block h-1.5 rounded-full ${i < n ? 'bg-brand' : 'bg-line'}`} />
                 <span className={`mt-1.5 hidden text-[14px] md:block ${i + 1 === n ? 'font-bold text-ink' : 'text-muted'}`}>{x.short}</span>
               </a>
             </li>
@@ -334,7 +334,7 @@ export default function Tour({ param }: { param: string }) {
       </div>
       <div className="sticky bottom-0 z-10 -mx-[var(--gut)] flex items-center justify-between gap-4 border-t border-line bg-bg px-[var(--gut)] py-3">
         {n > 1 ? <a className="btn btn--secondary" href={`#/tour/${n - 1}`}><ArrowLeft size={18} aria-hidden /> Back</a> : <span />}
-        {n < STEPS.length ? <a className="btn btn--primary" href={`#/tour/${n + 1}`}>Next<span className="hidden sm:inline">: {STEPS[n].short.toLowerCase()}</span> <ArrowRight size={18} aria-hidden /></a>
+        {n < STEPS.length ? <a className="btn btn--primary" href={`#/tour/${n + 1}`}><span>Next<span className="hidden sm:inline">: {STEPS[n].short.toLowerCase()}</span></span> <ArrowRight size={18} aria-hidden /></a>
           : <a className="btn btn--primary" href="#/home">Explore the full site <ArrowRight size={18} aria-hidden /></a>}
       </div>
     </div>

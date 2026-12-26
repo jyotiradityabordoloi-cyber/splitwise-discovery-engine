@@ -33,6 +33,11 @@ export const NAV = [
 // The causes page is the evidence behind the opportunities, so it sits under them.
 const isOn = (item: string, view: string) => item === view || (item === 'opportunities' && view === 'causes');
 
+/** The green top of a page, joined to the bar above it. */
+export function PageTop({ children }: { children: React.ReactNode }) {
+  return <div className="bg-brand"><div className="wrap pb-10 pt-8 sm:pb-14 sm:pt-12">{children}</div></div>;
+}
+
 function Mark() {
   return (
     <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden className="shrink-0">
@@ -45,21 +50,21 @@ export function Nav({ view }: { view: string }) {
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [view]);
   return (
-    <header className="fixed inset-x-0 top-0 z-30 h-[var(--nav)] border-b border-line bg-bg">
+    <header className="fixed inset-x-0 top-0 z-30 h-[var(--nav)] bg-brand">
       <div className="wrap flex h-full items-center gap-8">
         <a className="skip-link btn btn--secondary bg-bg" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
-        <a href="#/home" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-[18px] font-medium tracking-[-0.02em] text-ink sm:text-[20px]">
+        <a href="#/home" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap font-display text-[17px] font-bold tracking-[-0.02em] text-ink sm:text-[19px]">
           <Mark /> Splitwise reviews, explained
         </a>
         <nav aria-label="Main" className="ml-auto hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-8">
           {NAV.map((n) => (
             <a key={n.view} href={`#/${n.view}`} aria-current={isOn(n.view, view) ? 'page' : undefined}
-              className={`relative py-2 text-[15px] font-medium transition-colors ${isOn(n.view, view) ? 'text-ink after:absolute after:inset-x-0 after:-bottom-[15px] after:h-0.5 after:bg-ink' : 'text-muted hover:text-ink'}`}>
+              className={`relative py-2 text-[15px] font-bold text-ink after:absolute after:inset-x-0 after:-bottom-[15px] after:h-1 after:bg-ink ${isOn(n.view, view) ? '' : 'after:opacity-0 hover:after:opacity-25'}`}>
               {n.label}
             </a>
           ))}
         </nav>
-        <button type="button" className="btn btn--secondary btn--small ml-auto w-11 px-0 lg:hidden" aria-expanded={open}
+        <button type="button" className="btn btn--bar btn--small ml-auto w-11 px-0 lg:hidden" aria-expanded={open}
           aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
           {open ? <X size={18} /> : <Menu size={18} />}
         </button>
@@ -84,20 +89,20 @@ export function Footer() {
   const ix = useIndex();
   const m = ix.meta;
   return (
-    <footer className="mt-24 border-t border-line">
-      <div className="wrap grid gap-8 py-12 text-[14px] text-muted md:grid-cols-[1.4fr_1fr]">
+    <footer className="mt-20 bg-inv">
+      <div className="wrap grid gap-8 py-12 text-[14px] text-inv-muted md:grid-cols-[1.4fr_1fr]">
         <div>
-          <div className="flex items-center gap-2.5 text-[18px] font-medium text-ink"><Mark /> Splitwise reviews, explained</div>
+          <div className="flex items-center gap-2.5 font-display text-[18px] font-bold text-white"><Mark /> Splitwise reviews, explained</div>
           <p className="mt-3 max-w-[56ch]">
             A product-management case study on Splitwise in India, built from public posts only. Not made by or affiliated with Splitwise.
             Product names are trademarks of their owners.
           </p>
         </div>
         <dl className="grid grid-cols-2 gap-x-6 gap-y-3">
-          <dt>Data exported</dt><dd className="num text-ink-2">{m.generated_at.replace('T', ' ')}</dd>
-          <dt>Posts collected</dt><dd className="num text-ink-2">{fmt(m.collection.collected)}</dd>
-          <dt>Tag list</dt><dd className="num text-ink-2">{m.codebook.version}</dd>
-          <dt>Tagged by</dt><dd className="num text-ink-2">{m.tagging.models.join(', ') || 'Not yet'}</dd>
+          <dt>Data exported</dt><dd className="num text-white">{m.generated_at.replace('T', ' ')}</dd>
+          <dt>Posts collected</dt><dd className="num text-white">{fmt(m.collection.collected)}</dd>
+          <dt>Tag list</dt><dd className="num text-white">{m.codebook.version}</dd>
+          <dt>Tagged by</dt><dd className="num text-white">{m.tagging.models.join(', ') || 'Not yet'}</dd>
         </dl>
       </div>
     </footer>
@@ -124,16 +129,16 @@ export function Drawer({ sel, onClose }: { sel: Selection | null; onClose: () =>
   const posts = ix.postsFor(sel.ids);
   return (
     <div className="fixed inset-0 z-40">
-      <div className="absolute inset-0 bg-ink/30" onClick={onClose} aria-hidden />
+      <div className="shade absolute inset-0 bg-ink/40" onClick={onClose} aria-hidden />
       <section role="dialog" aria-modal="true" aria-labelledby="drawer-title"
-        className="absolute inset-y-0 right-0 flex w-full max-w-[640px] flex-col border-l border-line bg-bg">
-        <div className="flex items-start gap-4 border-b border-line px-6 py-5">
+        className="panel absolute inset-y-0 right-0 flex w-full max-w-[640px] flex-col bg-surface">
+        <div className="flex items-start gap-4 bg-brand px-6 py-5">
           <div className="min-w-0">
-            <div className="layer layer--evidence">Real reviews and comments</div>
+            <div className="layer layer--evidence text-ink">Real reviews and comments</div>
             <h2 id="drawer-title" className="display mt-2 text-[24px] leading-tight">{sel.title}</h2>
-            {sel.note && <p className="mt-1 text-[14px] text-muted">{sel.note}</p>}
+            {sel.note && <p className="mt-1 text-[14px] text-ink">{sel.note}</p>}
           </div>
-          <button ref={closeRef} type="button" className="btn btn--secondary btn--small ml-auto w-11 shrink-0 px-0" aria-label="Close the posts" onClick={onClose}>
+          <button ref={closeRef} type="button" className="btn btn--bar btn--small ml-auto w-11 shrink-0 px-0" aria-label="Close the posts" onClick={onClose}>
             <X size={18} />
           </button>
         </div>
