@@ -8,10 +8,10 @@ export interface Reply { req: Req; answer: string | null; posts: string[] }
 export interface Source { meta: Meta; posts: Post[]; detective: Detective | null }
 const MAX = 300;
 
-const RULES = `You help a visitor explore a finished research project about shared expenses in India and why some stay unpaid.
+const RULES = `You help a visitor search what people in India say about Splitwise, splitting bills and paying each other back.
 Choose the ONE analysis that best answers the question, then explain only that one. A simple word match suggests one: use it unless another clearly fits better.
 
-Kinds: main (the main problem), rank (all problems), compare (2 to 4 problems side by side, give areas), area (one problem, give its area), why (why work on this problem), pmtest (urgent, widespread, would people pay), rice (RICE or other scores), whys (root cause, why people pay late), needs, metric (the 7-day goal), steps (where people get stuck), brief (one of the nine research questions, give q), bias (complaints and quiet users), quality (can it be trusted), data (sources and counts), gaps (what is unknown), likes (what people like), posts (only for a topic that no other kind covers, such as one app feature people mention), solution (asks what to build, or for features, fixes, reminders or rewards), none (nothing to do with this project, or no evidence).
+Kinds: main (the main problem), rank (all problems), compare (2 to 4 problems side by side, give areas), area (one problem, give its area), why (why work on this problem), pmtest (urgent, widespread, would people pay), rice (RICE or other scores), whys (root cause, why people pay late), needs, metric (the 7-day goal), steps (where people get stuck), brief (one of the nine research questions, give q), bias (complaints and quiet users), quality (can it be trusted), data (sources and counts), gaps (what is unknown), ratings (stars, how happy people are), topics (what Splitwise reviews talk about overall), annoys (what people complain about or dislike in the app), price (cost, subscription, ads, daily limits), wants (features people ask for in reviews), likes (what people like), posts (only for a topic that no other kind covers, such as one app feature people mention), solution (asks us what to build, fix or launch), none (nothing to do with this project, or no evidence).
 
 Problem ids for areas: AREA_IDS
 
@@ -37,12 +37,12 @@ let facts = '';
 
 export async function ask(question: unknown, src: Source, key: string, model: string): Promise<Reply> {
   if (typeof question !== 'string' || !question.trim() || question.length > MAX) throw new Error('bad question');
-  const { meta: m, detective: d } = src;
+  const { meta: m, detective: d, posts: all } = src;
   const areas = m.compare!.areas;
   facts ||= [
-    ...KINDS.filter((k) => !['compare', 'area', 'brief', 'solution', 'posts', 'none'].includes(k)).map((k) => `## kind ${k}\n${asText(build(m, d, { kind: k }))}`),
-    ...areas.map((a) => `## area ${a.id}\n${asText(build(m, d, { kind: 'area', areas: [a.id] }))}\nLinked to overdue money: ${a.link}. Separate places: ${a.threads}. Pain, 0 to 3: ${a.pain.toFixed(1)}`),
-    ...m.brief.map((b) => `## kind brief, q ${b.id}\n${asText(build(m, d, { kind: 'brief', q: b.id }))}`),
+    ...KINDS.filter((k) => !['compare', 'area', 'brief', 'solution', 'posts', 'none'].includes(k)).map((k) => `## kind ${k}\n${asText(build(m, d, { kind: k }, all))}`),
+    ...areas.map((a) => `## area ${a.id}\n${asText(build(m, d, { kind: 'area', areas: [a.id] }, all))}\nLinked to overdue money: ${a.link}. Separate places: ${a.threads}. Pain, 0 to 3: ${a.pain.toFixed(1)}`),
+    ...m.brief.map((b) => `## kind brief, q ${b.id}\n${asText(build(m, d, { kind: 'brief', q: b.id }, all))}`),
   ].join('\n\n');
   const hint = match(question, m);
   const near = search(src.posts, question, 10);
@@ -68,7 +68,7 @@ export async function ask(question: unknown, src: Source, key: string, model: st
   const used = near.filter((p) => Array.isArray(out.post_ids) && out.post_ids.includes(p.id)).slice(0, 3);
   if (kind === 'posts' && !used.length) return { req: { kind: 'none' }, answer: null, posts: [] };
   if (kind === 'solution' || kind === 'none') return { req, answer: null, posts: [] }; // fixed wording, never the AI's
-  const allowed = new Set(numbers([asText(build(m, d, req)), ...used.map((p) => `${p.english ?? ''} ${p.text}`), '7'].join(' ')));
+  const allowed = new Set(numbers([asText(build(m, d, req, all)), ...used.map((p) => `${p.english ?? ''} ${p.text}`), '7'].join(' ')));
   const answer = typeof out.answer === 'string' ? out.answer.trim() : '';
   const ok = answer.length > 0 && answer.length < 900 && numbers(answer).every((n) => allowed.has(n));
   if (kind === 'posts' && !ok) return { req, answer: null, posts: used.map((p) => p.id) };

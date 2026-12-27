@@ -4,7 +4,7 @@
 
 An AI discovery engine for Splitwise. It collects public reviews and comments, finds what gets in the way of paying a friend back, and shows how strong the evidence is for each problem.
 
-![Dashboard: why do friends pay each other back late?](docs/images/summary.jpg)
+![The home page: what do people in India say about splitting bills?](docs/images/summary.jpg)
 
 ## The problem
 
@@ -96,7 +96,7 @@ See the [AI evidence log](evidence/AI_EVIDENCE_LOG.md), the [validation report](
 
 ## Ask a question
 
-The site has a question box on every page. It answers with a chart or a comparison from the saved analysis, says what isn't known, and links to that part of the site. It covers problems only, not solutions.
+The site has a question box on every page. It answers with a chart or a comparison from the saved analysis, says what isn't known, and links to that part of the site and to the real posts behind the answer. It covers problems only, not solutions.
 
 - **The numbers are ours.** Charts and tables are counted from the exported data. Gemini picks the analysis and explains it in a few sentences.
 - **Its numbers are checked.** If Gemini uses a number that isn't in that analysis, its text is dropped and a ready answer is shown. It can still word something badly.

@@ -23,12 +23,12 @@ export function useRoute() {
 }
 
 export const NAV = [
-  { view: 'home', label: 'What we found' },
+  { view: 'home', label: 'Home' },
+  { view: 'posts', label: 'Reviews' },
   { view: 'questions', label: 'Nine questions' },
   { view: 'people', label: 'Who says it' },
   { view: 'opportunities', label: 'Opportunities' },
   { view: 'method', label: 'How it works' },
-  { view: 'posts', label: 'Reviews' },
 ];
 // The causes page is the evidence behind the opportunities, so it sits under them.
 const isOn = (item: string, view: string) => item === view || (item === 'opportunities' && view === 'causes');

@@ -1,14 +1,17 @@
 import type { Area, Detective, Meta, Post } from '../data';
+import { topicsOf } from './topics.js';
 
 // The analyses the question box can show. Every chart and table is counted from the exported data, so the AI never supplies a number.
 // Runs in the browser and on the server, so it must not import React. It covers problems only, never solutions.
 
-export const KINDS = ['main', 'rank', 'compare', 'area', 'why', 'pmtest', 'rice', 'whys', 'needs', 'metric', 'steps', 'brief', 'bias', 'quality', 'data', 'gaps', 'likes', 'solution', 'posts', 'none'] as const;
+export const KINDS = ['main', 'rank', 'compare', 'area', 'why', 'pmtest', 'rice', 'whys', 'needs', 'metric', 'steps', 'brief', 'bias', 'quality', 'data', 'gaps', 'ratings', 'topics', 'annoys', 'price', 'wants', 'likes', 'solution', 'posts', 'none'] as const;
 export type Kind = (typeof KINDS)[number];
 export interface Req { kind: Kind; areas?: string[]; q?: string }
 export interface Row { label: string; n: number; red?: number; ids?: string[]; show?: string }
 export interface Answer {
   title: string; text: string[]; unknown?: string;
+  /** The posts behind the answer, when they are not the ones counted in the chart. */
+  ids?: string[];
   chart?: { title: string; rows: Row[]; red?: string };
   table?: { head: string[]; rows: string[][] };
   link?: { route: string; at: string; label: string };
@@ -30,8 +33,17 @@ const ASK: Record<string, { label: string; req: Req }> = {
   bias: { label: 'Are complaints misleading us?', req: { kind: 'bias' } },
   quality: { label: 'Can I trust this?', req: { kind: 'quality' } },
   gaps: { label: 'What don’t we know yet?', req: { kind: 'gaps' } },
+  late: { label: 'Why do friends pay back late?', req: { kind: 'whys' } },
+  likes: { label: 'What do people like?', req: { kind: 'likes' } },
+  annoys: { label: 'What annoys people most?', req: { kind: 'annoys' } },
+  wants: { label: 'What do people ask for?', req: { kind: 'wants' } },
+  price: { label: 'What do people say about ads and price?', req: { kind: 'price' } },
+  ratings: { label: 'How do people rate Splitwise?', req: { kind: 'ratings' } },
+  topics: { label: 'What do reviews talk about?', req: { kind: 'topics' } },
+  trust: { label: 'Do people trust the amount?', req: { kind: 'area', areas: ['trust'] } },
 };
-export const STARTERS = ['main', 'compare', 'why', 'pmtest', 'quality'].map((k) => ASK[k]);
+/** Everyday questions for the start of the question box, open ones first. */
+export const STARTERS = ['likes', 'annoys', 'wants', 'late', 'trust', 'main', 'compare', 'pmtest', 'quality'].map((k) => ASK[k]);
 const next = (...k: string[]) => k.map((x) => ASK[x]);
 
 const STEPS: Record<string, string> = {
@@ -44,7 +56,7 @@ const LIKES: Record<string, string> = {
 const areaRow = (a: Area): Row => ({ label: a.title, n: a.ids.length, red: a.overdue_ids.length, ids: a.ids });
 const RED = 'Orange: posts about overdue money';
 
-export function build(m: Meta, d: Detective | null, req: Req): Answer {
+export function build(m: Meta, d: Detective | null, req: Req, posts: Post[]): Answer {
   const o = m.compare!;
   const p = o.problem;
   const by = (id: string) => o.areas.find((a) => a.id === id);
@@ -143,8 +155,9 @@ export function build(m: Meta, d: Detective | null, req: Req): Answer {
     case 'whys': {
       const [avoid, ask] = [by('avoid')!, by('ask')!];
       return {
-        title: 'Asking “why” until the evidence stops',
-        text: ['Product managers keep asking “why” to reach the root cause. Our posts take us through the first two steps.'],
+        title: 'Why friends pay back late',
+        ids: m.late.overdue_ids,
+        text: ['Mostly because one friend hasn’t paid, and asking for the money can feel awkward. We don’t yet know why the other person waits. Here is how far the posts take us when we keep asking “why”.'],
         table: { head: ['Why?', 'What the posts say'], rows: [
           ['1. Why is the expense still open?', `Mostly because a friend hasn’t paid. That’s in ${avoid.overdue_ids.length} of the ${o.overdue} posts about overdue money.`],
           ['2. Why hasn’t it been sorted out?', `Asking can feel awkward, which comes up in ${ask.overdue_ids.length} of them. But in ${p.asked_ids.length}, the person had already asked and still wasn’t paid.`],
@@ -233,6 +246,52 @@ export function build(m: Meta, d: Detective | null, req: Req): Answer {
       ] },
       link: { route: 'home', at: '#ask-next', label: 'Show me what we would ask' }, next: next('whys', 'quality', 'main'),
     };
+    case 'ratings': {
+      const t = topicsOf(posts);
+      const share = (i: number) => pct([t.moods[i].n, t.rated]);
+      return {
+        title: 'How people rate Splitwise', text: [`People are split. ${share(0)} gave 4 or 5 stars, and ${share(2)} gave 1 or 2.`],
+        chart: { title: `${t.rated.toLocaleString('en-IN')} iPhone reviews from India`, rows: t.moods },
+        unknown: 'Unhappy people often write more reviews, so all users together may be happier than this. We leave out Play Store stars here, because we picked those reviews by star rating ourselves.',
+        link: { route: 'home', at: '#ratings', label: 'Show me the ratings' }, next: next('likes', 'annoys', 'topics'),
+      };
+    }
+    case 'topics': {
+      const t = topicsOf(posts);
+      return {
+        title: 'What Splitwise reviews talk about', text: [`The biggest topic is “${t.about[0].label.toLowerCase()}”, with ${t.about[0].n} reviews. Paying each other back comes up in ${t.about.find((r) => r.label === 'Paying each other back')!.n}.`],
+        chart: { title: `Main topic of ${t.all.length.toLocaleString('en-IN')} Splitwise reviews`, rows: t.about },
+        unknown: 'AI chose one main topic for each review. Some reviews mention more than one thing.',
+        link: { route: 'home', at: '#topics', label: 'Show me every topic' }, next: next('price', 'likes', 'wants'),
+      };
+    }
+    case 'annoys': {
+      const t = topicsOf(posts);
+      return {
+        title: 'What annoys people most', text: [`Mostly money: ${pct([t.annoys[0].n, t.low])} of bad reviews are about “${t.annoys[0].label.toLowerCase()}”. Next is “${t.annoys[1].label.toLowerCase()}”, with ${t.annoys[1].n} reviews.`],
+        chart: { title: `${t.low.toLocaleString('en-IN')} Splitwise reviews with 1 or 2 stars`, rows: t.annoys },
+        unknown: 'This is what annoys people about the app. It doesn’t show what makes friends pay late.',
+        link: { route: 'home', at: '#annoys', label: 'Show me what goes wrong' }, next: next('price', 'likes', 'late'),
+      };
+    }
+    case 'price': {
+      const t = topicsOf(posts);
+      return {
+        title: 'Price, ads and daily limits', text: [`${t.costs} Splitwise reviews are mainly about this, more than any other topic. People most often mention “${t.price[0].label.toLowerCase()}”, in ${t.price[0].n}, and “${t.price[1].label.toLowerCase()}”, in ${t.price[1].n}.`],
+        chart: { title: `What the ${t.costs} reviews mention`, rows: t.price },
+        unknown: 'We found these groups by the words people use, so the counts are approximate. These reviews are about the app, so they don’t show that a limit makes friends pay late.',
+        link: { route: 'home', at: '#price', label: 'Show me the breakdown' }, next: next('annoys', 'wants', 'late'),
+      };
+    }
+    case 'wants': {
+      const t = topicsOf(posts);
+      return {
+        title: 'What people ask for', text: [`${t.asks} Splitwise reviews mainly ask for a feature. The most common request is “${t.wants[0].label.toLowerCase()}”, in ${t.wants[0].n} reviews.`],
+        chart: { title: `What the ${t.asks} reviews ask for`, rows: t.wants },
+        unknown: 'These are people’s own requests, not our advice. We found the groups by the words people use, so the counts are approximate, and rare requests are left out.',
+        link: { route: 'home', at: '#wants', label: 'Show me the requests' }, next: next('annoys', 'needs', 'price'),
+      };
+    }
     case 'likes': {
       const rows = Object.entries(LIKES).map(([k, label]) => ({ label, n: d?.likes[k]?.length ?? 0, ids: d?.likes[k] ?? [] })).sort((a, b) => b.n - a.n);
       return {
@@ -246,7 +305,7 @@ export function build(m: Meta, d: Detective | null, req: Req): Answer {
       unknown: p.unknown, next: next('why', 'gaps', 'needs'),
     };
     case 'posts': return { title: 'What people say', text: ['These posts are the closest to your question. We haven’t counted this topic.'], next: next('main', 'rank', 'needs') };
-    default: return { title: 'I don’t have an answer for that', text: ['I can only answer from this project: posts about sharing costs and paying friends back in India. Try one of these.'], next: next('main', 'rank', 'compare', 'quality') };
+    default: return { title: 'We don’t have an answer for that', text: ['We can only answer from posts about sharing costs and paying friends back in India. Try one of these.'], next: next('topics', 'likes', 'annoys', 'late') };
   }
 }
 
@@ -254,14 +313,18 @@ export function build(m: Meta, d: Detective | null, req: Req): Answer {
 
 const AREA_WORDS: [string, RegExp][] = [
   ['avoid', /(not|n[’']?t|never|refus\w*|avoid\w*|without) (pay|paying|paid)|friends? (who )?(avoid|refuse)|unpaid|pay(ing)? (me )?back/],
-  ['ask', /awkward|asking|embarrass|shy|hard to ask|\brude\b/], ['trust', /(amount|balance|number|total|sum|calculation|maths?)s?\b.*(wrong|incorrect|doubt|trust|off)|(wrong|incorrect|doubt\w*) (amount|balance|number|total|sum|calculation)/],
+  ['ask', /awkward|asking|embarrass|shy|hard to ask|\brude\b/], ['trust', /(amount|balance|number|total|sum|calculation|maths?)s?\b.*(wrong|incorrect|doubt|trust|off)|(wrong|incorrect|doubt\w*) (amount|balance|number|total|sum|calculation)|trust (in )?(the |their |splitwise[’']?s? )?(amount|balance|number|total|sum|calculation|maths?)/],
   ['split', /disagree|unfair|\bsplit(ting)?\b(?!wise)|equal(ly)?\b/], ['close', /mark\w* .*paid|clos\w+ (a |the )?bill|one bill/], ['add', /(adding|add|edit|fixing) (an? |the )?(expense|entry|bill)/],
-  ['app', /crash|bug|breaks?\b|los\w+ data|slow app/], ['who', /who (should )?pays? (whom|who)|who owes whom/], ['pay', /sending (the )?money|\bupi\b|hassle/], ['final', /all the bills|end of (the )?trip|last bill/], ['price', /price|pricing|paywall|premium|\bads?\b|daily limit/],
+  ['app', /crash|bug|breaks?\b|los\w+ data|slow app/], ['who', /who (should )?pays? (whom|who)|who owes whom/], ['pay', /sending (the )?money|\bupi\b|hassle/], ['final', /all the bills|end of (the )?trip|last bill/], ['price', /price|pricing|paywall|premium|subscription|\bads?\b|adverts?|daily limit|\blimits?\b/],
 ];
 const RULES: [Kind, RegExp][] = [
   ['solution', /solution|solve|what (should|can|could|would) (we|you|i|splitwise) (build|add|make|do|launch)|how (do|can|should|would) (we|you|i|splitwise) (fix|solve|improve)|feature (idea|should)|reminder|cashback|reward/],
+  ['wants', /feature requests?|(ask|asking|asked|request\w*|wish\w*) for|what (do|does|are) (people|users|they|everyone) (want|request|wish)|(want|missing|ask\w*) .*features?|features? .*(want|missing|ask)/],
+  ['ratings', /\bratings?\b|\brated?\b|\bstars?\b|satisf|happy with/],
+  ['topics', /talk(ing)? about|what .*(reviews|people|users) say(ing)?( about (the app|splitwise))?\s*\??$|common (topics?|themes?)|\btopics?\b/],
+  ['annoys', /annoy|\bhate|dislike|worst|frustrat|angry|unhappy|(what|which) .*complain|complain about/],
   ['whys', /five whys|5 whys|root cause|why (do|does|are|don[’']?t|aren[’']?t|is|isn[’']?t|would) .*(late|wait|open|unpaid|settle|pay)/],
-  ['rice', /\brice\b|\bice score|\bscor(e|es|ing)\b/],
+  ['rice', /\brice\b|\bice score|\bscor\w+ .*problem|problems?.* scor/],
   ['pmtest', /urgent|pervasive|widespread|willing(ness)? to pay|framework|prioriti[sz]/],
   ['why', /why (should|did|this|work|choose|chose|pick|focus)|(worth|reason).*(problem|working)|business case/],
   ['gaps', /don[’']?t (we |you )?know|unknown|gap|missing|next step|research next|interview|limitation/],
@@ -271,7 +334,7 @@ const RULES: [Kind, RegExp][] = [
   ['data', /source|where .*(data|posts?|reviews?)|how many (posts|reviews|comments)|collect|reddit|youtube|play store|app store/],
   ['main', /main|biggest|most important|matters? (the )?most|key problem|top problem|core problem/], ['rank', /how many|\blist\b|all (the )?problems|rank|which problems|what problems|problems/],
 ];
-const STOP = new Set('a an and are about as at be by can could did do does for from give has have how i in is it me my of on or our say says should show tell than that the their them there these they this to us was we what when where which who whom why will with would you your people person problem problems post posts splitwise app money'.split(' '));
+const STOP = new Set('a an and are about as at be by can could did do does for from give has have how i in is it me my of on or our say says should show tell say said saying mention mentions most much many lot any some not anyone everyone really tell than that the their them there these they this to us was we what when where which who whom why will with would you your people person problem problems post posts splitwise app money'.split(' '));
 export const words = (s: string) => (s.toLowerCase().match(/[a-z0-9\u0900-\u097f]+/g) ?? []).filter((w) => w.length > 2 && !STOP.has(w)).map((w) => (w.length > 4 ? w.replace(/(ing|ed|es|s)$/, '') : w));
 
 export function match(question: string, m: Meta): Req {
@@ -284,8 +347,11 @@ export function match(question: string, m: Meta): Req {
   const versus = /compar|versus|\bvs\b|bigger|worse|difference|more (common|important)|better|\bor\b/.test(q);
   if (areas.length > 1 || versus) return { kind: 'compare', areas };
   if (/trip|flatmate|couple|colleague|famil/.test(q)) return { kind: 'brief', q: 'b8' };
-  const rule = RULES.find(([, r]) => r.test(q));
-  if (rule && !(areas.length && ['rank', 'needs', 'steps', 'main', 'quality', 'whys'].includes(rule[0]))) return { kind: rule[0] };
+  if (areas.length === 1 && areas[0] === 'price') return { kind: 'price' };
+  // “What do people say about reminders?” asks for reviews, not for ideas.
+  const say = /\bsay(ing)? about|\bmention/.test(q) || question.trim().split(/\s+/).length < 3;
+  const rule = RULES.find(([k, r]) => !(k === 'solution' && say) && r.test(q));
+  if (rule && !(areas.length && ['rank', 'needs', 'steps', 'main', 'quality', 'wants'].includes(rule[0])) && !(rule[0] === 'whys' && areas.some((a) => a !== 'avoid'))) return { kind: rule[0] };
   if (areas.length) return { kind: 'area', areas };
   return { kind: 'none' };
 }
@@ -299,6 +365,24 @@ export function search(posts: Post[], question: string, limit = 10): Post[] {
   return docs.map(({ p, w }) => ({ p, s: q.reduce((n, x) => n + (w.has(x) ? weight.get(x)! : 0), 0) * (p.tags.relevance === 'settling_or_sharing' ? 1.3 : 1) / (1 + p.text.length / 2500) }))
     .filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, limit).map((x) => x.p);
 }
+
+/** Every post that uses the words, best match first. If enough posts use all of the words, only those are kept. */
+export function find(posts: Post[], question: string): { list: Post[]; all: boolean } {
+  const q = [...new Set(words(question))];
+  if (!q.length) return { list: [], all: true };
+  const docs = posts.filter((p) => p.tags.relevance !== 'not_relevant').map((p) => {
+    const w = [...new Set(words(`${p.english ?? ''} ${p.text}`))];
+    return { p, hit: q.map((x) => (x.length > 4 ? w.some((y) => y.startsWith(x)) : w.includes(x))) };
+  });
+  const weight = q.map((_, i) => Math.log(1 + docs.length / (1 + docs.filter((x) => x.hit[i]).length)));
+  const some = docs.filter((x) => x.hit.some(Boolean));
+  const every = some.filter((x) => x.hit.every(Boolean));
+  const all = q.length === 1 || every.length > 2;
+  const score = (x: (typeof docs)[number]) => (x.hit.reduce((n, h, i) => n + (h ? weight[i] : 0), 0) + readable(x.p)) / (1 + x.p.text.length / 2500);
+  return { list: (all ? every : some).map((x) => ({ p: x.p, s: score(x) })).sort((a, b) => b.s - a.s).map((x) => x.p), all };
+}
+/** A small lift for posts long enough to say something and short enough to read quickly. */
+export const readable = (p: Post) => (p.text.length > 70 && p.text.length < 600 ? 0.5 : 0);
 
 /** An answer as plain text, for the AI to read and for checking its numbers. */
 export const asText = (a: Answer) => [a.title, ...a.text, ...(a.chart?.rows.map((r) => `${r.label}: ${r.show ?? r.n}${r.red ? `, ${r.red} overdue` : ''}`) ?? []), ...(a.table?.rows.map((r) => r.map((c, i) => (a.table!.head[i] ? `${a.table!.head[i]}: ${c}` : c)).join('; ')) ?? []), a.unknown ? `Not known: ${a.unknown}` : ''].filter(Boolean).join('\n');
