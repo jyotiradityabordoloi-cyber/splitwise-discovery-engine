@@ -4,7 +4,7 @@ import { topicsOf } from './topics.js';
 // The analyses the question box can show. Every chart and table is counted from the exported data, so the AI never supplies a number.
 // Runs in the browser and on the server, so it must not import React. It covers problems only, never solutions.
 
-export const KINDS = ['main', 'rank', 'compare', 'area', 'why', 'pmtest', 'rice', 'whys', 'needs', 'metric', 'steps', 'brief', 'bias', 'quality', 'data', 'gaps', 'ratings', 'topics', 'annoys', 'price', 'wants', 'likes', 'solution', 'posts', 'none'] as const;
+export const KINDS = ['main', 'rank', 'compare', 'area', 'why', 'pmtest', 'rice', 'whys', 'needs', 'metric', 'steps', 'brief', 'bias', 'quality', 'data', 'gaps', 'survey', 'ratings', 'topics', 'annoys', 'price', 'wants', 'likes', 'solution', 'posts', 'none'] as const;
 export type Kind = (typeof KINDS)[number];
 export interface Req { kind: Kind; areas?: string[]; q?: string }
 export interface Row { label: string; n: number; red?: number; ids?: string[]; show?: string }
@@ -39,11 +39,12 @@ const ASK: Record<string, { label: string; req: Req }> = {
   wants: { label: 'What do people ask for?', req: { kind: 'wants' } },
   price: { label: 'What do people say about ads and price?', req: { kind: 'price' } },
   ratings: { label: 'How do people rate Splitwise?', req: { kind: 'ratings' } },
+  survey: { label: 'What did the survey find?', req: { kind: 'survey' } },
   topics: { label: 'What do reviews talk about?', req: { kind: 'topics' } },
   trust: { label: 'Do people trust the amount?', req: { kind: 'area', areas: ['trust'] } },
 };
 /** Everyday questions for the start of the question box, open ones first. */
-export const STARTERS = ['likes', 'annoys', 'wants', 'late', 'trust', 'main', 'compare', 'pmtest', 'quality'].map((k) => ASK[k]);
+export const STARTERS = ['likes', 'annoys', 'wants', 'late', 'survey', 'main', 'compare', 'pmtest', 'quality'].map((k) => ASK[k]);
 const next = (...k: string[]) => k.map((x) => ASK[x]);
 
 const STEPS: Record<string, string> = {
@@ -246,6 +247,20 @@ export function build(m: Meta, d: Detective | null, req: Req, posts: Post[]): An
       ] },
       link: { route: 'home', at: '#ask-next', label: 'Show me what we would ask' }, next: next('whys', 'quality', 'main'),
     };
+    case 'survey': {
+      const s = m.survey;
+      if (!s) return { title: 'The survey has no answers yet', text: ['Nothing to show yet.'], next: next('gaps', 'main') };
+      const slow = s.slow.filter((r) => !r.label.startsWith('Nothing'));
+      const checked = s.checked.find((r) => r.label.startsWith('Yes, and'))!;
+      return {
+        title: 'What our survey found',
+        text: [`${s.shared} people told us about one real shared cost. ${s.in_time} said everyone paid within 7 days, and ${s.late} said it took longer.`,
+          `In the ${s.late} slow cases, the most common reason was “${slow.reduce((a, b) => (b.late > a.late ? b : a)).label.toLowerCase()}”. ${checked.n} people said checking the amount delayed the payment.`],
+        chart: { title: `What slowed it down, out of ${s.shared} people`, rows: slow.map((r) => ({ label: r.label, n: r.n })) },
+        unknown: 'This is a small group of people the researcher knows, so it gives clues, not proof. It is never added to the counts of posts.',
+        link: { route: 'people', at: '#survey', label: 'Show me the survey' }, next: next('late', 'main', 'gaps'),
+      };
+    }
     case 'ratings': {
       const t = topicsOf(posts);
       const share = (i: number) => pct([t.moods[i].n, t.rated]);
@@ -319,6 +334,7 @@ const AREA_WORDS: [string, RegExp][] = [
 ];
 const RULES: [Kind, RegExp][] = [
   ['solution', /solution|solve|what (should|can|could|would) (we|you|i|splitwise) (build|add|make|do|launch)|how (do|can|should|would) (we|you|i|splitwise) (fix|solve|improve)|feature (idea|should)|reminder|cashback|reward/],
+  ['survey', /survey|questionnaire|google form|user research/],
   ['wants', /feature requests?|(ask|asking|asked|request\w*|wish\w*) for|what (do|does|are) (people|users|they|everyone) (want|request|wish)|(want|missing|ask\w*) .*features?|features? .*(want|missing|ask)/],
   ['ratings', /\bratings?\b|\brated?\b|\bstars?\b|satisf|happy with/],
   ['topics', /talk(ing)? about|what .*(reviews|people|users) say(ing)?( about (the app|splitwise))?\s*\??$|common (topics?|themes?)|\btopics?\b/],
@@ -343,6 +359,7 @@ export function match(question: string, m: Meta): Req {
   const mine = new Set(words(question));
   const best = m.brief.map((b) => { const w = new Set(words(b.question)); return { id: b.id, hit: [...w].filter((x) => mine.has(x)).length / w.size }; }).sort((a, b) => b.hit - a.hit)[0];
   if (best && best.hit >= 0.6) return { kind: 'brief', q: best.id };
+  if (/survey|questionnaire/.test(q)) return { kind: 'survey' };
   const areas = AREA_WORDS.filter(([, r]) => r.test(q)).map(([id]) => id);
   const versus = /compar|versus|\bvs\b|bigger|worse|difference|more (common|important)|better|\bor\b/.test(q);
   if (areas.length > 1 || versus) return { kind: 'compare', areas };

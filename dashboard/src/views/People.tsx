@@ -1,3 +1,4 @@
+import { Survey } from '../components/Survey';
 import { useIndex, useSelect, type Post } from '../data';
 import { PageTop } from '../components/Shell';
 import { NotTagged } from '../components/Bits';
@@ -113,8 +114,13 @@ export default function People() {
         </section>
       ) : null}
 
+      {m.survey && <section id="survey" className="mt-16">
+        <h2 className="display h2">What our survey says</h2>
+        <Survey full />
+      </section>}
+
       <section className="mt-16">
-        <h2 className="display h2">What people told us</h2>
+        <h2 className="display h2">Interviews</h2>
         <p className="mt-4 max-w-[70ch] text-[17px] text-ink-2">
           Online posts mostly come from people who are annoyed. Conversations let us ask quieter people, and people who owe. They are kept apart from the posts and never added to those counts.
         </p>

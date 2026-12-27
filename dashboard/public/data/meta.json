@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T02:50:13",
+  "generated_at": "2026-12-28T01:49:14",
   "fake": false,
   "status": "tagged",
   "tagging": {
@@ -2605,7 +2605,7 @@
       "id": "b8",
       "question": "Do trips, flatmates, couples and colleagues settle differently?",
       "answer": "We can't tell yet. Friends, flatmates and trips all appear, but very few posts say both what kind of group it was and how long it took. Even fewer mention the amount or group size.",
-      "unknown": "Any real difference between groups. The survey asks for group, amount and time together.",
+      "unknown": "Any real difference between groups. In our survey, trips and bigger amounts took longer, but it is too small to be sure.",
       "facts": [
         {
           "label": "Friends",
@@ -5727,6 +5727,309 @@
     "reread": 35,
     "by": "Claude, reading blind, with 25 other posts mixed in",
     "posts": []
+  },
+  "survey": {
+    "answered": 33,
+    "shared": 21,
+    "in_time": 8,
+    "late": 10,
+    "unclear": 3,
+    "clash": 3,
+    "still_open": 3,
+    "track": [
+      {
+        "label": "Splitwise",
+        "n": 15,
+        "in_time": 4,
+        "late": 10
+      },
+      {
+        "label": "WhatsApp messages",
+        "n": 13,
+        "in_time": 4,
+        "late": 6
+      },
+      {
+        "label": "I just remember",
+        "n": 12,
+        "in_time": 4,
+        "late": 5
+      },
+      {
+        "label": "Split feature in Google Pay, PhonePe or Paytm",
+        "n": 2,
+        "in_time": 1,
+        "late": 1
+      }
+    ],
+    "group": [
+      {
+        "label": "Friends (food, movie, party)",
+        "n": 8,
+        "in_time": 4,
+        "late": 1
+      },
+      {
+        "label": "Flatmates",
+        "n": 7,
+        "in_time": 3,
+        "late": 4
+      },
+      {
+        "label": "Friends on a trip",
+        "n": 5,
+        "in_time": 0,
+        "late": 5
+      },
+      {
+        "label": "Colleagues",
+        "n": 1,
+        "in_time": 1,
+        "late": 0
+      }
+    ],
+    "part": [
+      {
+        "label": "Both: I paid for some things and owed for others",
+        "n": 15,
+        "in_time": 5,
+        "late": 10
+      },
+      {
+        "label": "I paid first and others owed me",
+        "n": 5,
+        "in_time": 2,
+        "late": 0
+      },
+      {
+        "label": "Someone else paid and I owed them",
+        "n": 1,
+        "in_time": 1,
+        "late": 0
+      }
+    ],
+    "share": [
+      {
+        "label": "₹500 to ₹2,000",
+        "n": 9,
+        "in_time": 5,
+        "late": 2
+      },
+      {
+        "label": "Over ₹5,000",
+        "n": 6,
+        "in_time": 0,
+        "late": 6
+      },
+      {
+        "label": "₹2,001 to ₹5,000",
+        "n": 5,
+        "in_time": 3,
+        "late": 2
+      },
+      {
+        "label": "Under ₹500",
+        "n": 1,
+        "in_time": 0,
+        "late": 0
+      }
+    ],
+    "time": [
+      {
+        "label": "8 to 30 days",
+        "n": 6,
+        "in_time": 0,
+        "late": 6
+      },
+      {
+        "label": "2 to 7 days",
+        "n": 5,
+        "in_time": 5,
+        "late": 0
+      },
+      {
+        "label": "Same day",
+        "n": 3,
+        "in_time": 3,
+        "late": 0
+      },
+      {
+        "label": "Someone still hasn't paid",
+        "n": 3,
+        "in_time": 0,
+        "late": 3
+      },
+      {
+        "label": "We never planned to settle it exactly",
+        "n": 2,
+        "in_time": 0,
+        "late": 0
+      },
+      {
+        "label": "I don't know",
+        "n": 1,
+        "in_time": 0,
+        "late": 0
+      },
+      {
+        "label": "More than 30 days",
+        "n": 1,
+        "in_time": 0,
+        "late": 1
+      }
+    ],
+    "slow": [
+      {
+        "label": "It felt uncomfortable to ask for the money",
+        "n": 11,
+        "in_time": 2,
+        "late": 7
+      },
+      {
+        "label": "Someone was short of money",
+        "n": 8,
+        "in_time": 3,
+        "late": 5
+      },
+      {
+        "label": "The amount felt too small to bother with",
+        "n": 8,
+        "in_time": 2,
+        "late": 4
+      },
+      {
+        "label": "We disagreed on how to split it",
+        "n": 7,
+        "in_time": 1,
+        "late": 6
+      },
+      {
+        "label": "Someone forgot or kept putting it off",
+        "n": 6,
+        "in_time": 1,
+        "late": 5
+      },
+      {
+        "label": "Nothing, it was quick",
+        "n": 5,
+        "in_time": 5,
+        "late": 0
+      },
+      {
+        "label": "Waiting for the trip or month to end, or for all bills to be added",
+        "n": 4,
+        "in_time": 1,
+        "late": 3
+      },
+      {
+        "label": "The amount looked wrong or wasn't clear",
+        "n": 2,
+        "in_time": 1,
+        "late": 1
+      },
+      {
+        "label": "It wasn't clear who should pay whom",
+        "n": 1,
+        "in_time": 1,
+        "late": 0
+      }
+    ],
+    "checked": [
+      {
+        "label": "Yes, and it delayed the payment",
+        "n": 12,
+        "in_time": 4,
+        "late": 7
+      },
+      {
+        "label": "Not sure",
+        "n": 6,
+        "in_time": 2,
+        "late": 2
+      },
+      {
+        "label": "Yes, but it didn't delay anything",
+        "n": 2,
+        "in_time": 1,
+        "late": 1
+      },
+      {
+        "label": "No",
+        "n": 1,
+        "in_time": 1,
+        "late": 0
+      }
+    ],
+    "asked": [
+      {
+        "label": "Yes, asked more than once",
+        "n": 8,
+        "in_time": 1,
+        "late": 7
+      },
+      {
+        "label": "Yes, asked once",
+        "n": 5,
+        "in_time": 3,
+        "late": 1
+      },
+      {
+        "label": "No, people paid without being asked",
+        "n": 3,
+        "in_time": 3,
+        "late": 0
+      },
+      {
+        "label": "Someone wanted to ask but didn't",
+        "n": 3,
+        "in_time": 1,
+        "late": 2
+      },
+      {
+        "label": "Not sure",
+        "n": 2,
+        "in_time": 0,
+        "late": 0
+      }
+    ],
+    "marked": [
+      {
+        "label": "Not sure",
+        "n": 10,
+        "in_time": 4,
+        "late": 4
+      },
+      {
+        "label": "No, it still showed as owed",
+        "n": 4,
+        "in_time": 1,
+        "late": 3
+      },
+      {
+        "label": "We don't keep track anywhere",
+        "n": 3,
+        "in_time": 1,
+        "late": 1
+      },
+      {
+        "label": "Yes, all of it",
+        "n": 2,
+        "in_time": 2,
+        "late": 0
+      },
+      {
+        "label": "Nobody has paid yet",
+        "n": 1,
+        "in_time": 0,
+        "late": 1
+      },
+      {
+        "label": "Only some of it",
+        "n": 1,
+        "in_time": 0,
+        "late": 1
+      }
+    ]
   },
   "interviews": [],
   "quote_check": {
@@ -9004,6 +9307,146 @@
       "details": "0 of 50 checked by a person"
     }
   ],
+  "ai_log": {
+    "steps": [
+      [
+        "Find posts the keywords missed",
+        "Gemini",
+        "5,841 dropped posts",
+        "728 sent back for a full read, 61 confirmed",
+        "299 dropped posts, picked at random, re-read by an AI: none relevant",
+        "The keyword filter no longer works alone"
+      ],
+      [
+        "Label posts",
+        "Gemini",
+        "3,489 posts",
+        "483 marked as about paying back",
+        "100 posts labelled blind by Claude: 77% agreement on topic, below the 80% target",
+        "A post counts only if both AIs agree"
+      ],
+      [
+        "Confirm the labels",
+        "Claude, blind",
+        "483 posts",
+        "301 confirmed",
+        "14 off-topic comments then set aside by reading",
+        "287 posts are used"
+      ],
+      [
+        "Look for missed themes",
+        "Gemini and Claude",
+        "The posts about paying back",
+        "3 suggestions",
+        "Compared with the label list",
+        "1 marked as worth adding. The researcher approved all three decisions"
+      ],
+      [
+        "Test possible causes",
+        "Gemini and Claude",
+        "287 posts",
+        "137 readings both AIs gave",
+        "Every quote matched to its post",
+        "94 readings only one AI gave were dropped. No cause passes the bar"
+      ],
+      [
+        "Check \"late\"",
+        "Gemini and Claude",
+        "287 posts",
+        "17 of the 24 unsettled posts are overdue or refused",
+        "Both AIs had to agree. The researcher then asked whether 21 was too low, which led to a search of every post",
+        "App faults are no longer shown as a cause. 2 overdue posts that had been left outside the main count were added"
+      ],
+      [
+        "Re-read app reviews",
+        "Gemini and Claude",
+        "1,968 posts",
+        "450 about shared costs, 327 of them a problem or request",
+        "101 turned-down posts re-read, none wrong",
+        "Kept as a separate group"
+      ],
+      [
+        "Check quotes",
+        "Script",
+        "410 quotes on the site",
+        "410 found word for word",
+        "Exact match",
+        "Quotes that fail are hidden"
+      ],
+      [
+        "Compare opportunities",
+        "Script",
+        "287 posts",
+        "11 areas, measured three ways",
+        "The order was tested under 5 priorities, by redrawing the posts 2,000 times and by removing one source at a time",
+        "Counting alone can't choose, so the main problem is a stated judgement. The old score was removed, because two of its parts were guesses"
+      ],
+      [
+        "Translate posts",
+        "Gemini",
+        "55 posts in Indian languages",
+        "English translations, for reading only",
+        "The researcher spotted a comment that didn't help, so Claude re-read all 55. No person has checked the translations",
+        "14 comments taken out. The original text is still shown"
+      ],
+      [
+        "Answer visitors' questions",
+        "Gemini",
+        "A visitor's question and one saved analysis",
+        "A short answer beside a chart",
+        "A script checks every number in the answer against the analysis",
+        "If a number doesn't match, the AI's text is dropped and a ready answer is shown"
+      ]
+    ],
+    "disagreed": [
+      [
+        "See how the amount was worked out",
+        "35 of 40",
+        "Clear to both"
+      ],
+      [
+        "Make money easier to bring up",
+        "9 of 11",
+        "Clear, but few posts"
+      ],
+      [
+        "Understand why a friend doesn't pay",
+        "16 of 26",
+        "They often differ on what counts as avoiding"
+      ],
+      [
+        "Agree on the split before paying",
+        "18 of 46",
+        "Weak. Many are opinions about what is fair, not a real bill people disagreed on"
+      ]
+    ],
+    "person": [
+      [
+        "Is someone late or refusing? (the 16 overdue posts they saw)",
+        "14 of 16",
+        "Supports the main count"
+      ],
+      [
+        "Is it about a shared cost?",
+        "23 of 28",
+        "The person counted all 3 posts the AIs had rejected, so they may lean towards yes"
+      ],
+      [
+        "What does it say about the money?",
+        "20 of 23",
+        "They differed on 3 posts"
+      ],
+      [
+        "Did it pass 7 days?",
+        "5 of 18, and 5 \"can't tell\"",
+        "Not usable yet. The question may have been unclear"
+      ]
+    ],
+    "not_done": [
+      "Most labels have not been checked by a person. 100 posts and 50 quotes are waiting. Two AIs can share the same mistake.",
+      "Some choices are AI proposals. The hypothesis results still need the researcher's approval. The researcher has approved the main problem and the theme decisions."
+    ]
+  },
   "decisions": [
     {
       "date": "2026-12-20",
@@ -9418,6 +9861,18 @@
       "decision": "Show the 490 personal-loan comments beside the count, but do not add them",
       "why": "Many people say a friend won't return money they lent. The goal is about shared expenses, so counting loans would inflate the result. One AI sorted these",
       "evidence": "dashboard/src/components/Unsettled.tsx"
+    },
+    {
+      "date": "2026-12-28",
+      "decision": "Added the researcher's own survey as a separate kind of evidence: 33 answers, 21 from people who had shared a cost",
+      "why": "It reaches people who settle quickly, which posts miss. The answers are never added to the counts of posts. Only totals are published. Times and the free-text box were dropped, because some people typed a name there. 3 answers have choices that don't fit together and are counted as given. The main problem did not change",
+      "evidence": "engine/16_survey.py, outputs/survey.json"
+    },
+    {
+      "date": "2026-12-28",
+      "decision": "Moved the AI evidence log near the top of How it works",
+      "why": "The researcher noticed it was hidden at the bottom of a long page, though the brief names it. It now shows what each AI did, how it was checked and what changed. A separate page was tried first, but it made too many tabs. Nothing was removed",
+      "evidence": "dashboard/src/components/EvidenceLog.tsx, evidence/AI_EVIDENCE_LOG.md"
     }
   ],
   "limitations": [

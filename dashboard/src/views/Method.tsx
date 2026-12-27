@@ -1,116 +1,13 @@
-import type { ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { fmt, useIndex, useSelect } from '../data';
 import { PageTop } from '../components/Shell';
+import { More } from '../components/More';
 import { platformPlural } from '../components/PostCard';
+import { EvidenceDetails, EvidenceLog } from '../components/EvidenceLog';
 import { Quality, Trail } from '../components/Trail';
-
-const STEP_NAMES: Record<string, string> = {
-  collect_appstore: 'Collect App Store reviews', import_appstore_pages: 'Import saved App Store pages', collect_youtube: 'Collect YouTube comments',
-  clean_and_prefilter: 'Clean and pre-filter', screen_dropped_posts: 'Quick AI check of dropped posts', tag: 'AI tagging', ai_tagging: 'AI tagging', setup_check: 'Check the AI works', theme_discovery: 'Look for missed themes', analysis: 'Analysis',
-  detective: 'Find the stuck step', detective_confirm: 'Second AI checks the stuck step',
-  recheck_late: 'Re-read posts for overdue money', recheck_app: 'Re-read reviews about the apps', recheck_build: 'Keep what both readings agree on', translate: 'Translate posts into English', check_quotes: 'Check every quote on the site', opportunities: 'Compare the opportunity areas',
-  causes: 'Look for evidence for and against each cause', causes_confirm: 'Second AI checks each cause',
-  confirm_with_second_ai: 'Second AI confirms settling posts', collect_playstore_by_hand: 'Copy Play Store reviews by hand', make_check_set: 'Pick posts for the accuracy check', validation: 'Accuracy check',
-};
-
-function Accuracy() {
-  const m = useIndex().meta;
-  const v = m.validation;
-  const sc = m.checks.screened;
-  const q = m.checks.quotes;
-  return (
-    <div className="space-y-6">
-      <div className="card p-5 sm:p-7">
-        <h3 className="display text-[20px]">{v?.rater === 'second_ai' ? 'Two AIs compared' : 'AI tags against hand tags'}</h3>
-        {v ? (
-          <>
-            <p className="mt-1 text-[15px] text-muted">
-              {v.rater === 'second_ai'
-                ? `A second AI (${v.rater_name}) tagged ${v.posts} posts without seeing the first AI’s tags. No person checked them, so this shows whether two AIs agree, not whether they are right.`
-                : `${v.posts} posts tagged by hand without seeing the AI’s tags.`} Targets: {Math.round(v.targets.agreement * 100)}% agreement and kappa {v.targets.kappa}.
-            </p>
-            <div className="mt-5 overflow-x-auto">
-              <table className="w-full min-w-[560px] max-w-[900px] border-collapse text-left text-[15px]">
-                <thead><tr className="border-b border-line-strong text-[13px] text-muted">
-                  <th className="py-2 pr-4 font-medium">Tag</th><th className="py-2 pr-4 font-medium">Compared</th>
-                  <th className="py-2 pr-4 text-right font-medium">Agreement</th><th className="py-2 pr-4 text-right font-medium">Kappa</th><th className="py-2 text-right font-medium">Result</th>
-                </tr></thead>
-                <tbody>
-                  {v.results.map((x, i) => (
-                    <tr key={i} className="border-b border-line">
-                      <td className="py-2 pr-4">{x.field.replace(/_/g, ' ')}</td>
-                      <td className="py-2 pr-4 text-[14px] text-ink-2">{x.left} vs {x.right}</td>
-                      <td className="num py-2 pr-4 text-right">{Math.round(x.agreement * 100)}%</td>
-                      <td className="num py-2 pr-4 text-right">{x.kappa == null ? (x.measure ?? '–') : x.kappa.toFixed(2)}</td>
-                      <td className={`py-2 text-right text-[14px] ${x.pass ? '' : 'font-medium text-accent'}`}>{x.pass ? 'Meets target' : 'Below target'}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="mt-3 text-[13px] text-muted">{v.disagreements} disagreements are listed one by one in outputs/validation_disagreements.csv.</p>
-          </>
-        ) : (
-          <>
-            <p className="mt-2 max-w-[56ch] text-ink-2">
-              Not run yet. After tagging, 100 posts are picked across sources and tagged by hand, blind to the AI. Agreement and Cohen’s kappa are then
-              computed per tag, and every disagreement is listed. Until then, treat every AI count as unchecked.
-            </p>
-            <pre className="num mt-5 overflow-x-auto rounded-md bg-surface p-4 text-[13px] leading-relaxed text-ink-2">
-{`python engine/07_make_check_set.py
-# tag data/human/check_set.csv by hand
-python engine/08_validate.py`}
-            </pre>
-          </>
-        )}
-      </div>
-      <div className="grid gap-6 md:grid-cols-2">
-        <div className="card p-5 sm:p-6">
-          <h3 className="display text-[20px]">Posts the filter dropped</h3>
-          <p className="mt-2 text-ink-2">
-            A quick AI check read {fmt(sc.read)} posts the keyword filter had dropped. It sent {fmt(sc.maybe)} back for a full read, and {fmt(sc.found)} of those
-            turned out to be about paying back.
-          </p>
-        </div>
-        <div className="card p-5 sm:p-6">
-          <h3 className="display text-[20px]">Quotes checked</h3>
-          <p className="mt-2 text-ink-2">
-            {q.found + q.not_found
-              ? <>The AI must quote the post. <span className="num font-medium text-ink">{q.found}</span> quotes were found word for word; {q.not_found} were not and are marked on their posts.</>
-              : <>Every AI tag must carry a quote from the post. Each quote is searched for in the post, and misses are marked. Counted after tagging.</>}
-          </p>
-        </div>
-      </div>
-      {m.quote_check && (
-        <div className="card p-5 sm:p-6">
-          <h3 className="display text-[20px]">Quotes shown on this site</h3>
-          <p className="mt-2 max-w-[75ch] text-ink-2">
-            {fmt(m.quote_check.found)} of {fmt(m.quote_check.shown)} quotes match their post word for word. A quote that doesn’t match isn’t shown, so this should always be all of them.{' '}
-            {m.quote_check.human_done
-              ? `A person has checked ${m.quote_check.human_done} of ${m.quote_check.sample} picked at random, and ${m.quote_check.human_right} were right.`
-              : `${m.quote_check.sample} picked at random are waiting for a person to check. None has been checked yet.`}
-          </p>
-        </div>
-      )}
-    </div>
-  );
-}
 
 const STATUS = { untested: 'Can\u2019t tell yet', mixed: 'Mixed evidence', supported: 'Backed by the posts', challenged: 'The posts disagree' };
 const LEVEL = { linked: 'Linked', hint: 'Hint', unproven: 'Not proven' };
-
-function More({ title, note, children }: { title: string; note: string; children: ReactNode }) {
-  return (
-    <details className="group/more border-b border-line">
-      <summary className="flex min-h-16 cursor-pointer list-none items-center gap-4 py-4 [&::-webkit-details-marker]:hidden">
-        <span><span className="block text-[18px] font-bold leading-snug">{title}</span><span className="block text-[15px] text-muted">{note}</span></span>
-        <ChevronDown size={20} className="ml-auto shrink-0 transition-transform group-open/more:rotate-180" aria-hidden />
-      </summary>
-      <div className="pb-8 pt-2">{children}</div>
-    </details>
-  );
-}
 
 const TH = 'py-2 pr-4 font-medium';
 const TD = 'py-3 pr-4';
@@ -132,6 +29,7 @@ export default function Method() {
     <PageTop>
       <h1 className="display h1 max-w-[22ch]">How it works</h1>
       <p className="lead mt-4 max-w-[60ch]">An AI discovery engine turns thousands of public posts into a short list of problems worth testing. It runs on free tools.</p>
+      <button type="button" className="btn btn--primary mt-6" onClick={() => document.getElementById('log')?.scrollIntoView({ block: 'start' })}>See the AI evidence log</button>
     </PageTop>
     <div className="wrap pb-10">
       <ol className="mt-10 border-t border-line">
@@ -144,14 +42,15 @@ export default function Method() {
         ))}
       </ol>
 
-      <Trail />
+      <EvidenceLog />
       <Quality />
+      <Trail />
 
       <h2 className="display h2 mt-16">What could make this wrong</h2>
       <ul className="mt-6 grid gap-x-12 gap-y-6 md:grid-cols-2">
         {[
           ['Unhappy people post more', 'We compare each problem in complaints with the same problem in other posts. The opportunities page shows the result. We don’t treat a loud complaint as a cause.'],
-          ['People who pay quickly stay silent', `Only ${m.late.fast_ids.length} posts describe paying quickly. We show that gap instead of guessing, and the survey asks about it.`],
+          ['People who pay quickly stay silent', `Only ${m.late.fast_ids.length} posts describe paying quickly. We show that gap instead of guessing, and our survey reaches some of them${m.survey ? `: ${m.survey.in_time} of ${m.survey.shared} said everyone paid within 7 days` : ''}.`],
           ['One source can drown out the rest', 'Each source gets an equal say. Small sources are grouped together so they still count.'],
           ['The AI can be wrong', 'Every label links to its post. Two AIs agreeing shows they are consistent, not that they are right. A person still needs to check 100 posts.'],
         ].map(([t, d]) => <li key={t}><h3 className="text-[18px] font-bold">{t}</h3><p className="mt-1 text-[16px] text-ink-2">{d}</p></li>)}
@@ -185,7 +84,7 @@ export default function Method() {
           ))}</ul>
           <p className="mt-5 text-[14px] text-muted">AI proposed these decisions. {m.themes.every((t) => t.decided_by === 'researcher') ? 'The researcher read and approved them.' : 'The researcher still needs to approve them.'}</p>
         </More>
-        <More title="Accuracy checks" note="How often two AIs agree, what the filter missed, and whether quotes are real"><Accuracy /></More>
+        <EvidenceDetails />
         <More title="Sources" note="Where the posts came from, and how many were useful">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-[15px]">
@@ -229,27 +128,6 @@ export default function Method() {
                   <td className="num py-3 pr-4 text-[13px] text-muted">{d.date}</td>
                   <td className="py-3 pr-4">{d.decision}</td>
                   <td className="py-3 text-[14px] text-ink-2">{d.why}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        </More>
-        <More title="AI evidence log" note={`${m.evidence_log.length} runs, recorded by the engine itself`}>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[820px] border-collapse text-left text-[14px]">
-            <thead><tr className="border-b border-line-strong text-[13px] text-muted">
-              <th className="py-2 pr-4 font-medium">When</th><th className="py-2 pr-4 font-medium">Step</th><th className="py-2 pr-4 font-medium">Tool or model</th>
-              <th className="py-2 pr-4 text-right font-medium">Out</th><th className="py-2 font-medium">Details</th>
-            </tr></thead>
-            <tbody>
-              {m.evidence_log.map((e, i) => (
-                <tr key={i} className="border-b border-line align-top">
-                  <td className="num py-2.5 pr-4 text-[13px] text-muted">{e.timestamp?.replace('T', ' ')}</td>
-                  <td className="py-2.5 pr-4">{STEP_NAMES[e.step] ?? e.step}</td>
-                  <td className="py-2.5 pr-4 text-ink-2">{e.tool_or_model}{e.prompt_version ? <span className="num block text-[13px] text-muted">prompt {e.prompt_version}</span> : null}</td>
-                  <td className="num py-2.5 pr-4 text-right">{e.output_count}</td>
-                  <td className="py-2.5 text-ink-2">{e.details}</td>
                 </tr>
               ))}
             </tbody>

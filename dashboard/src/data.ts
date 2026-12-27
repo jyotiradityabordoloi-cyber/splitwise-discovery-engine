@@ -68,6 +68,9 @@ export interface ValidationResult {
   left: string; right: string; field: string; n: number; agreement: number; kappa: number | null; pass: boolean; measure?: string;
 }
 
+export interface SurveyCount { label: string; n: number; in_time: number; late: number }
+/** engine/16_survey.py: totals from our own survey. The answers themselves are never published. */
+export interface Survey extends Record<'track' | 'group' | 'part' | 'share' | 'time' | 'slow' | 'checked' | 'asked' | 'marked', SurveyCount[]> { answered: number; shared: number; in_time: number; late: number; unclear: number; still_open: number; clash: number }
 export interface Meta {
   generated_at: string; fake: boolean; status: 'tagged' | 'collected_only';
   tagging: { file: string; models: string[]; prompt_versions: string[]; current_prompt_version: string; codebook_version: string;
@@ -80,6 +83,7 @@ export interface Meta {
   brief: BriefAnswer[];
   themes: Theme[];
   close_calls: { disagreed?: number; reread?: number; posts: { id: string; side: 'owes' | 'owed' | 'other'; why: string; quote: string }[] };
+  survey: Survey | null;
   interviews: Record<string, string>[];
   quote_check: { shown: number; found: number; sample: number; human_done: number; human_right: number } | null;
   recheck: { read: number; both: number; late_before: number; late_after: number; overdue_in_unsettled: number; over_7: number } | null;
@@ -92,6 +96,8 @@ export interface Meta {
   hypotheses: Hypothesis[];
   validation: null | { rater: 'human' | 'second_ai'; rater_name: string; posts: number; targets: { agreement: number; kappa: number }; results: ValidationResult[]; disagreements: number };
   evidence_log: Record<string, string>[];
+  /** evidence/AI_EVIDENCE_LOG.md. steps: step, tool, in, out, how it was checked, what changed. */
+  ai_log: { steps: string[][]; disagreed: string[][]; person: string[][]; not_done: string[] };
   decisions: { date: string; decision: string; why: string; evidence: string }[];
   limitations: string[];
 }

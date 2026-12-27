@@ -97,6 +97,23 @@ def parse_decisions(path):
     return rows
 
 
+def parse_log(path):
+    """The tables and lists of evidence/AI_EVIDENCE_LOG.md, by heading, so the site and the file can't drift apart."""
+    # Links to files only make sense in the file itself, so the site leaves them out.
+    files = lambda t: re.sub(r" \((?:`[^`]+`|\[[^\]]+\]\([^)]+\))\)|, \[[^\]]+\]\([^)]+\)", "", t).replace(", and ", " and ", 1 if ", [" in t else 0)
+    plain = lambda t: re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", files(t)).replace("**", "").replace("`", "").strip()
+    out, name = {}, "steps"
+    for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
+        if line.startswith("## "):
+            name = line[3:].strip()
+        elif line.startswith("- "):
+            out.setdefault(name, []).append([plain(line[2:])])
+        elif line.startswith("|") and not line.startswith("|---"):
+            out.setdefault(name, []).append([plain(c) for c in line.strip().strip("|").split("|")])
+    return {"steps": out.get("steps", [])[1:], "disagreed": out.get("Where the two AIs disagreed", [])[1:],
+            "person": out.get("What a person found", [])[1:], "not_done": [r[0] for r in out.get("What is not done", [])]}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tags", help="tags file (default: PRIMARY_PROVIDER in .env, else the first that exists)")
@@ -300,11 +317,13 @@ def main():
                  "loan_ids": [r["item_id"] for r in rows if r["tags"]["relevance"] == "not_relevant" and r["tags"]["other_topic"] == "personal_loan"]},
         "close_calls": {**({k: v for k, v in read_json(TAGGED / "close_calls_third.json").items() if k != "posts"} if (TAGGED / "close_calls_third.json").exists() else {}),
                         "posts": list(close_calls().values())},
+        "survey": read_json(OUT / "survey.json") if (OUT / "survey.json").exists() else None,
         "interviews": [r for r in (read_csv(ROOT / "research" / "interviews.csv") if (ROOT / "research" / "interviews.csv").exists() else [])
                        if r["ok_to_publish"].strip().lower() == "yes"],
         "quote_check": read_json(OUT / "quote_check.json") if (OUT / "quote_check.json").exists() else None,
         "hypotheses": hyp_out, "validation": validation,
         "evidence_log": read_csv(EVIDENCE / "evidence_log.csv") if (EVIDENCE / "evidence_log.csv").exists() else [],
+        "ai_log": parse_log(EVIDENCE / "AI_EVIDENCE_LOG.md"),
         "decisions": parse_decisions(EVIDENCE / "decisions.md"), "limitations": limitations,
     }
 

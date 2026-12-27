@@ -4,7 +4,7 @@
 How do you split and settle shared expenses?
 
 ## Form description
-This is for a student product project. It takes about 3 minutes and is anonymous. Please don't include names, phone numbers, UPI IDs or bank details. By submitting, you agree that your answers can be used in the project in anonymous form.
+This is for a research project. It takes about 3 minutes and is anonymous. Please don't include names, phone numbers, UPI IDs or bank details. By submitting, you agree that your answers can be used in the project in anonymous form.
 
 ## Questions
 

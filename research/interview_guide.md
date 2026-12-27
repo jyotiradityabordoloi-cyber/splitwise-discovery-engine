@@ -14,7 +14,7 @@
 
 Mix flatmates, trip friends and colleagues. Don't interview two people about the same debt: it can cause trouble between them.
 
-**Invite message:** "Hi! I'm doing a student project on how friends split costs. Could we talk for 15 minutes about the last time you shared a bill? No names needed, and there are no right answers."
+**Invite message:** "Hi! I'm doing a research project on how friends split costs. Could we talk for 15 minutes about the last time you shared a bill? No names needed, and there are no right answers."
 
 Don't say you are studying late payment or people who avoid paying. They will defend themselves instead of telling you what happened.
 

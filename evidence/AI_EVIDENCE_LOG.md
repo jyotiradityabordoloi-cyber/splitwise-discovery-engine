@@ -7,12 +7,14 @@ What each AI did, how it was checked, and what the check changed. The engine rec
 | Find posts the keywords missed | Gemini | 5,841 dropped posts | 728 sent back for a full read, 61 confirmed | 299 dropped posts, picked at random, re-read by an AI: none relevant | The keyword filter no longer works alone |
 | Label posts | Gemini, [prompt](../prompts/tagger_system.md), [label list](../config/codebook.json) | 3,489 posts | 483 marked as about paying back | 100 posts labelled blind by Claude: 77% agreement on topic, below the 80% target | A post counts only if both AIs agree |
 | Confirm the labels | Claude, blind | 483 posts | 301 confirmed | 14 off-topic comments then set aside by reading | 287 posts are used |
-| Look for missed themes | Gemini, [prompt](../prompts/theme_discovery.md), and Claude | The posts about paying back | 3 suggestions | Compared with the label list | 1 marked as worth adding, waiting for the researcher |
+| Look for missed themes | Gemini, [prompt](../prompts/theme_discovery.md), and Claude | The posts about paying back | 3 suggestions | Compared with the label list | 1 marked as worth adding. The researcher approved all three decisions |
 | Test possible causes | Gemini and Claude, [prompt](../prompts/causes.json) | 287 posts | 137 readings both AIs gave | Every quote matched to its post | 94 readings only one AI gave were dropped. No cause passes the bar |
 | Check "late" | Gemini and Claude | 287 posts | 17 of the 24 unsettled posts are overdue or refused | Both AIs had to agree. The researcher then asked whether 21 was too low, which led to a search of every post | App faults are no longer shown as a cause. 2 overdue posts that had been left outside the main count were added |
 | Re-read app reviews | Gemini and Claude | 1,968 posts | 450 about shared costs, 327 of them a problem or request | 101 turned-down posts re-read, none wrong | Kept as a separate group |
 | Check quotes | Script | 410 quotes on the site | 410 found word for word | Exact match | Quotes that fail are hidden |
 | Compare opportunities | Script, [definitions](../config/opportunities.json) | 287 posts | 11 areas, measured three ways | The order was tested under 5 priorities, by redrawing the posts 2,000 times and by removing one source at a time | Counting alone can't choose, so the main problem is a stated judgement. The old score was removed, because two of its parts were guesses |
+| Translate posts | Gemini | 55 posts in Indian languages | English translations, for reading only | The researcher spotted a comment that didn't help, so Claude re-read all 55. No person has checked the translations | 14 comments taken out. The original text is still shown |
+| Answer visitors' questions | Gemini | A visitor's question and one saved analysis | A short answer beside a chart | A script checks every number in the answer against the analysis | If a number doesn't match, the AI's text is dropped and a ready answer is shown |
 
 ## Where the two AIs disagreed
 
@@ -41,4 +43,4 @@ No label was changed because of this check.
 ## What is not done
 
 - **Most labels have not been checked by a person.** 100 posts (`data/human/hand_tag.html`) and 50 quotes ([list](quotes_to_check.csv)) are waiting. Two AIs can share the same mistake.
-- **Some choices are AI proposals.** The opportunity areas, the hypothesis results and the theme decisions need the researcher's approval.
+- **Some choices are AI proposals.** The hypothesis results still need the researcher's approval. The researcher has approved the main problem and the theme decisions.

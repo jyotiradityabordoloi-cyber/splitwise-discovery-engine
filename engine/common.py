@@ -25,7 +25,7 @@ TAGGED = DATA / "tagged"
 HUMAN = DATA / "human"
 OUT = ROOT / "outputs"
 EVIDENCE = ROOT / "evidence"
-USER_AGENT = "discovery-engine/1.0 (student research project)"
+USER_AGENT = "discovery-engine/1.0 (research project)"
 
 
 # ---------------------------------------------------------------- setup / files

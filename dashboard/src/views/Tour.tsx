@@ -215,7 +215,7 @@ function Missing() {
           <Bar label="Paid within about a week" value={fmt(m.late.fast_ids.length)} width={pct(m.late.fast_ids.length, m.tagging.relevant)} />
         </div>
         <p className="mt-6 text-[16px]">Only <button type="button" className="link" onClick={() => select({ title: 'Paid within about a week', note: 'Both AIs agreed.', ids: m.late.fast_ids })}>{m.late.fast_ids.length} posts</button> describe paying quickly. That doesn’t mean it’s rare. People don’t post when it goes well.</p>
-        <p className="mt-2 text-[16px] text-ink-2">So we never say what percentage of expenses is late. Our survey asks quick payers too, but it has no answers to show yet.</p>
+        <p className="mt-2 text-[16px] text-ink-2">So we never say what percentage of expenses is late. {m.survey ? `Our survey reached quick payers too: ${m.survey.in_time} of ${m.survey.shared} said everyone paid within 7 days. That group is too small to stand for all users.` : 'Our survey asks quick payers too, but it has no answers to show yet.'}</p>
       </div>
     </div>
   );
@@ -279,7 +279,7 @@ function Answer() {
           <ul className="mt-4 space-y-3 text-[16px]">
             <li><b>Why the other person waits.</b> Only {m.late.written_by_ower} of the {m.late.ids.length} posts about unsettled money {m.late.written_by_ower === 1 ? 'was' : 'were'} written by someone who owes.</li>
             <li><b>If asking helps.</b> In {p.asked_ids.length} of the {o.overdue} overdue posts, the person had already asked and still wasn’t paid.</li>
-            <li><b>How often it happens.</b> Posts show what goes wrong, not how common it is. We need interviews and a survey for that.</li>
+            <li><b>How often it happens.</b> Posts show what goes wrong, not how common it is. Our survey is a small start, but it can’t show that either.</li>
           </ul>
         </div>
       </div>

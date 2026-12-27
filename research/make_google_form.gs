@@ -1,6 +1,6 @@
 function makeSurvey() {
   var form = FormApp.create("How do you split and settle shared expenses?");
-  form.setDescription("This is for a student product project. It takes about 3 minutes and is anonymous. Please don't include names, phone numbers, UPI IDs or bank details. By submitting, you agree that your answers can be used in the project in anonymous form.");
+  form.setDescription("This is for a research project. It takes about 3 minutes and is anonymous. Please don't include names, phone numbers, UPI IDs or bank details. By submitting, you agree that your answers can be used in the project in anonymous form.");
   form.setConfirmationMessage("Thank you! If you're open to a 15-minute chat about this, please message me directly.");
   form.setCollectEmail(false);
   var questions = [
