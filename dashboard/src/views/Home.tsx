@@ -3,7 +3,7 @@ import { fmt, useIndex, useSelect, type Post, type ScoreRow } from '../data';
 import { NotTagged } from '../components/Bits';
 import { Fact } from '../components/Facts';
 import { startGuide } from '../components/Guide';
-import { Survey } from '../components/Survey';
+import { SurveyLink } from '../components/Survey';
 import { Tile } from '../components/Tile';
 import { Unsettled } from '../components/Unsettled';
 import { platformPlural } from '../components/PostCard';
@@ -349,15 +349,7 @@ export default function Home() {
           <a href="#/opportunities" className="btn btn--primary mt-6">Compare the opportunities <ArrowRight size={18} aria-hidden /></a>
         </div>
       </section>
-
-      {ix.meta.survey && <section id="survey" className="border-t border-line bg-surface py-14 sm:py-20">
-        <div className="wrap">
-          <h2 className="display h2">Then we asked people directly</h2>
-          <Survey />
-        </div>
-      </section>}
-
-      <div className="pt-14 sm:pt-20"><MainProblem /></div>
+      <MainProblem />
 
       <section id="ask-next" className="wrap py-14 sm:py-20">
         <h2 className="display h2 max-w-[26ch]">What we need to ask people next</h2>
@@ -393,7 +385,8 @@ export default function Home() {
       </section>
 
 
-      <section className="wrap flex flex-wrap gap-3 pt-14">
+      <div className="wrap pt-14"><SurveyLink /></div>
+      <section className="wrap flex flex-wrap gap-3 pt-6">
         <a href="#/opportunities" className="btn btn--primary">Compare the opportunities <ArrowRight size={18} aria-hidden /></a>
         <a href="#/questions" className="btn btn--secondary">See the nine questions <ArrowRight size={18} aria-hidden /></a>
         <a href="#/method" className="btn btn--secondary">How it works, and the AI evidence log</a>

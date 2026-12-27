@@ -35,8 +35,6 @@ const STOPS: Stop[] = [
     tip: () => 'Open any problem to see its evidence.' },
   { part: 3, route: 'opportunities', at: 'answer', asks: 'Discover the user problem', title: 'What we discovered',
     text: (m) => `This is the problem that matters most for the 7-day goal. ${m.compare!.problem.overdue_ids.length} of the ${m.compare!.overdue} posts about overdue money are about it.` },
-  { part: 4, route: 'home', at: 'survey', title: 'Then we asked people directly',
-    text: (m) => (m.survey ? `Posts mostly come from annoyed people. So we ran a survey, and ${m.survey.shared} people told us about a real shared cost. ${m.survey.late} of them said it took longer than 7 days.` : 'Posts mostly come from annoyed people, so we also ask people directly.') },
   { part: 4, route: 'opportunities', at: 'bias', asks: 'Account for complaints and quiet users', title: 'Are we only hearing complaints?',
     text: () => 'Unhappy people post more. So we checked whether each problem also comes up in posts that aren’t complaints.' },
   { part: 4, route: 'method', at: 'log', asks: 'How quality was checked', title: 'Can you trust it?',

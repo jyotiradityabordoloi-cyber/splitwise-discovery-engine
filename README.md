@@ -18,8 +18,6 @@ Splitwise records who owes what. The goal is for more shared expenses to be **fu
 - **Why not the loudest one:** "see how the amount was worked out" is more common, but none of its 42 posts mention overdue money, and 37 of them are complaints.
 - **What is still unknown:** why the other person waits. In 5 of the 17 posts, the person had already asked and still wasn't paid, so asking isn't the whole story. The guess is that some aren't sure the amount is right. Interviews need to test that.
 
-A small survey (21 people who had shared a cost) points the same way: 10 said it took longer than 7 days, and in 7 of those, asking for the money felt uncomfortable. It also raises a new question: 12 said that checking the amount delayed the payment. These are people the researcher knows, so this is a clue, not proof.
-
 Claude drafted this statement from the evidence, and the researcher approved it on 25 December 2026.
 
 ## The evidence
@@ -128,7 +126,7 @@ To run the research pipeline yourself, copy `.env.example` to `.env`, add your o
 | `engine/`, `prompts/`, `config/` | Pipeline scripts, AI instructions and tag list |
 | `data/`, `outputs/` | Cleaned and tagged posts, and results |
 | `evidence/` | Decision log and a record of the AI runs |
-| `research/` | Survey questions and interview guide |
+| `research/` | Survey questions and interview guide. The survey totals are in `outputs/survey.json`. They are background data, and no finding uses them |
 
 ## Next step
 

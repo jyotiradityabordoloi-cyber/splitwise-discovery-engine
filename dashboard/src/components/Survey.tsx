@@ -1,6 +1,7 @@
-import { useIndex, type SurveyCount } from '../data';
+import { useState } from 'react';
+import { useIndex, type Survey as Totals, type SurveyCount } from '../data';
 
-// Answers from our own survey. They are a different kind of evidence, so they are never added to the counts of posts. Only totals are published.
+// Answers from our own survey, kept as background data. They are never added to the counts of posts, and no finding uses them. Only totals are published.
 
 const SHORT: Record<string, string> = {
   'It felt uncomfortable to ask for the money': 'Asking felt uncomfortable', 'The amount felt too small to bother with': 'The amount felt too small to bother with',
@@ -10,14 +11,14 @@ const SHORT: Record<string, string> = {
 const name = (l: string) => (SHORT[l] ?? l).replace(/'/g, '’');
 
 /** Bars split by how long the cost took: orange past 7 days, green within 7 days, grey when we can't tell. */
-function Bars({ rows, of, limit }: { rows: SurveyCount[]; of: number; limit?: number }) {
+function Bars({ rows, of, plain }: { rows: SurveyCount[]; of: number; plain?: boolean }) {
   return (
     <ul className="mt-4 space-y-4">
-      {rows.slice(0, limit).map((r) => (
+      {rows.map((r) => (
         <li key={r.label}>
-          <span className="flex items-baseline justify-between gap-4"><span className="text-[17px] font-bold leading-snug">{name(r.label)}</span><span className="shrink-0 text-[15px] text-ink-2">{r.n} of {of}<span className="sr-only">: {r.late} past 7 days, {r.in_time} within 7 days</span></span></span>
+          <span className="flex items-baseline justify-between gap-4"><span className="text-[17px] font-bold leading-snug">{name(r.label)}</span><span className="shrink-0 text-[15px] text-ink-2">{r.n} of {of}{!plain && <span className="sr-only">: {r.late} past 7 days, {r.in_time} within 7 days</span>}</span></span>
           <span className="mt-2 flex h-3 overflow-hidden rounded-full bg-surface" aria-hidden>
-            <span className="bg-owe" style={{ width: `${(100 * r.late) / of}%` }} /><span className="bg-brand" style={{ width: `${(100 * r.in_time) / of}%` }} /><span className="bg-mid" style={{ width: `${(100 * (r.n - r.late - r.in_time)) / of}%` }} />
+            <span className="bg-owe" style={{ width: `${(100 * r.late) / of}%` }} /><span className="bg-brand" style={{ width: `${(100 * r.in_time) / of}%` }} /><span className={plain ? 'bg-accent' : 'bg-mid'} style={{ width: `${(100 * (r.n - r.late - r.in_time)) / of}%` }} />
           </span>
         </li>
       ))}
@@ -25,57 +26,78 @@ function Bars({ rows, of, limit }: { rows: SurveyCount[]; of: number; limit?: nu
   );
 }
 
-export function Survey({ full = false }: { full?: boolean }) {
+/** The other page loads first, so wait for its survey section and then go to it. */
+function toAll() {
+  let tries = 0;
+  const wait = setInterval(() => { const el = document.getElementById('survey-all'); if (el || ++tries > 40) { clearInterval(wait); el?.scrollIntoView({ block: 'start' }); } }, 100);
+}
+
+type Asked = Totals['questions'][number];
+const KEY = 'Orange: took longer than 7 days. Green: within 7 days. Grey: can’t tell.';
+
+/** One question from the form, with every answer, and the choices nobody picked. */
+function Answers({ q, no }: { q: Asked; no: number }) {
+  return (
+    <>
+      <p className="text-[14px] text-muted">Question {no}</p>
+      <h3 className="display h3 mt-1">{q.question.replace(/'/g, '’')}</h3>
+      <Bars rows={q.options} of={q.of} plain={q.key === 'shared'} />
+      {q.none.length > 0 && <p className="mt-5 text-[15px] text-ink-2"><b className="text-ink">Nobody picked:</b> {q.none.map((x) => name(x)).join('; ')}.</p>}
+      {q.many && <p className="mt-3 text-[14px] text-muted">People could pick several.</p>}
+    </>
+  );
+}
+
+const LABEL: Record<string, string> = { shared: 'Did they share a cost?', track: 'Which app or method?', group: 'Who was it with?', part: 'Who paid, who owed?', share: 'How much was it?', time: 'How long did it take?', slow: 'What slowed it down?', checked: 'Did anyone check the amount?', asked: 'Did anyone have to ask?', marked: 'Was it marked as paid?' };
+
+/** Every question in one card: pick one to see its answers. */
+function Explorer({ questions }: { questions: Asked[] }) {
+  const [key, setKey] = useState('track');
+  const at = Math.max(0, questions.findIndex((q) => q.key === key));
+  return (
+    <div className="card mt-4 grid lg:grid-cols-[300px_minmax(0,1fr)]">
+      <div className="border-b border-line p-5 lg:border-b-0 lg:border-r lg:p-4">
+        <label htmlFor="survey-q" className="text-[15px] font-bold lg:hidden">Pick a question</label>
+        <select id="survey-q" className="mt-2 h-12 w-full rounded-md border border-line-strong bg-bg px-3 text-[16px] lg:hidden" value={key} onChange={(e) => setKey(e.target.value)}>
+          {questions.map((q, i) => <option key={q.key} value={q.key}>{i + 1}. {LABEL[q.key]}</option>)}
+        </select>
+        <p className="hidden px-3 pb-2 pt-1 text-[15px] font-bold lg:block">Pick a question</p>
+        <ul className="hidden lg:block">
+          {questions.map((q, i) => (
+            <li key={q.key}><button type="button" aria-pressed={q.key === key} onClick={() => setKey(q.key)}
+              className={`flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-left text-[16px] ${q.key === key ? 'bg-brand font-bold text-ink' : 'text-ink-2 hover:bg-surface'}`}><span className="w-5 shrink-0 text-right">{i + 1}</span>{LABEL[q.key]}</button></li>
+          ))}
+        </ul>
+      </div>
+      <div className="p-5 sm:p-8 lg:min-h-[540px]" aria-live="polite">
+        <Answers q={questions[at]} no={at + 1} />
+        {key !== 'shared' && <p className="mt-3 text-[14px] text-muted">{KEY}</p>}
+      </div>
+    </div>
+  );
+}
+
+/** Background data only: no conclusion on the site uses it. */
+export function Survey() {
   const { meta: m } = useIndex();
   const s = m.survey;
   if (!s) return null;
-  const get = (f: 'slow' | 'checked' | 'asked' | 'group' | 'share' | 'marked', l: string) => s[f].find((x) => x.label.startsWith(l)) ?? { label: l, n: 0, late: 0, in_time: 0 };
-  const shy = get('slow', 'It felt uncomfortable'), again = get('asked', 'Yes, asked more than once'), check = get('checked', 'Yes, and it delayed'), trip = get('group', 'Friends on a trip'), big = get('share', 'Over'), small = get('slow', 'The amount felt too small'), forgot = get('slow', 'Someone forgot'), short = get('slow', 'Someone was short'), wrong = get('slow', 'The amount looked wrong');
-  const trust = m.compare?.areas.find((a) => a.id === 'trust');
-  const parts = [
-    { n: s.in_time, label: 'Settled within 7 days', fill: 'bg-brand', ink: 'text-good' },
-    { n: s.late, label: 'Took longer than 7 days', fill: 'bg-owe', ink: 'text-bad', more: `${s.still_open} still not fully paid` },
-    { n: s.unclear, label: 'Can’t tell', fill: 'bg-mid', ink: 'text-muted' },
-  ];
   return (
     <>
-      <p className="lead mt-3 max-w-[62ch] text-ink-2">
-        {s.answered} people answered our survey, and {s.shared} of them had shared a cost in the last three months. We asked about one real cost that was more than 7 days old. These answers are never mixed with the posts.
+      <p className="mt-4 max-w-[70ch] text-[17px] text-ink-2">
+        This is extra data, and none of our findings use it. {s.answered} people answered, and {s.shared} of them had shared a cost in the last three months. They are people the researcher knows, so their answers may be alike and can’t stand for all Splitwise users.
       </p>
-      <div data-guide="survey" className="card mt-8 p-5 sm:p-8">
-        <h3 className="display h3">Did everyone pay within 7 days?</h3>
-        <div className="mt-5 flex h-10 gap-[2px] overflow-hidden rounded-md" aria-hidden>{parts.map((p) => <div key={p.label} className={p.fill} style={{ width: `${(100 * p.n) / s.shared}%` }} />)}</div>
-        <dl className="mt-5 grid gap-4 sm:grid-cols-3">
-          {parts.map((p) => <div key={p.label}><dd className={`text-[32px] font-bold leading-none ${p.ink}`}>{p.n}<span className="text-[17px] text-ink-2"> of {s.shared}</span></dd><dt className="mt-2 text-[17px] font-bold">{p.label}</dt>{p.more && <dd className="text-[15px] text-ink-2">{p.more}</dd>}</div>)}
-        </dl>
-      </div>
-      <div className="mt-4 grid items-start gap-4 lg:grid-cols-2">
-        <div className="card p-5 sm:p-8">
-          <h3 className="display h3">What slowed it down</h3>
-          <Bars rows={s.slow.filter((x) => !x.label.startsWith('Nothing'))} of={s.shared} limit={full ? undefined : 5} />
-          <p className="mt-5 text-[14px] text-muted">Orange: took longer than 7 days. Green: within 7 days. Grey: can’t tell. People could pick several.</p>
-        </div>
-        <div className="card p-5 sm:p-8">
-          <h3 className="display h3">What this adds to the posts</h3>
-          <ul className="mt-4 space-y-5 text-[17px]">
-            <li><b className="block">It agrees that asking is hard.</b><span className="text-ink-2">Asking felt uncomfortable in {shy.late} of the {s.late} slow cases. In {again.late} of them, someone had to ask more than once.</span></li>
-            <li><b className="block">It raises a new question about the amount.</b><span className="text-ink-2">{trust && !trust.overdue_ids.length ? 'No post linked a wrong amount to overdue money. But ' : ''}{check.n} of {s.shared} people said that checking the amount delayed the payment, including {check.late} slow cases. Only {wrong.n} said the amount looked wrong or wasn’t clear, so we need to ask what they were checking.</span></li>
-            <li><b className="block">It gives reasons that posts rarely show.</b><span className="text-ink-2">Being short of money came up {short.n} times, a small amount {small.n} times, and forgetting or putting it off {forgot.n} times.</span></li>
-            <li><b className="block">Trips and bigger amounts look slower.</b><span className="text-ink-2">{trip.late} of {trip.n} trip costs and {big.late} of {big.n} shares over ₹5,000 took longer than 7 days. Some are the same cases, and the numbers are very small.</span></li>
-          </ul>
-        </div>
-      </div>
-      {full && (
-        <div className="mt-4 grid items-start gap-4 md:grid-cols-2">
-          {([['Did checking the amount delay it?', s.checked], ['Did anyone have to ask?', s.asked], ['Was it marked as paid afterwards?', s.marked], ['Who was it with?', s.group], ['How big was one share?', s.share], ['What part did they play?', s.part], ['How do they keep track?', s.track]] as const).map(([t, rows]) => (
-            <div key={t} className="card p-5 sm:p-8"><h3 className="display h3">{t}</h3><Bars rows={rows} of={s.shared} /></div>
-          ))}
-        </div>
-      )}
-      <div className="mt-4 max-w-[80ch] text-[15px] text-muted">
-        <p><b>Read this with care.</b> {s.shared} answers are a clue, not proof. The people are contacts of the researcher, not a sample of Splitwise users, and times are from memory. In {s.clash} answers, some choices don’t fit together. We count them as given. Most people both paid and owed, so we can’t tell which side a reason comes from.</p>
-      </div>
-      {!full && <a href="#/people" className="btn btn--secondary mt-6">See all the survey answers</a>}
+      <Explorer questions={s.questions} />
+      <p className="mt-4 max-w-[80ch] text-[14px] text-muted">Answers are from memory and counted as given. In {s.clash} of them, some choices don’t fit together. Only totals are shown.</p>
     </>
+  );
+}
+
+/** One quiet line on the home page. */
+export function SurveyLink() {
+  const s = useIndex().meta.survey;
+  if (!s) return null;
+  return (
+    <p className="text-[16px] text-ink-2"><b className="text-ink">Extra data:</b> we also ran a small survey of {s.answered} people. Our findings don’t use it. <a href="#/people" onClick={toAll} className="link">See the user survey</a></p>
   );
 }

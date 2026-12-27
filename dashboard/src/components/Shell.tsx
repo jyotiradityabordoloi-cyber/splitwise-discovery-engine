@@ -85,6 +85,8 @@ export function Nav({ view }: { view: string }) {
   );
 }
 
+const LINKS = [['GitHub', 'https://github.com/jyotiradityabordoloi-cyber'], ['LinkedIn', 'https://www.linkedin.com/in/jyotiraditya-bordoloi-721879237/']];
+
 export function Footer() {
   const ix = useIndex();
   const m = ix.meta;
@@ -104,6 +106,14 @@ export function Footer() {
           <dt>Tag list</dt><dd className="num text-white">{m.codebook.version}</dd>
           <dt>Tagged by</dt><dd className="num text-white">{m.tagging.models.join(', ') || 'Not yet'}</dd>
         </dl>
+      </div>
+      <div className="wrap pb-24 lg:pb-20">
+        <div className="flex flex-wrap items-center gap-x-6 border-t border-white/20 pt-4 text-[15px] text-inv-muted">
+          <span>Who made this project</span>
+          {LINKS.map(([label, href]) => (
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-bold text-white underline underline-offset-4">{label}<span className="sr-only"> (opens in a new tab)</span></a>
+          ))}
+        </div>
       </div>
     </footer>
   );

@@ -114,9 +114,9 @@ export default function People() {
         </section>
       ) : null}
 
-      {m.survey && <section id="survey" className="mt-16">
-        <h2 className="display h2">What our survey says</h2>
-        <Survey full />
+      {m.survey && <section id="survey-all" className="mt-16">
+        <h2 className="display h2">User survey</h2>
+        <Survey />
       </section>}
 
       <section className="mt-16">

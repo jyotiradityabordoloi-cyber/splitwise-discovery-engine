@@ -70,7 +70,8 @@ export interface ValidationResult {
 
 export interface SurveyCount { label: string; n: number; in_time: number; late: number }
 /** engine/16_survey.py: totals from our own survey. The answers themselves are never published. */
-export interface Survey extends Record<'track' | 'group' | 'part' | 'share' | 'time' | 'slow' | 'checked' | 'asked' | 'marked', SurveyCount[]> { answered: number; shared: number; in_time: number; late: number; unclear: number; still_open: number; clash: number }
+export interface Survey extends Record<'track' | 'group' | 'part' | 'share' | 'time' | 'slow' | 'checked' | 'asked' | 'marked', SurveyCount[]> { answered: number; shared: number; in_time: number; late: number; unclear: number; still_open: number; clash: number;
+  questions: { key: string; question: string; of: number; many: boolean; options: SurveyCount[]; none: string[] }[] }
 export interface Meta {
   generated_at: string; fake: boolean; status: 'tagged' | 'collected_only';
   tagging: { file: string; models: string[]; prompt_versions: string[]; current_prompt_version: string; codebook_version: string;

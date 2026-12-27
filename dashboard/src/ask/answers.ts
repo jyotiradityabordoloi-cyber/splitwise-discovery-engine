@@ -39,12 +39,12 @@ const ASK: Record<string, { label: string; req: Req }> = {
   wants: { label: 'What do people ask for?', req: { kind: 'wants' } },
   price: { label: 'What do people say about ads and price?', req: { kind: 'price' } },
   ratings: { label: 'How do people rate Splitwise?', req: { kind: 'ratings' } },
-  survey: { label: 'What did the survey find?', req: { kind: 'survey' } },
+  survey: { label: 'What did people say in the survey?', req: { kind: 'survey' } },
   topics: { label: 'What do reviews talk about?', req: { kind: 'topics' } },
   trust: { label: 'Do people trust the amount?', req: { kind: 'area', areas: ['trust'] } },
 };
 /** Everyday questions for the start of the question box, open ones first. */
-export const STARTERS = ['likes', 'annoys', 'wants', 'late', 'survey', 'main', 'compare', 'pmtest', 'quality'].map((k) => ASK[k]);
+export const STARTERS = ['likes', 'annoys', 'wants', 'late', 'main', 'compare', 'pmtest', 'quality'].map((k) => ASK[k]);
 const next = (...k: string[]) => k.map((x) => ASK[x]);
 
 const STEPS: Record<string, string> = {
@@ -250,15 +250,12 @@ export function build(m: Meta, d: Detective | null, req: Req, posts: Post[]): An
     case 'survey': {
       const s = m.survey;
       if (!s) return { title: 'The survey has no answers yet', text: ['Nothing to show yet.'], next: next('gaps', 'main') };
-      const slow = s.slow.filter((r) => !r.label.startsWith('Nothing'));
-      const checked = s.checked.find((r) => r.label.startsWith('Yes, and'))!;
       return {
-        title: 'What our survey found',
-        text: [`${s.shared} people told us about one real shared cost. ${s.in_time} said everyone paid within 7 days, and ${s.late} said it took longer.`,
-          `In the ${s.late} slow cases, the most common reason was “${slow.reduce((a, b) => (b.late > a.late ? b : a)).label.toLowerCase()}”. ${checked.n} people said checking the amount delayed the payment.`],
-        chart: { title: `What slowed it down, out of ${s.shared} people`, rows: slow.map((r) => ({ label: r.label, n: r.n })) },
-        unknown: 'This is a small group of people the researcher knows, so it gives clues, not proof. It is never added to the counts of posts.',
-        link: { route: 'people', at: '#survey', label: 'Show me the survey' }, next: next('late', 'main', 'gaps'),
+        title: 'Our user survey',
+        text: [`This is extra data, and none of our findings use it. ${s.answered} people answered, and ${s.shared} of them had shared a cost.`],
+        chart: { title: `How long it took until everyone paid, out of ${s.shared} people`, rows: s.questions.find((x) => x.key === 'time')!.options.map((r) => ({ label: r.label, n: r.n })) },
+        unknown: 'They are people the researcher knows, so their answers may be alike and can’t stand for all Splitwise users.',
+        link: { route: 'people', at: '#survey-all', label: 'Show me the survey' }, next: next('late', 'main', 'gaps'),
       };
     }
     case 'ratings': {
