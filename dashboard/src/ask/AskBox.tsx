@@ -18,7 +18,7 @@ export function AskBox({ view }: { view: string }) {
 
   const close = () => { setOpen(false); requestAnimationFrame(() => opener.current?.focus({ preventScroll: true })); };
   useEffect(() => { if (open) input.current?.focus(); }, [open]);
-  useEffect(() => { last.current?.scrollIntoView({ block: 'start' }); }, [turns.length, open]);
+  useEffect(() => { last.current?.scrollIntoView({ block: 'start' }); }, [turns.length, open, busy]); // again when the answer arrives, because it is taller than the wait
   if (ix.meta.status !== 'tagged' || !ix.meta.compare) return null;
 
   const show = (question: string, req: Req) => setTurns((t) => [...t, { id: t.length, question, busy: false, req, ready: true }]);
@@ -48,7 +48,7 @@ export function AskBox({ view }: { view: string }) {
           <div className="flex-1 overflow-y-auto px-5 py-5">
             {turns.length === 0 && (
               <>
-                <p className="text-[17px]">Ask in your own words, or start with one of these. You’ll get a chart or a comparison, and a link to that part of the site.</p>
+                <p className="text-[17px]">Ask in your own words, or start with one of these. You can find a problem, compare a few, or ask for a graph. Every answer comes from the posts on this site.</p>
                 <ul className="rows mt-4">{STARTERS.map((s) => <li key={s.label}><button type="button" className="row flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-left text-[16px] font-bold" onClick={() => show(s.label, s.req)}>{s.label} <ArrowRight size={18} className="shrink-0" aria-hidden /></button></li>)}</ul>
               </>
             )}
@@ -67,7 +67,7 @@ export function AskBox({ view }: { view: string }) {
                 className="h-11 min-w-0 flex-1 rounded-md border border-line-strong bg-bg px-4 text-[16px]" />
               <button type="submit" className="btn btn--primary w-11 px-0" aria-label="Send" disabled={busy || !text.trim()}><Send size={18} /></button>
             </div>
-            {ASK_URL && <p className="mt-2 text-[14px] text-muted">Typed questions go to Google’s Gemini. Please don’t include personal details.</p>}
+            {ASK_URL && <p className="mt-2 text-[14px] text-muted">Typed questions may go to Google’s Gemini. Please don’t include personal details.</p>}
           </form>
         </section>
       )}

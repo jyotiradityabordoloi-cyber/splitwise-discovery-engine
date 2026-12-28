@@ -1,12 +1,13 @@
 import type { Area, Detective, Meta, Post } from '../data';
+import { askedGraph, graph, sides, type By } from './graph.js';
 import { topicsOf } from './topics.js';
 
 // The analyses the question box can show. Every chart and table is counted from the exported data, so the AI never supplies a number.
 // Runs in the browser and on the server, so it must not import React. It covers problems only, never solutions.
 
-export const KINDS = ['main', 'rank', 'compare', 'area', 'why', 'pmtest', 'rice', 'whys', 'needs', 'metric', 'steps', 'brief', 'bias', 'quality', 'data', 'gaps', 'survey', 'who', 'against', 'overdue', 'size', 'leave', 'phones', 'method', 'ratings', 'topics', 'annoys', 'price', 'wants', 'likes', 'solution', 'posts', 'none'] as const;
+export const KINDS = ['main', 'top', 'graph', 'sides', 'rank', 'compare', 'area', 'why', 'pmtest', 'rice', 'whys', 'needs', 'metric', 'steps', 'brief', 'bias', 'quality', 'data', 'gaps', 'survey', 'who', 'against', 'overdue', 'size', 'leave', 'phones', 'method', 'ratings', 'topics', 'annoys', 'price', 'wants', 'likes', 'solution', 'posts', 'none'] as const;
 export type Kind = (typeof KINDS)[number];
-export interface Req { kind: Kind; areas?: string[]; q?: string }
+export interface Req { kind: Kind; areas?: string[]; q?: string; n?: number; of?: string; by?: By; sides?: string[] }
 export interface Row { label: string; n: number; red?: number; ids?: string[]; show?: string }
 export interface Answer {
   title: string; text: string[]; unknown?: string;
@@ -14,6 +15,8 @@ export interface Answer {
   ids?: string[];
   chart?: { title: string; rows: Row[]; red?: string };
   table?: { head: string[]; rows: string[][] };
+  /** One card for each problem, with a real quote. */
+  cards?: { title: string; count: string; need: string; quote?: string; ids: string[] }[];
   link?: { route: string; at: string; label: string };
   next: { label: string; req: Req }[];
 }
@@ -22,6 +25,9 @@ const pct = ([n, of]: [number, number]) => `${Math.round((100 * n) / Math.max(1,
 const LINK = { linked: 'Yes, linked', hint: 'Only a hint', none: 'Not shown' };
 const ASK: Record<string, { label: string; req: Req }> = {
   main: { label: 'What is the main problem?', req: { kind: 'main' } },
+  top: { label: 'What are the top 3 problems?', req: { kind: 'top', n: 3 } },
+  all: { label: 'Compare all the problems', req: { kind: 'compare', areas: ['all'] } },
+  graph: { label: 'Graph price complaints by star rating', req: { kind: 'graph', of: 'costs', by: 'stars' } },
   rank: { label: 'How many problems are there?', req: { kind: 'rank' } },
   compare: { label: 'Compare the top problems', req: { kind: 'compare', areas: ['avoid', 'trust', 'ask'] } },
   why: { label: 'Why work on this problem?', req: { kind: 'why' } },
@@ -48,7 +54,7 @@ const ASK: Record<string, { label: string; req: Req }> = {
   trust: { label: 'Do people trust the amount?', req: { kind: 'area', areas: ['trust'] } },
 };
 /** Everyday questions for the start of the question box, open ones first. */
-export const STARTERS = ['likes', 'annoys', 'wants', 'late', 'main', 'compare', 'pmtest', 'quality'].map((k) => ASK[k]);
+export const STARTERS = ['top', 'compare', 'graph', 'likes', 'annoys', 'wants', 'late', 'main', 'pmtest', 'quality'].map((k) => ASK[k]);
 const next = (...k: string[]) => k.map((x) => ASK[x]);
 
 const STEPS: Record<string, string> = {
@@ -59,6 +65,14 @@ const LIKES: Record<string, string> = {
 };
 
 const areaRow = (a: Area): Row => ({ label: a.title, n: a.ids.length, red: a.overdue_ids.length, ids: a.ids });
+/** The problems most tied to the 7-day goal come first, then the ones with the most posts. */
+const byGoal = (l: Area[]) => [...l].sort((a, b) => b.overdue_ids.length - a.overdue_ids.length || b.ids.length - a.ids.length);
+/** A short real quote whose own words are about the problem, from an overdue post first. No quote is better than one that doesn't fit. */
+function quoteFor(a: Area, posts: Post[]) {
+  const fits = AREA_WORDS.find(([id]) => id === a.id)![1];
+  const list = posts.filter((p) => a.ids.includes(p.id) && p.quote_ok && !p.english && p.lang === 'english' && fits.test(String(p.tags.evidence_quote).toLowerCase()) && String(p.tags.evidence_quote ?? '').length > 35 && String(p.tags.evidence_quote).length < 170);
+  return String((list.find((p) => a.overdue_ids.includes(p.id)) ?? list[0])?.tags.evidence_quote ?? '') || undefined;
+}
 const RED = 'Orange: posts about overdue money';
 
 export function build(m: Meta, d: Detective | null, req: Req, posts: Post[]): Answer {
@@ -75,6 +89,24 @@ export function build(m: Meta, d: Detective | null, req: Req, posts: Post[]): An
       chart: { title: 'Posts about overdue money, by problem', rows: o.areas.filter((a) => a.overdue_ids.length).map((a) => ({ label: a.title, n: a.overdue_ids.length, ids: a.overdue_ids })) },
       unknown: p.unknown, link: { route: 'opportunities', at: '[data-guide="answer"]', label: 'Show me our full answer' }, next: next('why', 'whys', 'compare'),
     };
+    case 'graph': return graph(m, posts, req);
+    case 'sides': return sides(m, posts, req);
+    case 'top': {
+      const n = Math.min(o.areas.length, Math.max(2, Math.round(req.n ?? 3)));
+      const late = byGoal(o.areas).slice(0, n), loud = [...o.areas].sort((a, b) => b.ids.length - a.ids.length).slice(0, n);
+      const none = late.filter((a) => !a.overdue_ids.length).length, one = late.filter((a) => a.overdue_ids.length === 1);
+      return {
+        title: `The top ${n} problems`,
+        text: [`We put the ones most tied to late money first, because the goal is settling within 7 days. “${late[0].title}” leads, with ${late[0].overdue_ids.length} of the ${o.overdue} overdue posts.`,
+          ...(loud[0].id === late[0].id ? [] : [`The most talked about is a different one: “${loud[0].title}”, with ${loud[0].ids.length} posts and ${loud[0].overdue_ids.length || 'none'} about overdue money.`])],
+        chart: { title: 'Posts about each one', rows: late.map(areaRow), red: RED },
+        cards: late.map((a) => ({ title: a.title, count: `${a.overdue_ids.length} overdue, ${a.ids.length} posts in all`, need: a.need, quote: quoteFor(a, posts), ids: a.ids })),
+        table: { head: ['Place', 'Most tied to late money', 'Most talked about'], rows: late.map((a, i) => [String(i + 1), `${a.title} (${a.overdue_ids.length})`, `${loud[i].title} (${loud[i].ids.length})`]) },
+        unknown: [one.length ? `“${one[0].title}” is there because of just 1 overdue post, so its place isn’t certain.` : '', none ? `Problems after the first ${n - none} have no overdue posts, so we order them by number of posts.` : ''].filter(Boolean).join(' ') || undefined,
+        link: { route: 'opportunities', at: '[data-guide="problems"]', label: 'Show me all the problems' },
+        next: [{ label: 'Compare these side by side', req: { kind: 'compare', areas: late.slice(0, 4).map((a) => a.id) } }, ASK.all, { label: 'Graph the first one by source', req: { kind: 'graph', of: late[0].id, by: 'source' } }],
+      };
+    }
     case 'rank': {
       const list = [...o.areas].sort((a, b) => b.ids.length - a.ids.length);
       const late = [...o.areas].sort((a, b) => b.overdue_ids.length - a.overdue_ids.length)[0];
@@ -86,6 +118,17 @@ export function build(m: Meta, d: Detective | null, req: Req, posts: Post[]): An
       };
     }
     case 'compare': {
+      if (req.areas?.includes('all')) {
+        const every = byGoal(o.areas), loudest = [...o.areas].sort((a, b) => b.ids.length - a.ids.length)[0];
+        return {
+          title: `All ${every.length} problems, side by side`,
+          text: [`“${every[0].title}” is most tied to late money, with ${every[0].overdue_ids.length} of the ${o.overdue} overdue posts. “${loudest.title}” has the most posts, with ${loudest.ids.length}. Only ${every.filter((a) => a.overdue_ids.length).length} of the ${every.length} problems have any overdue posts.`],
+          chart: { title: `Posts about each problem, out of ${total}`, rows: every.map(areaRow), red: RED },
+          table: { head: ['Problem', 'In complaints', 'In other posts', 'Pain, 0 to 3', 'Tied to late money'], rows: every.map((a) => [a.title, pct(a.in_complaints), pct(a.in_others), a.pain.toFixed(1), LINK[a.link]]) },
+          unknown: 'Which of these causes late payment. Coming up together isn’t proof, and many of these have very few posts.',
+          link: { route: 'opportunities', at: '[data-guide="problems"]', label: 'Show me the full comparison' }, next: next('top', 'why', 'bias'),
+        };
+      }
       const list = (picked.length > 1 ? picked : [...new Set([...picked, by('avoid')!, by('trust')!, by('ask')!])]).slice(0, 4);
       const most = [...list].sort((a, b) => b.ids.length - a.ids.length)[0];
       const late = [...list].sort((a, b) => b.overdue_ids.length - a.overdue_ids.length)[0];
@@ -117,7 +160,7 @@ export function build(m: Meta, d: Detective | null, req: Req, posts: Post[]): An
           { label: 'Complaints that mention it', n: Math.round((100 * a.in_complaints[0]) / a.in_complaints[1]), show: pct(a.in_complaints) },
           { label: 'Other posts that mention it', n: Math.round((100 * a.in_others[0]) / a.in_others[1]), show: pct(a.in_others) }] },
         unknown: a.caution, link: { route: 'opportunities', at: `#area-${a.id}`, label: 'Show me the evidence' },
-        next: [{ label: 'Compare it with others', req: { kind: 'compare', areas: [a.id, ...['avoid', 'trust', 'ask'].filter((x) => x !== a.id)].slice(0, 3) } }, ...next('rank', 'gaps')],
+        next: [{ label: 'Graph it by source', req: { kind: 'graph', of: a.id, by: 'source' } }, { label: 'Compare it with others', req: { kind: 'compare', areas: [a.id, ...['avoid', 'trust', 'ask'].filter((x) => x !== a.id)].slice(0, 3) } }, ...next('top', 'gaps')],
       };
     }
     case 'why': {
@@ -451,11 +494,23 @@ export function match(question: string, m: Meta): Req {
   const hindi = HINDI.find(([, x]) => x.test(q));
   if (hindi) return { kind: hindi[0] };
   // These ask about the evidence itself, so they come before the names of problems.
+  const areas = AREA_WORDS.filter(([, r]) => r.test(q)).map(([id]) => id);
+  const drawn = askedGraph(q, areas);
+  if (drawn) return drawn;
+  // “Top 3 problems”, “which opportunities”, “compare every problem”.
+  const things = /^\s*(show me )?(the )?top (\d+|two|three|four|five)\s*$|problems?\b|opportunit|issues?\b|pain points/;
+  const many = Number(q.match(/\b(\d+)\b/)?.[1]) || { two: 2, three: 3, four: 4, five: 5, six: 6, ten: 10 }[q.match(/\b(two|three|four|five|six|ten)\b/)?.[1] ?? ''];
+  const ranked = /\btop\b|biggest|main|most important|\bbest\b/.test(q) && (many || /problems|opportunities|issues/.test(q));
+  if (things.test(q) && !areas.length && /which .*(first|start)|(first|start) .*(solve|with)/.test(q)) return { kind: 'why' };
+  if (things.test(q) && /compar|side by side|\bvs\b|versus/.test(q) && areas.length < 2) {
+    if (ranked) return { kind: 'compare', areas: byGoal(m.compare!.areas).slice(0, Math.min(4, many || 3)).map((a) => a.id) };
+    if (/\ball\b|each|every|opportunities|the problems|in detail/.test(q)) return { kind: 'compare', areas: ['all'] };
+  }
+  if (things.test(q) && !areas.length && (ranked || /opportunit/.test(q))) return { kind: 'top', n: many || 3 };
   const early = RULES.slice(0, 8).find(([, x]) => x.test(q));
   if (early) return { kind: early[0] };
   if (/how (long|fast|quickly|soon).*(settle|pay|paid|take)|(pay|settle)s? .*(quick|fast|sooner|faster|on time)|(quick|fast) .*(pay|settle)/.test(q)) return { kind: 'brief', q: 'b3' };
   if (/how (do|did|does) (people|friends|they|users|everyone) (actually |usually |really )?(pay|settle)|(pay|settl)\w* .*(cash|upi)|(cash|upi).*\bor\b.*(cash|upi)|payment (method|mode)/.test(q)) return { kind: 'brief', q: 'b4' };
-  const areas = AREA_WORDS.filter(([, r]) => r.test(q)).map(([id]) => id);
   const versus = /compar|versus|\bvs\b|bigger|worse|difference|more (common|important)|better|\bor\b/.test(q);
   if (!areas.length && /trip|flatmate|roommate|couple|colleague|famil/.test(q)) return { kind: 'brief', q: 'b8' };
   if (areas.length > 1 || versus) return { kind: 'compare', areas };
@@ -498,4 +553,4 @@ export function find(posts: Post[], question: string): { list: Post[]; all: bool
 export const readable = (p: Post) => (p.text.length > 70 && p.text.length < 600 ? 0.5 : 0);
 
 /** An answer as plain text, for the AI to read and for checking its numbers. */
-export const asText = (a: Answer) => [a.title, ...a.text, ...(a.chart?.rows.map((r) => `${r.label}: ${r.show ?? r.n}${r.red ? `, ${r.red} overdue` : ''}`) ?? []), ...(a.table?.rows.map((r) => r.map((c, i) => (a.table!.head[i] ? `${a.table!.head[i]}: ${c}` : c)).join('; ')) ?? []), a.unknown ? `Not known: ${a.unknown}` : ''].filter(Boolean).join('\n');
+export const asText = (a: Answer) => [a.title, ...a.text, ...(a.chart?.rows.map((r) => `${r.label}: ${r.show ?? r.n}${r.red ? `, ${r.red} overdue` : ''}`) ?? []), ...(a.cards?.map((c) => `${c.title}: ${c.count}. ${c.need}`) ?? []), ...(a.table?.rows.map((r) => r.map((c, i) => (a.table!.head[i] ? `${a.table!.head[i]}: ${c}` : c)).join('; ')) ?? []), a.unknown ? `Not known: ${a.unknown}` : ''].filter(Boolean).join('\n');

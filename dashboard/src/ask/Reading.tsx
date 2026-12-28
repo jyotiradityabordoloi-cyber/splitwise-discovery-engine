@@ -17,7 +17,10 @@ export async function answerFor(question: string, ix: Index): Promise<Partial<Tu
     const req = match(question, ix.meta);
     return { req: req.kind === 'none' && find(ix.posts, question).list.length ? { kind: 'posts' } : req, note };
   };
-  if (isShort(question) || !ASK_URL) return ready();
+  // A clear request for the top problems, a graph or a full comparison needs no AI either.
+  const plain = match(question, ix.meta);
+  const clear = ['top', 'graph', 'sides'].includes(plain.kind) || plain.areas?.[0] === 'all';
+  if (clear || isShort(question) || !ASK_URL) return ready();
   try {
     const r = await fetch(ASK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question }), signal: AbortSignal.timeout(20000) });
     if (!r.ok) throw new Error(String(r.status));
@@ -32,14 +35,15 @@ export async function answerFor(question: string, ix: Index): Promise<Partial<Tu
 function behind(a: Answer, turn: Turn, ix: Index): { posts: Post[]; label: string; loose: boolean } {
   const loose = turn.req!.kind === 'posts';
   const hits = find(ix.posts, turn.question);
-  if (loose || (!turn.ready && isShort(turn.question) && hits.list.length > 4)) {
+  const made = ['top', 'compare', 'graph', 'sides'].includes(turn.req!.kind);
+  if (loose || (!made && !turn.ready && isShort(turn.question) && hits.list.length > 4)) {
     const first = ix.postsFor(turn.posts ?? []); // the ones Gemini used
     const posts = [...first, ...hits.list.filter((p) => !first.includes(p))];
     return { posts, loose, label: hits.all && isShort(turn.question) ? `that mention “${turn.question.trim()}”` : 'closest to your words' };
   }
   const place = new Map(hits.list.map((p, i) => [p.id, 1 - i / hits.list.length]));
   const score = (p: Post) => (place.get(p.id) ?? 0) + readable(p);
-  const ids = a.ids ?? [...new Set(a.chart?.rows.flatMap((r) => r.ids ?? []) ?? [])];
+  const ids = a.ids ?? (a.cards && [...new Set(a.cards.flatMap((c) => c.ids))]) ?? [...new Set(a.chart?.rows.flatMap((r) => r.ids ?? []) ?? [])];
   return { posts: ix.postsFor(ids).sort((x, y) => score(y) - score(x)), loose, label: 'behind this answer' };
 }
 
@@ -110,6 +114,13 @@ export function Reading({ turn, onAsk, onGo }: { turn: Turn; onAsk: (label: stri
       <h3 className="display text-[19px]">{a.title}</h3>
       <div className="mt-2 space-y-2 text-[16px] leading-normal">{(turn.answer ? [turn.answer] : a.text).map((t) => <p key={t}>{t}</p>)}</div>
       {a.chart && <Chart chart={a.chart} />}
+      {a.cards && (
+        <ol className="mt-4 space-y-3">{a.cards.map((c, i) => (
+          <li key={c.title}><button type="button" className="card card--link w-full p-4 text-left" onClick={() => select({ title: c.title, ids: c.ids })}>
+            <span className="block text-[17px] font-bold">{i + 1}. {c.title}</span><span className="mt-0.5 block text-[14px] text-muted">{c.count}</span>
+            <span className="mt-2 block text-[15px]">{c.need}</span>{c.quote && <span className="mt-2 block text-[15px] text-ink-2">“{c.quote}”</span>}
+          </button></li>))}</ol>
+      )}
       {a.table && <Table table={a.table} />}
       {posts.length > 0 && (
         <div className="mt-5">
