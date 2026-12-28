@@ -8,3 +8,5 @@ dashboard/.taste-skill/chrome-*/
 # private until each person agrees
 research/interviews.csv
 research/interview_notes.md
+# made fresh by engine/13_check_quotes.py --page
+data/human/check_quotes.html

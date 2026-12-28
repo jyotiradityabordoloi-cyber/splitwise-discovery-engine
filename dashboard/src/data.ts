@@ -86,7 +86,7 @@ export interface Meta {
   close_calls: { disagreed?: number; reread?: number; posts: { id: string; side: 'owes' | 'owed' | 'other'; why: string; quote: string }[] };
   survey: Survey | null;
   interviews: Record<string, string>[];
-  quote_check: { shown: number; found: number; sample: number; human_done: number; human_right: number } | null;
+  quote_check: { shown: number; found: number; sample: number; human_done: number; human_right: number; label_right?: number } | null;
   recheck: { read: number; both: number; late_before: number; late_after: number; overdue_in_unsettled: number; over_7: number } | null;
   compare: Compare | null;
   /** engine/15_check_unsettled.py: a person's own reading, made without seeing the AI's answers. */

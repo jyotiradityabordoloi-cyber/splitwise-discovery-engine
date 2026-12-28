@@ -86,7 +86,7 @@ python engine/08_validate.py`}
           <p className="mt-2 max-w-[75ch] text-ink-2">
             {fmt(m.quote_check.found)} of {fmt(m.quote_check.shown)} quotes match their post word for word. A quote that doesn’t match isn’t shown, so this should always be all of them.{' '}
             {m.quote_check.human_done
-              ? `A person has checked ${m.quote_check.human_done} of ${m.quote_check.sample} picked at random, and ${m.quote_check.human_right} were right.`
+              ? `A person has checked ${m.quote_check.human_done} of ${m.quote_check.sample} picked at random, and said ${m.quote_check.human_right} fairly show what the writer means. The label fit ${m.quote_check.label_right ?? 0} of them.`
               : `${m.quote_check.sample} picked at random are waiting for a person to check. None has been checked yet.`}
           </p>
         </div>

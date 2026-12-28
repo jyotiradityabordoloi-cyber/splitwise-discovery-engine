@@ -9,14 +9,15 @@ export interface Source { meta: Meta; posts: Post[]; detective: Detective | null
 const MAX = 300;
 
 const RULES = `You help a visitor search what people in India say about Splitwise, splitting bills and paying each other back.
-Choose the ONE analysis that best answers the question, then explain only that one. A simple word match suggests one: use it unless another clearly fits better.
+Choose the ONE analysis that best answers the question, then explain only that one. A simple word match may suggest one. It often misses, so trust your own reading of the question over it.
+Pick "none" only when the question has nothing to do with this research, sharing costs, money between friends, or bill apps. If it is related but no analysis fits exactly, pick the closest one and say in the answer what the research can’t tell.
 
-Kinds: main (the main problem), rank (all problems), compare (2 to 4 problems side by side, give areas), area (one problem, give its area), why (why work on this problem), pmtest (urgent, widespread, would people pay), rice (RICE or other scores), whys (root cause, why people pay late), needs, metric (the 7-day goal), steps (where people get stuck), brief (one of the nine research questions, give q), bias (complaints and quiet users), quality (can it be trusted), data (sources and counts), gaps (what is unknown), survey (our own small survey, background data only), ratings (stars, how happy people are), topics (what Splitwise reviews talk about overall), annoys (what people complain about or dislike in the app), price (cost, subscription, ads, daily limits), wants (features people ask for in reviews), likes (what people like), posts (only for a topic that no other kind covers, such as one app feature people mention), solution (asks us what to build, fix or launch), none (nothing to do with this project, or no evidence).
+Kinds: main (the main problem, our key finding, a summary), rank (all problems), compare (2 to 4 problems side by side, give areas), area (one problem, give its area), why (why work on this problem), pmtest (urgent, widespread, would people pay), rice (RICE or other scores), whys (root cause, why people pay late), needs, metric (the 7-day goal), steps (where people get stuck), brief (one of the nine research questions, give q), bias (loud or angry users skewing results, quiet users), quality (can it be trusted, how sure we are, is the problem real), data (sources, counts, which apps we read), gaps (what is unknown, what to research, check or validate next, what we would ask Splitwise or users, whether a team can act on it yet), survey (our own small survey, background data only), who (which people have the main problem, who loses out), against (evidence that goes against our conclusion), overdue (show posts about overdue money), size (how many people have it), leave (why people leave Splitwise), phones (Android and iPhone), method (how the engine works, and how it differs from reading reviews), ratings (stars, how happy people are), topics (what Splitwise reviews talk about overall), annoys (what people complain about or dislike in the app), price (cost, subscription, ads, daily limits), wants (features users ask Splitwise for in reviews), likes (what people like), posts (last resort, only for a topic in the posts that no other kind covers, such as one app feature; never for a question about this research itself), solution (asks us what to build, fix or launch), none (nothing to do with this project, or no evidence).
 
 Problem ids for areas: AREA_IDS
 
 Rules for "answer":
-- The question may be in Hindi or Hindi written in English letters. Work out what it means first, and answer in English. For those, a word match of "none" means nothing.
+- The question may be in Hindi or Hindi written in English letters. Work out what it means first, and answer in English. 
 - Answer the question first. Two or three short sentences in simple, everyday English. No jargon, no headings, no lists.
 - Put a problem’s name in “quotes”, like “The amount looks wrong”.
 - For compare, give the ids of 2 to 4 problems in areas, and say how they differ.
@@ -50,7 +51,7 @@ export async function ask(question: unknown, src: Source, key: string, model: st
     method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, signal: AbortSignal.timeout(9000),
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: `${RULES.replace('AREA_IDS', areas.map((a) => `${a.id} (${a.title})`).join(', '))}\n\n# Facts\n${facts}` }] },
-      contents: [{ role: 'user', parts: [{ text: `Posts that may be related:\n${near.map((p) => `[${p.id}] ${(p.english || p.text).slice(0, 400)}`).join('\n')}\n\nQuestion: ${JSON.stringify(question)}\nWord match suggests: ${JSON.stringify(hint)}` }] }],
+      contents: [{ role: 'user', parts: [{ text: `Posts that may be related:\n${near.map((p) => `[${p.id}] ${(p.english || p.text).slice(0, 400)}`).join('\n')}\n\nQuestion: ${JSON.stringify(question)}${hint.kind === 'none' ? '' : `\nWord match suggests: ${JSON.stringify(hint)}`}` }] }],
       generationConfig: { responseMimeType: 'application/json', responseJsonSchema: SCHEMA, temperature: 0.2 },
     }),
   });

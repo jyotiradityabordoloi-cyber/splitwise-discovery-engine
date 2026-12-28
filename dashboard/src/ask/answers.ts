@@ -4,7 +4,7 @@ import { topicsOf } from './topics.js';
 // The analyses the question box can show. Every chart and table is counted from the exported data, so the AI never supplies a number.
 // Runs in the browser and on the server, so it must not import React. It covers problems only, never solutions.
 
-export const KINDS = ['main', 'rank', 'compare', 'area', 'why', 'pmtest', 'rice', 'whys', 'needs', 'metric', 'steps', 'brief', 'bias', 'quality', 'data', 'gaps', 'survey', 'ratings', 'topics', 'annoys', 'price', 'wants', 'likes', 'solution', 'posts', 'none'] as const;
+export const KINDS = ['main', 'rank', 'compare', 'area', 'why', 'pmtest', 'rice', 'whys', 'needs', 'metric', 'steps', 'brief', 'bias', 'quality', 'data', 'gaps', 'survey', 'who', 'against', 'overdue', 'size', 'leave', 'phones', 'method', 'ratings', 'topics', 'annoys', 'price', 'wants', 'likes', 'solution', 'posts', 'none'] as const;
 export type Kind = (typeof KINDS)[number];
 export interface Req { kind: Kind; areas?: string[]; q?: string }
 export interface Row { label: string; n: number; red?: number; ids?: string[]; show?: string }
@@ -39,6 +39,10 @@ const ASK: Record<string, { label: string; req: Req }> = {
   wants: { label: 'What do people ask for?', req: { kind: 'wants' } },
   price: { label: 'What do people say about ads and price?', req: { kind: 'price' } },
   ratings: { label: 'How do people rate Splitwise?', req: { kind: 'ratings' } },
+  who: { label: 'Who has this problem?', req: { kind: 'who' } },
+  against: { label: 'What goes against it?', req: { kind: 'against' } },
+  overdue: { label: 'Show the overdue posts', req: { kind: 'overdue' } },
+  leave: { label: 'Why do people leave Splitwise?', req: { kind: 'leave' } },
   survey: { label: 'What did people say in the survey?', req: { kind: 'survey' } },
   topics: { label: 'What do reviews talk about?', req: { kind: 'topics' } },
   trust: { label: 'Do people trust the amount?', req: { kind: 'area', areas: ['trust'] } },
@@ -223,7 +227,7 @@ export function build(m: Meta, d: Detective | null, req: Req, posts: Post[]): An
         table: { head: ['Check', 'Result'], rows: [
           ...(v ? [['Two AIs agree on the topic', `${Math.round(100 * v.agreement)}% of ${v.n} posts. The target was ${Math.round(100 * m.validation!.targets.agreement)}%, so we count a post only when both agree.`]] : []),
           ['Quotes match the post', `${pct([q.found, q.found + q.not_found])}. We hide the rest.`],
-          ...(h ? [['A person agrees money is overdue', `${h.late_agreed} of the ${h.late_seen} posts they read.`], ['A person spots posts the AIs rejected', `${h.off_topic_caught} of ${h.off_topic_seen}. They would have counted ${h.off_topic_caught === 0 ? 'all of them' : 'the others'}.`]] : []),
+          ...(h ? [['A person agrees money is overdue', `They agreed on ${h.late_agreed} of the ${h.late_seen} overdue posts they read.`], ['A person spots posts the AIs rejected', `${h.off_topic_caught} of ${h.off_topic_seen}. They would have counted ${h.off_topic_caught === 0 ? 'all of them' : 'the others'}.`]] : []),
         ] },
         unknown: 'If other people would label the posts the same way. Only one person has checked so far.',
         link: { route: 'method', at: '[data-guide="quality"]', label: 'Show me every check' }, next: next('bias', 'gaps', 'main'),
@@ -256,6 +260,77 @@ export function build(m: Meta, d: Detective | null, req: Req, posts: Post[]): An
         chart: { title: `How long it took until everyone paid, out of ${s.shared} people`, rows: s.questions.find((x) => x.key === 'time')!.options.map((r) => ({ label: r.label, n: r.n })) },
         unknown: 'They are people the researcher knows, so their answers may be alike and can’t stand for all Splitwise users.',
         link: { route: 'people', at: '#survey-all', label: 'Show me the survey' }, next: next('late', 'main', 'gaps'),
+      };
+    }
+    case 'who': {
+      const mine = posts.filter((x) => p.ids.includes(x.id));
+      const GROUPS: [string, string[]][] = [['Friends', ['friends_general']], ['Trips', ['trip']], ['Flatmates', ['flatmates']], ['Colleagues', ['colleagues']], ['Couples or family', ['couple', 'family']], ['Doesn’t say', ['unknown', 'multiple', 'event']]];
+      const rows = GROUPS.map(([label, k]) => { const l = mine.filter((x) => k.includes(String(x.tags.group_type))); return { label, n: l.length, ids: l.map((x) => x.id) }; }).filter((x) => x.n);
+      const paid = mine.filter((x) => x.tags.speaker_role === 'paid_first_is_owed').length;
+      return {
+        title: 'Who has this problem', ids: p.ids,
+        text: [`Mostly the person who paid first and is waiting for the money. They wrote ${paid} of the ${mine.length} posts about the main problem.`, 'It comes up with friends, on trips and between flatmates. There are too few posts to say which group has it worst.'],
+        chart: { title: `The ${mine.length} posts about the main problem, by group`, rows },
+        unknown: 'We mostly hear from the person who is owed. The person who owes rarely posts.', link: { route: 'people', at: 'h1', label: 'Show me who says what' }, next: next('against', 'gaps', 'main'),
+      };
+    }
+    case 'against': {
+      const [avoid, ask, trust] = [by('avoid')!, by('ask')!, by('trust')!];
+      return {
+        title: 'What goes against our main problem', ids: [...new Set([...p.asked_ids, ...avoid.against_ids, ...ask.against_ids])],
+        text: ['Some evidence does, and it matters. Our main problem is a strong lead, not a proven cause.'],
+        table: { head: ['What we found', 'Why it matters'], rows: [
+          [`In ${p.asked_ids.length} of the ${o.overdue} overdue posts, the person had already asked and still wasn’t paid.`, 'So finding it hard to ask can’t be the whole story.'],
+          [`${avoid.against_ids.length + ask.against_ids.length} posts go against one of its two parts: a friend not paying, or asking feeling awkward.`, 'It isn’t true for everyone.'],
+          [`“${trust.title}” has ${trust.ids.length} posts, more than the ${p.ids.length} about our main problem.`, `But ${trust.overdue_ids.length === 0 ? 'none' : trust.overdue_ids.length} of them ${trust.overdue_ids.length === 1 ? 'is' : 'are'} about overdue money.`],
+          [`${avoid.overdue_ids.length} of the ${avoid.ids.length} posts about a friend not paying are about overdue money.`, 'That is partly by definition: not paying is what makes money late. It shows that it happens, not why.'],
+        ] },
+        unknown: `What would change our mind: ${p.change_mind}`, link: { route: 'opportunities', at: '[data-guide="answer"]', label: 'Show me our full answer' }, next: next('gaps', 'bias', 'quality'),
+      };
+    }
+    case 'overdue': {
+      const n = m.late.overdue_ids.length;
+      const src = [...new Set(posts.filter((x) => m.late.overdue_ids.includes(x.id)).map((x) => x.platform))].length;
+      return {
+        title: 'Posts about overdue money', ids: m.late.overdue_ids,
+        text: [`${n} posts say the money is late or someone refuses to pay. They come from ${src} kinds of sources, and both AIs agreed on each one. Only ${m.late.over_7_ids.length} clearly passed 7 days.`],
+        chart: { title: 'Which problem they are about', rows: o.areas.filter((a) => a.overdue_ids.length).map((a) => ({ label: a.title, n: a.overdue_ids.length, ids: a.overdue_ids })) },
+        unknown: 'How often this happens. One post can be about more than one problem.', link: { route: 'home', at: '#answer', label: 'Show me what they point to' }, next: next('whys', 'who', 'against'),
+      };
+    }
+    case 'size': return {
+      title: 'How many people have this problem?',
+      text: ['We can’t tell. Posts show that a problem exists and what it feels like, not how many users have it. Only Splitwise’s own data can show that.', `What we can count is posts: ${p.ids.length} of the ${total} about paying back are about our main problem.`],
+      chart: { title: 'What we can count', rows: [{ label: 'Posts about paying back', n: total }, { label: 'About the main problem', n: p.ids.length, ids: p.ids }, { label: 'About the main problem, and overdue', n: p.overdue_ids.length, ids: p.overdue_ids }] },
+      unknown: 'The share of Splitwise users who wait more than 7 days for their money.', link: { route: 'home', at: '#ask-next', label: 'Show me what we would ask' }, next: next('gaps', 'metric', 'main'),
+    };
+    case 'leave': {
+      const t = topicsOf(posts);
+      const l = t.price.find((x) => x.label.startsWith('Leaving'))!;
+      return {
+        title: 'Why people talk about leaving Splitwise', ids: l.ids,
+        text: [`We can only answer part of this. ${l.n} of the ${t.costs} reviews about price, ads and limits also mention leaving or looking for another app.`],
+        chart: { title: `What the ${t.costs} reviews mention`, rows: t.price },
+        unknown: 'We looked for this only in reviews about price, so we can’t say price is the main reason. A review also doesn’t show that someone really left.',
+        link: { route: 'home', at: '#price', label: 'Show me the breakdown' }, next: next('price', 'annoys', 'likes'),
+      };
+    }
+    case 'method': return {
+      title: 'How this goes beyond reading reviews',
+      text: ['Reading reviews tells you what people complain about most. We asked a different question: which problems come up when money is actually late?'],
+      table: { head: ['What we do', 'What it gives you'], rows: [
+        [`A second AI re-reads every post about paying back. ${total} were kept.`, 'One AI’s mistakes are less likely to get through.'],
+        [`We compare ${o.areas.length} problems against the 7-day goal.`, 'The loudest complaint doesn’t win by default.'],
+        ['We compare complaints with other posts.', 'You can see which problems only look big online.'],
+        ['Every count opens the posts behind it.', 'You can check us.'],
+      ] },
+      unknown: 'Whether the AI’s labels are right. A person has checked only a few of them.', link: { route: 'method', at: '#log', label: 'Show me the AI evidence log' }, next: next('quality', 'bias', 'main'),
+    };
+    case 'phones': {
+      const n = (k: string) => posts.filter((x) => x.platform === k && x.tags.relevance !== 'not_relevant').length;
+      return {
+        title: 'Android and iPhone', text: [`We can’t compare them fairly. We have ${n('splitwise')} iPhone reviews and ${n('splitwise_android')} Android ones, but the Android reviews were copied by hand for each star rating. So their stars don’t show how happy Android users are.`],
+        unknown: 'Whether Android and iPhone users have different problems.', link: { route: 'tour/2', at: 'h1', label: 'Show me the sources' }, next: next('ratings', 'annoys', 'bias'),
       };
     }
     case 'ratings': {
@@ -325,27 +400,42 @@ export function build(m: Meta, d: Detective | null, req: Req, posts: Post[]): An
 
 const AREA_WORDS: [string, RegExp][] = [
   ['avoid', /(not|n[’']?t|never|refus\w*|avoid\w*|without) (pay|paying|paid)|friends? (who )?(avoid|refuse)|unpaid|pay(ing)? (me )?back/],
-  ['ask', /awkward|asking|embarrass|shy|hard to ask|\brude\b/], ['trust', /(amount|balance|number|total|sum|calculation|maths?)s?\b.*(wrong|incorrect|doubt|trust|off)|(wrong|incorrect|doubt\w*) (amount|balance|number|total|sum|calculation)|trust (in )?(the |their |splitwise[’']?s? )?(amount|balance|number|total|sum|calculation|maths?)/],
+  ['ask', /awkward|asking|remind \w+|embarrass|shy|hard to ask|\brude\b/], ['trust', /(amount|balance|number|total|sum|calculation|maths?)s?\b.*(wrong|incorrect|doubt|trust|off)|(wrong|incorrect|doubt\w*) (amount|balance|number|total|sum|calculation)|trust (in )?(the |their |splitwise[’']?s? )?(amount|balance|number|total|sum|calculation|maths?)/],
   ['split', /disagree|unfair|\bsplit(ting)?\b(?!wise)|equal(ly)?\b/], ['close', /mark\w* .*paid|clos\w+ (a |the )?bill|one bill/], ['add', /(adding|add|edit|fixing) (an? |the )?(expense|entry|bill)/],
   ['app', /crash|bug|breaks?\b|los\w+ data|slow app/], ['who', /who (should )?pays? (whom|who)|who owes whom/], ['pay', /sending (the )?money|\bupi\b|hassle/], ['final', /all the bills|end of (the )?trip|last bill/], ['price', /price|pricing|paywall|premium|subscription|\bads?\b|adverts?|daily limit|\blimits?\b/],
 ];
+// Hindi questions written in English letters or in Hindi script, for the few things people ask most.
+const HINDI: [Kind, RegExp][] = [
+  ['likes', /(pasand|accha|achha|acha) .*(kya|hai)|kya .*(pasand|accha|achha)/], ['annoys', /(dikkat|pareshan\w*|problem) (kya|kyu|kyun|kyon)|kya .*(dikkat|problem|kharab)|(kharab|bura) .*kya|kya (dikkat|pareshan\w*)/],
+  ['whys', /(kyu|kyun|kyon|kyo)\b.*(late|der|nahi|nhi|wapas|vapas|paise|paisa)|(late|der|wapas|vapas|paise|paisa|udhar)\b.*(kyu|kyun|kyon|kyo)\b|क्यों|क्यूँ/],
+];
 const RULES: [Kind, RegExp][] = [
+  ['metric', /north star/],
+  ['method', /(different|better) (from|than) .*(reading|review|chatgpt|summar)|beyond (reading|summar)|(which|what) (ai|model|llm|tools?)\b|tech stack|just (a )?summar|how (does|do|did) (it|this|the engine|the ai|you) (work|build|do this)|how it works/],
+  ['size', /how (many|common|often)\b.*(people|users|friends|customers|affect|have this|face|happen|problem is)|how (common|big|widespread) is|market size|percent\w* of (expenses|bills|costs|money)|what (share|percent\w*) of (users|people)/],
+  ['against', /against|(you|this|it|we|conclusion|finding)( are| is|[’']re|[’']s)? wrong|weakest|weakness|criticism|contradict|disprove|prove .*wrong|change your mind|what if you.*wrong|could .*be wrong|counter/],
+  ['overdue', /(posts?|reviews?|comments?|stories|examples?|show|which|read|mention).*\b(overdue|late money|late payments?|unpaid)|overdue (posts?|money)/],
+  ['leave', /apps? .*instead|\breplac(e|ed|ing) splitwise|other apps? (do|are)|(stop|quit)\w* using|\bleav(e|ing)\b|\bchurn|uninstall|switch(ing)? (to|from|away)|delete the app|alternatives?/],
+  ['phones', /android .*(iphone|ios|apple)|(iphone|ios|apple) .*android/],
+  ['who', /who (has|have|faces?|feels?|suffers?|is affected|are affected|gets? affected)|(which|what) (kind of |type of )?(users?|people|groups?|segments?|personas?|customers?) (have|has|face|feel|suffer|are|is)|target (user|audience)|\bpersona|\bsegment/],
+  ['gaps', /(do|happens?|research|step) next|next steps?/],
   ['solution', /solution|solve|what (should|can|could|would) (we|you|i|splitwise) (build|add|make|do|launch)|how (do|can|should|would) (we|you|i|splitwise) (fix|solve|improve)|feature (idea|should)|reminder|cashback|reward/],
   ['survey', /survey|questionnaire|google form|user research/],
   ['wants', /feature requests?|(ask|asking|asked|request\w*|wish\w*) for|what (do|does|are) (people|users|they|everyone) (want|request|wish)|(want|missing|ask\w*) .*features?|features? .*(want|missing|ask)/],
   ['ratings', /\bratings?\b|\brated?\b|\bstars?\b|satisf|happy with/],
+  ['likes', /happy (users?|people|reviews?)/],
   ['topics', /talk(ing)? about|what .*(reviews|people|users) say(ing)?( about (the app|splitwise))?\s*\??$|common (topics?|themes?)|\btopics?\b/],
-  ['annoys', /annoy|\bhate|dislike|worst|frustrat|angry|unhappy|(what|which) .*complain|complain about/],
+  ['annoys', /annoy|pain points?|\bhate|dislike|worst|frustrat|angry|unhappy|(what|which) .*complain|complain about/],
   ['whys', /five whys|5 whys|root cause|why (do|does|are|don[’']?t|aren[’']?t|is|isn[’']?t|would) .*(late|wait|open|unpaid|settle|pay)/],
   ['rice', /\brice\b|\bice score|\bscor\w+ .*problem|problems?.* scor/],
   ['pmtest', /urgent|pervasive|widespread|willing(ness)? to pay|framework|prioriti[sz]/],
-  ['why', /why (should|did|this|work|choose|chose|pick|focus)|(worth|reason).*(problem|working)|business case/],
-  ['gaps', /don[’']?t (we |you )?know|unknown|gap|missing|next step|research next|interview|limitation/],
+  ['why', /why (should|did|this|work|choose|chose|pick|focus)|(worth|reason).*(problem|working|solving)|(problem|this) .*(worth|matters?)|so what\b|business case/],
+  ['gaps', /what .*do next|what[’']?s next|next steps?|don[’']?t (we |you )?know|unknown|gap|missing|next step|research next|interview|limitation/],
   ['bias', /bias|complain|loud|quiet|silent/], ['quality', /trust (you|your|this|it|the (data|result|analysis|finding))|accura|reliab|valid|quality|how sure|confiden|check(ed)?\b/],
-  ['likes', /\blikes?\b|love|happy|positive|good about/], ['metric', /metric|7[- ]?days?|seven days?|\bgoal\b|\bkpi\b|percentage/],
-  ['steps', /stuck|\bsteps?\b|journey|where .*(wrong|fail)/], ['needs', /needs?\b|jobs? to be done|\bjtbd\b|want/],
-  ['data', /source|where .*(data|posts?|reviews?)|how many (posts|reviews|comments)|collect|reddit|youtube|play store|app store/],
-  ['main', /main|biggest|most important|matters? (the )?most|key problem|top problem|core problem/], ['rank', /how many|\blist\b|all (the )?problems|rank|which problems|what problems|problems/],
+  ['likes', /happy (users?|people|reviews?)|\blikes?\b|love|happy|positive|good about/], ['metric', /metric|7[- ]?days?|seven days?|\bgoal\b|\bkpi\b|percentage/],
+  ['steps', /stuck|break(s|ing)? down|\bsteps?\b|journey|where .*(wrong|fail)/], ['needs', /needs?\b|jobs? to be done|\bjtbd\b|want/],
+  ['data', /source|where .*(data|posts?|reviews?)|how many (posts|reviews|comments)|sample size|how (much|big|recent|old|fresh|new)\b.*(data|sample|reviews?|posts?)|\bindia\b|raw (reviews?|data|posts?)|dataset|collect|reddit|youtube|play store|app store/],
+  ['main', /main|what did (you|we) (learn|find|discover)|(key|biggest|top|main) (finding|insight|learning|takeaway)|insights?\b|takeaway|conclusion|summary|summari[sz]e|tl;?dr|biggest|most important|matters? (the )?most|key problem|top problem|core problem/], ['rank', /how many|\blist\b|all (the )?problems|rank|which problems|what problems|problems/],
 ];
 const STOP = new Set('a an and are about as at be by can could did do does for from give has have how i in is it me my of on or our say says should show tell say said saying mention mentions most much many lot any some not anyone everyone really tell than that the their them there these they this to us was we what when where which who whom why will with would you your people person problem problems post posts splitwise app money'.split(' '));
 export const words = (s: string) => (s.toLowerCase().match(/[a-z0-9\u0900-\u097f]+/g) ?? []).filter((w) => w.length > 2 && !STOP.has(w)).map((w) => (w.length > 4 ? w.replace(/(ing|ed|es|s)$/, '') : w));
@@ -357,8 +447,17 @@ export function match(question: string, m: Meta): Req {
   const best = m.brief.map((b) => { const w = new Set(words(b.question)); return { id: b.id, hit: [...w].filter((x) => mine.has(x)).length / w.size }; }).sort((a, b) => b.hit - a.hit)[0];
   if (best && best.hit >= 0.6) return { kind: 'brief', q: best.id };
   if (/survey|questionnaire/.test(q)) return { kind: 'survey' };
+  if (/break(s|ing)? down/.test(q) && !/app|splitwise/.test(q)) return { kind: 'steps' };
+  const hindi = HINDI.find(([, x]) => x.test(q));
+  if (hindi) return { kind: hindi[0] };
+  // These ask about the evidence itself, so they come before the names of problems.
+  const early = RULES.slice(0, 8).find(([, x]) => x.test(q));
+  if (early) return { kind: early[0] };
+  if (/how (long|fast|quickly|soon).*(settle|pay|paid|take)|(pay|settle)s? .*(quick|fast|sooner|faster|on time)|(quick|fast) .*(pay|settle)/.test(q)) return { kind: 'brief', q: 'b3' };
+  if (/how (do|did|does) (people|friends|they|users|everyone) (actually |usually |really )?(pay|settle)|(pay|settl)\w* .*(cash|upi)|(cash|upi).*\bor\b.*(cash|upi)|payment (method|mode)/.test(q)) return { kind: 'brief', q: 'b4' };
   const areas = AREA_WORDS.filter(([, r]) => r.test(q)).map(([id]) => id);
   const versus = /compar|versus|\bvs\b|bigger|worse|difference|more (common|important)|better|\bor\b/.test(q);
+  if (!areas.length && /trip|flatmate|roommate|couple|colleague|famil/.test(q)) return { kind: 'brief', q: 'b8' };
   if (areas.length > 1 || versus) return { kind: 'compare', areas };
   if (/trip|flatmate|couple|colleague|famil/.test(q)) return { kind: 'brief', q: 'b8' };
   if (areas.length === 1 && areas[0] === 'price') return { kind: 'price' };
