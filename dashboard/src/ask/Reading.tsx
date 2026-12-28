@@ -19,7 +19,7 @@ export async function answerFor(question: string, ix: Index): Promise<Partial<Tu
   };
   // A clear request for the top problems, a graph or a full comparison needs no AI either.
   const plain = match(question, ix.meta);
-  const clear = ['top', 'graph', 'sides'].includes(plain.kind) || plain.areas?.[0] === 'all';
+  const clear = ['top', 'graph', 'sides', 'influence', 'measure', 'differs'].includes(plain.kind) || plain.areas?.[0] === 'all';
   if (clear || isShort(question) || !ASK_URL) return ready();
   try {
     const r = await fetch(ASK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question }), signal: AbortSignal.timeout(20000) });

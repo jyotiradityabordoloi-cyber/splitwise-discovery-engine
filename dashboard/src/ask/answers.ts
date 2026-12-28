@@ -5,7 +5,7 @@ import { topicsOf } from './topics.js';
 // The analyses the question box can show. Every chart and table is counted from the exported data, so the AI never supplies a number.
 // Runs in the browser and on the server, so it must not import React. It covers problems only, never solutions.
 
-export const KINDS = ['main', 'top', 'graph', 'sides', 'rank', 'compare', 'area', 'why', 'pmtest', 'rice', 'whys', 'needs', 'metric', 'steps', 'brief', 'bias', 'quality', 'data', 'gaps', 'survey', 'who', 'against', 'overdue', 'size', 'leave', 'phones', 'method', 'ratings', 'topics', 'annoys', 'price', 'wants', 'likes', 'solution', 'posts', 'none'] as const;
+export const KINDS = ['main', 'top', 'graph', 'sides', 'rank', 'compare', 'area', 'why', 'pmtest', 'rice', 'whys', 'needs', 'metric', 'influence', 'measure', 'differs', 'steps', 'brief', 'bias', 'quality', 'data', 'gaps', 'survey', 'who', 'against', 'overdue', 'size', 'leave', 'phones', 'method', 'ratings', 'topics', 'annoys', 'price', 'wants', 'likes', 'solution', 'posts', 'none'] as const;
 export type Kind = (typeof KINDS)[number];
 export interface Req { kind: Kind; areas?: string[]; q?: string; n?: number; of?: string; by?: By; sides?: string[] }
 export interface Row { label: string; n: number; red?: number; ids?: string[]; show?: string }
@@ -35,6 +35,9 @@ const ASK: Record<string, { label: string; req: Req }> = {
   whys: { label: 'Ask “why” until the evidence stops', req: { kind: 'whys' } },
   needs: { label: 'What do people need?', req: { kind: 'needs' } },
   metric: { label: 'Why the 7-day goal?', req: { kind: 'metric' } },
+  influence: { label: 'What can the app influence?', req: { kind: 'influence' } },
+  measure: { label: 'How would you measure each part?', req: { kind: 'measure' } },
+  differs: { label: 'Do groups behave differently?', req: { kind: 'differs' } },
   steps: { label: 'Where do people get stuck?', req: { kind: 'steps' } },
   bias: { label: 'Are complaints misleading us?', req: { kind: 'bias' } },
   quality: { label: 'Can I trust this?', req: { kind: 'quality' } },
@@ -60,6 +63,15 @@ const next = (...k: string[]) => k.map((x) => ASK[x]);
 const STEPS: Record<string, string> = {
   add: 'Adding the expense', split: 'Agreeing on the split', check_amount: 'Checking the amount', who_to_pay: 'Knowing who to pay', ask: 'Asking for the money', pay: 'Sending the money', mark_paid: 'Marking it as paid',
 };
+/** What to ask about each step. People remember one real expense better than what they “usually” do. */
+const STEP_ASK: Record<string, string> = {
+  add: 'How long after paying did you add it?', split: 'Did anyone question how it was split?', check_amount: 'Did you check the amount? Did it look right?', who_to_pay: 'Was it clear who to pay, and how much?',
+  ask: 'Did anyone bring up the money? After how long?', pay: 'When did you pay, and how: the app, UPI or cash?', mark_paid: 'Did anyone mark it as paid? When?',
+};
+/** Who holds the key to each problem. This is our own reading, and the answer says so. */
+const SIDES: { label: string; ids: string[] }[] = [
+  { label: 'Mostly the app', ids: ['trust', 'close', 'add', 'app', 'who', 'price'] }, { label: 'Mostly the people', ids: ['avoid', 'ask', 'split', 'final'] }, { label: 'Fixed by how payments work', ids: ['pay'] },
+];
 const LIKES: Record<string, string> = {
   tracks: 'Keeps track of who owes what', easy: 'Easy to use', trips: 'Great for trips', does_maths: 'Does the maths for you', home: 'Good for flatmates and couples', settles: 'Helps people settle up', less_awkward: 'Avoids awkward money talks',
 };
@@ -230,8 +242,45 @@ export function build(m: Meta, d: Detective | null, req: Req, posts: Post[]): An
       chart: { title: `What the ${total} posts about paying back say`, rows: [
         { label: 'Money isn’t settled yet', n: m.late.ids.length, ids: m.late.ids }, { label: 'Money is overdue or refused', n: m.late.overdue_ids.length, ids: m.late.overdue_ids },
         { label: 'Clearly past 7 days', n: m.late.over_7_ids.length, ids: m.late.over_7_ids }, { label: 'Paid within about a week', n: m.late.fast_ids.length, ids: m.late.fast_ids }] },
-      unknown: 'What share of expenses is settled within 7 days today.', link: { route: 'tour/1', at: 'h1', label: 'Show me the goal' }, next: next('main', 'why', 'gaps'),
+      unknown: 'What share of expenses is settled within 7 days today.', link: { route: 'tour/1', at: 'h1', label: 'Show me the goal' }, next: next('influence', 'measure', 'differs'),
     };
+    case 'influence': {
+      const rows = SIDES.map((s) => { const l = s.ids.map((x) => by(x)!); return { ...s, l, ids: [...new Set(l.flatMap((a) => a.ids))], red: [...new Set(l.flatMap((a) => a.overdue_ids))].length }; });
+      const [app, people] = rows;
+      return {
+        title: 'What the app can influence, and what people decide',
+        text: [`The app controls the record: adding the expense, showing the right amount, saying who owes whom, and marking it as paid. The people decide the rest: agreeing on the split, asking for the money, and actually paying.`,
+          `Late money sits mostly on the people’s side. ${people.red} overdue posts are about their problems, and ${app.red} ${app.red === 1 ? 'is' : 'are'} about the app’s. So the app can make paying easier, but it can’t decide when someone pays.`],
+        chart: { title: 'Posts about each side’s problems', rows: rows.map((r) => ({ label: r.label, n: r.ids.length, red: r.red, ids: r.ids })), red: RED },
+        table: { head: ['Problem', 'Who holds the key', 'Overdue posts'], rows: rows.flatMap((r) => r.l.map((a) => [a.title, r.label, `${a.overdue_ids.length} of ${a.ids.length}`])) },
+        unknown: 'We sorted the problems into these sides ourselves. Some sit in between: a clear, trusted amount is the app’s job, but it may also make asking easier. The gap in overdue posts is also partly by definition, because a friend not paying is what makes money late.',
+        link: { route: 'opportunities', at: '[data-guide="problems"]', label: 'Show me all the problems' }, next: next('measure', 'differs', 'steps'),
+      };
+    }
+    case 'measure': return {
+      title: 'How to measure each part',
+      text: ['Ask people about the last cost they really shared, not what they usually do. The two dates that matter most are when it was added and when the last person paid.',
+        `Public posts help in a different way. They show where people get stuck, but they rarely give dates: only ${m.late.over_7_ids.length} clearly passed 7 days, and ${m.late.fast_ids.length} describe paying within about a week.`],
+      table: { head: ['Part', 'Ask a user', 'Posts about it'], rows: Object.entries(STEPS).map(([k, label]) => [label, STEP_ASK[k], String(d?.steps[k]?.length ?? 0)]) },
+      ids: [...new Set(Object.keys(STEPS).flatMap((k) => d?.steps[k] ?? []))],
+      unknown: 'The real percentage. A few people’s answers can show reasons and rough timing, and only Splitwise’s own data can show how many expenses settle within 7 days. We wrote these questions ourselves, so try them on a few people first.',
+      link: { route: 'home', at: '#steps', label: 'Show me each step' }, next: next('influence', 'differs', 'gaps'),
+    };
+    case 'differs': {
+      const about = posts.filter((x) => x.tags.relevance === 'settling_or_sharing');
+      const named: [string, string][] = [['Friends', 'friends_general'], ['Trips', 'trip'], ['Flatmates', 'flatmates'], ['Couples', 'couple'], ['Colleagues', 'colleagues']];
+      const rows = named.map(([label, k]) => { const l = about.filter((x) => x.tags.group_type === k); const n = (ids: string[]) => l.filter((x) => ids.includes(x.id)).length; return { label, l, open: n(m.late.ids), late: n(m.late.overdue_ids), fast: n(m.late.fast_ids) }; });
+      const says = (k: string) => about.filter((x) => !['unknown', 'na', '', 'undefined'].includes(String(x.tags[k]))).length;
+      return {
+        title: 'Do groups and expenses behave differently?',
+        text: ['We can’t tell yet. Unsettled money comes up with several kinds of group, but there are too few posts to say who pays back faster.',
+          `For the expense itself we know even less. Only ${says('amount')} of the ${total} posts about paying back give a sense of the amount, and ${says('group_size')} give the group’s size.`],
+        chart: { title: 'Posts about paying back that name the group', rows: rows.map((r) => ({ label: r.label, n: r.l.length, red: r.late, ids: r.l.map((x) => x.id) })), red: RED },
+        table: { head: ['Group', 'Not settled yet', 'Overdue', 'Paid within about a week'], rows: rows.map((r) => [r.label, `${r.open} of ${r.l.length}`, `${r.late} of ${r.l.length}`, `${r.fast} of ${r.l.length}`]) },
+        unknown: 'Whether trips, flatmates, small bills or big bills settle faster. More posts about friends only means more people wrote about friends.',
+        link: { route: 'questions', at: '#b8', label: 'Show me this question' }, next: [{ label: 'Compare trips and flatmates', req: { kind: 'sides', sides: ['trips', 'flatmates'] } }, ...next('measure', 'influence')],
+      };
+    }
     case 'steps': {
       const rows = Object.entries(STEPS).map(([k, label]) => ({ label, n: d?.steps[k]?.length ?? 0, ids: d?.steps[k] ?? [] })).sort((a, b) => b.n - a.n);
       return {
@@ -489,6 +538,10 @@ export function match(question: string, m: Meta): Req {
   const mine = new Set(words(question));
   const best = m.brief.map((b) => { const w = new Set(words(b.question)); return { id: b.id, hit: [...w].filter((x) => mine.has(x)).length / w.size }; }).sort((a, b) => b.hit - a.hit)[0];
   if (best && best.hit >= 0.6) return { kind: 'brief', q: best.id };
+  // Questions that take the 7-day goal apart.
+  if (/(product|app|splitwise|we) (can|could|able to )?.*(influence|control|affect|change)|(influence|control)\w*.*(product|app|splitwise|people|group)|depends? on (the )?(people|group|user)|break ?down .*(metric|goal)|(parts?|pieces) of (the|this) (metric|goal)|behaviou?rs?.*(behind|drive|affect|metric|goal)/.test(q)) return { kind: 'influence' };
+  if (/how (would|do|can|could|should|will) (you|we|i) (measure|track)|(measure|track) (each|every|this|the)|what (would|should|can) (you|we|i) measure/.test(q)) return { kind: 'measure' };
+  if (/(differ\w*|behave|vary|varies|change|same|faster|slower|quicker).*(groups?|expenses?|amounts?|sizes?|bills?)|(groups?|expenses?|amounts?|sizes?|bills?).*(differ|behave|vary|faster|slower|quicker)/.test(q) && !/flatmate|trip|colleague|couple|time|year|star|source/.test(q)) return { kind: 'differs' };
   if (/survey|questionnaire/.test(q)) return { kind: 'survey' };
   if (/break(s|ing)? down/.test(q) && !/app|splitwise/.test(q)) return { kind: 'steps' };
   const hindi = HINDI.find(([, x]) => x.test(q));

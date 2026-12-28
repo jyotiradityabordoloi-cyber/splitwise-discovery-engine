@@ -11,8 +11,15 @@ const PER_MINUTE = 8;
 const seen = new Map<string, number[]>();
 let source: Promise<Source> | undefined;
 
-const load = async (): Promise<Source> => {
-  const [meta, posts, detective] = await Promise.all(['meta.json', 'posts.json', 'detective.json'].map(async (f) => JSON.parse(await readFile(join(process.cwd(), 'public', 'data', f), 'utf8'))));
+/** The files that ship with the function, or the same files from our own site when Vercel leaves them out. */
+async function read(f: string, host: string) {
+  try { return JSON.parse(await readFile(join(process.cwd(), 'public', 'data', f), 'utf8')); } catch { /* try the site */ }
+  const r = await fetch(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || host}/data/${f}`, { signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error(`data ${f} ${r.status}`);
+  return r.json();
+}
+const load = async (host: string): Promise<Source> => {
+  const [meta, posts, detective] = await Promise.all(['meta.json', 'posts.json', 'detective.json'].map((f) => read(f, host)));
   return { meta, posts, detective };
 };
 
@@ -38,11 +45,19 @@ export default {
     if (tooMany((request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim())) return send(429, { error: 'too many questions' });
     const key = process.env.GEMINI_API_KEY?.trim();
     if (!key) return send(503, { error: 'not set up' });
+    let data: Source;
+    try {
+      source ??= load(request.headers.get('host') ?? '');
+      data = await source;
+    } catch (e) {
+      source = undefined; // try again next time
+      console.warn('data:', e instanceof Error ? e.message : 'failed');
+      return send(502, { error: 'no data' });
+    }
     try {
       const body = await request.text();
       if (body.length > 4000) return send(413, { error: 'too long' });
-      source ??= load();
-      return send(200, await ask(JSON.parse(body).question, await source, key, process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite'));
+      return send(200, await ask(JSON.parse(body).question, data, key, process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite'));
     } catch (e) {
       console.warn('ask:', e instanceof Error ? e.message : 'failed');
       return send(502, { error: 'no answer' });
