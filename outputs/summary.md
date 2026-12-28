@@ -1,6 +1,6 @@
 # Discovery engine: findings
 
-Tagged posts: 3489. Models: ['gemini-3.5-flash-lite']. Prompt versions: ['v2-87f0ad26'].
+Tagged posts: 3560. Models: ['gemini-3.5-flash-lite']. Prompt versions: ['v2-87f0ad26'].
 
 ## 1. From collected posts to relevant posts
 
@@ -15,7 +15,7 @@ Tagged posts: 3489. Models: ['gemini-3.5-flash-lite']. Prompt versions: ['v2-87f
 | social | 9 | 6 | 6 | 5 | 1 | 0 |
 | splitkaro | 121 | 118 | 118 | 7 | 111 | 0 |
 | splitwise | 863 | 846 | 846 | 69 | 776 | 1 |
-| splitwise_android | 475 | 421 | 421 | 82 | 339 | 0 |
+| splitwise_android | 554 | 492 | 492 | 89 | 403 | 0 |
 | youtube | 9825 | 753 | 1449 | 94 | 161 | 1194 |
 
 ## 2. Did the free keyword filter throw away useful posts?
@@ -27,30 +27,30 @@ Estimated relevant posts missed among all 5841 dropped posts: about 0.
 
 | topic | posts | share of all tagged app reviews |
 |---|---|---|
-| praise_general | 785 | 39% |
-| paywall_pricing | 439 | 22% |
-| feature_request_other | 235 | 12% |
-| ui_design | 154 | 8% |
-| bugs_sync | 109 | 5% |
+| praise_general | 786 | 38% |
+| paywall_pricing | 479 | 23% |
+| feature_request_other | 243 | 12% |
+| ui_design | 160 | 8% |
+| bugs_sync | 116 | 6% |
 | na | 68 | 3% |
-| other | 15 | 1% |
+| other | 17 | 1% |
 
-## 4. What keeps money unsettled (287 posts about settling)
+## 4. What keeps money unsettled (294 posts about settling)
 
 | blocker | posts | share | bias-adjusted | avg pain (0-3) | in complaints | in non-complaints | top group | bucket |
 |---|---|---|---|---|---|---|---|---|
-| doubt_numbers | 35 | 12% | 14% | 2.06 | 30% | 2% | trip | C |
+| doubt_numbers | 35 | 12% | 14% | 2.06 | 29% | 2% | trip | C |
 | split_disagreement | 18 | 6% | 3% | 1.39 | 9% | 4% | friends_general | C |
-| unwilling_to_pay | 15 | 5% | 10% | 2.33 | 8% | 4% | friends_general | C |
-| cannot_settle_one_bill | 11 | 4% | 2% | 1.36 | 5% | 3% | flatmates | A |
-| who_pays_whom_confusion | 9 | 3% | 4% | 1.78 | 7% | 1% | event | C |
+| unwilling_to_pay | 15 | 5% | 10% | 2.33 | 7% | 4% | friends_general | C |
+| cannot_settle_one_bill | 11 | 4% | 2% | 1.36 | 4% | 3% | flatmates | A |
+| who_pays_whom_confusion | 9 | 3% | 4% | 1.78 | 6% | 1% | event | C |
 | awkward_to_ask | 9 | 3% | 10% | 1.78 | 1% | 4% | friends_general | C |
 | payment_friction | 9 | 3% | 3% | 1.67 | 6% | 2% | trip | C |
-| app_unreliable | 7 | 2% | 6% | 3.0 | 7% | 0% | friends_general | C |
+| app_unreliable | 8 | 3% | 6% | 2.88 | 7% | 0% | friends_general | C |
 | bill_not_final | 2 | 1% | 2% | 0.5 | 0% | 1% | trip | B |
-| forgot_or_procrastinated | 2 | 1% | 2% | 2.0 | 1% | 1% | friends_general | C |
-| paid_not_recorded | 1 | 0% | 0% | 1.0 | 0% | 1% |  | A |
-| recording_effort_or_limits | 1 | 0% | 0% | 1.0 | 0% | 1% |  | A |
+| forgot_or_procrastinated | 2 | 1% | 2% | 2.0 | 1% | 0% | friends_general | C |
+| paid_not_recorded | 1 | 0% | 0% | 1.0 | 0% | 0% |  | A |
+| recording_effort_or_limits | 1 | 0% | 0% | 1.0 | 0% | 0% |  | A |
 
 Bias-adjusted share = average of each platform's share (each app, YouTube, Reddit...), so one loud platform can't dominate. Sources with fewer than 10 posts are pooled into one group. Groups counted: ['other_split_apps', 'reddit', 'small sources', 'splitwise', 'splitwise_android', 'youtube'] When only one group counts, it equals the plain share.
 
@@ -64,7 +64,7 @@ Proof of overdue money comes first, because the goal is settling within 7 days. 
 | awkward_to_ask | hint | 5 | 9 | 10% | 1.78 | C | small sample |
 | forgot_or_procrastinated | hint | 2 | 2 | 2% | 2.0 | C | small sample |
 | doubt_numbers | unproven | 0 | 35 | 14% | 2.06 | C |  |
-| app_unreliable | unproven | 0 | 7 | 6% | 3.0 | C | small sample |
+| app_unreliable | unproven | 0 | 8 | 6% | 2.88 | C | small sample |
 | who_pays_whom_confusion | unproven | 0 | 9 | 4% | 1.78 | C | small sample |
 | payment_friction | unproven | 0 | 9 | 3% | 1.67 | C | small sample |
 | split_disagreement | unproven | 0 | 18 | 3% | 1.39 | C |  |
@@ -87,12 +87,12 @@ Proof of overdue money comes first, because the goal is settling within 7 days. 
 
 | value | posts | share |
 |---|---|---|
-| unknown | 123 | 43% |
-| friends_general | 91 | 32% |
+| unknown | 127 | 43% |
+| friends_general | 92 | 31% |
+| trip | 27 | 9% |
 | flatmates | 26 | 9% |
-| trip | 26 | 9% |
+| multiple | 9 | 3% |
 | couple | 9 | 3% |
-| multiple | 8 | 3% |
 | event | 2 | 1% |
 | colleagues | 2 | 1% |
 
@@ -100,7 +100,7 @@ Proof of overdue money comes first, because the goal is settling within 7 days. 
 
 | value | posts | share |
 |---|---|---|
-| unknown | 235 | 82% |
+| unknown | 242 | 82% |
 | 2 | 21 | 7% |
 | 3_4 | 18 | 6% |
 | 5_8 | 10 | 3% |
@@ -110,8 +110,8 @@ Proof of overdue money comes first, because the goal is settling within 7 days. 
 
 | value | posts | share |
 |---|---|---|
-| unknown | 225 | 78% |
-| medium_500_5000 | 22 | 8% |
+| unknown | 231 | 79% |
+| medium_500_5000 | 23 | 8% |
 | small_under_500 | 20 | 7% |
 | large_over_5000 | 20 | 7% |
 
@@ -119,7 +119,7 @@ Proof of overdue money comes first, because the goal is settling within 7 days. 
 
 | value | posts | share |
 |---|---|---|
-| not_applicable | 247 | 86% |
+| not_applicable | 254 | 86% |
 | C_stuck | 27 | 9% |
 | settled_fast | 4 | 1% |
 | D_not_meant_to_settle | 4 | 1% |
@@ -130,7 +130,7 @@ Proof of overdue money comes first, because the goal is settling within 7 days. 
 
 | value | posts | share |
 |---|---|---|
-| unknown | 258 | 90% |
+| unknown | 265 | 90% |
 | not_settled | 20 | 7% |
 | recorded_in_app | 5 | 2% |
 | offset_by_other_expenses | 2 | 1% |
@@ -141,26 +141,26 @@ Proof of overdue money comes first, because the goal is settling within 7 days. 
 
 | value | posts | share |
 |---|---|---|
-| unclear | 248 | 86% |
+| unclear | 254 | 86% |
 | yes | 24 | 8% |
-| no | 15 | 5% |
+| no | 16 | 5% |
 
 ### Writer's role
 
 | value | posts | share |
 |---|---|---|
-| observer | 135 | 47% |
-| unclear | 69 | 24% |
-| paid_first_is_owed | 48 | 17% |
-| owes | 19 | 7% |
-| organiser | 16 | 6% |
+| observer | 137 | 47% |
+| unclear | 70 | 24% |
+| paid_first_is_owed | 50 | 17% |
+| owes | 19 | 6% |
+| organiser | 18 | 6% |
 
 ### Trust in the numbers
 
 | value | posts | share |
 |---|---|---|
-| none | 209 | 73% |
-| doubts_balance | 63 | 22% |
+| none | 213 | 72% |
+| doubts_balance | 66 | 22% |
 | trusts_balance | 11 | 4% |
 | checks_math | 6 | 2% |
 
@@ -168,7 +168,7 @@ Proof of overdue money comes first, because the goal is settling within 7 days. 
 
 | value | posts | share |
 |---|---|---|
-| none_mentioned | 273 | 95% |
+| none_mentioned | 280 | 95% |
 | chat_message | 7 | 2% |
 | in_person | 6 | 2% |
 | avoids_talking | 2 | 1% |
@@ -177,37 +177,37 @@ Proof of overdue money comes first, because the goal is settling within 7 days. 
 
 | value | posts | share |
 |---|---|---|
-| not_mentioned | 96 | 33% |
-| keep_it_fair | 94 | 33% |
-| trip_or_event_costs | 48 | 17% |
-| one_paid_for_group | 47 | 16% |
-| household_bills | 37 | 13% |
-| memory_aid | 32 | 11% |
+| not_mentioned | 97 | 33% |
+| keep_it_fair | 96 | 33% |
+| trip_or_event_costs | 50 | 17% |
+| one_paid_for_group | 48 | 16% |
+| household_bills | 39 | 13% |
+| memory_aid | 34 | 12% |
 | avoid_money_talk | 7 | 2% |
 
 ### Workarounds outside the app
 
 | value | posts | share |
 |---|---|---|
-| none | 255 | 89% |
+| none | 259 | 88% |
 | one_person_pays_all | 12 | 4% |
-| own_tally | 8 | 3% |
+| own_tally | 9 | 3% |
 | (nothing tagged) | 4 | 1% |
 | chat_tally | 4 | 1% |
-| other_app | 2 | 1% |
-| upi_request_outside | 2 | 1% |
+| other_app | 3 | 1% |
+| upi_request_outside | 3 | 1% |
 | round_off_or_waive | 1 | 0% |
 
 ### What people ask for
 
 | value | posts | share |
 |---|---|---|
-| none | 136 | 47% |
-| clearer_breakdown | 51 | 18% |
-| other | 43 | 15% |
-| in_app_payment | 32 | 11% |
-| reminders_nudges | 15 | 5% |
-| free_features | 5 | 2% |
+| none | 137 | 47% |
+| clearer_breakdown | 53 | 18% |
+| other | 44 | 15% |
+| in_app_payment | 33 | 11% |
+| reminders_nudges | 16 | 5% |
+| free_features | 6 | 2% |
 | easier_recording | 4 | 1% |
 | (nothing tagged) | 3 | 1% |
 | close_or_finalize | 2 | 1% |
@@ -218,19 +218,19 @@ Note: reminders and in-app payment are outside the project's constraints. Look f
 
 | group | posts | A_paid_not_recorded | B_not_due_yet | C_stuck | D_not_meant_to_settle | settled_fast | not_applicable |
 |---|---|---|---|---|---|---|---|
-| friends_general | 91 | 0% | 0% | 11% | 1% | 0% | 88% |
+| friends_general | 92 | 0% | 0% | 11% | 1% | 0% | 88% |
+| trip | 27 | 0% | 11% | 4% | 0% | 7% | 78% |
 | flatmates | 26 | 0% | 4% | 19% | 0% | 0% | 77% |
-| trip | 26 | 0% | 12% | 4% | 0% | 8% | 77% |
+| multiple | 9 | 0% | 0% | 0% | 0% | 0% | 100% |
 | couple | 9 | 0% | 0% | 0% | 33% | 11% | 56% |
-| multiple | 8 | 0% | 0% | 0% | 0% | 0% | 100% |
 
 ### Settle speed by group type (posts that state a speed)
 
 | group_type | posts | fast_within_week | slow_over_week | never_or_still_open |
 |---|---|---|---|---|
 | friends_general | 8 | 0% | 0% | 100% |
-| flatmates | 6 | 17% | 0% | 83% |
 | trip | 2 | 100% | 0% | 0% |
+| flatmates | 6 | 17% | 0% | 83% |
 | couple | 1 | 100% | 0% | 0% |
 | colleagues | 1 | 0% | 0% | 100% |
 
@@ -281,7 +281,7 @@ Fast: 5 posts. Slow or never: 24 posts. Public posts under-represent fast settle
 
 ## 9. Data quality checks
 
-- Quotes found word for word in the post: 810 of 839 (97%).
+- Quotes found word for word in the post: 817 of 846 (97%).
 - Posts where the AI used a value not on the tag list (auto-corrected): 0 (0%).
 - Relevant posts tagged with low confidence: 1 (0%).
 - Human agreement and AI-vs-AI agreement: see outputs/validation_report.md (step 8).

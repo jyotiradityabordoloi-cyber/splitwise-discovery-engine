@@ -1,6 +1,6 @@
 # Data audit, 25 December 2026
 
-> Counts are from the day of the audit. Later the same day, 11 hand-copied social posts and articles were recorded and 6 of them counted, so the site now shows 287 posts, not 281. The main count was also raised from 21 to 24, and overdue from 14 to 17 ([why](../evidence/decisions.md)).
+> Counts are from the day of the audit. Later the same day, 11 hand-copied social posts and articles were recorded and 6 of them counted, so the site now shows 287 posts, not 281. The main count was also raised from 21 to 24, and overdue from 14 to 17 ([why](../evidence/decisions.md)). On 29 December, 79 more Play Store reviews were added, which makes it 294.
 
 **Question:** are the filters hiding the posts that explain late payment?
 

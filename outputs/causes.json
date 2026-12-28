@@ -1,15 +1,15 @@
 {
   "version": "c1",
-  "posts": 287,
+  "posts": 294,
   "bar": {
     "posts": 10,
     "sources": 3
   },
   "agreement": {
-    "either": 234,
-    "kept": 137,
-    "same_level": 127,
-    "one_ai_only": 94,
+    "either": 241,
+    "kept": 139,
+    "same_level": 128,
+    "one_ai_only": 99,
     "opposite": 3
   },
   "causes": [
@@ -677,6 +677,10 @@
         {
           "id": "as_tricount_e000916db1",
           "quote": "the balances in my phone were different than that of my friends"
+        },
+        {
+          "id": "mn_355c8ca3b3",
+          "quote": "Friends who owe me money were being shown as ones to whom I owe money."
         }
       ],
       "against": [
@@ -727,6 +731,10 @@
         {
           "id": "mn_f98fd8c6bf",
           "quote": "currently are having to input each grocery item individually"
+        },
+        {
+          "id": "mn_ec845207a8",
+          "quote": "being only able to add 3 expenses a day makes the settlement way worse"
         }
       ],
       "against": [],

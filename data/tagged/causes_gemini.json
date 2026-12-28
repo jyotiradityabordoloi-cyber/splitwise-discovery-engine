@@ -1466,6 +1466,43 @@
         "level": "mentions",
         "quote": "She pays for nothing. WiFi, Electricity, Groceries."
       }
-    ]
+    ],
+    "mn_01bdcf0842": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "it's not getting equally divided!!"
+      }
+    ],
+    "mn_ec845207a8": [
+      {
+        "cause": "price",
+        "level": "says_delay",
+        "quote": "the new unexpected push for the paid version has made the app unusable for our use case. I also used to invite my friends whenever we went on vacation, but being only able to add 3 expenses a day makes the settlement way worse"
+      }
+    ],
+    "mn_45d4a72142": [
+      {
+        "cause": "app_fails",
+        "level": "mentions",
+        "quote": "The transactions are sometimes shown incorrectly in this Android version."
+      }
+    ],
+    "mn_355c8ca3b3": [
+      {
+        "cause": "doubt",
+        "level": "mentions",
+        "quote": "Friends who owe me money were being shown as ones to whom I owe money."
+      }
+    ],
+    "mn_57949b8887": [],
+    "mn_b86d16e8ad": [
+      {
+        "cause": "split",
+        "level": "mentions",
+        "quote": "Dividing bills assumes user (me) is fronting the money to cover bills when it would be much more convenient to see an overview of the total bill"
+      }
+    ],
+    "mn_9f3555913c": []
   }
 }

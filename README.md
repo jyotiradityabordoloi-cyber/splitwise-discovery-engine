@@ -15,14 +15,14 @@ Splitwise records who owes what. The goal is for more shared expenses to be **fu
 > **When friends share a cost, the person who paid can be left waiting, and may find it hard to ask for the money.**
 
 - **Why this one:** 14 of the 17 overdue posts are about a friend not paying, or about finding it awkward to ask. This is partly by definition, so it shows the problem matters for the goal, not why it happens.
-- **Why not the loudest one:** "see how the amount was worked out" is more common, but none of its 42 posts mention overdue money, and 37 of them are complaints.
+- **Why not the loudest one:** "see how the amount was worked out" is more common, but none of its 43 posts mention overdue money, and 38 of them are complaints.
 - **What is still unknown:** why the other person waits. In 5 of the 17 posts, the person had already asked and still wasn't paid, so asking isn't the whole story. The guess is that some aren't sure the amount is right. Interviews need to test that.
 
 Claude drafted this statement from the evidence, and the researcher approved it on 25 December 2026.
 
 ## The evidence
 
-**The most common complaints are not the ones linked to overdue money.** Of 287 posts about paying back, 24 describe money that isn't settled yet:
+**The most common complaints are not the ones linked to overdue money.** Of 294 posts about paying back, 24 describe money that isn't settled yet:
 
 | What the 24 posts show | Posts |
 |---|---|
@@ -38,7 +38,7 @@ The evidence is grouped into 11 problems, and each one is compared with the 7-da
 |---|---|---|---|---|
 | A friend doesn't pay back | 19 | 15% | 12 | Linked to overdue money |
 | Asking for the money feels awkward | 10 | 10% | 5 | Only a hint, and it disappears without Reddit |
-| The amount looks wrong | 42 | 18% | 0 | Common, link not shown |
+| The amount looks wrong | 43 | 18% | 0 | Common, link not shown |
 | People disagree on the split | 52 | 10% | 0 | Many comments, but from only 9 places |
 
 **The biggest gap:** only 1 of the 24 posts was written by someone who owes money, so the other side is missing.
@@ -65,9 +65,9 @@ This part of the project finds and compares problems. It doesn't propose a solut
 
 ```mermaid
 flowchart LR
-  A["Collect<br/>14,565 posts"] --> B["Clean<br/>13,200 left"]
-  B --> C["AI tags<br/>3,489 posts"]
-  C --> D["Second AI confirms<br/>287 about paying back"]
+  A["Collect<br/>14,644 posts"] --> B["Clean<br/>13,279 left"]
+  B --> C["AI tags<br/>3,560 posts"]
+  C --> D["Second AI confirms<br/>294 about paying back"]
   D --> E["Check for money<br/>not settled yet: 24<br/>(17 overdue or refused)"]
   E --> F["Dashboard"]
 ```
@@ -89,7 +89,7 @@ flowchart LR
 - **The rest is checked only by AI.** A second AI (Claude) re-tagged 100 posts without seeing the first AI's answers. They agreed on the topic 77% of the time (kappa 0.65), just under the 80% target.
 - **Some tags were weak.** Agreement on one status tag was only 44%, so the paying-back findings count only posts where both AIs agreed.
 - **Quotes were checked.** 97% of the AI's 839 quotes matched the original post word for word.
-- **The samples are small.** Of the 287 posts about paying back, 260 don't say how long it took and only 5 describe paying quickly. 57 of them are comments on two comedy videos. These are leads for interviews, not proof.
+- **The samples are small.** Of the 294 posts about paying back, 267 don't say how long it took and only 5 describe paying quickly. 57 of them are comments on two comedy videos. These are leads for interviews, not proof.
 - **Some decisions are proposals.** Claude proposed the hypothesis results, and the researcher has not confirmed them yet. Claude also proposed the theme decisions, and the researcher approved those.
 
 See the [AI evidence log](evidence/AI_EVIDENCE_LOG.md), the [validation report](outputs/validation_report.md) and the [decision log](evidence/decisions.md).

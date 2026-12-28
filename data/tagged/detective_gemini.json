@@ -1505,6 +1505,41 @@
       "step": "pay",
       "money": "not_paid",
       "quote": "She pays for nothing."
+    },
+    "mn_01bdcf0842": {
+      "step": "split",
+      "money": "not_said",
+      "quote": "it's not getting equally divided!"
+    },
+    "mn_ec845207a8": {
+      "step": "add",
+      "money": "not_said",
+      "quote": "being only able to add 3 expenses a day"
+    },
+    "mn_45d4a72142": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "The transactions are sometimes shown incorrectly in this Android version."
+    },
+    "mn_355c8ca3b3": {
+      "step": "check_amount",
+      "money": "not_said",
+      "quote": "Friends who owe me money were being shown as ones to whom I owe money."
+    },
+    "mn_57949b8887": {
+      "step": "who_to_pay",
+      "money": "not_said",
+      "quote": "It needs a field for bank account information in user profile, so you now where to transfer to settle up."
+    },
+    "mn_b86d16e8ad": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
+    },
+    "mn_9f3555913c": {
+      "step": "none",
+      "money": "not_said",
+      "quote": ""
     }
   },
   "likes": {
@@ -5996,6 +6031,49 @@
       "against": []
     },
     "mn_ec6a2f0724": {
+      "backs": [],
+      "against": []
+    },
+    "mn_01bdcf0842": {
+      "backs": [],
+      "against": []
+    },
+    "mn_ec845207a8": {
+      "backs": [
+        {
+          "belief": "price",
+          "quote": "being only able to add 3 expenses a day makes the settlement way worse"
+        }
+      ],
+      "against": []
+    },
+    "mn_45d4a72142": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "The transactions are sometimes shown incorrectly in this Android version."
+        }
+      ],
+      "against": []
+    },
+    "mn_355c8ca3b3": {
+      "backs": [
+        {
+          "belief": "doubt",
+          "quote": "Friends who owe me money were being shown as ones to whom I owe money."
+        }
+      ],
+      "against": []
+    },
+    "mn_57949b8887": {
+      "backs": [],
+      "against": []
+    },
+    "mn_b86d16e8ad": {
+      "backs": [],
+      "against": []
+    },
+    "mn_9f3555913c": {
       "backs": [],
       "against": []
     }

@@ -76,9 +76,15 @@ def main():
                         "context": (f"Thread or article title: {r['title']}" if r.get("title") else ""),
                         "text": r["text"], "always": src in ("reddit", "blog", "play_store", "linkedin", "x", "blind")})
 
+    # comments deleted on YouTube all share one placeholder text (step 17): keep their earlier row, so they aren't dropped as repeats
+    done = CLEAN / "corpus.csv"
+    gone = {r["item_id"]: r for r in read_csv(done) if r["text"].startswith("[This comment was deleted on YouTube")} if done.exists() else {}
     corpus, seen, dupes = [], set(), 0
     pii_total = collections.Counter()
     for r in raw:
+        if r["item_id"] in gone:
+            corpus.append(gone[r["item_id"]])
+            continue
         text, counts = scrub(r["text"])
         context, ccounts = scrub(r["context"])
         pii_total.update(counts)

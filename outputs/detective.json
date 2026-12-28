@@ -1,10 +1,10 @@
 {
   "version": "d1",
-  "settling": 287,
+  "settling": 294,
   "happy": 416,
   "agree": {
-    "step": 0.707,
-    "money": 0.902
+    "step": 0.704,
+    "money": 0.905
   },
   "steps": {
     "add": [
@@ -18,7 +18,8 @@
       "as_splitwise_053d7677af",
       "mn_f98fd8c6bf",
       "as_splitwise_53efc2dd53",
-      "as_splitwise_5b30b4b358"
+      "as_splitwise_5b30b4b358",
+      "mn_ec845207a8"
     ],
     "split": [
       "yt_ee7698a61c",
@@ -79,7 +80,9 @@
       "as_tricount_7ca9998bbd",
       "as_splid_ff76ed8ea9",
       "as_tricount_bb64ed8aa6",
-      "as_tricount_e000916db1"
+      "as_tricount_e000916db1",
+      "mn_45d4a72142",
+      "mn_355c8ca3b3"
     ],
     "who_to_pay": [
       "mn_4a4a69d6aa",
@@ -224,7 +227,8 @@
       "yt_77a76071c4",
       "mn_2e342da223",
       "mn_dd2bd0c10e",
-      "mn_751ebebf08"
+      "mn_751ebebf08",
+      "mn_9f3555913c"
     ]
   },
   "money": {
@@ -492,7 +496,14 @@
       "mn_2e342da223",
       "mn_dd2bd0c10e",
       "mn_751ebebf08",
-      "mn_bfa254762b"
+      "mn_bfa254762b",
+      "mn_01bdcf0842",
+      "mn_ec845207a8",
+      "mn_45d4a72142",
+      "mn_355c8ca3b3",
+      "mn_57949b8887",
+      "mn_b86d16e8ad",
+      "mn_9f3555913c"
     ]
   },
   "likes": {
@@ -877,7 +888,7 @@
       ],
       "ask_people": "When you delayed paying a shared expense, was it because you doubted the app's calculation, or simply because you forgot or felt awkward?",
       "proposed": {
-        "support": 38,
+        "support": 40,
         "against": 0
       },
       "support": [
@@ -1173,7 +1184,7 @@
       ],
       "ask_people": "Did you delay paying your friend back because of daily transaction limits and pricing, or simply because you forgot or felt awkward about the amount?",
       "proposed": {
-        "support": 4,
+        "support": 5,
         "against": 0
       },
       "support": [

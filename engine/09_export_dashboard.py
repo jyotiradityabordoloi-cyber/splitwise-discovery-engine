@@ -237,7 +237,7 @@ def main():
     pay_all = sum(s["after_cleaning"] for s in pay_apps)
     play = [r for r in corpus if r["source"] == "play_store"]
     stars = sorted({str(r["rating"]) for r in play})
-    play_note = (f"{len(play)} Play Store reviews were copied by hand, {'a set from each star rating' if len(stars) == 5 else 'only ' + ', '.join(stars) + ' star'}, so they do not show the real mix of ratings. "
+    play_note = (f"{len(play)} Play Store reviews were copied by hand, {'a set from each star rating' if len(stars) == 5 else 'only ' + ', '.join(stars) + ' star'}, so they do not show the real mix of ratings. The last 79 were all 1 to 3 stars. "
                  "The Play Store does not say where a reviewer lives, so some may not be in India." if play else
                  "App Store reviews come from iPhone users only. Most people in India use Android, and Play Store reviews are not included.")
     limitations = [

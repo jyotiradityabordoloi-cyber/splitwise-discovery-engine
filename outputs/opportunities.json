@@ -83,8 +83,8 @@
     "stands": "common"
   },
   "funnel": {
-    "first_ai": 483,
-    "both": 287,
+    "first_ai": 490,
+    "both": 294,
     "dropped_ids": [
       "as_google_pay_2b2b24f19e",
       "as_paytm_bc38ce09db",
@@ -293,7 +293,7 @@
     "common_places": 10,
     "some_posts": 10
   },
-  "posts": 287,
+  "posts": 294,
   "overdue": 17,
   "areas": [
     {
@@ -338,7 +338,7 @@
         "yt_76119058f6",
         "yt_c18e53368f"
       ],
-      "share": 0.066,
+      "share": 0.065,
       "equal_share": 0.151,
       "sources": [
         "reddit",
@@ -358,8 +358,8 @@
       "decision": "test",
       "stands": "linked",
       "range": [
-        0.11,
-        0.197
+        0.109,
+        0.195
       ],
       "ai_agree": [
         16,
@@ -392,11 +392,11 @@
       },
       "in_complaints": [
         9,
-        106
+        110
       ],
       "in_others": [
         10,
-        181
+        184
       ],
       "by_ower": 0,
       "top_place": 3
@@ -426,7 +426,7 @@
         "mn_4ca6fdbde1",
         "mn_518f39f109"
       ],
-      "share": 0.035,
+      "share": 0.034,
       "equal_share": 0.098,
       "sources": [
         "reddit",
@@ -444,8 +444,8 @@
       "decision": "",
       "stands": "lead",
       "range": [
-        0.055,
-        0.139
+        0.054,
+        0.141
       ],
       "ai_agree": [
         9,
@@ -467,11 +467,11 @@
       },
       "in_complaints": [
         1,
-        106
+        110
       ],
       "in_others": [
         9,
-        181
+        184
       ],
       "by_ower": 1,
       "top_place": 3
@@ -512,6 +512,7 @@
         "mn_167f7ba953",
         "mn_1d63813cdf",
         "mn_2116dc13d1",
+        "mn_355c8ca3b3",
         "mn_3c9e3d17bf",
         "mn_4a4a69d6aa",
         "mn_5ca101f74c",
@@ -528,14 +529,14 @@
       ],
       "overdue_ids": [],
       "share": 0.146,
-      "equal_share": 0.176,
+      "equal_share": 0.175,
       "sources": [
         "other_split_apps",
         "splitkaro",
         "splitwise",
         "splitwise_android"
       ],
-      "threads": 42,
+      "threads": 43,
       "pain": 2.0,
       "against_ids": [
         "mn_5ca101f74c",
@@ -669,8 +670,8 @@
       "decision": "",
       "stands": "common",
       "range": [
-        0.134,
-        0.22
+        0.133,
+        0.218
       ],
       "ai_agree": [
         35,
@@ -680,19 +681,19 @@
       "say_delay": [],
       "groups": {
         "unknown": 34,
+        "friends_general": 3,
         "trip": 3,
-        "friends_general": 2,
         "multiple": 1,
         "event": 1,
         "flatmates": 1
       },
       "in_complaints": [
-        37,
-        106
+        38,
+        110
       ],
       "in_others": [
         5,
-        181
+        184
       ],
       "by_ower": 3,
       "top_place": 1
@@ -759,7 +760,7 @@
         "yt_f9899475a3"
       ],
       "overdue_ids": [],
-      "share": 0.181,
+      "share": 0.177,
       "equal_share": 0.102,
       "sources": [
         "social",
@@ -811,8 +812,8 @@
       "decision": "",
       "stands": "narrow",
       "range": [
-        0.055,
-        0.128
+        0.053,
+        0.126
       ],
       "ai_agree": [
         18,
@@ -830,11 +831,11 @@
       },
       "in_complaints": [
         15,
-        106
+        110
       ],
       "in_others": [
         37,
-        181
+        184
       ],
       "by_ower": 8,
       "top_place": 21
@@ -865,8 +866,8 @@
         "yt_1bf8be541b"
       ],
       "overdue_ids": [],
-      "share": 0.059,
-      "equal_share": 0.043,
+      "share": 0.058,
+      "equal_share": 0.041,
       "sources": [
         "other_split_apps",
         "splitwise",
@@ -892,12 +893,12 @@
       "decision": "",
       "stands": "small",
       "range": [
-        0.025,
-        0.067
+        0.023,
+        0.062
       ],
       "ai_agree": [
         13,
-        24
+        25
       ],
       "link_without": {},
       "say_delay": [
@@ -911,11 +912,11 @@
       },
       "in_complaints": [
         6,
-        106
+        110
       ],
       "in_others": [
         11,
-        181
+        184
       ],
       "by_ower": 2,
       "top_place": 1
@@ -937,18 +938,19 @@
         "mn_aed7fc9cdd",
         "mn_c7ce671c78",
         "mn_e866bfcb99",
+        "mn_ec845207a8",
         "mn_f98fd8c6bf"
       ],
       "overdue_ids": [],
-      "share": 0.038,
-      "equal_share": 0.033,
+      "share": 0.041,
+      "equal_share": 0.034,
       "sources": [
         "phonepe",
         "splitwise",
         "splitwise_android"
       ],
-      "threads": 11,
-      "pain": 1.36,
+      "threads": 12,
+      "pain": 1.42,
       "against_ids": [],
       "app_need_ids": [
         "as_splitkaro_81309e8139",
@@ -1043,7 +1045,9 @@
         "as_wexpense_c05dad6b8e",
         "yt_091001963c",
         "yt_4ea3452cdd",
-        "yt_6225dc07cf"
+        "yt_6225dc07cf",
+        "mn_0aa2b43f52",
+        "mn_7a3e0d7948"
       ],
       "app_like_ids": [
         "mn_a5259e904e",
@@ -1055,7 +1059,7 @@
       "decision": "",
       "stands": "small",
       "range": [
-        0.015,
+        0.016,
         0.057
       ],
       "ai_agree": null,
@@ -1064,15 +1068,16 @@
       "groups": {
         "unknown": 7,
         "flatmates": 3,
-        "trip": 1
+        "trip": 1,
+        "multiple": 1
       },
       "in_complaints": [
-        4,
-        106
+        5,
+        110
       ],
       "in_others": [
         7,
-        181
+        184
       ],
       "by_ower": 0,
       "top_place": 1
@@ -1091,20 +1096,21 @@
         "as_splitkaro_c714ea8fd5",
         "as_splitwise_ee65f07528",
         "as_tricount_e000916db1",
+        "mn_01bdcf0842",
         "mn_840948c07f",
         "mn_fb49f02f1d"
       ],
       "overdue_ids": [],
-      "share": 0.028,
-      "equal_share": 0.061,
+      "share": 0.031,
+      "equal_share": 0.063,
       "sources": [
         "other_split_apps",
         "splitkaro",
         "splitwise",
         "splitwise_android"
       ],
-      "threads": 8,
-      "pain": 2.88,
+      "threads": 9,
+      "pain": 2.78,
       "against_ids": [],
       "app_need_ids": [],
       "app_like_ids": [],
@@ -1113,11 +1119,11 @@
       "stands": "few",
       "range": [
         0.028,
-        0.099
+        0.102
       ],
       "ai_agree": [
-        7,
-        15
+        8,
+        18
       ],
       "link_without": {},
       "say_delay": [
@@ -1129,17 +1135,17 @@
         "mn_fb49f02f1d"
       ],
       "groups": {
-        "unknown": 6,
+        "unknown": 7,
         "friends_general": 1,
         "trip": 1
       },
       "in_complaints": [
-        8,
-        106
+        9,
+        110
       ],
       "in_others": [
         0,
-        181
+        184
       ],
       "by_ower": 0,
       "top_place": 1
@@ -1208,8 +1214,8 @@
       "decision": "",
       "stands": "few",
       "range": [
-        0.019,
-        0.076
+        0.016,
+        0.077
       ],
       "ai_agree": [
         9,
@@ -1225,11 +1231,11 @@
       },
       "in_complaints": [
         7,
-        106
+        110
       ],
       "in_others": [
         2,
-        181
+        184
       ],
       "by_ower": 0,
       "top_place": 1
@@ -1253,7 +1259,7 @@
       ],
       "overdue_ids": [],
       "share": 0.031,
-      "equal_share": 0.028,
+      "equal_share": 0.027,
       "sources": [
         "other_split_apps",
         "splitwise",
@@ -1310,11 +1316,11 @@
       },
       "in_complaints": [
         6,
-        106
+        110
       ],
       "in_others": [
         3,
-        181
+        184
       ],
       "by_ower": 0,
       "top_place": 1
@@ -1348,7 +1354,7 @@
       "stands": "few",
       "range": [
         0.001,
-        0.047
+        0.049
       ],
       "ai_agree": [
         2,
@@ -1361,11 +1367,11 @@
       },
       "in_complaints": [
         0,
-        106
+        110
       ],
       "in_others": [
         3,
-        181
+        184
       ],
       "by_ower": 0,
       "top_place": 1
@@ -1382,19 +1388,20 @@
         "as_splitwise_66cac7f2d4",
         "mn_0584fee358",
         "mn_3c9e3d17bf",
+        "mn_ec845207a8",
         "mn_f98fd8c6bf"
       ],
       "overdue_ids": [
         "as_splitwise_5a0298051c"
       ],
-      "share": 0.017,
-      "equal_share": 0.011,
+      "share": 0.02,
+      "equal_share": 0.012,
       "sources": [
         "splitwise",
         "splitwise_android"
       ],
-      "threads": 5,
-      "pain": 1.8,
+      "threads": 6,
+      "pain": 1.83,
       "against_ids": [],
       "app_need_ids": [],
       "app_like_ids": [],
@@ -1402,8 +1409,8 @@
       "decision": "",
       "stands": "few",
       "range": [
-        0.004,
-        0.019
+        0.005,
+        0.021
       ],
       "ai_agree": null,
       "link_without": {},
@@ -1411,15 +1418,16 @@
       "groups": {
         "flatmates": 2,
         "unknown": 2,
-        "friends_general": 1
+        "friends_general": 1,
+        "multiple": 1
       },
       "in_complaints": [
-        4,
-        106
+        5,
+        110
       ],
       "in_others": [
         1,
-        181
+        184
       ],
       "by_ower": 0,
       "top_place": 1
@@ -1467,9 +1475,9 @@
     }
   ],
   "first_share": {
-    "trust": 0.699,
-    "avoid": 0.293,
-    "ask": 0.007,
+    "trust": 0.731,
+    "avoid": 0.261,
+    "ask": 0.008,
     "split": 0.001
   }
 }

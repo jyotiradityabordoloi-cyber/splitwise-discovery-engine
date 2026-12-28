@@ -72,7 +72,7 @@ They seemed upset after that but I was relieved"  (youtube, 2023-09-04, id yt_75
 - "phone pe number pe 1000 ped kiya per wo split me chla gya hai aur bolta hai Main nhi janta"  (youtube, 2025-11-30, id yt_f0d41d951c)
   - Need: Normal payments accidentally entering split flows should be reversible or clear
 
-## app_unreliable (7 posts)
+## app_unreliable (8 posts)
 
 - "I am not able to open the app i not am reciving otp to enter the app..i needed my balance to settle with my friends..and now i am stuck"  (splitkaro, 1-star, 2024-11-12, id as_splitkaro_057120385c)
   - Need: Reliable OTP login so balances can be settled
@@ -80,6 +80,8 @@ They seemed upset after that but I was relieved"  (youtube, 2023-09-04, id yt_75
   - Need: A reliable app that does not lose data and balances
 - "I cannot get my payments in the timely manner even with the paid version."  (splitwise_android, 1-star, 2026-07-27, id mn_fb49f02f1d)
   - Need: Reliable payment processing and timely settlements
+- "Other peoples are not able to see what expense I have done"  (splitwise_android, 1-star, 2015-08-23, id mn_01bdcf0842)
+  - Need: Expenses added should be visible and correctly split for everyone
 
 ## bill_not_final (2 posts)
 
