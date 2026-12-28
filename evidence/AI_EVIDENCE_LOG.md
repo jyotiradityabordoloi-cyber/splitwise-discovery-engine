@@ -42,5 +42,5 @@ No label was changed because of this check.
 
 ## What is not done
 
-- **Most labels have not been checked by a person.** 100 posts (`data/human/hand_tag.html`) and 50 quotes ([list](quotes_to_check.csv)) are waiting. Two AIs can share the same mistake.
+- **Most labels have not been checked by a person.** The researcher checked 50 randomly picked quotes ([list](quotes_to_check.csv)): 49 were fair, and the label fit 44. It didn't fit 3, and they couldn't tell for 3. None of those 6 is about overdue money. One more, an overdue post, was first marked wrong, then changed after a second look. No label was changed. 100 posts (`data/human/hand_tag.html`) are still unchecked. Two AIs can share the same mistake.
 - **Some choices are AI proposals.** The hypothesis results still need the researcher's approval. The researcher has approved the main problem and the theme decisions.

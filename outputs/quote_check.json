@@ -2,6 +2,8 @@
   "shown": 410,
   "found": 410,
   "sample": 50,
-  "human_done": 0,
-  "human_right": 0
+  "human_done": 50,
+  "human_right": 49,
+  "label_right": 44,
+  "label_unsure": 3
 }

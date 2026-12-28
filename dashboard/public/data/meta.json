@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T14:45:19",
+  "generated_at": "2026-12-29T01:04:57",
   "fake": false,
   "status": "tagged",
   "tagging": {
@@ -6429,8 +6429,10 @@
     "shown": 410,
     "found": 410,
     "sample": 50,
-    "human_done": 0,
-    "human_right": 0
+    "human_done": 50,
+    "human_right": 49,
+    "label_right": 44,
+    "label_unsure": 3
   },
   "hypotheses": [
     {
@@ -9698,6 +9700,42 @@
       "input_count": "410",
       "output_count": "410",
       "details": "0 of 50 checked by a person"
+    },
+    {
+      "timestamp": "2026-12-29T00:50:28",
+      "step": "check_quotes",
+      "tool_or_model": "script, exact match",
+      "prompt_version": "",
+      "input_count": "410",
+      "output_count": "410",
+      "details": "24 of 50 checked by a person"
+    },
+    {
+      "timestamp": "2026-12-29T00:51:53",
+      "step": "check_quotes",
+      "tool_or_model": "script, exact match",
+      "prompt_version": "",
+      "input_count": "410",
+      "output_count": "410",
+      "details": "24 of 50 checked by a person"
+    },
+    {
+      "timestamp": "2026-12-29T01:03:54",
+      "step": "check_quotes",
+      "tool_or_model": "script, exact match",
+      "prompt_version": "",
+      "input_count": "410",
+      "output_count": "410",
+      "details": "50 of 50 checked by a person"
+    },
+    {
+      "timestamp": "2026-12-29T01:04:08",
+      "step": "check_quotes",
+      "tool_or_model": "script, exact match",
+      "prompt_version": "",
+      "input_count": "410",
+      "output_count": "410",
+      "details": "50 of 50 checked by a person"
     }
   ],
   "ai_log": {
@@ -9836,7 +9874,7 @@
       ]
     ],
     "not_done": [
-      "Most labels have not been checked by a person. 100 posts and 50 quotes are waiting. Two AIs can share the same mistake.",
+      "Most labels have not been checked by a person. The researcher checked 50 randomly picked quotes: 49 were fair, and the label fit 44. It didn't fit 3, and they couldn't tell for 3. None of those 6 is about overdue money. One more, an overdue post, was first marked wrong, then changed after a second look. No label was changed. 100 posts are still unchecked. Two AIs can share the same mistake.",
       "Some choices are AI proposals. The hypothesis results still need the researcher's approval. The researcher has approved the main problem and the theme decisions."
     ]
   },

@@ -64,6 +64,8 @@ def read_answers(path):
     if any(r[a["name"]] not in ("yes", "no", "unsure") for r in got.values() for a in ASK):
         raise SystemExit("Some answers are not yes, no or unsure. Nothing was saved.")
     for r in rows:
+        if "[First answered" in r["notes"]:  # corrected after a second look, so an older download must not undo it
+            continue
         if a := got.get(r["claim_id"]):
             r.update({"checked_by": "researcher", "is_the_quote_right": a["is_the_quote_right"], "does_the_label_fit": a["does_the_label_fit"], "notes": a.get("note", "")})
     write_csv(EVIDENCE / "quotes_to_check.csv", rows, list(rows[0]))
@@ -104,7 +106,8 @@ def main():
     done = [r for r in out if r["is_the_quote_right"].strip()]
     res = {"shown": len(rows), "found": sum(r["found"] == "yes" for r in rows), "sample": len(out), "human_done": len(done),
            "human_right": sum(r["is_the_quote_right"].strip().lower().startswith("y") for r in done),
-           "label_right": sum(r["does_the_label_fit"].strip().lower().startswith("y") for r in done)}
+           "label_right": sum(r["does_the_label_fit"].strip().lower().startswith("y") for r in done),
+           "label_unsure": sum(r["does_the_label_fit"].strip().lower() == "unsure" for r in done)}
     write_json(OUT / "quote_check.json", res)
     log_evidence("check_quotes", "script, exact match", "", res["shown"], res["found"], f"{res['human_done']} of {res['sample']} checked by a person")
     print(res)

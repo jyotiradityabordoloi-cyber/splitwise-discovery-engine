@@ -319,6 +319,7 @@ export function build(m: Meta, d: Detective | null, req: Req, posts: Post[]): An
         table: { head: ['Check', 'Result'], rows: [
           ...(v ? [['Two AIs agree on the topic', `${Math.round(100 * v.agreement)}% of ${v.n} posts. The target was ${Math.round(100 * m.validation!.targets.agreement)}%, so we count a post only when both agree.`]] : []),
           ['Quotes match the post', `${pct([q.found, q.found + q.not_found])}. We hide the rest.`],
+          ...(m.quote_check?.human_done ? [['A person checks quotes against the full post', `${m.quote_check.human_right} of ${m.quote_check.human_done} fairly show what the writer means, and the label fits ${m.quote_check.label_right ?? 0}.`]] : []),
           ...(h ? [['A person agrees money is overdue', `They agreed on ${h.late_agreed} of the ${h.late_seen} overdue posts they read.`], ['A person spots posts the AIs rejected', `${h.off_topic_caught} of ${h.off_topic_seen}. They would have counted ${h.off_topic_caught === 0 ? 'all of them' : 'the others'}.`]] : []),
         ] },
         unknown: 'If other people would label the posts the same way. Only one person has checked so far.',
