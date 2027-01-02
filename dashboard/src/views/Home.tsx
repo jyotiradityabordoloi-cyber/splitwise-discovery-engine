@@ -3,6 +3,7 @@ import { fmt, useIndex, useSelect, type Post, type ScoreRow } from '../data';
 import { NotTagged } from '../components/Bits';
 import { Fact } from '../components/Facts';
 import { startGuide } from '../components/Guide';
+import { Groups } from '../components/Groups';
 import { SurveyLink } from '../components/Survey';
 import { Tile } from '../components/Tile';
 import { Unsettled } from '../components/Unsettled';
@@ -332,6 +333,8 @@ export default function Home() {
           </div>}
         </div>
       </section>}
+
+      <Groups />
 
       <div className="border-t border-line bg-surface"><Unsettled /></div>
 
